@@ -54,6 +54,10 @@ class RateLimited(LLMError):
         self.model = model
 
 
+class TransientError(LLMError):
+    """الموديل واقع دلوقتي (5xx) — مش غلطة الطلب، بيتجرب موديل تاني أو بعد شوية."""
+
+
 def estimate_tokens(text: str) -> int:
     return max(1, int(len(text or "") / 4))
 
@@ -138,19 +142,30 @@ class LLM:
 
         try:
             return self._post(model, payload, system, prompt, schema)
-        except RateLimited as exc:
-            if exc.scope == "day":
+        except (RateLimited, TransientError) as first:
+            # سلّم الموديلات: لو موديل وقع (سقف يومي، سقف دقيقة، أو 5xx)
+            # بنجرب اللي بعده في MODEL_LADDER قبل ما نستسلم.
+            last: LLMError = first
+            if isinstance(first, RateLimited) and first.scope == "day":
                 self.blocked[model] = date.today().isoformat()
-                fallback = self.model_for(agent_key)
-                if fallback and fallback != model:
-                    payload["_model"] = fallback
-                    return self._post(fallback, payload, system, prompt, schema)
-                if self.groq.available():
-                    return self._via_groq(system, prompt, schema, temperature, max_output_tokens)
-            elif self.groq.available():
-                # سقف الدقيقة: بدل ما المهمة تفشل، النداء ده يروح لـGroq.
+            for candidate in self.cfg.model_ladder:
+                if candidate == model:
+                    continue
+                if self.blocked.get(candidate) == date.today().isoformat():
+                    continue
+                try:
+                    return self._post(candidate, payload, system, prompt, schema)
+                except RateLimited as exc:
+                    last = exc
+                    if exc.scope == "day":
+                        self.blocked[candidate] = date.today().isoformat()
+                    continue
+                except TransientError as exc:
+                    last = exc
+                    continue
+            if self.groq.available():
                 return self._via_groq(system, prompt, schema, temperature, max_output_tokens)
-            raise
+            raise last
 
     def _post(self, model: str, payload: dict, system: str, prompt: str,
               schema: dict | None) -> dict:
@@ -196,10 +211,13 @@ class LLM:
                     raise LLMError(
                         f"الموديل {model} مش متاح لحسابك أو الطلب غلط ({exc.code}). "
                         f"جرّب تغيّر الموديل في .env. تفاصيل: {detail[:200]}") from exc
-                if exc.code in (500, 502, 503, 504) and attempt == 0:
-                    time.sleep(4)
-                    attempt += 1
-                    continue
+                if exc.code in (500, 502, 503, 504):
+                    if attempt == 0:
+                        time.sleep(5)
+                        attempt += 1
+                        continue
+                    raise TransientError(
+                        f"{model} واقع دلوقتي ({exc.code}). {detail[:160]}") from exc
                 raise LLMError(f"Gemini رجّع خطأ ({exc.code}). {detail[:200]}") from exc
             except urllib.error.URLError as exc:
                 if attempt == 0:
