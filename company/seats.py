@@ -247,6 +247,26 @@ for _extra_seat in _EXTRA_SEATS:
     SEATS.append(_seat)
 del _EXTRA_SEATS
 
+# توزيع المزودين (٢٨/١٢/٢٠٢٦ بطلب محمد): جيميناي كان شايل كل حاجة لأن الكراسي
+# ماكانش ليها مزود صريح. دلوقتي كل قسم على أنسب مزود مجاني، وجيميناي للإدارة
+# وبوابة الجودة والأمان بس. السلّم الاحتياطي في llm.py بيكمل لو مزود وقع.
+DEPT_PROVIDER = {
+    "management": "gemini", "design": "freemodel", "engineering": "inferway",
+    "qa": "inferway", "marketing": "freemodel", "media": "freemodel",
+    "research": "inferway", "sales": "freemodel", "support": "freemodel",
+    "finance": "inferway", "product": "freemodel",
+}
+SEAT_PROVIDER = {"reviewer": "gemini", "security": "gemini", "qa_arabic": "freemodel"}
+# إنهاء عقود (٢٨/١٢/٢٠٢٦): كراسي مكررة أو صفر شغل من يوم ما اتوظفت.
+FIRED = {"live", "pricing", "community", "analytics", "partners", "legal",
+         "custom", "a11y", "photo", "returns"}
+for _seat in SEATS:
+    if _seat["kind"] == "agent":
+        _seat["provider"] = SEAT_PROVIDER.get(_seat["id"], DEPT_PROVIDER.get(_seat["dept"], "gemini"))
+        _seat.pop("model", None)
+    if _seat["id"] in FIRED:
+        _seat["hired"] = False
+
 SEAT_BY_ID = {s["id"]: s for s in SEATS}
 MANAGER_BY_DEPT = {s["dept"]: s["id"] for s in SEATS if s.get("manager")}
 DEPARTMENT_MANAGERS = {s["dept"]: s for s in SEATS if s.get("manager")}
