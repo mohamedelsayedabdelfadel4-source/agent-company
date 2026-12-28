@@ -109,6 +109,7 @@ function setStatus(kind, action, res) {
   const bar = document.getElementById("statusbar");
   const txt = document.getElementById("sb-txt");
   if (!bar || !txt) return;
+  if (!action && !(res && res.msg)) { bar.hidden = true; return; }
   const stamp = new Date().toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
   const status = res && res.status ? res.status : 0;
   let host = "";
@@ -345,8 +346,9 @@ async function hireCandidate(card, cand) {
     payload: { candidate: cand.id },
     onOk: (o, secs) => {
       btn.textContent = "اتوظف ✓";
-      cardNote(card, "ok", o.msg + " (" + secs + " ثانية)");
-      toast(o.msg, "ok");
+      cardNote(card, "ok", "اتوظف ✓ — «" + cand.name + "» اتبعت للتوظيف في " +
+        (cand.dept_name || cand.dept || "") + " (" + secs + " ثانية). الكرسي بيظهر في قسمه خلال دقيقة.");
+      toast("«" + cand.name + "» اتبعت للتوظيف (" + secs + " ثانية)", "ok");
       waitForSeat(cand.name);
     },
     onFail: (o) => {
