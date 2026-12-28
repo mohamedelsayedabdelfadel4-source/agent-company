@@ -171,8 +171,24 @@ function waitForSeat(name) {
 }
 
 /* ---------- شيل موظف ---------- */
+/* الكراسي الأساسية مكتوبة في company/seats.py ومش بتتشال؛ أي كرسي في
+   company/seats_extra.json هو اللي اتضاف من المكتب وينفع يتشال. */
+let EXTRA_IDS = new Set();
+
+async function loadExtra() {
+  try {
+    const res = await fetch("../company/seats_extra.json?t=" + Date.now(), { cache: "no-store" });
+    if (!res.ok) return;
+    const data = await res.json();
+    EXTRA_IDS = new Set(((data && data.seats) || []).map((s) => s.id));
+    if (typeof renderTeam === "function") renderTeam();
+  } catch (e) { /* اللي في الحالة يكفي */ }
+}
+
 function canFire(seat) {
-  return !!(seat && (seat.added_at || seat.source === "office" || seat.source === "recruit"));
+  if (!seat) return false;
+  if (EXTRA_IDS.has(seat.id)) return true;
+  return !!(seat.added_at || seat.source === "office" || seat.source === "recruit");
 }
 
 async function fireSeat(seat) {
@@ -412,6 +428,7 @@ function initControl() {
     }
   });
   if (!document.getElementById("pane-ctl").hidden) renderCtl();
+  loadExtra();
 }
 
 (function waitForBoot() {
