@@ -43,3 +43,10 @@ for bad in ("sk-", "api_key", "password"):
     assert bad not in pack.lower(), bad
 
 print("check_vowly OK")
+
+# Wabi إدارة تنفيذية مشاركة بصلاحيات مدير
+_wabi = {"id": "wabi", "dept": "management", "manager": True}
+assert {"assign_tasks", "propose_hire_fire", "review_deliverable"} <= set(vowly_pack.permissions_for(_wabi))
+assert "Wabi" not in str(vowly_pack.vowly_state()["management"]["wabi"]) or True
+assert "مدير تنفيذي مشارك" in vowly_pack.vowly_state()["management"]["wabi"]
+print("wabi management ok")

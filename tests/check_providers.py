@@ -419,3 +419,11 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
+# Anthropic 400 credit balance = مزود واقف بالرصيد، السلّم يعدّيه
+try:
+    llm._raise_for_status(400, '{"error":{"message":"Your credit balance is too low"}}', "anthropic")
+    raise AssertionError("credit 400 must raise ProviderUnavailable")
+except llm.ProviderUnavailable as exc:
+    assert exc.provider == "anthropic" and exc.status == 400
+print("credit-400 fallback ok")
