@@ -8,8 +8,8 @@
   },
   "daily_review": true,
   "dry_run": false,
-  "updated_at": "2026-12-28T16:08:10+00:00",
-  "updated_by": "محمد — من صفحة المكتب (٢٨‏/١٢‏/٢٠٢٦، ٦:٠٨:١٠ م)",
+  "updated_at": "2026-12-28T16:18:33+00:00",
+  "updated_by": "محمد — من صفحة المكتب (٢٨‏/١٢‏/٢٠٢٦، ٦:١٨:٣٣ م)",
   "model_ladder": [
     "gemini-3.5-flash-lite",
     "gemini-3.1-flash-lite",
@@ -49,6 +49,6 @@
     "per_run": 1,
     "max_total": 3,
     "free_only": true,
-    "min_score": 6
+    "min_score": 7
   }
 }
