@@ -145,7 +145,8 @@ class AskDesk:
         else:
             result = self._manager_route(run_id, question, ask)
 
-        result.update({"id": run_id, "route": route, "question": question,
+        result.update({"id": run_id, "request_id": str(ask.get("id") or ""),
+                       "route": route, "question": question,
                        "asked_by": str(ask.get("asked_by") or "محمد"),
                        "at": now_iso()})
         result["tokens"] = sum(int(s.get("tokens") or 0) for s in self.db.run_steps(run_id))
@@ -439,7 +440,9 @@ class AskDesk:
 
     def _record(self, result: dict) -> None:
         """بيتسجّل في state.json بنفس شكل المهام، وبيتحفظ لكل كرسي شات لوحده."""
-        summary = {"id": result["id"], "route": result["route"], "question": result["question"],
+        request_id = str(result.get("request_id") or result["id"])
+        summary = {"id": request_id, "run_id": result["id"],
+                   "route": result["route"], "question": result["question"],
                    "status": result["status"], "at": result["at"],
                    "answer": result["answer"], "deliverable": result.get("deliverable", ""),
                    "tokens": int(result.get("tokens") or 0), "goal": result.get("goal", ""),
@@ -467,13 +470,15 @@ class AskDesk:
             for task in summary["tasks"]:
                 for answer in task["answers"] or []:
                     thread = chats.setdefault(answer["seat_id"], [])
-                    thread.insert(0, {"id": result["id"], "question": result["question"],
+                    thread.insert(0, {"id": request_id, "run_id": result["id"],
+                                      "question": result["question"],
                                       "answer": task.get("answer", ""),
                                       "at": result["at"], "route": result["route"]})
                     del thread[ASK_KEEP:]
                 if not task["answers"] and task.get("seat_id"):
                     thread = chats.setdefault(task["seat_id"], [])
-                    thread.insert(0, {"id": result["id"], "question": result["question"],
+                    thread.insert(0, {"id": request_id, "run_id": result["id"],
+                                      "question": result["question"],
                                       "answer": task.get("answer", ""),
                                       "at": result["at"], "route": result["route"]})
                     del thread[ASK_KEEP:]
