@@ -27,4 +27,75 @@ assert hr_system.on_leave({"on_leave_until": "2026-12-29"}, date(2026, 12, 29))
 assert not hr_system.on_leave({"on_leave_until": "2026-12-29"}, date(2026, 12, 30))
 s = hr_system.summary(m)
 assert s["stars"] and s["firing_candidates"] and s["get_to_know_day"]
+assert s["marriage_leave_days"] == 7
+
+# نص ذكور ونص إناث: ٥٨ موظف = ٢٩/٢٩، والبشري بره الحساب
+crew = ([{"id": f"e{i}", "kind": "agent", "hired": True} for i in range(58)]
+        + [{"id": "mohamed", "kind": "human", "hired": True},
+           {"id": "wabi", "kind": "human", "hired": True}])
+g = hr_system.assign_genders(crew)
+assert len(g) == 58 and "mohamed" not in g and "wabi" not in g
+assert hr_system.gender_counts(crew) == {"male": 29, "female": 29}
+assert hr_system.assign_genders(crew) == g  # مستقر، مبيتقلبش
+# اللي ليه gender مسجل بيحتفظ بيه، والجديد بيملا الناحية الأصغر
+crew[0]["gender"] = "female"
+assert hr_system.assign_genders(crew)["e0"] == "female"
+assert hr_system.gender_counts(crew) == {"male": 29, "female": 29}
+assert hr_system.next_gender(crew[:57]) in ("male", "female")
+odd = crew[:57]
+assert abs(hr_system.gender_counts(odd)["male"]
+           - hr_system.gender_counts(odd)["female"]) == 1
+
+# إجازة الزواج: مرة لكل شريك مسجل، أسبوع من بكرة
+assert hr_system.marriage_leave_due({"partner": "سارة"})
+assert not hr_system.marriage_leave_due({"partner": ""})
+assert not hr_system.marriage_leave_due(
+    {"partner": "سارة", "marriage_leave_for": "سارة"})
+assert hr_system.marriage_leave_due(
+    {"partner": "منى", "marriage_leave_for": "سارة"})
+assert hr_system.marriage_leave_until(date(2026, 12, 28)) == "2027-01-04"
+assert hr_system.on_leave(
+    {"on_leave_until": hr_system.marriage_leave_until(date(2026, 12, 28))},
+    date(2027, 1, 4))
+# مرتبات وخصومات وبصمة حضور
+pay_seats = [
+    {"id": "mgr", "name": "مدير", "dept": "x", "kind": "agent", "hired": True, "manager": True},
+    {"id": "star", "name": "نجم", "dept": "x", "kind": "agent", "hired": True},
+    {"id": "lazy", "name": "متكاسل", "dept": "x", "kind": "agent", "hired": True},
+    {"id": "mohamed", "name": "محمد", "dept": "x", "kind": "human", "hired": True},
+]
+pay_metrics = {
+    "mgr": {"tier": "good", "rejected": 0, "steps_failed": 0, "probation": False},
+    "star": {"tier": "star", "rejected": 0, "steps_failed": 0, "probation": False},
+    "lazy": {"tier": "probation", "rejected": 5, "steps_failed": 3, "probation": True},
+}
+att = {"2026-12-28": {"present": ["mgr", "star"], "on_leave": [], "absent": ["lazy"]}}
+pay = hr_system.payroll(pay_seats, pay_metrics, att, month="2026-12")
+rows = {r["seat_id"]: r for r in pay["rows"]}
+assert "mohamed" not in rows
+assert rows["mgr"]["base"] == 18000 and rows["mgr"]["bonus"] == 1800
+assert rows["star"]["net"] == 12000
+# lazy: مراقبة ١٠ + رفض ٥ + فشل ٦ + غياب ١ = ٢٢٪ من ١٠٠٠٠
+assert rows["lazy"]["deductions_pct"] == 22 and rows["lazy"]["net"] == 7800, rows["lazy"]
+assert pay["total_net"] == sum(r["net"] for r in pay["rows"])
+rec = hr_system.attendance_record(pay_seats, {"star"}, {"lazy"}, at="t")
+assert rec["present"] == ["star"] and rec["on_leave"] == ["lazy"]
+assert rec["absent"] == ["mgr"]
+# كل موظف فاهم النظام: الملخص وحالته في برومبت الشغل نفسه
+from company import agents
+captured = {}
+class FakeLLM:
+    def complete(self, kind, system, prompt, **kw):
+        captured["system"] = system
+        return {"text": "{}", "json": {"title": "t", "body": "b"}}
+seat = {"id": "star", "name": "نجم", "role": "كاتب", "dept": "marketing",
+        "kind": "agent", "duty": "يكتب",
+        "hr_status": hr_system.seat_status_line(
+            {"on_leave_until": ""}, {"score": 94, "tier": "star"},
+            {"net": 12000, "deductions_pct": 0}, "حاضر")}
+agents.specialist(FakeLLM(), seat, "مهمة", "طلب")
+assert "نظام الشركة" in captured["system"]
+assert "إجازة الزواج" in captured["system"]
+assert "درجتك 94" in captured["system"] and "12000" in captured["system"]
+assert len(hr_system.SYSTEM_SUMMARY) < 600  # قصير عشان التوكن
 print("check_hr: ok")

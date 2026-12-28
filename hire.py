@@ -252,6 +252,8 @@ def hire(env: dict) -> int:
     placed_by = clean(env.get("PLACED_BY")) or placement["reason"]
     wanted_id = clean(env.get("SEAT_ID")).lower()
     extra = load_extra()
+    from company.hr_system import next_gender
+    seat_gender = next_gender(SEATS)
     seat = {
         "id": (wanted_id if re.fullmatch(r"[a-z0-9][a-z0-9-]{1,23}", wanted_id or "")
                and wanted_id not in SEAT_BY_ID else make_id(name, set(SEAT_BY_ID))),
@@ -260,6 +262,7 @@ def hire(env: dict) -> int:
         "dept": dept,
         "kind": "agent",
         "hired": True,
+        "gender": seat_gender,
         "duty": duty,
         "added_at": now_iso(),
         "source": source,

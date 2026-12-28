@@ -28,6 +28,7 @@ def init_state(mode: str, model: str) -> dict:
             "duty": seat.get("duty", ""),
             "manager": bool(seat.get("manager")),
             "hired": bool(seat.get("hired")),
+            "gender": seat.get("gender", ""),
             "status": "idle",
             "task": "",
             "tokens": 0,
@@ -119,6 +120,7 @@ class StateStore:
                 row["duty"] = seat.get("duty", "")
                 row["manager"] = bool(seat.get("manager"))
                 row["hired"] = bool(seat.get("hired"))
+                row["gender"] = seat.get("gender", "")
                 if seat.get("provider"):
                     row["provider"] = seat["provider"]
                     row["model"] = seat.get("model", "")
@@ -129,6 +131,7 @@ class StateStore:
                     "dept": seat["dept"], "kind": seat["kind"], "duty": seat.get("duty", ""),
                     "manager": bool(seat.get("manager")),
                     "hired": bool(seat.get("hired")),
+                    "gender": seat.get("gender", ""),
                     "status": "idle", "task": "", "tokens": 0, "last_summary": "",
                     "updated_at": now_iso(),
                 })

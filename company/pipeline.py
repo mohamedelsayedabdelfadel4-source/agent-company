@@ -384,17 +384,45 @@ class Company:
                 row.setdefault("pet", "")
                 row.setdefault("partner", "")
                 row.setdefault("on_leave_until", "")
+                row["gender"] = SEAT_BY_ID.get(row.get("id") or "", {}).get("gender", "")
                 if row.get("status") == "on_leave" and not hr_system.on_leave(row):
                     row["status"] = "idle"
-                if hr_system.leave_due(m, row.get("leaves_taken", 0)):
+                if hr_system.marriage_leave_due(row):
+                    # إجازة زواج: أسبوع من تسجيل الشريك، مرة لكل زواج.
+                    row["marriage_leave_for"] = str(row.get("partner") or "").strip()
+                    row["on_leave_until"] = hr_system.marriage_leave_until()
+                    row["status"] = "on_leave"
+                elif hr_system.leave_due(m, row.get("leaves_taken", 0)):
                     row["leaves_taken"] = int(row.get("leaves_taken", 0)) + 1
                     row["on_leave_until"] = hr_system.leave_until()
                     row["status"] = "on_leave"
-            state["hr"] = {**summ, "updated_at": now_iso()}
+            state["hr"] = {**summ, "gender_counts": hr_system.gender_counts(SEATS),
+                           "updated_at": now_iso()}
+            pay = hr_system.payroll(SEATS, metrics, state.get("attendance") or {})
+            state["payroll"] = pay
+            pay_by_id = {r["seat_id"]: r for r in pay["rows"]}
+            today_rec = (state.get("attendance") or {}).get(now_iso()[:10]) or {}
+            self._hr_status = {}
+            for row in state.get("seats", []):
+                sid = row.get("id") or ""
+                att = ("حاضر" if sid in (today_rec.get("present") or [])
+                       else "إجازة" if sid in (today_rec.get("on_leave") or [])
+                       else "غايب" if sid in (today_rec.get("absent") or []) else "")
+                line = hr_system.seat_status_line(
+                    row, metrics.get(sid), pay_by_id.get(sid), att)
+                row["hr_status"] = line
+                self._hr_status[sid] = line
             notices = state.setdefault("notices", [])
             if not any(n.get("id") == "hr-bylaws" for n in notices):
                 notices.append({"id": "hr-bylaws", "at": now_iso(),
                                 "text": hr_system.BYLAWS_ANNOUNCEMENT})
+            if not any(n.get("id") == "hr-system-known" for n in notices):
+                notices.append({"id": "hr-system-known", "at": now_iso(),
+                                "text": "كل موظف بقى فاهم نظام الشركة: "
+                                        + hr_system.SYSTEM_SUMMARY})
+            if not any(n.get("id") == "hr-marriage-gender" for n in notices):
+                notices.append({"id": "hr-marriage-gender", "at": now_iso(),
+                                "text": hr_system.MARRIAGE_GENDER_ANNOUNCEMENT})
         self.store.update(mutate)
         return summ
 
@@ -742,7 +770,10 @@ class Company:
             return None
         result = self._step(
             run_id, seat["id"], f"مرشح {variant}: {task['title']}",
-            lambda: agents.specialist(self.llm, seat, brief or task["brief"], request, variant,
+            lambda: agents.specialist(
+                self.llm,
+                dict(seat, hr_status=getattr(self, "_hr_status", {}).get(seat["id"], "")),
+                brief or task["brief"], request, variant,
                                       lessons=self.lessons),
             task_key=task["title"])
         text = result["data"]["text"]
@@ -1194,7 +1225,30 @@ class Company:
         return lines
 
     # ------------------------------------------------------------------ نهاية الشغل
+    def _record_attendance(self) -> None:
+        """بصمة الحضور: اللي اشتغل في التشغيل حاضر، واللي في إجازة إجازة،
+        والباقي غايب — والغياب من غير إجازة بيخصم من المرتب."""
+        touched = set(getattr(self, "_touched", set()) or set())
+        if not touched:
+            return
+        today = now_iso()[:10]
+
+        def mutate(state: dict) -> None:
+            leave = {r["id"] for r in state.get("seats", [])
+                     if hr_system.on_leave(r)}
+            log = state.setdefault("attendance", {})
+            prev = log.get(today) or {}
+            present = set(prev.get("present") or []) | touched
+            log[today] = hr_system.attendance_record(
+                SEATS, present, leave, at=now_iso())
+            for day in sorted(log)[:-62]:   # آخر شهرين بس
+                del log[day]
+            metrics = getattr(self, "_hr_metrics", {}) or {}
+            state["payroll"] = hr_system.payroll(SEATS, metrics, log)
+        self.store.update(mutate)
+
     def _finish_seats(self) -> None:
+        self._record_attendance()
         active = [s for s in self.store.data.get("seats", [])
                   if s.get("hired") and s.get("kind") == "agent"
                   and (not self._touched or s["id"] in self._touched)]

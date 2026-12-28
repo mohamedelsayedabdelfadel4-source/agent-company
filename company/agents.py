@@ -9,6 +9,7 @@ import re
 
 from .config import ROOT
 from .llm import InvalidJSON, LLMError
+from . import hr_system
 from .playbooks import playbook, rules_block
 from .seats import DEPARTMENTS, SEAT_BY_ID
 from .talent import CATALOG_BY_ID, hr_brief, recruit as talent_recruit, place as talent_place
@@ -997,7 +998,11 @@ def _seat_persona(seat: dict) -> str:
                 + PRODUCT_CONTEXT +
                 f"شغلك بالظبط: {str(seat.get('duty', '')).rstrip('.')}. "
                 + ISOLATION)
-    return lead + rules_block(str(seat.get("id") or "")) + " "
+    # كل موظف فاهم نظام الشركة وحالته هو: ملخص قصير + سطر حالته.
+    status = str(seat.get("hr_status") or "").strip()
+    return (lead + hr_system.SYSTEM_SUMMARY + " "
+            + (status + " " if status else "")
+            + rules_block(str(seat.get("id") or "")) + " ")
 
 
 def _seat_style(seat: dict) -> str:

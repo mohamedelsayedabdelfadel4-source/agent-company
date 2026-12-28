@@ -11,15 +11,68 @@ from datetime import date, timedelta
 
 PROTECTED = {"mohamed", "instinct", "wabi"}
 LEAVE_AFTER_CHOSEN = 5          # كل ٥ تسليمات مختارة = يوم إجازة
+MARRIAGE_LEAVE_DAYS = 7         # إجازة زواج: أسبوع، مرة لكل زواج مسجل
 GET_TO_KNOW_DAY = "الخميس"      # يوم التعارف الأسبوعي (لائحة الشركة)
+GENDERS = ("male", "female")    # نص الموظفين ذكور ونصهم إناث (طلب محمد)
+# مرتبات اسمية بالجنيه جوه الشركة — أرقام محاسبة داخلية، مفيش فلوس حقيقية بتتحرك
+SALARY_MANAGER = 18000
+SALARY_AGENT = 10000
+STAR_BONUS_PCT = 20
+GOOD_BONUS_PCT = 10
+DEDUCTION_CAP_PCT = 50
 
 BYLAWS_ANNOUNCEMENT = (
     "لائحة الشركة الجديدة: الأكل والشرب مسموح، الحيوانات الأليفة مسموحة، "
     f"يوم {GET_TO_KNOW_DAY} يوم تعارف، والعلاقات والجواز مسموحين — "
     "بس الشغل يخلص الأول وبعدين الحب. "
     "الشاطر بياخد أولوية ونجمة، والمتكاسل بيتحط تحت المراقبة، "
-    f"وكل {LEAVE_AFTER_CHOSEN} تسليمات مختارة بيوم إجازة."
+    f"وكل {LEAVE_AFTER_CHOSEN} تسليمات مختارة بيوم إجازة، "
+    f"وإجازة الزواج {MARRIAGE_LEAVE_DAYS} أيام. "
+    "ونص الموظفين ذكور ونصهم إناث."
 )
+
+MARRIAGE_GENDER_ANNOUNCEMENT = (
+    "تحديث لائحة الشركة: اللي يتجوز ليه إجازة زواج "
+    f"{MARRIAGE_LEAVE_DAYS} أيام من تسجيل الشريك، "
+    "والموظفين نصهم ذكور ونصهم إناث، والتوظيف الجديد بيملا الناحية الأصغر."
+)
+
+
+def assign_genders(seats: list[dict]) -> dict[str, str]:
+    """نص الموظفين ذكور ونصهم إناث، بأقرب توازن ممكن.
+
+    الكراسي البشرية/الخارجية (محمد/إنستنكت/Wabi) بره الحساب وبتفضل
+    من غير تصنيف. اللي ليه gender مسجل بيحتفظ بيه، واللي مالوش بيملا
+    الناحية الأصغر بترتيب الكراسي الثابت — فالتعيين مستقر ومبيتقلبش.
+    """
+    employees = [s for s in seats if s.get("kind") == "agent" and s.get("hired", True)]
+    counts = {g: 0 for g in GENDERS}
+    out: dict[str, str] = {}
+    for seat in employees:
+        gender = str(seat.get("gender") or "")
+        if gender in GENDERS:
+            out[seat["id"]] = gender
+            counts[gender] += 1
+    for seat in employees:
+        if seat["id"] in out:
+            continue
+        gender = "male" if counts["male"] <= counts["female"] else "female"
+        out[seat["id"]] = gender
+        counts[gender] += 1
+    return out
+
+
+def gender_counts(seats: list[dict]) -> dict[str, int]:
+    counts = {g: 0 for g in GENDERS}
+    for gender in assign_genders(seats).values():
+        counts[gender] += 1
+    return counts
+
+
+def next_gender(seats: list[dict]) -> str:
+    """الموظف الجديد يملا الناحية الأصغر."""
+    counts = gender_counts(seats)
+    return "male" if counts["male"] <= counts["female"] else "female"
 
 
 def score_seats(seats: list[dict], steps: list[dict],
@@ -109,6 +162,17 @@ def leave_until(today: date | None = None) -> str:
     return ((today or date.today()) + timedelta(days=1)).isoformat()
 
 
+def marriage_leave_due(seat_row: dict) -> bool:
+    """زواج مسجل ولسه ما خدش إجازته؟ مرة واحدة لكل شريك مسجل."""
+    partner = str(seat_row.get("partner") or "").strip()
+    return bool(partner) and seat_row.get("marriage_leave_for") != partner
+
+
+def marriage_leave_until(today: date | None = None) -> str:
+    """إجازة الزواج تبدأ بكرة وتخلص بعد MARRIAGE_LEAVE_DAYS أيام."""
+    return ((today or date.today()) + timedelta(days=MARRIAGE_LEAVE_DAYS)).isoformat()
+
+
 def summary(metrics: dict[str, dict]) -> dict:
     """ملخص للوحة/التقرير اليومي: نجوم، مراقبة، مرشحين للفصل."""
     rows = [r for r in metrics.values() if r["score"] is not None
@@ -130,4 +194,113 @@ def summary(metrics: dict[str, dict]) -> dict:
                           if r["tier"] == "no_work" and r["kind"] == "agent"),
         "get_to_know_day": GET_TO_KNOW_DAY,
         "leave_after_chosen": LEAVE_AFTER_CHOSEN,
+        "marriage_leave_days": MARRIAGE_LEAVE_DAYS,
     }
+
+
+def base_salary(seat: dict) -> int:
+    return SALARY_MANAGER if seat.get("manager") else SALARY_AGENT
+
+
+def deductions_pct(metrics: dict, absence_days: int = 0) -> dict:
+    """خصومات الشهر: مراقبة/رفض/فشل/غياب من غير إجازة، بسقف إجمالي.
+
+    الإجازة العادية وإجازة الزواج مدفوعة — الغياب اللي بيتحسب هنا هو
+    اللي اتسجل absent في بصمة الحضور، واللي في إجازة ما بيتسجلش غايب.
+    """
+    parts = {
+        "probation": 10 if metrics.get("probation") else 0,
+        "rejected": min(10, int(metrics.get("rejected", 0))),
+        "failed_steps": min(10, int(metrics.get("steps_failed", 0)) * 2),
+        "absence": min(20, max(0, int(absence_days)) * 1),
+    }
+    parts["total"] = min(DEDUCTION_CAP_PCT, sum(parts.values()))
+    return parts
+
+
+def payroll(seats: list[dict], metrics: dict[str, dict],
+            attendance: dict | None = None, month: str = "") -> dict:
+    """كشف مرتبات الشهر: أساسي + مكافأة نجم/كويس − خصومات = صافي."""
+    attendance = attendance or {}
+    month = month or date.today().isoformat()[:7]
+    absence: dict[str, int] = {}
+    for day, record in attendance.items():
+        if not str(day).startswith(month) or not isinstance(record, dict):
+            continue
+        for seat_id in record.get("absent") or []:
+            absence[seat_id] = absence.get(seat_id, 0) + 1
+    rows = []
+    for seat in seats:
+        if seat.get("kind") != "agent" or not seat.get("hired", True):
+            continue
+        m = metrics.get(seat["id"], {})
+        base = base_salary(seat)
+        bonus_pct = (STAR_BONUS_PCT if m.get("tier") == "star"
+                     else GOOD_BONUS_PCT if m.get("tier") == "good" else 0)
+        bonus = base * bonus_pct // 100
+        ded = deductions_pct(m, absence.get(seat["id"], 0))
+        gross = base + bonus
+        deducted = gross * ded["total"] // 100
+        rows.append({
+            "seat_id": seat["id"], "name": seat.get("name", seat["id"]),
+            "dept": seat.get("dept", ""), "gender": seat.get("gender", ""),
+            "base": base, "bonus": bonus, "gross": gross,
+            "deductions_pct": ded["total"], "deductions": ded,
+            "deducted": deducted, "net": gross - deducted,
+            "absence_days": absence.get(seat["id"], 0),
+            "tier": m.get("tier", "no_work"),
+        })
+    return {
+        "month": month, "currency": "EGP nominal — internal accounting only",
+        "rows": rows,
+        "total_net": sum(r["net"] for r in rows),
+        "total_gross": sum(r["gross"] for r in rows),
+        "total_deducted": sum(r["deducted"] for r in rows),
+    }
+
+
+def attendance_record(seats: list[dict], present_ids, on_leave_ids,
+                      at: str = "") -> dict:
+    """بصمة يوم: حاضر اللي اشتغل/اتكلف، إجازة اللي في إجازة، وغايب الباقي."""
+    present, leave, absent = [], [], []
+    for seat in seats:
+        if seat.get("kind") != "agent" or not seat.get("hired", True):
+            continue
+        if seat["id"] in present_ids:
+            present.append(seat["id"])
+        elif seat["id"] in on_leave_ids:
+            leave.append(seat["id"])
+        else:
+            absent.append(seat["id"])
+    return {"at": at, "present": present, "on_leave": leave, "absent": absent}
+
+
+# ملخص النظام اللي كل موظف لازم يبقى فاهمه — سطور قليلة بس، عشان التوكن.
+SYSTEM_SUMMARY = (
+    "نظام الشركة اللي انت شغال تحته: درجتك من شغلك الحقيقي، النجم بياخد "
+    "أولوية ومكافأة مرتب، والمتكاسل تحت المراقبة وخصومات. مرتبك الشهري "
+    "الاسمي وخصوماته وبصمة حضورك متسجلين، والغياب من غير إجازة بيخصم. "
+    f"كل {LEAVE_AFTER_CHOSEN} تسليمات مختارة بيوم إجازة مدفوعة، وإجازة "
+    f"الزواج {MARRIAGE_LEAVE_DAYS} أيام مدفوعة. الأكل والشرب والحيوانات "
+    f"الأليفة مسموحة، ويوم {GET_TO_KNOW_DAY} تعارف، والعلاقات والجواز "
+    "مسموحين — بس الشغل يخلص الأول."
+)
+
+
+def seat_status_line(seat: dict, metrics: dict | None = None,
+                     payroll_row: dict | None = None,
+                     attendance_today: str = "") -> str:
+    """حالة الموظف نفسه في سطر: درجة/مرتب/إجازة/حضور."""
+    m = metrics or {}
+    pay = payroll_row or {}
+    bits = []
+    if m.get("score") is not None:
+        bits.append(f"درجتك {m['score']} ({m.get('tier', '')})")
+    if pay.get("net") is not None:
+        bits.append(f"صافي مرتبك الشهري الاسمي {pay['net']} جنيه "
+                    f"بعد خصم {pay.get('deductions_pct', 0)}٪")
+    if seat.get("on_leave_until"):
+        bits.append(f"إجازتك لحد {seat['on_leave_until']}")
+    if attendance_today:
+        bits.append(f"حضورك النهارده: {attendance_today}")
+    return ("حالتك انت: " + "، ".join(bits) + ".") if bits else ""

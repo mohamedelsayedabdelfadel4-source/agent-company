@@ -244,7 +244,7 @@ for _extra_seat in _EXTRA_SEATS:
     }
     # المزوّد والموديل اللي اتوظف عليهم (autohire بيختار مزود مجاني):
     # من غيرهم الكرسي بيشتغل على الافتراضي واختيار المزود بيضيع.
-    for _key in ("provider", "model", "source"):
+    for _key in ("provider", "model", "source", "gender"):
         if _extra_seat.get(_key):
             _seat[_key] = _extra_seat[_key]
     if _extra_seat.get("reports_to"):
@@ -266,6 +266,14 @@ SEAT_PROVIDER = {"reviewer": "gemini", "security": "gemini", "qa_arabic": "freem
 # ورجعنا العشرة كلهم hired=true بناءً على كلام محمد (شوف company/fired_log.json).
 # من هنا ورايح مفيش فصل تلقائي في الكود: الفصل بيتم بالأرقام وبموافقة صريحة.
 FIRED: set = set()
+# نص الموظفين ذكور ونصهم إناث (طلب محمد ٢٨/١٢/٢٠٢٦): تعيين حتمي مستقر
+# بترتيب الكراسي، واللي ليه gender مسجل في seats_extra بيحتفظ بيه.
+# محمد/إنستنكت/Wabi بره الحساب (مش موظفين) وبيفضلوا من غير تصنيف.
+from .hr_system import assign_genders as _assign_genders
+_GENDERS = _assign_genders(SEATS)
+for _seat in SEATS:
+    _seat["gender"] = _GENDERS.get(_seat["id"], "")
+del _GENDERS, _assign_genders
 for _seat in SEATS:
     if _seat["kind"] == "agent":
         _seat["provider"] = SEAT_PROVIDER.get(_seat["id"], DEPT_PROVIDER.get(_seat["dept"], "gemini"))
