@@ -136,6 +136,22 @@ def merged_log(state: dict, db: DB) -> dict:
     }
 
 
+def refresh_providers(cfg: Config) -> None:
+    """يحدّث حالة المزوّدين في state.json حتى لو مفيش مهمة اشتغلت.
+
+    بيتكتب بس لما الحالة تتغير، عشان الوركفلو ما يعملش كوميت كل ساعة على الفاضي.
+    """
+    state = load_json(STATE, {}) or {}
+    fresh = providers_state(cfg)
+    if state.get("providers") == fresh:
+        return
+    state["providers"] = fresh
+    state["server_time"] = now_iso()
+    write_json(STATE, state)
+    print(f"حالة المزوّدين اتحدّثت: {sum(1 for p in fresh if p['status'] == 'ready')} جاهز، "
+          f"{sum(1 for p in fresh if p['status'] == 'needs_key')} محتاج مفتاح.")
+
+
 def run_one(cfg: Config, store: StateStore, db: DB, request: str,
             candidates: int | None = None) -> dict:
     company = Company(cfg, store, db, LLM(cfg), OUTPUTS)
@@ -154,6 +170,7 @@ def main() -> int:
     mode = os.environ.get("MODE", "").strip().lower() or "run"
 
     if not cfg.api_key and not demo:
+        refresh_providers(cfg)
         print("مفيش GEMINI_API_KEY في سيكرتس الريبو، فمفيش شغل حقيقي.")
         print("الصفحة هتفضل على آخر حالة محفوظة، وده اللي باين فيها.")
         return 0
@@ -176,6 +193,7 @@ def main() -> int:
         return 0
     pending = [t for t in tasks if isinstance(t, dict) and t.get("status") == "pending"]
     if not pending:
+        refresh_providers(cfg)
         print("مفيش مهام مستنية في tasks.json.")
         return 0
     task = pending[0]
