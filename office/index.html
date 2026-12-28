@@ -7,6 +7,7 @@
 <title>شركة محمد — المكتب</title>
 <link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="control.css">
 </head>
 <body>
 <div class="shell">
@@ -22,6 +23,7 @@
     <div class="metrics" id="metrics"></div>
 
     <div class="meta">
+      <button class="act" id="add-btn" type="button">＋ موظف</button>
       <span class="chip" id="mode">…</span>
       <span class="stamp" id="stamp"></span>
     </div>
@@ -50,6 +52,7 @@
         <button class="tab" data-tab="log" type="button" role="tab">السجل</button>
         <button class="tab" data-tab="props" type="button" role="tab">المقترحات</button>
         <button class="tab" data-tab="cands" type="button" role="tab">الترشيحات</button>
+        <button class="tab" data-tab="ctl" type="button" role="tab">التحكم</button>
       </div>
 
       <div class="pane" id="pane-team">
@@ -87,6 +90,14 @@
         </div>
         <div class="cards" id="cands"></div>
       </div>
+      <div class="pane" id="pane-ctl" hidden>
+        <div class="rail-head">
+          <div class="eyebrow">كل حاجة ليها خيار — والخيار هنا</div>
+          <h2>التحكم</h2>
+          <p id="ctl-sub">التشغيل والإعدادات، من غير ما تفتح جيت هب.</p>
+        </div>
+        <div class="ctl" id="ctl"></div>
+      </div>
     </aside>
   </main>
 
@@ -96,8 +107,17 @@
     <span class="note" id="note">وضع تجربة — الردود بتتكتب من قوالب محلية، من غير أي مفتاح.</span>
   </footer>
 </div>
+<div class="modal" id="modal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true">
+    <div class="modal-head"><b id="modal-title">—</b><button class="modal-close" id="modal-close" type="button" aria-label="قفل">×</button></div>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+<div class="toast" id="toast" hidden></div>
+
 <script src="data-snapshot.js"></script>
 <script src="data.js"></script>
 <script src="app.js"></script>
+<script src="control.js"></script>
 </body>
 </html>

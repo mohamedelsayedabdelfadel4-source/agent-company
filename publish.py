@@ -50,6 +50,14 @@ def settings_caps(data: dict) -> dict:
 def apply_settings(cfg: Config, data: dict) -> None:
     """الموديل والحدود وعدد المرشحين بيتطبقوا على الإعدادات قبل أي شغل."""
     settings_mod.apply(cfg, data)
+    # سلّم الموديلات البديلة: بيتعدل من تبويب «التحكم» في المكتب (settings.json).
+    ladder = data.get("model_ladder")
+    if isinstance(ladder, str):
+        ladder = [m.strip() for m in ladder.split(",")]
+    if isinstance(ladder, list):
+        clean = [str(m).strip() for m in ladder if str(m).strip()][:5]
+        if clean:
+            cfg.model_ladder = clean
 
 
 def now_iso() -> str:

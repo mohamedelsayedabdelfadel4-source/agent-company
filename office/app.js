@@ -346,7 +346,10 @@ function seatRow(seat) {
         "<div><small>توكن</small><b>" + D.num(seat.tokens || 0) + "</b></div>" +
         "<div><small>المستوى</small><b>" + (seat.isManager ? "مدير" : seat.isHuman ? "مالك" : "موظف") + "</b></div>" +
         '<div class="wide"><small>الموديل</small><b>' + D.esc(seat.model || "—") + "</b></div>" +
-      "</div>";
+      "</div>" +
+      (typeof canFire === "function" && canFire(seat)
+        ? '<div class="p-actions"><button class="fire-btn" type="button" data-fire="' + D.esc(seat.id) + '">شيل الكرسي</button></div>'
+        : "");
     row.appendChild(det);
   }
   return row;
@@ -493,14 +496,18 @@ function renderCandidates(generatedAt) {
         '<p class="c-why">' + D.esc(c.reason || "") + "</p>" +
         (c.duty ? '<p class="c-duty">' + D.esc(c.duty) + "</p>" : "") +
         '<div class="c-foot">' +
-          '<a class="hire" href="' + candidateIssueURL(c) + '" target="_blank" rel="noopener">وظّف</a>' +
-          '<button class="id-chip" type="button" data-copy="' + D.esc(c.id) + '">' +
-            D.esc(c.id) + "<span>انسخ</span></button>" +
-          '<a class="alt" href="' + RECRUIT_URL + '" target="_blank" rel="noopener">أو من recruit.yml</a>' +
+          '<button class="hire" type="button" data-cand="' + D.esc(c.id) + '">وظّف</button>' +
+          '<span class="cand-id">' + D.esc(c.id) + "</span>" +
         "</div></div>";
     }).join("");
-  box.querySelectorAll("[data-copy]").forEach((btn) => {
-    btn.addEventListener("click", () => copyId(btn.getAttribute("data-copy"), btn));
+  box.querySelectorAll(".hire").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const id = btn.getAttribute("data-cand");
+      const cand = CANDS.find((x) => x.id === id);
+      if (cand && typeof window.hireCandidate === "function") {
+        window.hireCandidate(btn.closest(".card"), cand);
+      }
+    });
   });
 }
 
@@ -559,7 +566,7 @@ function renderHeader() {
 }
 
 /* ---------- التبويبات ---------- */
-const PANES = { team: "pane-team", log: "pane-log", props: "pane-props", cands: "pane-cands" };
+const PANES = { team: "pane-team", log: "pane-log", props: "pane-props", cands: "pane-cands", ctl: "pane-ctl" };
 
 function switchTab(tab) {
   if (!PANES[tab]) tab = "team";
@@ -622,6 +629,13 @@ function wire() {
   });
 
   document.getElementById("team").addEventListener("click", (ev) => {
+    const fire = ev.target.closest("[data-fire]");
+    if (fire) {
+      ev.stopPropagation();
+      const seat = seatById(fire.getAttribute("data-fire"));
+      if (seat && typeof window.fireSeat === "function") window.fireSeat(seat);
+      return;
+    }
     const b = ev.target.closest(".p");
     if (b) select(b.getAttribute("data-seat"));
   });
