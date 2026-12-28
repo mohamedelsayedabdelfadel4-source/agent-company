@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T17:05:39+00:00",
+  "generated_at": "2026-12-28T17:07:33+00:00",
   "seats_total": 55,
   "gaps": {
     "qa": [
@@ -104,24 +104,6 @@
       "reports_to_name": "مدير قسم الجودة",
       "agency": [
         "Accessibility Auditor"
-      ]
-    },
-    {
-      "id": "analytics",
-      "name": "محلل بيانات",
-      "role": "أرقام وقرار",
-      "duty": "يجمع أرقام الزيارات والطلبات في مكان واحد، ويقول القرار اللي بتقوله الأرقام واللي مش بتقوله.",
-      "dept": "research",
-      "dept_name": "البحث",
-      "score": 13,
-      "fills": [
-        "بيانات"
-      ],
-      "reason": "قسم البحث: بيسد «بيانات» — القدرات دي مطلوبة في القسم ومفيش كرسي مسؤول عنها دلوقتي (4 وكيل في القسم).",
-      "reports_to": "mgr_research",
-      "reports_to_name": "مدير قسم البحث",
-      "agency": [
-        "Analytics Reporter"
       ]
     }
   ]

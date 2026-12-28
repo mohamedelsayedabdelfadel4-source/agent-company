@@ -1177,6 +1177,21 @@
       "provider_status": "ready",
       "provider_reason": "",
       "model": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "analytics",
+      "name": "محلل بيانات",
+      "role": "أرقام وقرار",
+      "dept": "research",
+      "kind": "agent",
+      "duty": "يجمع أرقام الزيارات والطلبات في مكان واحد، ويقول القرار اللي بتقوله الأرقام واللي مش بتقوله.",
+      "manager": false,
+      "hired": true,
+      "status": "idle",
+      "task": "",
+      "tokens": 0,
+      "last_summary": "",
+      "updated_at": "2026-12-28T17:07:33+00:00"
     }
   ],
   "proposals": [
