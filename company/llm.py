@@ -9,7 +9,9 @@
 from __future__ import annotations
 
 import json
+import os
 import re
+import threading
 import time
 import urllib.error
 import urllib.request
@@ -18,6 +20,25 @@ from datetime import date
 from .groq import GroqAdapter
 
 ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+
+# سقف الطبقة المجانية ١٥ طلب في الدقيقة للموديل الواحد. لو الشركة بعتت
+# كذا نداء في نفس اللحظة (٣ مهام × ٣ مرشحين) بتخبط 429 على طول، فالنداءات
+# بتتباعد هنا: مسافة ثابتة بين بداية كل طلب وبداية اللي بعده، لكل الـthreads.
+MIN_INTERVAL = float(os.environ.get("GEMINI_MIN_INTERVAL", "5") or "5")
+_pace_lock = threading.Lock()
+_next_slot = [0.0]
+
+
+def _pace() -> None:
+    """يخلي بدايات النداءات متباعدة بـMIN_INTERVAL ثانية، مهما كان عدد الـthreads."""
+    if MIN_INTERVAL <= 0:
+        return
+    with _pace_lock:
+        slot = max(time.monotonic(), _next_slot[0])
+        _next_slot[0] = slot + MIN_INTERVAL
+    delay = slot - time.monotonic()
+    if delay > 0:
+        time.sleep(delay)
 
 
 class LLMError(Exception):
@@ -126,6 +147,9 @@ class LLM:
                     return self._post(fallback, payload, system, prompt, schema)
                 if self.groq.available():
                     return self._via_groq(system, prompt, schema, temperature, max_output_tokens)
+            elif self.groq.available():
+                # سقف الدقيقة: بدل ما المهمة تفشل، النداء ده يروح لـGroq.
+                return self._via_groq(system, prompt, schema, temperature, max_output_tokens)
             raise
 
     def _post(self, model: str, payload: dict, system: str, prompt: str,
@@ -134,6 +158,7 @@ class LLM:
         url = ENDPOINT.format(model=model)
         attempt = 0
         while True:
+            _pace()
             request = urllib.request.Request(
                 url, data=body,
                 headers={"Content-Type": "application/json", "x-goog-api-key": self.cfg.api_key},
