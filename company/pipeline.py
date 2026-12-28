@@ -17,7 +17,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 from pathlib import Path
 
-from . import agents, parts, realdata
+from . import agents, hr_system, parts, realdata
 from .filegate import FileGate, GateSkipped
 from .lessons import Lessons
 from .claims import audit_claims, note as claims_note
@@ -362,8 +362,52 @@ class Company:
         finally:
             self._run_lock.release()
 
+
+    def _refresh_hr(self) -> dict:
+        """نظام الموارد البشرية: تقييم/مكافأة/عقاب/إجازات من السجل، من غير نداءات."""
+        metrics = hr_system.score_seats(
+            SEATS, self.db.recent_steps(2000), self.db.recent_candidates(1000))
+        self._hr_metrics = metrics
+        summ = hr_system.summary(metrics)
+
+        def mutate(state: dict) -> None:
+            for row in state.get("seats", []):
+                m = metrics.get(row.get("id") or "")
+                if not m:
+                    continue
+                row["hr_score"] = m["score"]
+                row["hr_tier"] = m["tier"]
+                row["hr_chosen"] = m["chosen"]
+                row["hr_rejected"] = m["rejected"]
+                row["probation"] = m["probation"]
+                row["firing_candidate"] = m["firing_flag"]
+                row.setdefault("pet", "")
+                row.setdefault("partner", "")
+                row.setdefault("on_leave_until", "")
+                if row.get("status") == "on_leave" and not hr_system.on_leave(row):
+                    row["status"] = "idle"
+                if hr_system.leave_due(m, row.get("leaves_taken", 0)):
+                    row["leaves_taken"] = int(row.get("leaves_taken", 0)) + 1
+                    row["on_leave_until"] = hr_system.leave_until()
+                    row["status"] = "on_leave"
+            state["hr"] = {**summ, "updated_at": now_iso()}
+            notices = state.setdefault("notices", [])
+            if not any(n.get("id") == "hr-bylaws" for n in notices):
+                notices.append({"id": "hr-bylaws", "at": now_iso(),
+                                "text": hr_system.BYLAWS_ANNOUNCEMENT})
+        self.store.update(mutate)
+        return summ
+
+    def _hr_priority(self, seat_id: str) -> int:
+        return int(getattr(self, "_hr_metrics", {}).get(seat_id, {}).get("priority", 0))
+
+    def _seat_on_leave(self, seat_id: str) -> bool:
+        row = self.store.seat(seat_id) or {}
+        return hr_system.on_leave(row)
+
     def _run(self, run_id: str, request: str) -> None:
         self.store.set_totals(running=True)
+        self._refresh_hr()
         self.store.set_last_run({"id": run_id, "request": request, "status": "running",
                                  "at": now_iso(), "deliverable": ""})
         # ٠) بيانات حقيقية من داتابيز الموقع (قراءة فقط، إجماليات بس).
@@ -655,6 +699,14 @@ class Company:
             same = same[offset:] + same[:offset]
         ordered = same + [s for key in order if key != dept for s in pool if s["dept"] == key]
         ordered += [s for s in pool if s not in ordered]
+        # مكافأة/عقاب: النجم الأول والمراقب آخر واحد، والإجازة بتتخطى
+        # إلا لو الكل في إجازة فالشغل ما يقفش.
+        awake = [s for s in ordered if not self._seat_on_leave(s["id"])]
+        if awake:
+            ordered = awake
+        rank = {key: i for i, key in enumerate(order)}
+        ordered.sort(key=lambda s: (rank.get(s["dept"], 99) if s["dept"] != dept else -1,
+                                    -self._hr_priority(s["id"])))
         picked: list[dict] = []
         for seat in ordered:
             if seat["id"] in {p["id"] for p in picked}:
@@ -741,8 +793,12 @@ class Company:
             # خطة تقليل التوكن: مرشح واحد = توزيع حتمي من غير نداء مدير.
             # بنختار أقرب موظف لكلمات المهمة في دوره وشغله.
             words = set((title + " " + str(task.get("brief") or "")).split())
-            best = max(employees, key=lambda e: len(words & set(
-                (str(e.get("role") or "") + " " + str(e.get("duty") or "")).split())))
+            awake = [e for e in employees if not self._seat_on_leave(e["id"])]
+            pool_emp = awake or employees
+            best = max(pool_emp, key=lambda e: (
+                len(words & set((str(e.get("role") or "") + " " +
+                                 str(e.get("duty") or "")).split())) * 10
+                + self._hr_priority(e["id"])))
             mgr_seat = dept_mgr
             assignments = [{"seat_id": best["id"],
                             "brief": str(task.get("brief") or title)[:800]}]
@@ -965,6 +1021,7 @@ class Company:
             "proposals_open": len([p for p in self.store.snapshot().get("proposals", [])
                                    if p.get("status") == "قيد المراجعة"]),
             "seat_metrics": sorted(by_seat.values(), key=lambda r: -r["failed"])[:8],
+            "hr": hr_system.summary(getattr(self, "_hr_metrics", {})),
         }
 
     def _hr_done_today(self) -> bool:
