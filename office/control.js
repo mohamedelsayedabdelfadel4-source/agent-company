@@ -596,18 +596,21 @@ async function sendAsk(question, route, seat, dept) {
   CHAT.busy = false;
   if (!out.ok) { toast(out.msg, "bad"); return; }
   toast(out.msg, "ok");
-  const before = CHAT.asks.length;
+  const askId = out.id || "";
   const started = Date.now();
   const tick = async () => {
     await loadAsks();
     renderChat();
-    const fresh = CHAT.asks.slice(before);
-    const done = fresh.some((a) => a.status === "done");
-    if (done) { CHAT.busy = false; return; }
+    const mine = askId ? CHAT.asks.find((a) => a.id === askId) : null;
+    if (mine && (mine.status === "done" || mine.status === "failed")) {
+      CHAT.busy = false;
+      if (mine.status === "failed") toast("السؤال فشل: " + (mine.error || "من غير سبب واضح"), "bad");
+      return;
+    }
     if (Date.now() - started < 480000) setTimeout(tick, 6000);
-    else toast("السؤال لسه بيتنفّذ — الرد هيظهر هنا أول ما يخلص.", "bad");
+    else { CHAT.busy = false; toast("السؤال لسه بيتنفّذ — الرد هيظهر هنا أول ما يخلص.", "bad"); }
   };
-  setTimeout(tick, 7000);
+  setTimeout(tick, 6000);
 }
 
 function wireChat() {
