@@ -598,7 +598,14 @@ async function renderCtl() {
   html += "</div>";
 
   html += '<div class="ctl-sec"><div class="eyebrow sub">المزودين</div>';
-  const providers = (DATA.raw && DATA.raw.providers) || [];
+  /* كل مزوّدين الكتالوج لازم يبانوا: قايمة الحالة بتتحدّث مع التشغيل بس،
+     فبنضم ليها أي مزوّد في الكتالوج لسه ما وصلش (زي المزوّد التجريبي) */
+  const fromState = (DATA.raw && DATA.raw.providers) || [];
+  const seenIds = new Set(fromState.map((p) => p && p.id));
+  const fromCatalog = ((CTL.catalog && CTL.catalog.providers) || [])
+    .filter((p) => p && p.id && !seenIds.has(p.id))
+    .map((p) => Object.assign({}, p, { status: "needs_key" }));
+  const providers = fromState.concat(fromCatalog);
   if (!providers.length) {
     html += '<div class="ctl-note">مفيش كتالوج مزودين في الحالة لسه.</div>';
   }
