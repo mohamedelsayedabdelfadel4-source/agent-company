@@ -1,6 +1,6 @@
 {
   "model": "gemini-3.5-flash-lite",
-  "candidates": 3,
+  "candidates": 2,
   "caps": {
     "per_request": 800,
     "per_day": 100000,
@@ -8,14 +8,42 @@
   },
   "daily_review": true,
   "dry_run": false,
-  "updated_at": "2026-12-28T15:09:27+00:00",
-  "updated_by": "محمد — من صفحة المكتب (٢٨‏/١٢‏/٢٠٢٦، ٥:٠٩:٢٧ م)",
+  "updated_at": "2026-12-28T16:08:10+00:00",
+  "updated_by": "محمد — من صفحة المكتب (٢٨‏/١٢‏/٢٠٢٦، ٦:٠٨:١٠ م)",
   "model_ladder": [
     "gemini-3.5-flash-lite",
     "gemini-3.1-flash-lite",
     "gemini-flash-lite-latest"
   ],
-  "providers": {},
+  "providers": {
+    "gemini": {
+      "model": "gemini-3.5-flash-lite"
+    },
+    "openai": {
+      "model": "gpt-6-luna"
+    },
+    "anthropic": {
+      "model": "claude-haiku-5-5"
+    },
+    "deepseek": {
+      "model": "deepseek-flash"
+    },
+    "xai": {
+      "model": "grok-4.3"
+    },
+    "qwen": {
+      "model": "qwen3.8-flash"
+    },
+    "meta": {
+      "model": "muse-ember-1.1"
+    },
+    "openrouter": {
+      "model": "openrouter/free"
+    },
+    "groq": {
+      "model": "llama-3.3-70b-versatile"
+    }
+  },
   "autohire": {
     "enabled": true,
     "per_run": 1,
