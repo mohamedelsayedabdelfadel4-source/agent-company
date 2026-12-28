@@ -17,7 +17,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 from pathlib import Path
 
-from . import agents, hr_system, parts, realdata
+from . import agents, hr_system, parts, realdata, vowly_pack
 from .filegate import FileGate, GateSkipped
 from .lessons import Lessons
 from .claims import audit_claims, note as claims_note
@@ -463,6 +463,19 @@ class Company:
             if not any(n.get("id") == "hr-emotions" for n in notices):
                 notices.append({"id": "hr-emotions", "at": now_iso(),
                                 "text": hr_system.EMOTIONS_ANNOUNCEMENT})
+            # ڤاولي على الشركة: معرفة وصلاحيات وخط إنتاج/نشر سوشيال.
+            state["vowly"] = vowly_pack.vowly_state()
+            state["permissions"] = {
+                "labels": vowly_pack.PERMISSION_LABELS,
+                "mohamed_only": sorted(vowly_pack.MOHAMED_ONLY),
+            }
+            for row in state.get("seats", []):
+                seat = SEAT_BY_ID.get(row.get("id") or "")
+                if seat:
+                    row["permissions"] = vowly_pack.permissions_for(seat)
+            if not any(n.get("id") == "vowly-on-company" for n in notices):
+                notices.append({"id": "vowly-on-company", "at": now_iso(),
+                                "text": vowly_pack.ANNOUNCEMENT})
         self.store.update(mutate)
         # المحبط بيتصعّد للدعم وتخفيف الحمل، مش للعقاب.
         for sid in getattr(self, "_low_mood", []):

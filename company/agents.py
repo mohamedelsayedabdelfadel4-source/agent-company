@@ -9,7 +9,7 @@ import re
 
 from .config import ROOT
 from .llm import InvalidJSON, LLMError
-from . import hr_system
+from . import hr_system, vowly_pack
 from .playbooks import playbook, rules_block
 from .seats import DEPARTMENTS, SEAT_BY_ID
 from .talent import CATALOG_BY_ID, hr_brief, recruit as talent_recruit, place as talent_place
@@ -1000,7 +1000,13 @@ def _seat_persona(seat: dict) -> str:
                 + ISOLATION)
     # كل موظف فاهم نظام الشركة وحالته هو: ملخص قصير + سطر حالته.
     status = str(seat.get("hr_status") or "").strip()
-    return (lead + hr_system.SYSTEM_SUMMARY + " "
+    # ڤاولي على الشركة: الأقسام المعنية بتاخد ملخص ڤاولي والمنافسين،
+    # وكل كرسي بيعرف صلاحياته.
+    vowly = ""
+    if seat.get("dept") in vowly_pack.VOWLY_DEPTS:
+        vowly = vowly_pack.VOWLY_BRIEF + vowly_pack.COMPETITOR_BRIEF
+    return (lead + vowly + vowly_pack.permissions_line(seat)
+            + hr_system.SYSTEM_SUMMARY + " "
             + (status + " " if status else "")
             + rules_block(str(seat.get("id") or "")) + " ")
 
