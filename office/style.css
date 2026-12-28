@@ -395,3 +395,13 @@ button{font-family:inherit;color:inherit}
 .card-note{margin-top:8px;font-size:11px;line-height:1.7;padding:7px 9px;border-radius:8px}
 .card-note.bad{color:#ffb3ab;background:rgba(200,80,70,.14)}
 .card-note.ok{color:#8fd8a8;background:rgba(70,170,110,.14)}
+
+/* زر النسخة الأحدث: بيظهر بدل الريفريش التلقائي لما يكون فيه نافذة أو كتابة جارية */
+.build-pill{position:fixed;left:12px;bottom:76px;z-index:60;display:flex;align-items:center;gap:8px;
+  max-width:calc(100vw - 24px);padding:9px 11px;border-radius:12px;font-size:11.5px;
+  background:rgba(24,28,36,.96);border:1px solid rgba(201,169,106,.42);color:#e8e3d6;
+  box-shadow:0 10px 26px rgba(0,0,0,.45)}
+.build-pill[hidden]{display:none}
+.build-pill button{border-radius:8px;border:1px solid rgba(201,169,106,.5);background:rgba(201,169,106,.16);
+  color:#f0e7d2;font-size:11px;padding:6px 10px;min-height:32px}
+.build-pill #build-later{border-color:rgba(255,255,255,.18);background:transparent;color:#aab2bd;padding:6px 9px}

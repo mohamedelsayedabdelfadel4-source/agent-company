@@ -21,8 +21,19 @@ function openModal(title, html) {
   document.body.classList.add("modal-open");
   return body;
 }
-function closeModal() {
-  document.getElementById("modal").hidden = true;
+/* حفظ جاري: ممنوع أي إغلاق (خلفية / Esc / ×) لحد ما يخلص */
+let SAVING = false;
+function modalTyped() {
+  const el = document.querySelector("#modal-body input, #modal-body textarea");
+  return !!(el && String(el.value || "").trim().length);
+}
+function closeModal(force) {
+  const modal = document.getElementById("modal");
+  if (!force && !modal.hidden) {
+    if (SAVING) return;                       /* بنحفظ: ما تقفلش */
+    if (modalTyped() && !window.confirm("تسيب من غير حفظ؟")) return;
+  }
+  modal.hidden = true;
   document.getElementById("modal-body").innerHTML = "";
   document.body.classList.remove("modal-open");
 }
@@ -134,6 +145,22 @@ function askKey(message) {
 }
 
 /* سطر الحالة: آخر خطأ بيبان فوق الصفحة بالوقت والفعل والحالة ونص الرد */
+function showBuildPill(build) {
+  const pill = document.getElementById("build-pill");
+  if (!pill || !build) return;
+  pill.hidden = false;
+  const go = document.getElementById("build-go");
+  const later = document.getElementById("build-later");
+  if (go) {
+    go.onclick = () => {
+      const url = new URL(location.href);
+      url.searchParams.set("v", build);
+      location.replace(url.toString());
+    };
+  }
+  if (later) later.onclick = () => { pill.hidden = true; };
+}
+
 function setStatus(kind, action, res) {
   const bar = document.getElementById("statusbar");
   const txt = document.getElementById("sb-txt");
@@ -265,7 +292,7 @@ function openHire() {
       action: "hire",
       payload: { name, role, department, duty, provider, model },
       onOk: (o, secs) => {
-        closeModal();
+        closeModal(true);
         toast(o.msg + " (" + secs + " ثانية)", "ok");
         waitForSeat(name);
       },
@@ -421,6 +448,7 @@ function openKey(providerId) {
     const value = input.value.trim();
     if (value.length < 8) { setState("bad", "المفتاح قصير — أقل من ٨ حروف."); return; }
     setState("", "بنبعت المفتاح للسيرفر…");
+    SAVING = true;
     await writeAction(btn, {
       busy: "بيتحفظ…",
       timeout: 45000,
@@ -429,15 +457,20 @@ function openKey(providerId) {
       onOk: (o, secs) => {
         btn.textContent = "اتحفظ ✓";
         setState("ok", "اتحفظ ✓" + (o.masked ? " · آخر ٤: " + o.masked : "") + " (" + secs + " ثانية)");
+        SAVING = false;
         setTimeout(() => {
-          closeModal();
+          closeModal(true);   /* النجاح بس هو اللي بيقفل */
           toast(o.msg + " (" + secs + " ثانية)", "ok");
           renderCtl();
-        }, 900);
+        }, 1200);
       },
       /* الفشل: النافذة تفضل مفتوحة والمفتاح ما يتمسحش من الخانة */
-      onFail: (o) => setState("bad", (o && o.msg) || "الحفظ فشل — جرّب تاني."),
+      onFail: (o) => {
+        SAVING = false;
+        setState("bad", (o && o.msg) || "الحفظ فشل — جرّب تاني.");
+      },
     });
+    SAVING = false;
   });
   setTimeout(() => { const n = body.querySelector("#mk-in"); if (n) n.focus(); }, 80);
 }
@@ -918,11 +951,19 @@ function initControl() {
       }
       const same = data.build && mine && data.build === mine;
       if (same) { try { sessionStorage.removeItem("office.build.reload"); } catch (e) { /* مش مهم */ } }
-      if (data.build && mine && data.build !== mine && !sessionStorage.getItem("office.build.reload")) {
-        sessionStorage.setItem("office.build.reload", "1");
-        const url = new URL(location.href);
-        url.searchParams.set("v", data.build);
-        location.replace(url.toString());
+      if (data.build && mine && data.build !== mine) {
+        const el = document.activeElement;
+        const typing = !!(el && /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName));
+        const modalOpen = !document.getElementById("modal").hidden;
+        if (typing || modalOpen) {
+          /* فيه نافذة أو كتابة جارية: ما نعملش ريفريش لوحدنا، نعرض زرار */
+          showBuildPill(data.build);
+        } else if (!sessionStorage.getItem("office.build.reload")) {
+          sessionStorage.setItem("office.build.reload", "1");
+          const url = new URL(location.href);
+          url.searchParams.set("v", data.build);
+          location.replace(url.toString());
+        }
       }
     } catch (e) { /* مش مهم */ }
   })();
