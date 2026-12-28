@@ -710,13 +710,6 @@ function initControl() {
   });
   window.addEventListener("keydown", (ev) => { if (ev.key === "Escape") closeModal(); });
 
-  /* زر التشغيل في الكومبوزر */
-  const go = document.getElementById("go");
-  go.addEventListener("click", async () => {
-    const out = await api("run");
-    toast(out.msg, out.ok ? "ok" : "bad");
-  }, true);
-
   /* التبويب */
   document.querySelectorAll(".tab").forEach((node) => {
     if (node.getAttribute("data-tab") === "ctl") {
