@@ -19,6 +19,7 @@ from pathlib import Path
 
 from . import agents, realdata
 from .lessons import Lessons
+from .claims import audit_claims, note as claims_note
 from .numbers import audit
 from .llm import RateLimited
 from .seats import MANAGER_BY_DEPT, SEAT_BY_ID, SEATS
@@ -501,33 +502,44 @@ class Company:
         dirty: list[str] = []
         for cand in candidates:
             res = audit(cand.get("text") or "", allowed)
-            cand["clean_text"] = res["text"]
+            claims = audit_claims(res["text"], allowed)
+            cand["clean_text"] = claims["text"]
             cand["unsourced"] = res["count"]
-            cand["removed"] = res["removed"][:6]
+            cand["claims"] = claims["count"]
+            cand["removed"] = (res["removed"] + claims["removed"])[:6]
             if res["count"]:
                 dirty.append(f"{cand['seat_name']}: {res['count']} رقم بلا مصدر")
+            if claims["count"]:
+                dirty.append(f"{cand['seat_name']}: {claims['count']} ادعاء بلا مصدر")
 
         for position, cand in enumerate(candidates):
             score = scores[position] if position < len(scores) else 0
-            if cand.get("unsourced"):
+            if cand.get("unsourced") or cand.get("claims"):
                 score = 0
             cand["score"] = score
         if dirty:
-            reason = (reason + " | بوابة الأرقام: " + "، ".join(dirty)).strip()
-            # لو فيه مرشح نضيف، بنقدّم النضيف على اللي فيه أرقام مخترعة
-            clean = [i for i, c in enumerate(candidates) if not c.get("unsourced")]
+            reason = (reason + " | بوابات التحقق: " + "، ".join(dirty)).strip()
+            # لو فيه مرشح نضيف، بنقدّم النضيف على اللي فيه أرقام أو ادعاءات مخترعة
+            clean = [i for i, c in enumerate(candidates)
+                     if not c.get("unsourced") and not c.get("claims")]
             if clean and (winner - 1) not in clean:
                 winner = clean[0] + 1
                 decision = "pick"
-                reason += " | الحكم اتنقل لمرشح نضيف من غير أرقام."
+                reason += " | الحكم اتنقل لمرشح نضيف من غير أرقام ولا ادعاءات."
         chosen_index = winner - 1 if decision == "pick" else -1
         if decision == "merge":
-            final_text = audit(data["merged_body"].strip(), allowed)["text"]
+            merged = audit(data["merged_body"].strip(), allowed)
+            merged_claims = audit_claims(merged["text"], allowed)
+            final_text = merged_claims["text"]
+            merged_missing = merged["count"]
+            merged_claims_count = merged_claims["count"]
             if data["merged_title"] and not final_text.lstrip().startswith("#"):
                 final_text = "# " + data["merged_title"] + "\n\n" + final_text
             best = max(range(len(candidates)), key=lambda i: candidates[i]["score"])
             winner = best + 1
         else:
+            merged_missing = 0
+            merged_claims_count = 0
             final_text = candidates[chosen_index].get("clean_text") or candidates[chosen_index]["text"]
 
         for position, cand in enumerate(candidates):
@@ -547,17 +559,21 @@ class Company:
 
         best_score = max([c["score"] for c in candidates] or [0])
         verdict = "pass" if best_score >= PASS_SCORE else "revise"
-        missing = sum(int(c.get("unsourced") or 0) for c in candidates)
+        missing = sum(int(c.get("unsourced") or 0) for c in candidates) + merged_missing
+        claims_total = sum(int(c.get("claims") or 0) for c in candidates) + merged_claims_count
         if missing:
             verdict = "revise"
             final_text += ("\n\n> ⚠️ بوابة الأرقام: " + str(missing) +
                            " رقم اتشال من التسليم لعدم وجود لينك مصدر، واتحول لـ«غير معروف». "
                            "مفيش تسليم بيتقبل بأرقام من غير مصدر مقروء.\n")
+        if claims_total:
+            verdict = "revise"
+            final_text += "\n\n" + claims_note(claims_total)
         self.store.add_handoff(judge_seat, plan_seat, f"تم: {title}")
         return {"title": title, "dept": dept, "text": final_text, "verdict": verdict,
                 "score": best_score, "decision": decision, "winner": winner,
                 "reason": reason, "candidates": candidates, "manager": mgr_seat,
-                "unsourced": missing, "notes": reason}
+                "unsourced": missing, "claims": claims_total, "notes": reason}
 
     def _updater_round(self, run_id: str) -> dict:
         out = self._step(run_id, "updater", "بيدوّر على موديلات وأدوات مجانية",

@@ -22,6 +22,7 @@ agent-company/
 ├── docs/agency-agents-merge.md ← خريطة تقوية الكراسي من agency-agents
 ├── docs/privacy.md      ← قاعدة منع بيانات العملاء (الريبو عام)
 ├── docs/realdata.md     ← قراءة الأرقام الحقيقية من داتابيز الموقع (إجماليات بس)
+├── docs/claims.md       ← بوابة الادعاءات: ترخيص/اعتماد/شهادة من غير مصدر بتتشال
 ├── manual-metrics.json  ← أرقام محمد اللي مالهاش مصدر آلي (مصروف الإعلانات)
 ├── lessons.json         ← ذاكرة تعلّم كل كرسي (متسجلة في جيت، كل كرسي لوحده)
 ├── THIRD-PARTY-NOTICES.md ← رخصة MIT للمصدر

@@ -39,6 +39,7 @@ jobs:
       - name: فحص بوابات الأرقام والبيانات
         run: |
           python3 tests/check_numbers.py
+          python3 tests/check_claims.py
           python3 tests/check_realdata.py
 
       - name: تشغيل دورة واحدة
