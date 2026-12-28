@@ -40,7 +40,7 @@
     "openrouter": {
       "model": "openrouter/free",
       "key_last4": "063e",
-      "key_updated": "2026-12-28T18:52:54+00:00"
+      "key_updated": "2026-12-28T18:53:11+00:00"
     },
     "groq": {
       "model": "llama-3.3-70b-versatile"
