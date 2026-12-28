@@ -38,6 +38,10 @@ OUTPUTS = BASE / "outputs"
 
 RUNS_PER_DAY = int(os.environ.get("RUNS_PER_DAY", "48") or "48")
 RUN_TIMEOUT = int(os.environ.get("RUN_TIMEOUT", "240") or "240")
+# محمد: «56 دول يشتغلو» — لفة واحدة تشغّل كذا مهمة من الطابور، مش مهمة
+# واحدة كل ساعة و٥ كراسي بس اللي يشتغلوا. السقف اليومي والوقت بيوقفوا الدفعة.
+TASKS_PER_RUN = max(1, int(os.environ.get("TASKS_PER_RUN", "6") or "6"))
+BATCH_TOKEN_FLOOR = 12000  # أقل باقي يومي يستاهل نبدأ مهمة جديدة
 LOG_KEEP = 200
 SETTINGS = BASE / "settings.json"
 
@@ -224,6 +228,56 @@ def run_one(cfg: Config, store: StateStore, db: DB, request: str,
     return store.data.get("last_run") or {}
 
 
+def apply_outcome(task: dict, last: dict) -> str:
+    """بيقفل مهمة واحدة على نتيجة تشغيلها ويرجع حالتها."""
+    status = last.get("status") or "unknown"
+    outcome, fields = task_outcome(last)
+    if outcome == "blocked":
+        # التسليم اللي البوابة منعته ما بيتقفلش done، ولا بيرجع للطابور لوحده:
+        # بيتقفل blocked بسببه، ومحمد بيشوفه في الطابور وفي سطر الحركة.
+        task.update({"status": "blocked", "finished_at": now_iso(), **fields})
+        task.pop("retries", None)
+        print(f"تسليم موقوف: {fields['blocked_reason']}")
+    elif status == "running":
+        # التشغيل لسه مكمّلش في الوقت المسموح: المهمة ترجع مستنية زي ما كانت
+        print("التشغيل لسه شغّال وخلص الوقت المسموح، المهمة رجعت مستنية.")
+        task.update({"status": "pending", "run_id": last.get("id") or ""})
+    elif status == "blocked":
+        # الكوتة اليومية: مش غلطة المهمة، فبترجع مستنية بكرة
+        task.update({"status": "pending", "run_id": last.get("id") or "",
+                     "note": (last.get("error") or "الكوتة خلصت")[:200]})
+    else:
+        err = str(last.get("error") or "")
+        # سقف الدقيقة (429) أو موديل واقع (5xx) أو الشبكة قطعت: مش غلطة المهمة.
+        # بترجع مستنية عشان التشغيل الجاي (كل ٥ دقايق) يعيد المحاولة،
+        # بدل ما المهمة تتحرق وتتحسب فاشلة وهي محصلش لها حاجة.
+        RETRY_MARKERS = ("429", "مشغول", "500", "502", "503", "504",
+                         "واقع", "مفيش اتصال", "وقت أطول", "JSON غير صالح")
+        if status != "done" and any(marker in err for marker in RETRY_MARKERS):
+            tries = int(task.get("retries") or 0) + 1
+            if tries <= 2:
+                task.update({"status": "pending", "retries": tries,
+                             "run_id": last.get("id") or "", "error": err[:200]})
+            else:
+                # جرّبنا مرتين ومفيش فايدة: المهمة تتقفل فاشلة بدل ما تلف للأبد
+                task.update({"status": "failed", "retries": tries,
+                             "run_id": last.get("id") or "", "error": err[:300]})
+        else:
+            task.update({
+                "status": "done" if status == "done" else "failed",
+                "run_id": last.get("id") or "",
+                "deliverable": last.get("deliverable") or "",
+                "finished_at": now_iso(),
+            })
+            if status == "done":
+                # مهمة نجحت بعد محاولات فاشلة: الخطأ القديم يتمسح من المهمة
+                task.pop("error", None)
+                task.pop("retries", None)
+            else:
+                task["error"] = (last.get("error") or status)[:300]
+    return status
+
+
 def main() -> int:
     cfg = Config()
     settings = load_settings()
@@ -290,7 +344,6 @@ def main() -> int:
             write_json(STATE, state)
             write_json(LOG, merged_log(state, rev_db))
         return 0
-    task = pending[0]
     company_state = store.data.setdefault("company", {})
     usage = company_state.get("usage") or {}
     if usage.get("date") != today():
@@ -302,60 +355,34 @@ def main() -> int:
     db = DB(DB_PATH)
     db.seed_from_log(load_json(LOG, {}) or {}, store.snapshot().get("reviews"))
     day_cap = settings_caps(settings)["per_day"]
-    if day_cap and db.tokens_today() >= day_cap:
-        print(f"حد التوكن اليومي خلص ({db.tokens_today()}/{day_cap}). الشركة ترجع بكرة.")
-        return 0
-    last = run_one(cfg, store, db, str(task.get("request") or ""), task.get("candidates"))
-
-    usage["runs"] = int(usage.get("runs", 0)) + 1
-    store.update(lambda st: st["company"].__setitem__("usage", usage))
-
-    status = last.get("status") or "unknown"
-    outcome, fields = task_outcome(last)
-    if outcome == "blocked":
-        # التسليم اللي البوابة منعته ما بيتقفلش done، ولا بيرجع للطابور لوحده:
-        # بيتقفل blocked بسببه، ومحمد بيشوفه في الطابور وفي سطر الحركة.
-        task.update({"status": "blocked", "finished_at": now_iso(), **fields})
-        task.pop("retries", None)
-        print(f"تسليم موقوف: {fields['blocked_reason']}")
-    elif status == "running":
-        # التشغيل لسه مكمّلش في الوقت المسموح: المهمة ترجع مستنية زي ما كانت
-        print("التشغيل لسه شغّال وخلص الوقت المسموح، المهمة رجعت مستنية.")
-        task.update({"status": "pending", "run_id": last.get("id") or ""})
-    elif status == "blocked":
-        # الكوتة اليومية: مش غلطة المهمة، فبترجع مستنية بكرة
-        task.update({"status": "pending", "run_id": last.get("id") or "",
-                     "note": (last.get("error") or "الكوتة خلصت")[:200]})
-    else:
-        err = str(last.get("error") or "")
-        # سقف الدقيقة (429) أو موديل واقع (5xx) أو الشبكة قطعت: مش غلطة المهمة.
-        # بترجع مستنية عشان التشغيل الجاي (كل ٥ دقايق) يعيد المحاولة،
-        # بدل ما المهمة تتحرق وتتحسب فاشلة وهي محصلش لها حاجة.
-        RETRY_MARKERS = ("429", "مشغول", "500", "502", "503", "504",
-                         "واقع", "مفيش اتصال", "وقت أطول", "JSON غير صالح")
-        if status != "done" and any(marker in err for marker in RETRY_MARKERS):
-            tries = int(task.get("retries") or 0) + 1
-            if tries <= 2:
-                task.update({"status": "pending", "retries": tries,
-                             "run_id": last.get("id") or "", "error": err[:200]})
-            else:
-                # جرّبنا مرتين ومفيش فايدة: المهمة تتقفل فاشلة بدل ما تلف للأبد
-                task.update({"status": "failed", "retries": tries,
-                             "run_id": last.get("id") or "", "error": err[:300]})
-        else:
-            task.update({
-                "status": "done" if status == "done" else "failed",
-                "run_id": last.get("id") or "",
-                "deliverable": last.get("deliverable") or "",
-                "finished_at": now_iso(),
-            })
-            if status == "done":
-                # مهمة نجحت بعد محاولات فاشلة: الخطأ القديم يتمسح من المهمة
-                task.pop("error", None)
-                task.pop("retries", None)
-            else:
-                task["error"] = (last.get("error") or status)[:300]
-    write_json(TASKS, tasks)
+    # دفعة مهام في لفة واحدة: كل مهمة بتتقسم على أقسام وموظفين بالتوازي،
+    # والدفعة بتقف بصراحة عند سقف التوكن اليومي أو سقف اللفات أو الوقت.
+    batch = pending[:TASKS_PER_RUN]
+    print(f"دفعة النهارده: {len(batch)} مهام من الطابور "
+          f"(المستني كله {len(pending)})، توكن النهاردة {db.tokens_today()}/{day_cap}.")
+    task = batch[0]
+    status = "unknown"
+    for task in batch:
+        if int(usage.get("runs", 0)) >= RUNS_PER_DAY:
+            print(f"سقف لفات اليوم خلص ({usage.get('runs')}/{RUNS_PER_DAY}) — "
+                  "باقي الدفعة يستنى.")
+            break
+        spent = db.tokens_today()
+        if day_cap and day_cap - spent < BATCH_TOKEN_FLOOR:
+            print(f"باقي التوكن اليومي {day_cap - spent} أقل من حد بدء مهمة "
+                  f"({BATCH_TOKEN_FLOOR}) — الدفعة وقفت وباقي الطابور يستنى بكرة.")
+            break
+        last = run_one(cfg, store, db, str(task.get("request") or ""),
+                       task.get("candidates"))
+        usage["runs"] = int(usage.get("runs", 0)) + 1
+        store.update(lambda st: st["company"].__setitem__("usage", usage))
+        status = apply_outcome(task, last)
+        write_json(TASKS, tasks)
+        print(f"مهمة {task.get('id')}: {status} — توكن النهاردة "
+              f"{db.tokens_today()}/{day_cap}.")
+        if status == "running":
+            print("التشغيل لسه شغّال وخلص وقته — الدفعة وقفت هنا.")
+            break
 
     # بعد الشغل: الشركة بتكبر لوحدها لو فيه فجوة حقيقية ومزود مجاني جاهز
     # (مش في وضع التجربة: التجربة ما تلمسش فريق الشركة الحقيقي)

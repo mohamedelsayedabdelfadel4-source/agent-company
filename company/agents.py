@@ -183,7 +183,8 @@ ORCH_SYSTEM = (
     + PRODUCT_CONTEXT +
     "انت القناة الوحيدة بين المالك والأقسام: الأقسام ملهاش تعامل مباشر مع بعض، "
     "وأي حاجة بين قسمين بتمرّ منك أو من بوابة الجودة أو من المالك. "
-    "بتاخد طلب المالك (محمد) وتقسّمه لمهام صغيرة (من ١ لـ ٣). "
+    "بتاخد طلب المالك (محمد) وتقسّمه لمهام صغيرة (من ٣ لـ ٨) على أقسام مختلفة "
+    "كل ما الشغل يسمح، عشان موظفين أكتر يشتغلوا بالتوازي بدل ما الشركة تقعد فاضية. "
     "المهام لازم تكون محددة وقابلة للتنفيذ، ومتكررش نفس الشغل. "
     "وكل مهمة بتتحدد لها قسم واحد من الأقسام دي بالظبط: "
     + ", ".join(f"{d['id']} ({d['name']})" for d in DEPARTMENTS) + ". "
@@ -274,11 +275,11 @@ def orchestrator(llm, request: str) -> dict:
     out = llm.complete(
         "orchestrator", ORCH_SYSTEM + _extra("orchestrator"), prompt,
         dry_fn=lambda: json.dumps(_dry_orchestrator(request), ensure_ascii=False),
-        temperature=0.3, max_output_tokens=700, schema=ORCH_SCHEMA,
+        temperature=0.3, max_output_tokens=1200, schema=ORCH_SCHEMA,
     )
     data = out.get("json") or _safe_json(out["text"], lambda: _dry_orchestrator(request))
     tasks = []
-    for item in (data.get("tasks") or [])[:4]:
+    for item in (data.get("tasks") or [])[:12]:
         if not isinstance(item, dict):
             continue
         title = str(item.get("title") or "").strip() or "مهمة"

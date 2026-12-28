@@ -108,9 +108,9 @@ class Config:
         except ValueError:
             self.rate_per_min = 15
         try:
-            self.max_tasks = max(1, min(4, int(os.environ.get("MAX_TASKS", "3"))))
+            self.max_tasks = max(1, min(12, int(os.environ.get("MAX_TASKS", "8"))))
         except ValueError:
-            self.max_tasks = 3
+            self.max_tasks = 8
         try:
             self.max_output_tokens = max(1, int(os.environ.get("MAX_OUTPUT_TOKENS", "1200")))
         except ValueError:

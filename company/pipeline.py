@@ -949,10 +949,14 @@ class Company:
             words = set((title + " " + str(task.get("brief") or "")).split())
             awake = [e for e in employees if not self._seat_on_leave(e["id"])]
             pool_emp = awake or employees
+            # تدوير حقيقي: اللي اشتغل في اللفة دي أو صرف كتير النهاردة
+            # بيتراجع، عشان الشغل يتوزع على الـ٥٦ مش نفس الكام كرسي.
             best = max(pool_emp, key=lambda e: (
                 len(words & set((str(e.get("role") or "") + " " +
                                  str(e.get("duty") or "")).split())) * 10
-                + self._hr_priority(e["id"])))
+                + self._hr_priority(e["id"])
+                - (1000 if e["id"] in self._touched else 0)
+                - min(50, self.db.tokens_today(e["id"]) // 1000)))
             mgr_seat = dept_mgr
             assignments = [{"seat_id": best["id"],
                             "brief": str(task.get("brief") or title)[:800]}]
