@@ -6,7 +6,7 @@
     "mode": "live",
     "model": "gemini-3.5-flash-lite",
     "created_at": "2026-12-28T15:13:45+02:00",
-    "updated_at": "2026-12-28T19:58:21+00:00",
+    "updated_at": "2026-12-28T20:01:29+00:00",
     "usage": {
       "date": "2026-12-28",
       "runs": 18
@@ -73,8 +73,7 @@
     "tasks_done": 9,
     "tasks_failed": 12,
     "running": false,
-    "tokens_today": 308184,
-    "tasks_blocked": 1
+    "tokens_today": 294886
   },
   "seats": [
     {
@@ -210,12 +209,12 @@
       "hired": true,
       "status": "done",
       "task": "خلّص",
-      "tokens": 40610,
-      "last_summary": "قسّم الطلب لـ 3 مهام",
-      "updated_at": "2026-12-28T19:58:20+00:00",
-      "tokens_today": 36219,
-      "model": "gpt-6-luna",
-      "provider": "openai",
+      "tokens": 33347,
+      "last_summary": "قسّم السؤال لـ 3 أجزاء",
+      "updated_at": "2026-12-28T20:01:29+00:00",
+      "tokens_today": 28956,
+      "model": "gemini-3.5-flash-lite",
+      "provider": "gemini",
       "provider_status": "ready",
       "provider_reason": "",
       "gender": "male",
@@ -257,8 +256,8 @@
       "last_summary": "قسّم الطلب لـ 2 مهام",
       "updated_at": "2026-12-28T17:44:58+00:00",
       "tokens_today": 10268,
-      "model": "claude-haiku-5.5",
-      "provider": "freemodel",
+      "model": "gemini-3.5-flash-lite",
+      "provider": "gemini",
       "provider_status": "ready",
       "provider_reason": "",
       "gender": "female",
@@ -296,8 +295,8 @@
       "last_summary": "اقترح: منسّق متابعة بعد التسليم",
       "updated_at": "2026-12-28T15:13:50+02:00",
       "tokens_today": 0,
-      "model": "llama-3.3-70b-versatile",
-      "provider": "groq",
+      "model": "gemini-3.5-flash-lite",
+      "provider": "gemini",
       "provider_status": "ready",
       "provider_reason": "",
       "gender": "male",
@@ -340,7 +339,7 @@
       "updated_at": "2026-12-28T19:48:33+00:00",
       "tokens_today": 13928,
       "model": "gemini-3.5-flash-lite",
-      "provider": "gemini",
+      "provider": "freemodel",
       "provider_status": "ready",
       "provider_reason": "",
       "gender": "female",
@@ -378,8 +377,8 @@
       "last_summary": "وقف: Gemini رجّع خطأ (503). {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high de",
       "updated_at": "2026-12-28T14:08:41+00:00",
       "tokens_today": 0,
-      "model": "llama-3.3-70b-versatile",
-      "provider": "groq",
+      "model": "gemini-3.5-flash-lite",
+      "provider": "freemodel",
       "provider_status": "ready",
       "provider_reason": "",
       "gender": "male",
@@ -417,8 +416,8 @@
       "last_summary": "مصمم حركة: مراجعة سلاسة التمرير وحركة الانتقالات لعناصر القوالب على مقا",
       "updated_at": "2026-12-28T14:08:51+00:00",
       "tokens_today": 0,
-      "model": "qwen/qwen4-35b-a3b-uncensored",
-      "provider": "inferway",
+      "model": "gemini-3.5-flash-lite",
+      "provider": "freemodel",
       "provider_status": "ready",
       "provider_reason": "",
       "gender": "female",
@@ -456,8 +455,8 @@
       "last_summary": "مسؤول صور وخلفيات: تحديد قائمة لقطات بصرية مقترحة وثابتة أو حقيقية لكل فكرة من ",
       "updated_at": "2026-12-28T15:38:04+00:00",
       "tokens_today": 1307,
-      "model": "gpt-6-luna",
-      "provider": "openai",
+      "model": "gemini-3.5-flash-lite",
+      "provider": "freemodel",
       "provider_status": "ready",
       "provider_reason": "",
       "gender": "male",
@@ -495,8 +494,8 @@
       "last_summary": "مهندس فرونت إند: مراجعة ملف كود تشغيل الصوت ومعالجة السبب الجذري لعدم عمله وت",
       "updated_at": "2026-12-28T14:45:57+00:00",
       "tokens_today": 1214,
-      "model": "gpt-6-luna",
-      "provider": "openai",
+      "model": "gemini-3.5-flash-lite",
+      "provider": "inferway",
       "provider_status": "ready",
       "provider_reason": "",
       "gender": "female",
@@ -528,14 +527,14 @@
       "duty": "يكتب الخدمات والـAPIs وقواعد البيانات اللي الموقع محتاجها.",
       "manager": false,
       "hired": true,
-      "status": "idle",
-      "task": "",
-      "tokens": 2463,
-      "last_summary": "وقف: كلود رجّع خطأ (400). {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too ",
-      "updated_at": "2026-12-28T19:38:39+00:00",
-      "tokens_today": 1597,
-      "model": "claude-haiku-5.5",
-      "provider": "freemodel",
+      "status": "done",
+      "task": "خلّص",
+      "tokens": 4037,
+      "last_summary": "مهندس باك إند: اطلع جدول أرقام مختصر لحالة طابور Wabi لآخر ٢٤ ساعة بعد إصلا",
+      "updated_at": "2026-12-28T20:01:29+00:00",
+      "tokens_today": 3171,
+      "model": "gemini-3.5-flash-lite",
+      "provider": "inferway",
       "provider_status": "ready",
       "provider_reason": "",
       "gender": "male",
@@ -573,8 +572,8 @@
       "last_summary": "مهندس تشغيل: إعداد خطة النشر ونسخة الرجوع بعد التحقق من توافق المكتبة مع ",
       "updated_at": "2026-12-28T16:12:17+00:00",
       "tokens_today": 2927,
-      "model": "claude-haiku-5.5",
-      "provider": "freemodel",
+      "model": "gemini-3.5-flash-lite",
+      "provider": "inferway",
       "provider_status": "ready",
       "provider_reason": "",
       "gender": "female",
@@ -612,8 +611,8 @@
       "last_summary": "مهندس أتمتة: أتمتة تشغيل السكريبت واختبار تدفق البيانات بين المكونات.",
       "updated_at": "2026-12-28T16:12:17+00:00",
       "tokens_today": 2927,
-      "model": "claude-haiku-5.5",
-      "provider": "freemodel",
+      "model": "gemini-3.5-flash-lite",
+      "provider": "inferway",
       "provider_status": "ready",
       "provider_reason": "",
       "gender": "male",
@@ -685,14 +684,14 @@
       "duty": "يفتح الشغل على ٣٦٠×٧٤٠ باللمس وعلى تليفون حقيقي، ويقيس العناصر بالأرقام مش بالإحساس.",
       "manager": false,
       "hired": true,
-      "status": "done",
-      "task": "خلّص",
-      "tokens": 35172,
+      "status": "idle",
+      "task": "",
+      "tokens": 23060,
       "last_summary": "مراجعة 1 ملف — 01-المحتوى.md: revise",
-      "updated_at": "2026-12-28T19:58:20+00:00",
-      "tokens_today": 33548,
-      "model": "muse-ember-1.1",
-      "provider": "meta",
+      "updated_at": "2026-12-28T19:49:26+00:00",
+      "tokens_today": 21436,
+      "model": "gemini-3.5-flash-lite",
+      "provider": "inferway",
       "provider_status": "ready",
       "provider_reason": "",
       "gender": "male",
@@ -725,14 +724,14 @@
       "duty": "يدقق النص العربي واتجاه السطر: الأرقام والشرطة والأسماء والمسافات في RTL.",
       "manager": false,
       "hired": true,
-      "status": "done",
-      "task": "خلّص",
-      "tokens": 15775,
-      "last_summary": "مراجعة 1 ملف — 01-المحتوى.md: revise",
-      "updated_at": "2026-12-28T19:58:20+00:00",
-      "tokens_today": 12996,
-      "model": "openrouter/free",
-      "provider": "openrouter",
+      "status": "idle",
+      "task": "",
+      "tokens": 14364,
+      "last_summary": "مدقق عربي واتجاه: التأكد من خلو السكريبت من أي إشارة لـ RSVP والتأكد من مطابقة",
+      "updated_at": "2026-12-28T19:40:54+00:00",
+      "tokens_today": 11585,
+      "model": "gemini-3.5-flash-lite",
+      "provider": "freemodel",
       "provider_status": "ready",
       "provider_reason": "",
       "gender": "female",
@@ -812,7 +811,7 @@
       "updated_at": "2026-12-28T19:47:55+00:00",
       "tokens_today": 5506,
       "model": "gemini-3.5-flash-lite",
-      "provider": "gemini",
+      "provider": "freemodel",
       "provider_status": "ready",
       "provider_reason": "",
       "gender": "female",
@@ -852,8 +851,8 @@
       "last_summary": "مسؤول سوشيال: راجع الأفكار الثلاثة وتأكد من ملائمتها للنشر على منصات السوش",
       "updated_at": "2026-12-28T15:44:03+00:00",
       "tokens_today": 1602,
-      "model": "llama-3.3-70b-versatile",
-      "provider": "groq",
+      "model": "gemini-3.5-flash-lite",
+      "provider": "freemodel",
       "provider_status": "ready",
       "provider_reason": "",
       "gender": "male",
@@ -893,8 +892,8 @@
       "last_summary": "مسؤول إعلانات: كمّل الجزء التاني من نفس الطلب، وسلّمه في نقاط قصيرة: اكتب ٣",
       "updated_at": "2026-12-28T15:13:50+02:00",
       "tokens_today": 0,
-      "model": "openrouter/free",
-      "provider": "openrouter",
+      "model": "gemini-3.5-flash-lite",
+      "provider": "freemodel",
       "provider_status": "ready",
       "provider_reason": "",
       "gender": "female",
@@ -934,7 +933,7 @@
       "last_summary": "محلل نمو: تحقق من تطابق أي أرقام أو تفاصيل مالية مع البيانات المعتمدة ",
       "updated_at": "2026-12-28T15:44:03+00:00",
       "tokens_today": 1556,
-      "model": "claude-haiku-5.5",
+      "model": "gemini-3.5-flash-lite",
       "provider": "freemodel",
       "provider_status": "ready",
       "provider_reason": "",
@@ -969,14 +968,14 @@
       "duty": "يخطط الريلز واللقطات والتوقيت، من تسجيل حقيقي للشغل مش فيديو مولّد.",
       "manager": false,
       "hired": true,
-      "status": "done",
-      "task": "خلّص",
-      "tokens": 4451,
-      "last_summary": "منتج فيديو: ٣ مشاهد في ١٥ ثانية: ٠-٤ ث إشعارات واتساب بتسأل «الفرح امتى ",
-      "updated_at": "2026-12-28T19:58:20+00:00",
-      "tokens_today": 4451,
-      "model": "deepseek-flash",
-      "provider": "deepseek",
+      "status": "idle",
+      "task": "",
+      "tokens": 2248,
+      "last_summary": "منتج فيديو: كتابة ٣ أفكار محتوى لريلز الأسبوع الجاي تتضمن الهوك والنص لك",
+      "updated_at": "2026-12-28T15:38:04+00:00",
+      "tokens_today": 2248,
+      "model": "gemini-3.5-flash-lite",
+      "provider": "freemodel",
       "provider_status": "ready",
       "provider_reason": "",
       "gender": "female",
@@ -1016,8 +1015,8 @@
       "last_summary": "",
       "updated_at": "2026-12-28T15:13:45+02:00",
       "tokens_today": 0,
-      "model": "muse-ember-1.1",
-      "provider": "meta",
+      "model": "gemini-3.5-flash-lite",
+      "provider": "freemodel",
       "provider_status": "ready",
       "provider_reason": "",
       "gender": "male",
@@ -1058,7 +1057,331 @@
       "updated_at": "2026-12-28T15:13:45+02:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite",
-      "provider": "gemini",
+      "provider": "freemodel",
+      "provider_status": "ready",
+      "provider_reason": "",
+      "gender": "female",
+      "hr_score": null,
+      "hr_tier": "no_work",
+      "hr_chosen": 0,
+      "hr_rejected": 0,
+      "probation": false,
+      "firing_candidate": false,
+      "pet": "",
+      "partner": "",
+      "on_leave_until": "",
+      "mood": 50,
+      "mood_label": "عادي",
+      "mood_priority": 0,
+      "needs_support": false,
+      "mood_at": "2026-12-28T19:45:49+00:00",
+      "hr_status": "حالتك انت: صافي مرتبك الشهري الاسمي 10000 جنيه بعد خصم 0٪، مزاجك عادي (50) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
+      "permissions": [
+        "competitor_info",
+        "execute_task",
+        "prepare_publish"
+      ]
+    },
+    {
+      "id": "market",
+      "name": "باحث سوق",
+      "role": "منافسين وأسعار",
+      "dept": "research",
+      "kind": "agent",
+      "duty": "يبحث في المنافسين والسوق ويقارن العرض والسعر، وكل رقم معاه مصدره وتاريخه.",
+      "manager": false,
+      "hired": true,
+      "status": "idle",
+      "task": "",
+      "tokens": 16982,
+      "last_summary": "باحث سوق: تجميع أرقام الزوار اليوم (٥ موقع + ٠ دعوات)، آخر ٧ أيام (٦٧ ",
+      "updated_at": "2026-12-28T16:27:10+00:00",
+      "tokens_today": 15700,
+      "model": "gemini-3.5-flash-lite",
+      "provider": "inferway",
+      "provider_status": "ready",
+      "provider_reason": "",
+      "gender": "male",
+      "hr_score": 60,
+      "hr_tier": "good",
+      "hr_chosen": 0,
+      "hr_rejected": 0,
+      "probation": false,
+      "firing_candidate": false,
+      "pet": "",
+      "partner": "",
+      "on_leave_until": "",
+      "mood": 58,
+      "mood_label": "عادي",
+      "mood_priority": 0,
+      "needs_support": false,
+      "mood_at": "2026-12-28T19:45:49+00:00",
+      "hr_status": "حالتك انت: درجتك 60 (good)، صافي مرتبك الشهري الاسمي 11000 جنيه بعد خصم 0٪، مزاجك عادي (58) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
+      "permissions": [
+        "competitor_info",
+        "execute_task"
+      ]
+    },
+    {
+      "id": "sources",
+      "name": "باحث مصادر",
+      "role": "مصادر وحقوق",
+      "dept": "research",
+      "kind": "agent",
+      "duty": "يدوّر على صور وموسيقى وأدوات مسموح استخدامها تجاريًا، ويكتب الترخيص مع كل مصدر.",
+      "manager": false,
+      "hired": true,
+      "status": "idle",
+      "task": "",
+      "tokens": 8474,
+      "last_summary": "باحث مصادر: التحقق من مصادر وتاريخ البيانات الخاصة بحركة الزوار والتهاني",
+      "updated_at": "2026-12-28T16:27:10+00:00",
+      "tokens_today": 8474,
+      "model": "gemini-3.5-flash-lite",
+      "provider": "inferway",
+      "provider_status": "ready",
+      "provider_reason": "",
+      "gender": "female",
+      "hr_score": 56,
+      "hr_tier": "good",
+      "hr_chosen": 0,
+      "hr_rejected": 0,
+      "probation": false,
+      "firing_candidate": false,
+      "pet": "",
+      "partner": "",
+      "on_leave_until": "",
+      "mood": 58,
+      "mood_label": "عادي",
+      "mood_priority": 0,
+      "needs_support": false,
+      "mood_at": "2026-12-28T19:45:49+00:00",
+      "hr_status": "حالتك انت: درجتك 56 (good)، صافي مرتبك الشهري الاسمي 11000 جنيه بعد خصم 0٪، مزاجك عادي (58) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
+      "permissions": [
+        "competitor_info",
+        "execute_task"
+      ]
+    },
+    {
+      "id": "updater",
+      "name": "المحدّث",
+      "role": "يدوّر على الجديد",
+      "dept": "research",
+      "kind": "agent",
+      "duty": "بيدوّر على موديلات وأدوات مجانية جديدة تنفع الشركة ويقترحها. عمره ما بيستخدم حاجة لوحده — كل اقتراح بيتراجع الأول.",
+      "manager": false,
+      "hired": true,
+      "status": "idle",
+      "task": "",
+      "tokens": 10281,
+      "last_summary": "اقترح 3 حاجات (معتمد للمراجعة)",
+      "updated_at": "2026-12-28T17:44:58+00:00",
+      "tokens_today": 7435,
+      "model": "gemini-3.5-flash-lite",
+      "provider": "inferway",
+      "provider_status": "ready",
+      "provider_reason": "",
+      "gender": "male",
+      "hr_score": 59,
+      "hr_tier": "good",
+      "hr_chosen": 0,
+      "hr_rejected": 0,
+      "probation": false,
+      "firing_candidate": false,
+      "pet": "",
+      "partner": "",
+      "on_leave_until": "",
+      "mood": 58,
+      "mood_label": "عادي",
+      "mood_priority": 0,
+      "needs_support": false,
+      "mood_at": "2026-12-28T19:45:49+00:00",
+      "hr_status": "حالتك انت: درجتك 59 (good)، صافي مرتبك الشهري الاسمي 11000 جنيه بعد خصم 0٪، مزاجك عادي (58) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
+      "permissions": [
+        "competitor_info",
+        "execute_task"
+      ]
+    },
+    {
+      "id": "sales_lead",
+      "name": "مسؤول مبيعات",
+      "role": "رد ومتابعة العملاء",
+      "dept": "sales",
+      "kind": "agent",
+      "duty": "يرد على اللي بيسأل عن السعر أو العرض، يوضّح بصراحة، ويتابع لحد ما يتحول لطلب — من غير إلحاح ومن غير وعود.",
+      "manager": false,
+      "hired": true,
+      "status": "idle",
+      "task": "",
+      "tokens": 982,
+      "last_summary": "مسؤول مبيعات: راجع ردود ومتابعات العملاء للطلبات المكتملة هذا الشهر لضمان ",
+      "updated_at": "2026-12-28T14:49:43+00:00",
+      "tokens_today": 982,
+      "model": "gemini-3.5-flash-lite",
+      "provider": "freemodel",
+      "provider_status": "ready",
+      "provider_reason": "",
+      "gender": "female",
+      "hr_score": 51,
+      "hr_tier": "watch",
+      "hr_chosen": 0,
+      "hr_rejected": 0,
+      "probation": false,
+      "firing_candidate": false,
+      "pet": "",
+      "partner": "",
+      "on_leave_until": "",
+      "mood": 50,
+      "mood_label": "عادي",
+      "mood_priority": 0,
+      "needs_support": false,
+      "mood_at": "2026-12-28T19:45:49+00:00",
+      "hr_status": "حالتك انت: درجتك 51 (watch)، صافي مرتبك الشهري الاسمي 10000 جنيه بعد خصم 0٪، مزاجك عادي (50) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
+      "permissions": [
+        "competitor_info",
+        "customer_reply_draft",
+        "execute_task"
+      ]
+    },
+    {
+      "id": "offer",
+      "name": "مهندس العرض والسعر",
+      "role": "العرض والاعتراضات",
+      "dept": "sales",
+      "kind": "agent",
+      "duty": "يبني العرض اللي بيتباع: إيه اللي داخل، السعر، ورد جاهز على كل اعتراض متوقع.",
+      "manager": false,
+      "hired": true,
+      "status": "idle",
+      "task": "",
+      "tokens": 4686,
+      "last_summary": "مهندس العرض والسعر: إيه رأيك في سعر الدعوة؟",
+      "updated_at": "2026-12-28T15:30:10+00:00",
+      "tokens_today": 3553,
+      "model": "gemini-3.5-flash-lite",
+      "provider": "freemodel",
+      "provider_status": "ready",
+      "provider_reason": "",
+      "gender": "male",
+      "hr_score": 53,
+      "hr_tier": "watch",
+      "hr_chosen": 0,
+      "hr_rejected": 0,
+      "probation": false,
+      "firing_candidate": false,
+      "pet": "",
+      "partner": "",
+      "on_leave_until": "",
+      "mood": 50,
+      "mood_label": "عادي",
+      "mood_priority": 0,
+      "needs_support": false,
+      "mood_at": "2026-12-28T19:45:49+00:00",
+      "hr_status": "حالتك انت: درجتك 53 (watch)، صافي مرتبك الشهري الاسمي 10000 جنيه بعد خصم 0٪، مزاجك عادي (50) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
+      "permissions": [
+        "competitor_info",
+        "customer_reply_draft",
+        "execute_task"
+      ]
+    },
+    {
+      "id": "pipeline",
+      "name": "محلل خط المبيعات",
+      "role": "من السؤال للطلب",
+      "dept": "sales",
+      "kind": "agent",
+      "duty": "يتابع كل ليد من أول سؤال لحد الطلب، ويقول فين بيتوقف الناس وليه، بالأرقام.",
+      "manager": false,
+      "hired": true,
+      "status": "idle",
+      "task": "",
+      "tokens": 928,
+      "last_summary": "محلل خط المبيعات: احصر إجمالي عدد طلبات دعوات الفرح الإلكترونية المنفذة والمكت",
+      "updated_at": "2026-12-28T14:49:43+00:00",
+      "tokens_today": 928,
+      "model": "gemini-3.5-flash-lite",
+      "provider": "freemodel",
+      "provider_status": "ready",
+      "provider_reason": "",
+      "gender": "female",
+      "hr_score": 51,
+      "hr_tier": "watch",
+      "hr_chosen": 0,
+      "hr_rejected": 0,
+      "probation": false,
+      "firing_candidate": false,
+      "pet": "",
+      "partner": "",
+      "on_leave_until": "",
+      "mood": 50,
+      "mood_label": "عادي",
+      "mood_priority": 0,
+      "needs_support": false,
+      "mood_at": "2026-12-28T19:45:49+00:00",
+      "hr_status": "حالتك انت: درجتك 51 (watch)، صافي مرتبك الشهري الاسمي 10000 جنيه بعد خصم 0٪، مزاجك عادي (50) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
+      "permissions": [
+        "competitor_info",
+        "customer_reply_draft",
+        "execute_task"
+      ]
+    },
+    {
+      "id": "support_agent",
+      "name": "مسؤول دعم عملاء",
+      "role": "حل مشاكل بعد البيع",
+      "dept": "support",
+      "kind": "agent",
+      "duty": "يرد على العميل بعد البيع، يفهم المشكلة، ويحلها أو يطلّع خطوات واضحة — بلطف ومن غير لف.",
+      "manager": false,
+      "hired": true,
+      "status": "idle",
+      "task": "",
+      "tokens": 0,
+      "last_summary": "",
+      "updated_at": "2026-12-28T15:13:45+02:00",
+      "tokens_today": 0,
+      "model": "gemini-3.5-flash-lite",
+      "provider": "freemodel",
+      "provider_status": "ready",
+      "provider_reason": "",
+      "gender": "male",
+      "hr_score": null,
+      "hr_tier": "no_work",
+      "hr_chosen": 0,
+      "hr_rejected": 0,
+      "probation": false,
+      "firing_candidate": false,
+      "pet": "",
+      "partner": "",
+      "on_leave_until": "",
+      "mood": 50,
+      "mood_label": "عادي",
+      "mood_priority": 0,
+      "needs_support": false,
+      "mood_at": "2026-12-28T19:45:49+00:00",
+      "hr_status": "حالتك انت: صافي مرتبك الشهري الاسمي 10000 جنيه بعد خصم 0٪، مزاجك عادي (50) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
+      "permissions": [
+        "customer_reply_draft",
+        "execute_task"
+      ]
+    },
+    {
+      "id": "faq",
+      "name": "كاتب إجابات جاهزة",
+      "role": "أسئلة متكررة وردود",
+      "dept": "support",
+      "kind": "agent",
+      "duty": "يبني مكتبة إجابات جاهزة من الأسئلة اللي بتتكرر فعلًا، بعربي بسيط ينفع يتبعت زي ما هو.",
+      "manager": false,
+      "hired": true,
+      "status": "idle",
+      "task": "",
+      "tokens": 0,
+      "last_summary": "",
+      "updated_at": "2026-12-28T15:13:45+02:00",
+      "tokens_today": 0,
+      "model": "gemini-3.5-flash-lite",
+      "provider": "freemodel",
       "provider_status": "ready",
       "provider_reason": "",
       "gender": "female",
@@ -1421,8 +1744,8 @@
       "last_summary": "",
       "updated_at": "2026-12-28T15:13:45+02:00",
       "tokens_today": 0,
-      "model": "qwen/qwen4-35b-a3b-uncensored",
-      "provider": "inferway",
+      "model": "gemini-3.5-flash-lite",
+      "provider": "freemodel",
       "provider_status": "ready",
       "provider_reason": "",
       "gender": "male",
@@ -1461,8 +1784,8 @@
       "last_summary": "محاسب ومتابع فلوس: مراجعة وتحليل حالة الإيرادات والطلبات استناداً حصرياً لبيانا",
       "updated_at": "2026-12-28T16:27:10+00:00",
       "tokens_today": 2580,
-      "model": "gpt-6-luna",
-      "provider": "openai",
+      "model": "gemini-3.5-flash-lite",
+      "provider": "inferway",
       "provider_status": "ready",
       "provider_reason": "",
       "gender": "female",
@@ -1500,8 +1823,8 @@
       "last_summary": "محلل تكلفة وهامش: تحليل اقتصاديات الوحدات وتكلفة الطلبات والإعلان بناءً على أس",
       "updated_at": "2026-12-28T16:27:10+00:00",
       "tokens_today": 12120,
-      "model": "deepseek-flash",
-      "provider": "deepseek",
+      "model": "gemini-3.5-flash-lite",
+      "provider": "inferway",
       "provider_status": "ready",
       "provider_reason": "",
       "gender": "male",
@@ -1539,8 +1862,8 @@
       "last_summary": "مسؤول فواتير ومدفوعات: مراجعة فواتير المدفوعات والتأكد من مطابقة الأرقام قبل تسليمه",
       "updated_at": "2026-12-28T14:49:43+00:00",
       "tokens_today": 3036,
-      "model": "claude-haiku-5.5",
-      "provider": "freemodel",
+      "model": "gemini-3.5-flash-lite",
+      "provider": "inferway",
       "provider_status": "ready",
       "provider_reason": "",
       "gender": "female",
@@ -1572,14 +1895,14 @@
       "duty": "يجمع ملاحظات العملاء من كل قناة، ويطلّع منها تغيير واحد في المنتج بدليل، مش قائمة شكاوى.",
       "manager": false,
       "hired": true,
-      "status": "done",
-      "task": "خلّص",
-      "tokens": 7477,
-      "last_summary": "مركّب ملاحظات العملاء: قسم المنتج ياخد من محمد تأكيد مكتوب على حاجتين: (١) عرض المج",
-      "updated_at": "2026-12-28T19:58:20+00:00",
-      "tokens_today": 7477,
-      "model": "qwen/qwen4-35b-a3b-uncensored",
-      "provider": "inferway",
+      "status": "idle",
+      "task": "",
+      "tokens": 5162,
+      "last_summary": "مركّب ملاحظات العملاء: تجميع وتحليل ملاحظات العملاء وتحديد الشكاوى المتكررة الخاصة ",
+      "updated_at": "2026-12-28T14:58:03+00:00",
+      "tokens_today": 5162,
+      "model": "gemini-3.5-flash-lite",
+      "provider": "freemodel",
       "provider_status": "ready",
       "provider_reason": "",
       "gender": "male",
@@ -1618,7 +1941,7 @@
       "last_summary": "محدد أولويات: بناءً على التقرير والتكلفة والبيانات المتاحة فقط، حدد التوصي",
       "updated_at": "2026-12-28T15:22:58+00:00",
       "tokens_today": 7354,
-      "model": "claude-haiku-5.5",
+      "model": "gemini-3.5-flash-lite",
       "provider": "freemodel",
       "provider_status": "ready",
       "provider_reason": "",
@@ -1658,8 +1981,8 @@
       "last_summary": "مهندس أول تجربة: إعداد وثيقة مواصفات التغيير الأول وخطوات التنفيذ التقنية وال",
       "updated_at": "2026-12-28T14:58:03+00:00",
       "tokens_today": 5072,
-      "model": "qwen/qwen4-35b-a3b-uncensored",
-      "provider": "inferway",
+      "model": "gemini-3.5-flash-lite",
+      "provider": "freemodel",
       "provider_status": "ready",
       "provider_reason": "",
       "gender": "male",
@@ -1699,7 +2022,7 @@
       "updated_at": "2026-12-28T15:38:04+00:00",
       "tokens_today": 1396,
       "model": "gemini-3.5-flash-lite",
-      "provider": "gemini",
+      "provider": "freemodel",
       "provider_status": "ready",
       "provider_reason": "",
       "gender": "female",
@@ -1735,14 +2058,14 @@
       "duty": "يستلم مهام الهندسة، يوزّعها على مهندسين القسم، ويتأكد إن فيه نسخة رجوع وخطة نشر وقياس قبل أي تسليم.",
       "manager": true,
       "hired": true,
-      "status": "idle",
-      "task": "",
-      "tokens": 5135,
-      "last_summary": "توزيع مهام تجربة وطد مكتبة LangChain واختبارها محلياً مع تحضير خطة النشر والرجوع.",
-      "updated_at": "2026-12-28T16:12:17+00:00",
-      "tokens_today": 2659,
+      "status": "done",
+      "task": "خلّص",
+      "tokens": 11586,
+      "last_summary": "المهمة كلها طابور وقواعد بيانات، فـ backend لوحده كفاية — من غير توزيع على باقي القسم.",
+      "updated_at": "2026-12-28T20:01:29+00:00",
+      "tokens_today": 9110,
       "model": "gemini-3.5-flash-lite",
-      "provider": "gemini",
+      "provider": "inferway",
       "provider_status": "ready",
       "provider_reason": "",
       "gender": "male",
@@ -1780,11 +2103,11 @@
       "hired": true,
       "status": "done",
       "task": "خلّص",
-      "tokens": 17483,
-      "last_summary": "تكامل: revise — 4/10",
-      "updated_at": "2026-12-28T19:58:20+00:00",
-      "tokens_today": 14114,
-      "model": "qwen/qwen4-35b-a3b-uncensored",
+      "tokens": 19925,
+      "last_summary": "توزيع على موظف واحد فقط لأن المهمة فحص آلي واحد لسقف واحد: مهندس الاختبار الآلي هو الأنسب؛ ومدقق الموبايل والمدقق العربي والإتاحة مالهمش زاوية هنا.",
+      "updated_at": "2026-12-28T20:01:29+00:00",
+      "tokens_today": 16556,
+      "model": "gemini-3.5-flash-lite",
       "provider": "inferway",
       "provider_status": "ready",
       "provider_reason": "",
@@ -1827,8 +2150,8 @@
       "last_summary": "توزيع مهام أفكار الريلز على كاتب المحتوى ومسؤول السوشيال ومحلل النمو مع الالتزام بالبيانات والأسعار المعتمدة.",
       "updated_at": "2026-12-28T15:44:03+00:00",
       "tokens_today": 2944,
-      "model": "qwen/qwen4-35b-a3b-uncensored",
-      "provider": "inferway",
+      "model": "gemini-3.5-flash-lite",
+      "provider": "freemodel",
       "provider_status": "ready",
       "provider_reason": "",
       "gender": "male",
@@ -1871,7 +2194,7 @@
       "last_summary": "توزيع مهمة كتابة الريلز على منتج الفيديو مع الالتزام بالمقاسات وتراخيص المحتوى والمراجعة الكاملة قبل التسليم.",
       "updated_at": "2026-12-28T15:38:04+00:00",
       "tokens_today": 2710,
-      "model": "claude-haiku-5.5",
+      "model": "gemini-3.5-flash-lite",
       "provider": "freemodel",
       "provider_status": "ready",
       "provider_reason": "",
@@ -1915,8 +2238,8 @@
       "last_summary": "توزيع المهمة على باحث السوق وباحث المصادر مع مراجعة دقة المصادر والأرقام وعدم وجود أي استنتاجات غير مبررة.",
       "updated_at": "2026-12-28T16:27:10+00:00",
       "tokens_today": 12439,
-      "model": "muse-ember-1.1",
-      "provider": "meta",
+      "model": "gemini-3.5-flash-lite",
+      "provider": "inferway",
       "provider_status": "ready",
       "provider_reason": "",
       "gender": "male",
@@ -1958,8 +2281,8 @@
       "last_summary": "تم توزيع مهمة حصر الطلبات بدقة على الفريق مع الالتزام بالمراجعة الكاملة قبل تسليمها.",
       "updated_at": "2026-12-28T14:49:43+00:00",
       "tokens_today": 1064,
-      "model": "llama-3.3-70b-versatile",
-      "provider": "groq",
+      "model": "gemini-3.5-flash-lite",
+      "provider": "freemodel",
       "provider_status": "ready",
       "provider_reason": "",
       "gender": "female",
@@ -2002,8 +2325,8 @@
       "last_summary": "",
       "updated_at": "2026-12-28T15:13:45+02:00",
       "tokens_today": 0,
-      "model": "deepseek-flash",
-      "provider": "deepseek",
+      "model": "gemini-3.5-flash-lite",
+      "provider": "freemodel",
       "provider_status": "ready",
       "provider_reason": "",
       "gender": "male",
@@ -2046,8 +2369,8 @@
       "last_summary": "تم توزيع المهام على محاسب ومحلل تكلفة لضمان دقة الأرقام المالية ومطابقتها للمصدر بدون أي افتراضات.",
       "updated_at": "2026-12-28T16:27:10+00:00",
       "tokens_today": 9701,
-      "model": "muse-ember-1.1",
-      "provider": "meta",
+      "model": "gemini-3.5-flash-lite",
+      "provider": "inferway",
       "provider_status": "ready",
       "provider_reason": "",
       "gender": "female",
@@ -2090,7 +2413,7 @@
       "updated_at": "2026-12-28T15:22:58+00:00",
       "tokens_today": 6961,
       "model": "gemini-3.5-flash-lite",
-      "provider": "gemini",
+      "provider": "freemodel",
       "provider_status": "ready",
       "provider_reason": "",
       "gender": "male",
@@ -2131,10 +2454,10 @@
       "tokens": 0,
       "last_summary": "",
       "updated_at": "2026-12-28T16:14:35+00:00",
-      "provider": "deepseek",
+      "provider": "freemodel",
       "provider_status": "ready",
       "provider_reason": "",
-      "model": "deepseek-flash",
+      "model": "gemini-3.5-flash-lite",
       "tokens_today": 0,
       "gender": "female",
       "hr_score": null,
@@ -2172,8 +2495,8 @@
       "tokens": 0,
       "last_summary": "",
       "updated_at": "2026-12-28T16:14:35+00:00",
-      "provider": "openai",
-      "model": "gpt-6-luna",
+      "provider": "freemodel",
+      "model": "gemini-3.5-flash-lite",
       "provider_status": "ready",
       "provider_reason": "",
       "tokens_today": 0,
@@ -2213,7 +2536,7 @@
       "tokens": 0,
       "last_summary": "",
       "updated_at": "2026-12-28T16:19:33+00:00",
-      "provider": "gemini",
+      "provider": "inferway",
       "model": "gemini-3.5-flash-lite",
       "provider_status": "ready",
       "provider_reason": "",
@@ -2253,7 +2576,7 @@
       "last_summary": "",
       "updated_at": "2026-12-28T16:38:23+00:00",
       "tokens_today": 0,
-      "provider": "gemini",
+      "provider": "inferway",
       "provider_status": "ready",
       "provider_reason": "",
       "model": "gemini-3.5-flash-lite",
@@ -2292,7 +2615,7 @@
       "last_summary": "",
       "updated_at": "2026-12-28T16:43:54+00:00",
       "tokens_today": 0,
-      "provider": "deepseek",
+      "provider": "freemodel",
       "provider_status": "ready",
       "provider_reason": "",
       "model": "deepseek-flash",
@@ -2333,10 +2656,10 @@
       "last_summary": "",
       "updated_at": "2026-12-28T16:45:42+00:00",
       "tokens_today": 0,
-      "provider": "groq",
+      "provider": "freemodel",
       "provider_status": "ready",
       "provider_reason": "",
-      "model": "llama-3.3-70b-versatile",
+      "model": "gemini-3.5-flash-lite",
       "gender": "male",
       "hr_score": null,
       "hr_tier": "no_work",
@@ -2374,7 +2697,7 @@
       "last_summary": "",
       "updated_at": "2026-12-28T17:07:33+00:00",
       "tokens_today": 0,
-      "provider": "gemini",
+      "provider": "inferway",
       "provider_status": "ready",
       "provider_reason": "",
       "model": "gemini-3.5-flash-lite",
@@ -2414,10 +2737,10 @@
       "last_summary": "",
       "updated_at": "2026-12-28T17:09:14+00:00",
       "tokens_today": 0,
-      "provider": "openrouter",
+      "provider": "freemodel",
       "provider_status": "ready",
       "provider_reason": "",
-      "model": "openrouter/free",
+      "model": "gemini-3.5-flash-lite",
       "gender": "male",
       "hr_score": null,
       "hr_tier": "no_work",
@@ -2455,10 +2778,10 @@
       "last_summary": "مدقق إتاحة: قسم الجودة يفحص المقاطع والسكريبت ضد قائمة تحقق: مدة ١٥ ثاني",
       "updated_at": "2026-12-28T19:46:23+00:00",
       "tokens_today": 1830,
-      "provider": "freemodel",
+      "provider": "inferway",
       "provider_status": "ready",
       "provider_reason": "",
-      "model": "claude-haiku-5.5",
+      "model": "gemini-3.5-flash-lite",
       "gender": "female",
       "hr_score": 51,
       "hr_tier": "watch",
@@ -2495,10 +2818,10 @@
       "last_summary": "",
       "updated_at": "2026-12-28T17:42:26+00:00",
       "tokens_today": 0,
-      "provider": "deepseek",
+      "provider": "inferway",
       "provider_status": "ready",
       "provider_reason": "",
-      "model": "deepseek-flash",
+      "model": "gemini-3.5-flash-lite",
       "gender": "male",
       "hr_score": null,
       "hr_tier": "no_work",
@@ -2529,16 +2852,16 @@
       "duty": "يحوّل الفحوصات اللي بتتكرر لكل نشر لسكربت بيشتغل لوحده، ويطلّع نتيجة أخضر/أحمر.",
       "manager": false,
       "hired": true,
-      "status": "idle",
-      "task": "",
-      "tokens": 0,
-      "last_summary": "",
-      "updated_at": "2026-12-28T17:46:42+00:00",
+      "status": "done",
+      "task": "خلّص",
+      "tokens": 1539,
+      "last_summary": "مهندس اختبار آلي: المطلوب: التحقق إن سقف الكرسي اليومي 30000 مطبق فعليًا في ال",
+      "updated_at": "2026-12-28T20:01:29+00:00",
       "provider": "inferway",
-      "model": "qwen/qwen4-35b-a3b-uncensored",
+      "model": "gemini-3.5-flash-lite",
       "provider_status": "ready",
       "provider_reason": "",
-      "tokens_today": 0,
+      "tokens_today": 1539,
       "gender": "female",
       "hr_score": null,
       "hr_tier": "no_work",
@@ -3079,102 +3402,18 @@
   "reviews": [],
   "handoffs": [
     {
-      "id": "ho-5532ad98a2",
-      "from": "reviewer",
+      "id": "ho-a298f5ffa2",
+      "from": "custom",
       "to": "mgr_qa",
-      "label": "تصعيد: تسليم موقوف على البوابة: بوابة الملفات قالت محتاج شغل: 3 ملف",
-      "at": "2026-12-28T19:58:20+00:00"
+      "label": "رد على: اختبار سقف 30000 اليومي",
+      "at": "2026-12-28T20:01:29+00:00"
     },
     {
-      "id": "ho-97b2fb4e53",
-      "from": "reviewer",
-      "to": "mohamed",
-      "label": "تسليم موقوف: بوابة الملفات قالت محتاج شغل: 3 ملف محتاج تعديل أو التكامل محتاج شغل.",
-      "at": "2026-12-28T19:58:20+00:00"
-    },
-    {
-      "id": "ho-23a32d37f0",
-      "from": "reviewer",
-      "to": "orchestrator",
-      "label": "تم: كتابة سكريبت ريلز ١٥ ثانية لقالب بدر",
-      "at": "2026-12-28T19:53:54+00:00"
-    },
-    {
-      "id": "ho-1c626020d4",
-      "from": "video",
-      "to": "reviewer",
-      "label": "حكم على: كتابة سكريبت ريلز ١٥ ثانية لقالب بدر",
-      "at": "2026-12-28T19:53:54+00:00"
-    },
-    {
-      "id": "ho-22ec647725",
-      "from": "reviewer",
-      "to": "orchestrator",
-      "label": "تم: تأكيد صيغة العرض المجاني قبل الكتابة",
-      "at": "2026-12-28T19:53:45+00:00"
-    },
-    {
-      "id": "ho-83e828e560",
-      "from": "feedback",
-      "to": "reviewer",
-      "label": "حكم على: تأكيد صيغة العرض المجاني قبل الكتابة",
-      "at": "2026-12-28T19:53:45+00:00"
-    },
-    {
-      "id": "ho-4f4f1f7b5b",
-      "from": "reviewer",
-      "to": "orchestrator",
-      "label": "تم: مراجعة السكريبت قبل التصوير",
-      "at": "2026-12-28T19:52:28+00:00"
-    },
-    {
-      "id": "ho-919557f1c2",
-      "from": "qa_mobile",
-      "to": "reviewer",
-      "label": "حكم على: مراجعة السكريبت قبل التصوير",
-      "at": "2026-12-28T19:52:28+00:00"
-    },
-    {
-      "id": "ho-9712d6d3e1",
-      "from": "mgr_qa",
-      "to": "qa_mobile",
-      "label": "مراجعة السكريبت قبل التصوير",
-      "at": "2026-12-28T19:52:17+00:00"
-    },
-    {
-      "id": "ho-eb04f22525",
-      "from": "mgr_media",
-      "to": "video",
-      "label": "كتابة سكريبت ريلز ١٥ ثانية لقالب بدر",
-      "at": "2026-12-28T19:52:17+00:00"
-    },
-    {
-      "id": "ho-61e46657e1",
-      "from": "mgr_product",
-      "to": "feedback",
-      "label": "تأكيد صيغة العرض المجاني قبل الكتابة",
-      "at": "2026-12-28T19:52:17+00:00"
-    },
-    {
-      "id": "ho-fc6a38448c",
-      "from": "orchestrator",
-      "to": "mgr_qa",
-      "label": "مراجعة السكريبت قبل التصوير",
-      "at": "2026-12-28T19:52:17+00:00"
-    },
-    {
-      "id": "ho-e3a2d7e53b",
-      "from": "orchestrator",
-      "to": "mgr_media",
-      "label": "كتابة سكريبت ريلز ١٥ ثانية لقالب بدر",
-      "at": "2026-12-28T19:52:17+00:00"
-    },
-    {
-      "id": "ho-d7af36aa8b",
-      "from": "orchestrator",
-      "to": "mgr_product",
-      "label": "تأكيد صيغة العرض المجاني قبل الكتابة",
-      "at": "2026-12-28T19:52:17+00:00"
+      "id": "ho-8563da59cb",
+      "from": "backend",
+      "to": "mgr_engineering",
+      "label": "رد على: سحب حالة الطابور الحالية",
+      "at": "2026-12-28T20:00:03+00:00"
     },
     {
       "id": "ho-e841a05b2d",
@@ -3357,6 +3596,90 @@
       "to": "orchestrator",
       "label": "تم: ٢) حصر حركة الزوار والتهاني — قسم البحث — القبول: تقرير زوار اليوم (٥ موقع + ٠ د",
       "at": "2026-12-28T16:26:15+00:00"
+    },
+    {
+      "id": "ho-75a5871e3c",
+      "from": "market",
+      "to": "reviewer",
+      "label": "حكم على: ٢) حصر حركة الزوار والتهاني — قسم البحث — القبول: تقرير زوار اليوم (٥ موقع + ٠ د",
+      "at": "2026-12-28T16:26:15+00:00"
+    },
+    {
+      "id": "ho-12dc95e931",
+      "from": "reviewer",
+      "to": "orchestrator",
+      "label": "تم: ٣) تحديد أول خطوة عملية للأسبوع — قسم الإدارة — القبول: كتابة خطوة عملية واحدة م",
+      "at": "2026-12-28T16:26:11+00:00"
+    },
+    {
+      "id": "ho-5ddd6b400e",
+      "from": "mohamed",
+      "to": "reviewer",
+      "label": "حكم على: ٣) تحديد أول خطوة عملية للأسبوع — قسم الإدارة — القبول: كتابة خطوة عملية واحدة م",
+      "at": "2026-12-28T16:26:11+00:00"
+    },
+    {
+      "id": "ho-b8b44a25a4",
+      "from": "mgr_finance",
+      "to": "unit_econ",
+      "label": "١) تحليل حالة الإيرادات والطلبات — قسم المالية — القبول: تقرير يوضح إيراد مؤكد ٠",
+      "at": "2026-12-28T16:25:35+00:00"
+    },
+    {
+      "id": "ho-ebbddf2a07",
+      "from": "mgr_finance",
+      "to": "accountant",
+      "label": "١) تحليل حالة الإيرادات والطلبات — قسم المالية — القبول: تقرير يوضح إيراد مؤكد ٠",
+      "at": "2026-12-28T16:25:35+00:00"
+    },
+    {
+      "id": "ho-abb7491f3b",
+      "from": "orchestrator",
+      "to": "mgr_finance",
+      "label": "١) تحليل حالة الإيرادات والطلبات — قسم المالية — القبول: تقرير يوضح إيراد مؤكد ٠",
+      "at": "2026-12-28T16:25:35+00:00"
+    },
+    {
+      "id": "ho-a60dd55d52",
+      "from": "updater",
+      "to": "reviewer",
+      "label": "مراجعة اقتراحات المحدّث",
+      "at": "2026-12-28T16:25:22+00:00"
+    },
+    {
+      "id": "ho-4c0054190e",
+      "from": "orchestrator",
+      "to": "ui",
+      "label": "٣) تحديد أول خطوة عملية للأسبوع — قسم الإدارة — القبول: كتابة خطوة عملية واحدة م",
+      "at": "2026-12-28T16:25:14+00:00"
+    },
+    {
+      "id": "ho-d4ff23d447",
+      "from": "orchestrator",
+      "to": "mohamed",
+      "label": "٣) تحديد أول خطوة عملية للأسبوع — قسم الإدارة — القبول: كتابة خطوة عملية واحدة م",
+      "at": "2026-12-28T16:25:14+00:00"
+    },
+    {
+      "id": "ho-5ab97803ef",
+      "from": "orchestrator",
+      "to": "orchestrator",
+      "label": "٣) تحديد أول خطوة عملية للأسبوع — قسم الإدارة — القبول: كتابة خطوة عملية واحدة م",
+      "at": "2026-12-28T16:25:14+00:00"
+    },
+    {
+      "id": "ho-2511c32c5d",
+      "from": "mgr_research",
+      "to": "sources",
+      "label": "٢) حصر حركة الزوار والتهاني — قسم البحث — القبول: تقرير زوار اليوم (٥ موقع + ٠ د",
+      "at": "2026-12-28T16:25:05+00:00"
+    },
+    {
+      "id": "ho-d2066841d2",
+      "from": "mgr_research",
+      "to": "market",
+      "label": "٢) حصر حركة الزوار والتهاني — قسم البحث — القبول: تقرير زوار اليوم (٥ موقع + ٠ د",
+      "at": "2026-12-28T16:25:05+00:00"
     }
   ],
   "last_run": {
@@ -3477,7 +3800,7 @@
       "integration": "revise"
     }
   },
-  "server_time": "2026-12-28T19:58:21+00:00",
+  "server_time": "2026-12-28T20:01:30+00:00",
   "settings": {
     "model": "gemini-3.5-flash-lite",
     "candidates": 1,
@@ -3927,85 +4250,168 @@
     }
   ],
   "last_ask": {
-    "id": "ask-20261228-153643-24b1",
-    "run_id": "ask-20261228-153710-edde",
+    "id": "ask-20261228-195143-eb84",
+    "run_id": "ask-20261228-195832-a387",
     "route": "manager",
-    "question": "جهّز ٣ أفكار محتوى لريلز الأسبوع الجاي، كل فكرة بهوك ولقطات.",
+    "question": "Wabi دخل الشغل من الجسر بعد إصلاح مسار الإرسال. لخّص باختصار: حالة الطابور الحالية، وهل سقف الكرسي اليومي 30000 مطبق فعلًا، وإيه أول خطوة شغل حسب الأولوية؟ من غير أي بيانات عملاء حقيقية، ورد مختصر.",
     "status": "done",
-    "at": "2026-12-28T15:38:04+00:00",
-    "answer": "# رد الشركة\n\n**السؤال:** جهّز ٣ أفكار محتوى لريلز الأسبوع الجاي، كل فكرة بهوك ولقطات.\n\n**المسار:** المدير وزّع السؤال على الأقسام\n**الهدف:** تجهيز 3 أفكار محتوى لريلز الأسبوع الجاي بهوك ولقطات\n**الوقت:** 2026-12-28T15:38:04+00:00\n\n## الخلاصة\n1. **الميديا — منتج فيديو:** الفكرة الأولى: الهوك (٠-٣ث): كارت فرحك خلص في دقيقة؟ اللقطات: تسجيل شاشة ٩:١٦ لتصميم دعوة فرح حقيقية على موقع ڤاولي. الفكرة التانية: الهوك (٠-٣ث): ابعت دعوة فرح\n2. **التصميم — مسؤول صور وخلفيات:** الفكرة الأولى: دعوة فرح الكترونية لڤاولي - البريف البصري: شاشة موبايل بتعرض دعوة فرح فخم، ضوء استوديو ناعم، كادر قريب، مزاج رايق. المصدر: تصوير داخلي خاص بالشرك\n3. **الجودة والأمان — مدقق عربي واتجاه:** تم تطبيق اتجاه RTL على التواريخ والأرقام مع عزل النصوص المختلطة بـ dir=auto، وضمان عدم قطع النصوص في الشاشات الصغيرة.\n\n## 1. ١) كتابة أفكار الريلز\n*القسم: الميديا · مدير القسم: مدير قسم الميديا · منتج فيديو — ريلز وفيديو*\n\n# ٣ أفكار محتوى لريلز الأسبوع الجاي لڤاولي\n\nالفكرة الأولى: الهوك (٠-٣ث): كارت فرحك خلص في دقيقة؟ اللقطات: تسجيل شاشة ٩:١٦ لتصميم دعوة فرح حقيقية على موقع ڤاولي. الفكرة التانية: الهوك (٠-٣ث): ابعت دعوة فرحك لكل صحابك بلكليك واحد. اللقطات: تسجيل شاشة ٩:١٦ لطريقة إرسال اللينك واتساب. الفكرة التالتة: الهوك (٠-٣ث): وفر فلوس طباعة الكروت. اللقطات: تسجيل شاشة ٩:١٦ لشكل الدعوة وهي بتفتح على الموبايل.\n\n## 2. ٢) تحديد اللقطات البصرية\n*القسم: التصميم · مدير القسم: مدير قسم التصميم · مسؤول صور وخلفيات — صور حقيقية جاهزة للنشر*\n> ⚠️ بوابة الأرقام: 15 رقم/ادعاء اتشال من الرد لعدم وجود مصدر مقروء معاه.\n\n# قائمة اللقطات البصرية لمحتوى ريلز الأسبوع الجاي\n\nالفكرة الأولى: دعوة فرح الكترونية لڤاولي - البريف البصري: شاشة موبايل بتعرض دعوة فرح فخم، ضوء استوديو ناعم، كادر قريب، مزاج رايق. المصدر: تصوير داخلي خاص بالشركة، ادعاء بلا مصدر: ملك الشركة. الفكرة التانية: كواليس شغل من البيت - البريف البصري: لابتوب، قهوة، إضاءة صفراء دافئة، كادر علوي، مزاج عملي. البرومبت: top-down flat lay of a laptop, notebook, and a cup of coffee on a wooden desk, warm ambient lighting, highly detailed, photorealistic. المصدر: مكتبة صور مدفوعة، ادعاء بلا مصدر: استخدامه مسموح للشركة. المصدر: تصوير خاص بالشركة، ادعاء بلا مصدر: ملك الشركة.\n\n## 3. ٣) مراجعة وجودة الأفكار\n*القسم: الجودة والأمان · مدير القسم: مدير قسم الجودة · مدقق عربي واتجاه — لغة وRTL*\n> ⚠️ بوابة الأرقام: 2 رقم/ادعاء اتشال من الرد لعدم وجود مصدر مقروء معاه.\n\n# مراجعة أفكار محتوى ريلز فولي\n\nتم تطبيق اتجاه RTL على التواريخ والأرقام مع عزل النصوص المختلطة بـ dir=auto، وضمان عدم قطع النصوص في الشاشات الصغيرة.\n",
-    "deliverable": "ask-20261228-153710-edde.md",
-    "tokens": 8979,
-    "goal": "تجهيز 3 أفكار محتوى لريلز الأسبوع الجاي بهوك ولقطات",
+    "at": "2026-12-28T20:01:29+00:00",
+    "answer": "# رد الشركة\n\n**السؤال:** Wabi دخل الشغل من الجسر بعد إصلاح مسار الإرسال. لخّص باختصار: حالة الطابور الحالية، وهل سقف الكرسي اليومي 30000 مطبق فعلًا، وإيه أول خطوة شغل حسب الأولوية؟ من غير أي بيانات عملاء حقيقية، ورد مختصر.\n\n**المسار:** المدير وزّع السؤال على الأقسام\n**الهدف:** تقرير مختصر واحد لمحمد: حالة طابور Wabi بعد إصلاح مسار الإرسال، التحقق إن سقف 30000 يوميًا مطبق فعلًا، وتحديد أول خطوة شغل حسب الأولوية.\n**الوقت:** 2026-12-28T20:01:29+00:00\n\n## الخلاصة\n1. **الهندسة — مهندس باك إند:** \n2. **الجودة والأمان — مهندس اختبار آلي:** الناتج المطلوب: التحقق الآلي من سقف 30000 ببيانات وهمية. خطوات إعادة الحالة: تفريغ جدول الحجوزات الوهمية وإعادة تشغيل خدمة التحقق. الحكم النهائي: غير مطبق بناءً\n\n## 1. سحب حالة الطابور الحالية\n*القسم: الهندسة · مدير القسم: مدير قسم الهندسة · مهندس باك إند — خدمات وقواعد بيانات*\n> ⚠️ بوابة الأرقام: 3 رقم/ادعاء اتشال من الرد لعدم وجود مصدر مقروء معاه.\n\n# حالة طابور Wabi\n\n## 2. اختبار سقف 30000 اليومي\n*القسم: الجودة والأمان · مدير القسم: مدير قسم الجودة · مهندس اختبار آلي — فحص بيتكرر لوحده*\n> ⚠️ بوابة الأرقام: 4 رقم/ادعاء اتشال من الرد لعدم وجود مصدر مقروء معاه.\n\n# فحص آلي لسقف الكرسي اليومي\n\nالناتج المطلوب: التحقق الآلي من سقف 30000 ببيانات وهمية. خطوات إعادة الحالة: تفريغ جدول الحجوزات الوهمية وإعادة تشغيل خدمة التحقق. الحكم النهائي: غير مطبق بناءً على المعطيات الحالية.\n\n## اللي ملقاش كرسي مناسب\n- **تجميع الرد المختصر وأول خطوة:** سقف الموظف اليومي (30000 توكن) قرب يخلص للكرسي orchestrator.\n",
+    "deliverable": "ask-20261228-195832-a387.md",
+    "tokens": 17853,
+    "goal": "تقرير مختصر واحد لمحمد: حالة طابور Wabi بعد إصلاح مسار الإرسال، التحقق إن سقف 30000 يوميًا مطبق فعلًا، وتحديد أول خطوة شغل حسب الأولوية.",
     "asked_by": "محمد",
     "tasks": [
       {
-        "title": "١) كتابة أفكار الريلز",
-        "dept": "media",
-        "dept_name": "الميديا",
-        "manager": "mgr_media",
-        "manager_name": "مدير قسم الميديا",
-        "seat_id": "video",
-        "seat_name": "منتج فيديو",
-        "role": "ريلز وفيديو",
+        "title": "سحب حالة الطابور الحالية",
+        "dept": "engineering",
+        "dept_name": "الهندسة",
+        "manager": "mgr_engineering",
+        "manager_name": "مدير قسم الهندسة",
+        "seat_id": "backend",
+        "seat_name": "مهندس باك إند",
+        "role": "خدمات وقواعد بيانات",
         "gap": "",
-        "unsourced": 0,
+        "unsourced": 3,
         "claims": 0,
         "answers": [
           {
-            "seat_id": "video",
-            "seat_name": "منتج فيديو",
-            "role": "ريلز وفيديو"
+            "seat_id": "backend",
+            "seat_name": "مهندس باك إند",
+            "role": "خدمات وقواعد بيانات"
           }
         ],
-        "answer": "# ٣ أفكار محتوى لريلز الأسبوع الجاي لڤاولي\n\nالفكرة الأولى: الهوك (٠-٣ث): كارت فرحك خلص في دقيقة؟ اللقطات: تسجيل شاشة ٩:١٦ لتصميم دعوة فرح حقيقية على موقع ڤاولي. الفكرة التانية: الهوك (٠-٣ث): ابعت دعوة فرحك لكل صحابك بلكليك واحد. اللقطات: تسجيل شاشة ٩:١٦ لطريقة إرسال اللينك واتساب. الفكرة التالتة: الهوك (٠-٣ث): وفر فلوس طباعة الكروت. اللقطات: تسجيل شاشة ٩:١٦ لشكل الدعوة وهي بتفتح على الموبايل."
+        "answer": "# حالة طابور Wabi"
       },
       {
-        "title": "٢) تحديد اللقطات البصرية",
-        "dept": "design",
-        "dept_name": "التصميم",
-        "manager": "mgr_design",
-        "manager_name": "مدير قسم التصميم",
-        "seat_id": "art",
-        "seat_name": "مسؤول صور وخلفيات",
-        "role": "صور حقيقية جاهزة للنشر",
-        "gap": "",
-        "unsourced": 12,
-        "claims": 3,
-        "answers": [
-          {
-            "seat_id": "art",
-            "seat_name": "مسؤول صور وخلفيات",
-            "role": "صور حقيقية جاهزة للنشر"
-          }
-        ],
-        "answer": "# قائمة اللقطات البصرية لمحتوى ريلز الأسبوع الجاي\n\nالفكرة الأولى: دعوة فرح الكترونية لڤاولي - البريف البصري: شاشة موبايل بتعرض دعوة فرح فخم، ضوء استوديو ناعم، كادر قريب، مزاج رايق. المصدر: تصوير داخلي خاص بالشركة، ادعاء بلا مصدر: ملك الشركة. الفكرة التانية: كواليس شغل من البيت - البريف البصري: لابتوب، قهوة، إضاءة صفراء دافئة، كادر علوي، مزاج عملي. البرومبت: top-down flat lay of a laptop, notebook, and a cup of coffee on a wooden desk, warm ambient lighting, highly detailed, photorealistic. المصدر: مكتبة صور مدفوعة، ادعاء بلا مصدر: استخدامه مسموح للشركة. المصدر: تصوير خاص بالشركة، ادعاء بلا مصدر: ملك الشركة."
-      },
-      {
-        "title": "٣) مراجعة وجودة الأفكار",
+        "title": "اختبار سقف 30000 اليومي",
         "dept": "qa",
         "dept_name": "الجودة والأمان",
         "manager": "mgr_qa",
         "manager_name": "مدير قسم الجودة",
-        "seat_id": "qa_arabic",
-        "seat_name": "مدقق عربي واتجاه",
-        "role": "لغة وRTL",
+        "seat_id": "custom",
+        "seat_name": "مهندس اختبار آلي",
+        "role": "فحص بيتكرر لوحده",
         "gap": "",
-        "unsourced": 2,
+        "unsourced": 4,
         "claims": 0,
         "answers": [
           {
-            "seat_id": "qa_arabic",
-            "seat_name": "مدقق عربي واتجاه",
-            "role": "لغة وRTL"
+            "seat_id": "custom",
+            "seat_name": "مهندس اختبار آلي",
+            "role": "فحص بيتكرر لوحده"
           }
         ],
-        "answer": "# مراجعة أفكار محتوى ريلز فولي\n\nتم تطبيق اتجاه RTL على التواريخ والأرقام مع عزل النصوص المختلطة بـ dir=auto، وضمان عدم قطع النصوص في الشاشات الصغيرة."
+        "answer": "# فحص آلي لسقف الكرسي اليومي\n\nالناتج المطلوب: التحقق الآلي من سقف 30000 ببيانات وهمية. خطوات إعادة الحالة: تفريغ جدول الحجوزات الوهمية وإعادة تشغيل خدمة التحقق. الحكم النهائي: غير مطبق بناءً على المعطيات الحالية."
+      },
+      {
+        "title": "تجميع الرد المختصر وأول خطوة",
+        "dept": "management",
+        "dept_name": "الإدارة",
+        "manager": "",
+        "manager_name": "",
+        "seat_id": "",
+        "seat_name": "",
+        "role": "",
+        "gap": "سقف الموظف اليومي (30000 توكن) قرب يخلص للكرسي orchestrator.",
+        "unsourced": 0,
+        "claims": 0,
+        "answers": [],
+        "answer": ""
       }
     ],
-    "gaps": []
+    "gaps": [
+      {
+        "title": "تجميع الرد المختصر وأول خطوة",
+        "reason": "سقف الموظف اليومي (30000 توكن) قرب يخلص للكرسي orchestrator."
+      }
+    ]
   },
   "asks": [
+    {
+      "id": "ask-20261228-195143-eb84",
+      "route": "manager",
+      "question": "Wabi دخل الشغل من الجسر بعد إصلاح مسار الإرسال. لخّص باختصار: حالة الطابور الحالية، وهل سقف الكرسي اليومي 30000 مطبق فعلًا، وإيه أول خطوة شغل حسب الأولوية؟ من غير أي بيانات عملاء حقيقية، ورد مختصر.",
+      "seat": "",
+      "dept": "",
+      "count": "",
+      "asked_by": "محمد",
+      "source": "office",
+      "status": "done",
+      "asked_at": "2026-12-28T21:51:43+02:00",
+      "started_at": "2026-12-28T19:58:32+00:00",
+      "error": "",
+      "run_id": "ask-20261228-195832-a387",
+      "answer": "# رد الشركة\n\n**السؤال:** Wabi دخل الشغل من الجسر بعد إصلاح مسار الإرسال. لخّص باختصار: حالة الطابور الحالية، وهل سقف الكرسي اليومي 30000 مطبق فعلًا، وإيه أول خطوة شغل حسب الأولوية؟ من غير أي بيانات عملاء حقيقية، ورد مختصر.\n\n**المسار:** المدير وزّع السؤال على الأقسام\n**الهدف:** تقرير مختصر واحد لمحمد: حالة طابور Wabi بعد إصلاح مسار الإرسال، التحقق إن سقف 30000 يوميًا مطبق فعلًا، وتحديد أول خطوة شغل حسب الأولوية.\n**الوقت:** 2026-12-28T20:01:29+00:00\n\n## الخلاصة\n1. **الهندسة — مهندس باك إند:** \n2. **الجودة والأمان — مهندس اختبار آلي:** الناتج المطلوب: التحقق الآلي من سقف 30000 ببيانات وهمية. خطوات إعادة الحالة: تفريغ جدول الحجوزات الوهمية وإعادة تشغيل خدمة التحقق. الحكم النهائي: غير مطبق بناءً\n\n## 1. سحب حالة الطابور الحالية\n*القسم: الهندسة · مدير القسم: مدير قسم الهندسة · مهندس باك إند — خدمات وقواعد بيانات*\n> ⚠️ بوابة الأرقام: 3 رقم/ادعاء اتشال من الرد لعدم وجود مصدر مقروء معاه.\n\n# حالة طابور Wabi\n\n## 2. اختبار سقف 30000 اليومي\n*القسم: الجودة والأمان · مدير القسم: مدير قسم الجودة · مهندس اختبار آلي — فحص بيتكرر لوحده*\n> ⚠️ بوابة الأرقام: 4 رقم/ادعاء اتشال من الرد لعدم وجود مصدر مقروء معاه.\n\n# فحص آلي لسقف الكرسي اليومي\n\nالناتج المطلوب: التحقق الآلي من سقف 30000 ببيانات وهمية. خطوات إعادة الحالة: تفريغ جدول الحجوزات الوهمية وإعادة تشغيل خدمة التحقق. الحكم النهائي: غير مطبق بناءً على المعطيات الحالية.\n\n## اللي ملقاش كرسي مناسب\n- **تجميع الرد المختصر وأول خطوة:** سقف الموظف اليومي (30000 توكن) قرب يخلص للكرسي orchestrator.\n",
+      "deliverable": "ask-20261228-195832-a387.md",
+      "tokens": 17853,
+      "tasks": [
+        {
+          "title": "سحب حالة الطابور الحالية",
+          "dept": "engineering",
+          "dept_name": "الهندسة",
+          "manager": "mgr_engineering",
+          "manager_name": "مدير قسم الهندسة",
+          "seat_id": "backend",
+          "seat_name": "مهندس باك إند",
+          "role": "خدمات وقواعد بيانات",
+          "gap": "",
+          "unsourced": 3,
+          "claims": 0,
+          "answers": [
+            {
+              "seat_id": "backend",
+              "seat_name": "مهندس باك إند",
+              "role": "خدمات وقواعد بيانات"
+            }
+          ],
+          "answer": "# حالة طابور Wabi"
+        },
+        {
+          "title": "اختبار سقف 30000 اليومي",
+          "dept": "qa",
+          "dept_name": "الجودة والأمان",
+          "manager": "mgr_qa",
+          "manager_name": "مدير قسم الجودة",
+          "seat_id": "custom",
+          "seat_name": "مهندس اختبار آلي",
+          "role": "فحص بيتكرر لوحده",
+          "gap": "",
+          "unsourced": 4,
+          "claims": 0,
+          "answers": [
+            {
+              "seat_id": "custom",
+              "seat_name": "مهندس اختبار آلي",
+              "role": "فحص بيتكرر لوحده"
+            }
+          ],
+          "answer": "# فحص آلي لسقف الكرسي اليومي\n\nالناتج المطلوب: التحقق الآلي من سقف 30000 ببيانات وهمية. خطوات إعادة الحالة: تفريغ جدول الحجوزات الوهمية وإعادة تشغيل خدمة التحقق. الحكم النهائي: غير مطبق بناءً على المعطيات الحالية."
+        },
+        {
+          "title": "تجميع الرد المختصر وأول خطوة",
+          "dept": "management",
+          "dept_name": "الإدارة",
+          "manager": "",
+          "manager_name": "",
+          "seat_id": "",
+          "seat_name": "",
+          "role": "",
+          "gap": "سقف الموظف اليومي (30000 توكن) قرب يخلص للكرسي orchestrator.",
+          "unsourced": 0,
+          "claims": 0,
+          "answers": [],
+          "answer": ""
+        }
+      ],
+      "gaps": [
+        {
+          "title": "تجميع الرد المختصر وأول خطوة",
+          "reason": "سقف الموظف اليومي (30000 توكن) قرب يخلص للكرسي orchestrator."
+        }
+      ],
+      "finished_at": "2026-12-28T20:01:30+00:00"
+    },
     {
       "id": "ask-20261228-153643-24b1",
       "route": "manager",
@@ -4591,6 +4997,26 @@
         "at": "2026-12-28T15:38:04+00:00",
         "route": "manager"
       }
+    ],
+    "backend": [
+      {
+        "id": "ask-20261228-195143-eb84",
+        "run_id": "ask-20261228-195832-a387",
+        "question": "Wabi دخل الشغل من الجسر بعد إصلاح مسار الإرسال. لخّص باختصار: حالة الطابور الحالية، وهل سقف الكرسي اليومي 30000 مطبق فعلًا، وإيه أول خطوة شغل حسب الأولوية؟ من غير أي بيانات عملاء حقيقية، ورد مختصر.",
+        "answer": "# حالة طابور Wabi",
+        "at": "2026-12-28T20:01:29+00:00",
+        "route": "manager"
+      }
+    ],
+    "custom": [
+      {
+        "id": "ask-20261228-195143-eb84",
+        "run_id": "ask-20261228-195832-a387",
+        "question": "Wabi دخل الشغل من الجسر بعد إصلاح مسار الإرسال. لخّص باختصار: حالة الطابور الحالية، وهل سقف الكرسي اليومي 30000 مطبق فعلًا، وإيه أول خطوة شغل حسب الأولوية؟ من غير أي بيانات عملاء حقيقية، ورد مختصر.",
+        "answer": "# فحص آلي لسقف الكرسي اليومي\n\nالناتج المطلوب: التحقق الآلي من سقف 30000 ببيانات وهمية. خطوات إعادة الحالة: تفريغ جدول الحجوزات الوهمية وإعادة تشغيل خدمة التحقق. الحكم النهائي: غير مطبق بناءً على المعطيات الحالية.",
+        "at": "2026-12-28T20:01:29+00:00",
+        "route": "manager"
+      }
     ]
   },
   "provider_plan": {
@@ -4803,20 +5229,20 @@
         "dept": "management",
         "gender": "male",
         "base": 10000,
-        "bonus": 1000,
-        "gross": 11000,
-        "deductions_pct": 0,
+        "bonus": 0,
+        "gross": 10000,
+        "deductions_pct": 1,
         "deductions": {
           "probation": 0,
           "rejected": 0,
           "failed_steps": 0,
-          "absence": 0,
-          "total": 0
+          "absence": 1,
+          "total": 1
         },
-        "deducted": 0,
-        "net": 11000,
-        "absence_days": 0,
-        "tier": "good"
+        "deducted": 100,
+        "net": 9900,
+        "absence_days": 1,
+        "tier": "no_work"
       },
       {
         "seat_id": "product",
@@ -4837,7 +5263,7 @@
         "deducted": 100,
         "net": 9900,
         "absence_days": 1,
-        "tier": "watch"
+        "tier": "no_work"
       },
       {
         "seat_id": "hr",
@@ -4866,8 +5292,8 @@
         "dept": "design",
         "gender": "female",
         "base": 10000,
-        "bonus": 1000,
-        "gross": 11000,
+        "bonus": 0,
+        "gross": 10000,
         "deductions_pct": 1,
         "deductions": {
           "probation": 0,
@@ -4876,10 +5302,10 @@
           "absence": 1,
           "total": 1
         },
-        "deducted": 110,
-        "net": 10890,
+        "deducted": 100,
+        "net": 9900,
         "absence_days": 1,
-        "tier": "good"
+        "tier": "no_work"
       },
       {
         "seat_id": "brand",
@@ -4942,7 +5368,7 @@
         "deducted": 100,
         "net": 9900,
         "absence_days": 1,
-        "tier": "watch"
+        "tier": "no_work"
       },
       {
         "seat_id": "frontend",
@@ -4963,7 +5389,7 @@
         "deducted": 100,
         "net": 9900,
         "absence_days": 1,
-        "tier": "watch"
+        "tier": "no_work"
       },
       {
         "seat_id": "backend",
@@ -4973,18 +5399,18 @@
         "base": 10000,
         "bonus": 0,
         "gross": 10000,
-        "deductions_pct": 3,
+        "deductions_pct": 0,
         "deductions": {
           "probation": 0,
           "rejected": 0,
-          "failed_steps": 2,
-          "absence": 1,
-          "total": 3
+          "failed_steps": 0,
+          "absence": 0,
+          "total": 0
         },
-        "deducted": 300,
-        "net": 9700,
-        "absence_days": 1,
-        "tier": "watch"
+        "deducted": 0,
+        "net": 10000,
+        "absence_days": 0,
+        "tier": "no_work"
       },
       {
         "seat_id": "devops",
@@ -5005,7 +5431,7 @@
         "deducted": 100,
         "net": 9900,
         "absence_days": 1,
-        "tier": "watch"
+        "tier": "no_work"
       },
       {
         "seat_id": "automation",
@@ -5026,7 +5452,7 @@
         "deducted": 100,
         "net": 9900,
         "absence_days": 1,
-        "tier": "watch"
+        "tier": "no_work"
       },
       {
         "seat_id": "reviewer",
@@ -5036,18 +5462,18 @@
         "base": 10000,
         "bonus": 0,
         "gross": 10000,
-        "deductions_pct": 3,
+        "deductions_pct": 1,
         "deductions": {
           "probation": 0,
           "rejected": 0,
-          "failed_steps": 2,
+          "failed_steps": 0,
           "absence": 1,
-          "total": 3
+          "total": 1
         },
-        "deducted": 300,
-        "net": 9700,
+        "deducted": 100,
+        "net": 9900,
         "absence_days": 1,
-        "tier": "watch"
+        "tier": "no_work"
       },
       {
         "seat_id": "qa_mobile",
@@ -5057,18 +5483,18 @@
         "base": 10000,
         "bonus": 0,
         "gross": 10000,
-        "deductions_pct": 4,
+        "deductions_pct": 1,
         "deductions": {
           "probation": 0,
           "rejected": 0,
-          "failed_steps": 4,
-          "absence": 0,
-          "total": 4
+          "failed_steps": 0,
+          "absence": 1,
+          "total": 1
         },
-        "deducted": 400,
-        "net": 9600,
-        "absence_days": 0,
-        "tier": "watch"
+        "deducted": 100,
+        "net": 9900,
+        "absence_days": 1,
+        "tier": "no_work"
       },
       {
         "seat_id": "qa_arabic",
@@ -5078,18 +5504,18 @@
         "base": 10000,
         "bonus": 0,
         "gross": 10000,
-        "deductions_pct": 2,
+        "deductions_pct": 1,
         "deductions": {
           "probation": 0,
           "rejected": 0,
-          "failed_steps": 2,
-          "absence": 0,
-          "total": 2
+          "failed_steps": 0,
+          "absence": 1,
+          "total": 1
         },
-        "deducted": 200,
-        "net": 9800,
-        "absence_days": 0,
-        "tier": "watch"
+        "deducted": 100,
+        "net": 9900,
+        "absence_days": 1,
+        "tier": "no_work"
       },
       {
         "seat_id": "security",
@@ -5099,18 +5525,18 @@
         "base": 10000,
         "bonus": 0,
         "gross": 10000,
-        "deductions_pct": 3,
+        "deductions_pct": 1,
         "deductions": {
           "probation": 0,
           "rejected": 0,
-          "failed_steps": 2,
+          "failed_steps": 0,
           "absence": 1,
-          "total": 3
+          "total": 1
         },
-        "deducted": 300,
-        "net": 9700,
+        "deducted": 100,
+        "net": 9900,
         "absence_days": 1,
-        "tier": "watch"
+        "tier": "no_work"
       },
       {
         "seat_id": "copywriter",
@@ -5120,18 +5546,18 @@
         "base": 10000,
         "bonus": 0,
         "gross": 10000,
-        "deductions_pct": 3,
+        "deductions_pct": 1,
         "deductions": {
           "probation": 0,
           "rejected": 0,
-          "failed_steps": 2,
+          "failed_steps": 0,
           "absence": 1,
-          "total": 3
+          "total": 1
         },
-        "deducted": 300,
-        "net": 9700,
+        "deducted": 100,
+        "net": 9900,
         "absence_days": 1,
-        "tier": "watch"
+        "tier": "no_work"
       },
       {
         "seat_id": "social",
@@ -5152,7 +5578,7 @@
         "deducted": 100,
         "net": 9900,
         "absence_days": 1,
-        "tier": "watch"
+        "tier": "no_work"
       },
       {
         "seat_id": "ads",
@@ -5194,7 +5620,7 @@
         "deducted": 100,
         "net": 9900,
         "absence_days": 1,
-        "tier": "watch"
+        "tier": "no_work"
       },
       {
         "seat_id": "video",
@@ -5204,18 +5630,18 @@
         "base": 10000,
         "bonus": 0,
         "gross": 10000,
-        "deductions_pct": 0,
+        "deductions_pct": 1,
         "deductions": {
           "probation": 0,
           "rejected": 0,
           "failed_steps": 0,
-          "absence": 0,
-          "total": 0
+          "absence": 1,
+          "total": 1
         },
-        "deducted": 0,
-        "net": 10000,
-        "absence_days": 0,
-        "tier": "watch"
+        "deducted": 100,
+        "net": 9900,
+        "absence_days": 1,
+        "tier": "no_work"
       },
       {
         "seat_id": "audio",
@@ -5265,8 +5691,8 @@
         "dept": "research",
         "gender": "male",
         "base": 10000,
-        "bonus": 1000,
-        "gross": 11000,
+        "bonus": 0,
+        "gross": 10000,
         "deductions_pct": 1,
         "deductions": {
           "probation": 0,
@@ -5275,10 +5701,10 @@
           "absence": 1,
           "total": 1
         },
-        "deducted": 110,
-        "net": 10890,
+        "deducted": 100,
+        "net": 9900,
         "absence_days": 1,
-        "tier": "good"
+        "tier": "no_work"
       },
       {
         "seat_id": "sources",
@@ -5286,8 +5712,8 @@
         "dept": "research",
         "gender": "female",
         "base": 10000,
-        "bonus": 1000,
-        "gross": 11000,
+        "bonus": 0,
+        "gross": 10000,
         "deductions_pct": 1,
         "deductions": {
           "probation": 0,
@@ -5296,10 +5722,10 @@
           "absence": 1,
           "total": 1
         },
-        "deducted": 110,
-        "net": 10890,
+        "deducted": 100,
+        "net": 9900,
         "absence_days": 1,
-        "tier": "good"
+        "tier": "no_work"
       },
       {
         "seat_id": "updater",
@@ -5307,8 +5733,8 @@
         "dept": "research",
         "gender": "male",
         "base": 10000,
-        "bonus": 1000,
-        "gross": 11000,
+        "bonus": 0,
+        "gross": 10000,
         "deductions_pct": 1,
         "deductions": {
           "probation": 0,
@@ -5317,10 +5743,10 @@
           "absence": 1,
           "total": 1
         },
-        "deducted": 110,
-        "net": 10890,
+        "deducted": 100,
+        "net": 9900,
         "absence_days": 1,
-        "tier": "good"
+        "tier": "no_work"
       },
       {
         "seat_id": "sales_lead",
@@ -5341,7 +5767,7 @@
         "deducted": 100,
         "net": 9900,
         "absence_days": 1,
-        "tier": "watch"
+        "tier": "no_work"
       },
       {
         "seat_id": "offer",
@@ -5362,7 +5788,7 @@
         "deducted": 100,
         "net": 9900,
         "absence_days": 1,
-        "tier": "watch"
+        "tier": "no_work"
       },
       {
         "seat_id": "pipeline",
@@ -5383,7 +5809,7 @@
         "deducted": 100,
         "net": 9900,
         "absence_days": 1,
-        "tier": "watch"
+        "tier": "no_work"
       },
       {
         "seat_id": "support_agent",
@@ -5467,7 +5893,7 @@
         "deducted": 100,
         "net": 9900,
         "absence_days": 1,
-        "tier": "watch"
+        "tier": "no_work"
       },
       {
         "seat_id": "unit_econ",
@@ -5475,8 +5901,8 @@
         "dept": "finance",
         "gender": "male",
         "base": 10000,
-        "bonus": 1000,
-        "gross": 11000,
+        "bonus": 0,
+        "gross": 10000,
         "deductions_pct": 1,
         "deductions": {
           "probation": 0,
@@ -5485,10 +5911,10 @@
           "absence": 1,
           "total": 1
         },
-        "deducted": 110,
-        "net": 10890,
+        "deducted": 100,
+        "net": 9900,
         "absence_days": 1,
-        "tier": "good"
+        "tier": "no_work"
       },
       {
         "seat_id": "billing",
@@ -5509,7 +5935,7 @@
         "deducted": 100,
         "net": 9900,
         "absence_days": 1,
-        "tier": "watch"
+        "tier": "no_work"
       },
       {
         "seat_id": "feedback",
@@ -5519,27 +5945,6 @@
         "base": 10000,
         "bonus": 0,
         "gross": 10000,
-        "deductions_pct": 0,
-        "deductions": {
-          "probation": 0,
-          "rejected": 0,
-          "failed_steps": 0,
-          "absence": 0,
-          "total": 0
-        },
-        "deducted": 0,
-        "net": 10000,
-        "absence_days": 0,
-        "tier": "watch"
-      },
-      {
-        "seat_id": "priorities",
-        "name": "محدد أولويات",
-        "dept": "product",
-        "gender": "female",
-        "base": 10000,
-        "bonus": 1000,
-        "gross": 11000,
         "deductions_pct": 1,
         "deductions": {
           "probation": 0,
@@ -5548,10 +5953,31 @@
           "absence": 1,
           "total": 1
         },
-        "deducted": 110,
-        "net": 10890,
+        "deducted": 100,
+        "net": 9900,
         "absence_days": 1,
-        "tier": "good"
+        "tier": "no_work"
+      },
+      {
+        "seat_id": "priorities",
+        "name": "محدد أولويات",
+        "dept": "product",
+        "gender": "female",
+        "base": 10000,
+        "bonus": 0,
+        "gross": 10000,
+        "deductions_pct": 1,
+        "deductions": {
+          "probation": 0,
+          "rejected": 0,
+          "failed_steps": 0,
+          "absence": 1,
+          "total": 1
+        },
+        "deducted": 100,
+        "net": 9900,
+        "absence_days": 1,
+        "tier": "no_work"
       },
       {
         "seat_id": "first_run",
@@ -5572,7 +5998,7 @@
         "deducted": 100,
         "net": 9900,
         "absence_days": 1,
-        "tier": "watch"
+        "tier": "no_work"
       },
       {
         "seat_id": "mgr_design",
@@ -5593,7 +6019,7 @@
         "deducted": 180,
         "net": 17820,
         "absence_days": 1,
-        "tier": "watch"
+        "tier": "no_work"
       },
       {
         "seat_id": "mgr_engineering",
@@ -5611,10 +6037,10 @@
           "absence": 1,
           "total": 1
         },
-        "deducted": 180,
-        "net": 17820,
-        "absence_days": 1,
-        "tier": "watch"
+        "deducted": 0,
+        "net": 18000,
+        "absence_days": 0,
+        "tier": "no_work"
       },
       {
         "seat_id": "mgr_qa",
@@ -5622,20 +6048,20 @@
         "dept": "qa",
         "gender": "female",
         "base": 18000,
-        "bonus": 1800,
-        "gross": 19800,
-        "deductions_pct": 0,
+        "bonus": 0,
+        "gross": 18000,
+        "deductions_pct": 1,
         "deductions": {
           "probation": 0,
           "rejected": 0,
           "failed_steps": 0,
-          "absence": 0,
-          "total": 0
+          "absence": 1,
+          "total": 1
         },
-        "deducted": 0,
-        "net": 19800,
-        "absence_days": 0,
-        "tier": "good"
+        "deducted": 180,
+        "net": 17820,
+        "absence_days": 1,
+        "tier": "no_work"
       },
       {
         "seat_id": "mgr_marketing",
@@ -5656,7 +6082,7 @@
         "deducted": 180,
         "net": 17820,
         "absence_days": 1,
-        "tier": "watch"
+        "tier": "no_work"
       },
       {
         "seat_id": "mgr_media",
@@ -5677,7 +6103,7 @@
         "deducted": 180,
         "net": 17820,
         "absence_days": 1,
-        "tier": "watch"
+        "tier": "no_work"
       },
       {
         "seat_id": "mgr_research",
@@ -5685,8 +6111,8 @@
         "dept": "research",
         "gender": "male",
         "base": 18000,
-        "bonus": 1800,
-        "gross": 19800,
+        "bonus": 0,
+        "gross": 18000,
         "deductions_pct": 1,
         "deductions": {
           "probation": 0,
@@ -5695,10 +6121,10 @@
           "absence": 1,
           "total": 1
         },
-        "deducted": 198,
-        "net": 19602,
+        "deducted": 180,
+        "net": 17820,
         "absence_days": 1,
-        "tier": "good"
+        "tier": "no_work"
       },
       {
         "seat_id": "mgr_sales",
@@ -5719,7 +6145,7 @@
         "deducted": 180,
         "net": 17820,
         "absence_days": 1,
-        "tier": "watch"
+        "tier": "no_work"
       },
       {
         "seat_id": "mgr_support",
@@ -5748,8 +6174,8 @@
         "dept": "finance",
         "gender": "female",
         "base": 18000,
-        "bonus": 1800,
-        "gross": 19800,
+        "bonus": 0,
+        "gross": 18000,
         "deductions_pct": 1,
         "deductions": {
           "probation": 0,
@@ -5758,10 +6184,10 @@
           "absence": 1,
           "total": 1
         },
-        "deducted": 198,
-        "net": 19602,
+        "deducted": 180,
+        "net": 17820,
         "absence_days": 1,
-        "tier": "good"
+        "tier": "no_work"
       },
       {
         "seat_id": "mgr_product",
@@ -5769,8 +6195,8 @@
         "dept": "product",
         "gender": "male",
         "base": 18000,
-        "bonus": 1800,
-        "gross": 19800,
+        "bonus": 0,
+        "gross": 18000,
         "deductions_pct": 1,
         "deductions": {
           "probation": 0,
@@ -5779,10 +6205,10 @@
           "absence": 1,
           "total": 1
         },
-        "deducted": 198,
-        "net": 19602,
+        "deducted": 180,
+        "net": 17820,
         "absence_days": 1,
-        "tier": "good"
+        "tier": "no_work"
       },
       {
         "seat_id": "email",
@@ -5971,7 +6397,7 @@
         "deducted": 100,
         "net": 9900,
         "absence_days": 1,
-        "tier": "watch"
+        "tier": "no_work"
       },
       {
         "seat_id": "legal",
@@ -6016,9 +6442,9 @@
         "tier": "no_work"
       }
     ],
-    "total_net": 666766,
-    "total_gross": 674200,
-    "total_deducted": 7434
+    "total_net": 654060,
+    "total_gross": 660000,
+    "total_deducted": 5940
   },
   "notices": [
     {
@@ -6223,14 +6649,13 @@
   ],
   "attendance": {
     "2026-12-28": {
-      "at": "2026-12-28T19:58:20+00:00",
+      "at": "2026-12-28T20:01:29+00:00",
       "present": [
         "orchestrator",
-        "qa_mobile",
-        "qa_arabic",
-        "video",
-        "feedback",
-        "mgr_qa"
+        "backend",
+        "mgr_engineering",
+        "mgr_qa",
+        "custom"
       ],
       "on_leave": [],
       "absent": [
@@ -6241,15 +6666,17 @@
         "motion",
         "art",
         "frontend",
-        "backend",
         "devops",
         "automation",
         "reviewer",
+        "qa_mobile",
+        "qa_arabic",
         "security",
         "copywriter",
         "social",
         "ads",
         "growth",
+        "video",
         "audio",
         "photo",
         "market",
@@ -6264,10 +6691,10 @@
         "accountant",
         "unit_econ",
         "billing",
+        "feedback",
         "priorities",
         "first_run",
         "mgr_design",
-        "mgr_engineering",
         "mgr_marketing",
         "mgr_media",
         "mgr_research",
@@ -6284,8 +6711,7 @@
         "analytics",
         "partners",
         "a11y",
-        "legal",
-        "custom"
+        "legal"
       ]
     }
   }
