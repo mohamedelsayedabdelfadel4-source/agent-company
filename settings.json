@@ -43,7 +43,9 @@
       "key_updated": "2026-12-28T18:53:22+00:00"
     },
     "groq": {
-      "model": "llama-3.3-70b-versatile"
+      "model": "llama-3.3-70b-versatile",
+      "key_last4": "uTAu",
+      "key_updated": "2026-12-28T18:54:51+00:00"
     },
     "manus": {},
     "test": {}
