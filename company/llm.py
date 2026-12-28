@@ -366,6 +366,16 @@ def provider_health() -> dict:
     return out
 
 
+def provider_failing(pid: str) -> str:
+    """سبب فشل المزود في آخر نداء حقيقي، أو "" لو سليم/مفيش فحص."""
+    if os.environ.get("COMPANY_IGNORE_PROVIDER_HEALTH"):
+        return ""
+    row = provider_health().get(pid) or {}
+    if row and not row.get("ok", True):
+        return str(row.get("reason") or "فشل في آخر نداء حقيقي")
+    return ""
+
+
 def ready_providers(cfg) -> list[str]:
     """المزوّدين الجاهزين فعلًا: مفتاح موجود + عنوان سليم + نجح في نداء حقيقي.
 
@@ -713,6 +723,17 @@ class LLM:
         explicit = bool(seat and str(seat.get("provider") or "").strip())
         recoverable = (RateLimited, TransientError, ProviderUnavailable, InvalidJSON)
 
+        health_reason = provider_failing(binding["provider"]) if binding and explicit else ""
+        if health_reason and binding["provider"] != "gemini":
+            # المزود فشل في آخر نداء حقيقي (مفتاح ملغي/سقف شبكة): ما نضيّعش
+            # نداء عليه كل مرة، نروح للسلّم على طول ونقول السبب بصراحة.
+            result = self._fallback_chain(agent_key, system, prompt, dry_fn, temperature,
+                                          max_output_tokens, schema,
+                                          exclude={binding["provider"]})
+            result["fallback_from"] = binding["provider"]
+            result["fallback_reason"] = health_reason[:160]
+            return result
+
         if binding and binding["status"] == "ready" and binding["provider"] != "gemini" \
                 and explicit:
             # كرسي مربوط بمزود صريح: بيبدأ بيه، ولو وقع (402/401/429/رد فاضي)
@@ -781,6 +802,8 @@ class LLM:
                 continue
             if not keys.get(pid) or not self._provider_open(pid):
                 continue
+            if provider_failing(pid):
+                continue  # فشل في آخر فحص حقيقي: ما نضيّعش نداء عليه
             if tried is not None:
                 tried.append(pid)
             binding = {"provider": pid, "model": provider_model(self.cfg, pid),
@@ -1032,8 +1055,15 @@ def _raise_for_status(code: int, detail: str, provider: str = "",
             f"رصيد {name} المجاني خلص (402). السلّم هيكمّل على اللي بعده. {detail[:160]}",
             provider=provider, status=code)
     if code in (401, 403):
+        low = detail.lower()
+        if "revoked" in low:
+            why = "المفتاح ملغي (revoked) — اتعمل مفتاح جديد والمحفوظ قديم"
+        elif "invalid_api_key" in low or "invalid api key" in low:
+            why = "المفتاح مش مقبول (invalid_api_key) — غالبًا منسوخ غلط أو من حساب تاني"
+        else:
+            why = "المفتاح مش مقبول أو الشبكة محظورة على المجاني"
         raise ProviderUnavailable(
-            f"مفتاح {name} مش مقبول أو الشبكة محظورة على المجاني ({code}). {detail[:200]}",
+            f"{why} عند {name} ({code}). {detail[:200]}",
             provider=provider, status=code)
     if code == 404:
         raise ProviderUnavailable(
@@ -1119,7 +1149,17 @@ def _openai_call(base: str, key: str, model: str, system: str, prompt: str,
         }
         if schema:
             payload["response_format"] = {"type": "json_object"}
-        data = _http_json(url, payload, headers, provider=provider)
+        try:
+            data = _http_json(url, payload, headers, provider=provider)
+        except LLMError as exc:
+            # بوابات متوافقة مع OpenAI بترفض response_format أحيانًا (400):
+            # نعيد من غيره مرة واحدة، والـJSON بيستخرج من النص نفسه.
+            if schema and "response_format" in payload and (
+                    "400" in str(exc) or "response_format" in str(exc)):
+                payload.pop("response_format", None)
+                data = _http_json(url, payload, headers, provider=provider)
+            else:
+                raise
         _error_in_body(data, provider)
         choices = data.get("choices") or []
         if not choices:

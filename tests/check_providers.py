@@ -16,6 +16,7 @@ from __future__ import annotations
 import io
 import json
 import os
+os.environ.setdefault("COMPANY_IGNORE_PROVIDER_HEALTH", "1")  # الفحص المحاكى ما يتأثرش بصحة الإنتاج
 import sys
 import urllib.error
 import urllib.request
