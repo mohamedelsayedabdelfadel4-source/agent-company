@@ -3,13 +3,13 @@
     "name": "شركة محمد",
     "owner": "محمد",
     "version": "1.0.0",
-    "mode": "dry",
-    "model": "m",
+    "mode": "live",
+    "model": "gemini-3.5-flash-lite",
     "created_at": "2026-12-28T15:13:45+02:00",
-    "updated_at": "2026-12-28T17:41:54+02:00",
+    "updated_at": "2026-12-28T15:44:04+00:00",
     "usage": {
       "date": "2026-12-28",
-      "runs": 10
+      "runs": 11
     }
   },
   "departments": [
@@ -70,10 +70,10 @@
     }
   ],
   "totals": {
-    "tasks_done": 6,
+    "tasks_done": 7,
     "tasks_failed": 4,
     "running": false,
-    "tokens_today": 8979
+    "tokens_today": 20109
   },
   "seats": [
     {
@@ -91,7 +91,10 @@
       "last_summary": "محمد: تحديد السعر النهائي للدعوة بناء على دمج نتائج البحث المالي و",
       "updated_at": "2026-12-28T15:17:42+00:00",
       "tokens_today": 0,
-      "model": ""
+      "model": "",
+      "provider": "",
+      "provider_status": "",
+      "provider_reason": ""
     },
     {
       "id": "instinct",
@@ -108,7 +111,10 @@
       "last_summary": "",
       "updated_at": "2026-12-28T15:13:45+02:00",
       "tokens_today": 0,
-      "model": ""
+      "model": "",
+      "provider": "",
+      "provider_status": "",
+      "provider_reason": ""
     },
     {
       "id": "orchestrator",
@@ -121,11 +127,14 @@
       "hired": true,
       "status": "done",
       "task": "خلّص",
-      "tokens": 20414,
-      "last_summary": "قسّم السؤال لـ 3 أجزاء",
-      "updated_at": "2026-12-28T15:38:04+00:00",
-      "tokens_today": 1266,
-      "model": "gemini-3.5-flash-lite"
+      "tokens": 21996,
+      "last_summary": "قسّم الطلب لـ 2 مهام",
+      "updated_at": "2026-12-28T15:44:03+00:00",
+      "tokens_today": 1582,
+      "model": "gemini-3.5-flash-lite",
+      "provider": "gemini",
+      "provider_status": "ready",
+      "provider_reason": ""
     },
     {
       "id": "product",
@@ -142,7 +151,10 @@
       "last_summary": "",
       "updated_at": "2026-12-28T15:13:45+02:00",
       "tokens_today": 0,
-      "model": "gemini-3.5-flash-lite"
+      "model": "gemini-3.5-flash-lite",
+      "provider": "gemini",
+      "provider_status": "ready",
+      "provider_reason": ""
     },
     {
       "id": "hr",
@@ -159,7 +171,10 @@
       "last_summary": "اقترح: منسّق متابعة بعد التسليم",
       "updated_at": "2026-12-28T15:13:50+02:00",
       "tokens_today": 0,
-      "model": "gemini-3.5-flash-lite"
+      "model": "gemini-3.5-flash-lite",
+      "provider": "gemini",
+      "provider_status": "ready",
+      "provider_reason": ""
     },
     {
       "id": "ui",
@@ -176,7 +191,10 @@
       "last_summary": "مصمم واجهات: مراجعة أرقام الزوار والإجمالي 1216 والطلبات 3 لتحديد القالب ",
       "updated_at": "2026-12-28T14:58:03+00:00",
       "tokens_today": 0,
-      "model": "gemini-3.5-flash-lite"
+      "model": "gemini-3.5-flash-lite",
+      "provider": "gemini",
+      "provider_status": "ready",
+      "provider_reason": ""
     },
     {
       "id": "brand",
@@ -193,7 +211,10 @@
       "last_summary": "وقف: Gemini رجّع خطأ (503). {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high de",
       "updated_at": "2026-12-28T14:08:41+00:00",
       "tokens_today": 0,
-      "model": "gemini-3.5-flash-lite"
+      "model": "gemini-3.5-flash-lite",
+      "provider": "gemini",
+      "provider_status": "ready",
+      "provider_reason": ""
     },
     {
       "id": "motion",
@@ -210,7 +231,10 @@
       "last_summary": "مصمم حركة: مراجعة سلاسة التمرير وحركة الانتقالات لعناصر القوالب على مقا",
       "updated_at": "2026-12-28T14:08:51+00:00",
       "tokens_today": 0,
-      "model": "gemini-3.5-flash-lite"
+      "model": "gemini-3.5-flash-lite",
+      "provider": "gemini",
+      "provider_status": "ready",
+      "provider_reason": ""
     },
     {
       "id": "art",
@@ -226,8 +250,11 @@
       "tokens": 1307,
       "last_summary": "مسؤول صور وخلفيات: تحديد قائمة لقطات بصرية مقترحة وثابتة أو حقيقية لكل فكرة من ",
       "updated_at": "2026-12-28T15:38:04+00:00",
-      "tokens_today": 1307,
-      "model": "gemini-3.5-flash-lite"
+      "tokens_today": 0,
+      "model": "gemini-3.5-flash-lite",
+      "provider": "gemini",
+      "provider_status": "ready",
+      "provider_reason": ""
     },
     {
       "id": "frontend",
@@ -244,7 +271,10 @@
       "last_summary": "مهندس فرونت إند: مراجعة ملف كود تشغيل الصوت ومعالجة السبب الجذري لعدم عمله وت",
       "updated_at": "2026-12-28T14:45:57+00:00",
       "tokens_today": 0,
-      "model": "gemini-3.5-flash-lite"
+      "model": "gemini-3.5-flash-lite",
+      "provider": "gemini",
+      "provider_status": "ready",
+      "provider_reason": ""
     },
     {
       "id": "backend",
@@ -261,7 +291,10 @@
       "last_summary": "مهندس باك إند: إصلاح وتعديل ملفات التصميم والبرمجة لضبط ترتيب العدّاد RTL و",
       "updated_at": "2026-12-28T14:12:39+00:00",
       "tokens_today": 0,
-      "model": "gemini-3.5-flash-lite"
+      "model": "gemini-3.5-flash-lite",
+      "provider": "gemini",
+      "provider_status": "ready",
+      "provider_reason": ""
     },
     {
       "id": "devops",
@@ -278,7 +311,10 @@
       "last_summary": "مهندس تشغيل: تجهيز نسخة الرجوع (Rollup/Backup) وخطة النشر الخاصة بالتحديث",
       "updated_at": "2026-12-28T14:45:57+00:00",
       "tokens_today": 0,
-      "model": "gemini-3.5-flash-lite"
+      "model": "gemini-3.5-flash-lite",
+      "provider": "gemini",
+      "provider_status": "ready",
+      "provider_reason": ""
     },
     {
       "id": "automation",
@@ -295,7 +331,10 @@
       "last_summary": "مهندس أتمتة: إعداد أدوات القياس والتحقق بعد النشر للتأكد من عمل الصوت وتح",
       "updated_at": "2026-12-28T14:45:57+00:00",
       "tokens_today": 0,
-      "model": "gemini-3.5-flash-lite"
+      "model": "gemini-3.5-flash-lite",
+      "provider": "gemini",
+      "provider_status": "ready",
+      "provider_reason": ""
     },
     {
       "id": "reviewer",
@@ -308,11 +347,14 @@
       "hired": true,
       "status": "done",
       "task": "خلّص",
-      "tokens": 31346,
+      "tokens": 36329,
       "last_summary": "pick — مرشح 1",
-      "updated_at": "2026-12-28T14:58:03+00:00",
-      "tokens_today": 0,
-      "model": "gemini-3.5-flash-lite"
+      "updated_at": "2026-12-28T15:44:03+00:00",
+      "tokens_today": 4983,
+      "model": "gemini-3.5-flash-lite",
+      "provider": "gemini",
+      "provider_status": "ready",
+      "provider_reason": ""
     },
     {
       "id": "qa_mobile",
@@ -325,11 +367,14 @@
       "hired": true,
       "status": "done",
       "task": "خلّص",
-      "tokens": 9892,
-      "last_summary": "pick — مرشح 2",
-      "updated_at": "2026-12-28T14:58:03+00:00",
-      "tokens_today": 0,
-      "model": "gemini-3.5-flash-lite"
+      "tokens": 11464,
+      "last_summary": "مختبر موبايل: مراجعة الأفكار الـ ٣ للتأكد من خلوها من أي بيانات عملاء حقيق",
+      "updated_at": "2026-12-28T15:44:03+00:00",
+      "tokens_today": 1572,
+      "model": "gemini-3.5-flash-lite",
+      "provider": "gemini",
+      "provider_status": "ready",
+      "provider_reason": ""
     },
     {
       "id": "qa_arabic",
@@ -342,11 +387,14 @@
       "hired": true,
       "status": "done",
       "task": "خلّص",
-      "tokens": 7537,
-      "last_summary": "مدقق عربي واتجاه: مراجعة أفكار الريلز الثلاثة للتأكد من سلامة اللغة العربية وا",
-      "updated_at": "2026-12-28T15:38:04+00:00",
-      "tokens_today": 1232,
-      "model": "gemini-3.5-flash-lite"
+      "tokens": 9193,
+      "last_summary": "مدقق عربي واتجاه: مراجعة أفكار الريلز الثلاثة من الناحية اللغوية واتجاه النص R",
+      "updated_at": "2026-12-28T15:44:03+00:00",
+      "tokens_today": 1656,
+      "model": "gemini-3.5-flash-lite",
+      "provider": "gemini",
+      "provider_status": "ready",
+      "provider_reason": ""
     },
     {
       "id": "security",
@@ -359,11 +407,14 @@
       "hired": true,
       "status": "done",
       "task": "خلّص",
-      "tokens": 5095,
-      "last_summary": "مسؤول أمان: التحقق من أمان تمرير بيانات التعديل وملفات الصوت لضمان عدم و",
-      "updated_at": "2026-12-28T14:45:57+00:00",
-      "tokens_today": 0,
-      "model": "gemini-3.5-flash-lite"
+      "tokens": 6635,
+      "last_summary": "مسؤول أمان: التحقق الأمني من أفكار الريلز للتأكد تمامًا من خلوها من أي ب",
+      "updated_at": "2026-12-28T15:44:03+00:00",
+      "tokens_today": 1540,
+      "model": "gemini-3.5-flash-lite",
+      "provider": "gemini",
+      "provider_status": "ready",
+      "provider_reason": ""
     },
     {
       "id": "copywriter",
@@ -376,11 +427,14 @@
       "hired": true,
       "status": "done",
       "task": "خلّص",
-      "tokens": 3876,
-      "last_summary": "كاتب محتوى: اكتب ٣ أفكار محتوى لريلز الأسبوع الجاي بحيث تتضمن كل فكرة هو",
-      "updated_at": "2026-12-28T15:35:51+00:00",
-      "tokens_today": 0,
-      "model": "gemini-3.5-flash-lite"
+      "tokens": 5592,
+      "last_summary": "كاتب محتوى: اكتب ٣ أفكار محتوى لريلز الأسبوع الجاي، كل فكرة بهوك ولقطات ",
+      "updated_at": "2026-12-28T15:44:03+00:00",
+      "tokens_today": 1716,
+      "model": "gemini-3.5-flash-lite",
+      "provider": "gemini",
+      "provider_status": "ready",
+      "provider_reason": ""
     },
     {
       "id": "social",
@@ -393,11 +447,14 @@
       "hired": true,
       "status": "done",
       "task": "خلّص",
-      "tokens": 1267,
-      "last_summary": "مسؤول سوشيال: كمّل الجزء التاني من نفس الطلب، وسلّمه في نقاط قصيرة: اكتب ٣",
-      "updated_at": "2026-12-28T15:13:50+02:00",
-      "tokens_today": 0,
-      "model": "gemini-3.5-flash-lite"
+      "tokens": 2869,
+      "last_summary": "مسؤول سوشيال: راجع الأفكار الثلاثة وتأكد من ملائمتها للنشر على منصات السوش",
+      "updated_at": "2026-12-28T15:44:03+00:00",
+      "tokens_today": 1602,
+      "model": "gemini-3.5-flash-lite",
+      "provider": "gemini",
+      "provider_status": "ready",
+      "provider_reason": ""
     },
     {
       "id": "ads",
@@ -414,7 +471,10 @@
       "last_summary": "مسؤول إعلانات: كمّل الجزء التاني من نفس الطلب، وسلّمه في نقاط قصيرة: اكتب ٣",
       "updated_at": "2026-12-28T15:13:50+02:00",
       "tokens_today": 0,
-      "model": "gemini-3.5-flash-lite"
+      "model": "gemini-3.5-flash-lite",
+      "provider": "gemini",
+      "provider_status": "ready",
+      "provider_reason": ""
     },
     {
       "id": "growth",
@@ -425,13 +485,16 @@
       "duty": "يقرا أرقام الزيارات والطلبات ويقول منين بييجي الشغل الحقيقي.",
       "manager": false,
       "hired": true,
-      "status": "idle",
-      "task": "",
-      "tokens": 0,
-      "last_summary": "",
-      "updated_at": "2026-12-28T15:13:45+02:00",
-      "tokens_today": 0,
-      "model": "gemini-3.5-flash-lite"
+      "status": "done",
+      "task": "خلّص",
+      "tokens": 1556,
+      "last_summary": "محلل نمو: تحقق من تطابق أي أرقام أو تفاصيل مالية مع البيانات المعتمدة ",
+      "updated_at": "2026-12-28T15:44:03+00:00",
+      "tokens_today": 1556,
+      "model": "gemini-3.5-flash-lite",
+      "provider": "gemini",
+      "provider_status": "ready",
+      "provider_reason": ""
     },
     {
       "id": "video",
@@ -447,8 +510,11 @@
       "tokens": 2248,
       "last_summary": "منتج فيديو: كتابة ٣ أفكار محتوى لريلز الأسبوع الجاي تتضمن الهوك والنص لك",
       "updated_at": "2026-12-28T15:38:04+00:00",
-      "tokens_today": 1049,
-      "model": "gemini-3.5-flash-lite"
+      "tokens_today": 0,
+      "model": "gemini-3.5-flash-lite",
+      "provider": "gemini",
+      "provider_status": "ready",
+      "provider_reason": ""
     },
     {
       "id": "audio",
@@ -465,7 +531,10 @@
       "last_summary": "",
       "updated_at": "2026-12-28T15:13:45+02:00",
       "tokens_today": 0,
-      "model": "gemini-3.5-flash-lite"
+      "model": "gemini-3.5-flash-lite",
+      "provider": "gemini",
+      "provider_status": "ready",
+      "provider_reason": ""
     },
     {
       "id": "photo",
@@ -482,7 +551,10 @@
       "last_summary": "",
       "updated_at": "2026-12-28T15:13:45+02:00",
       "tokens_today": 0,
-      "model": "gemini-3.5-flash-lite"
+      "model": "gemini-3.5-flash-lite",
+      "provider": "gemini",
+      "provider_status": "ready",
+      "provider_reason": ""
     },
     {
       "id": "market",
@@ -499,7 +571,10 @@
       "last_summary": "باحث سوق: اجمع أسعار ٥ منافسين رئيسيين لخدمات دعوات الفرح الإلكترونية ",
       "updated_at": "2026-12-28T15:32:38+00:00",
       "tokens_today": 0,
-      "model": "gemini-3.5-flash-lite"
+      "model": "gemini-3.5-flash-lite",
+      "provider": "gemini",
+      "provider_status": "ready",
+      "provider_reason": ""
     },
     {
       "id": "sources",
@@ -516,7 +591,10 @@
       "last_summary": "باحث مصادر: مطلوب مراجعة وتوثيق مصادر البيانات والتأكد من إرفاق المصادر ",
       "updated_at": "2026-12-28T14:58:03+00:00",
       "tokens_today": 0,
-      "model": "gemini-3.5-flash-lite"
+      "model": "gemini-3.5-flash-lite",
+      "provider": "gemini",
+      "provider_status": "ready",
+      "provider_reason": ""
     },
     {
       "id": "updater",
@@ -529,11 +607,14 @@
       "hired": true,
       "status": "done",
       "task": "خلّص",
-      "tokens": 7423,
+      "tokens": 8338,
       "last_summary": "اقترح 3 حاجات (معتمد للمراجعة)",
-      "updated_at": "2026-12-28T14:58:03+00:00",
-      "tokens_today": 0,
-      "model": "gemini-3.5-flash-lite"
+      "updated_at": "2026-12-28T15:44:03+00:00",
+      "tokens_today": 915,
+      "model": "gemini-3.5-flash-lite",
+      "provider": "gemini",
+      "provider_status": "ready",
+      "provider_reason": ""
     },
     {
       "id": "sales_lead",
@@ -550,7 +631,10 @@
       "last_summary": "مسؤول مبيعات: راجع ردود ومتابعات العملاء للطلبات المكتملة هذا الشهر لضمان ",
       "updated_at": "2026-12-28T14:49:43+00:00",
       "tokens_today": 0,
-      "model": "gemini-3.5-flash-lite"
+      "model": "gemini-3.5-flash-lite",
+      "provider": "gemini",
+      "provider_status": "ready",
+      "provider_reason": ""
     },
     {
       "id": "offer",
@@ -567,7 +651,10 @@
       "last_summary": "مهندس العرض والسعر: إيه رأيك في سعر الدعوة؟",
       "updated_at": "2026-12-28T15:30:10+00:00",
       "tokens_today": 0,
-      "model": "gemini-3.5-flash-lite"
+      "model": "gemini-3.5-flash-lite",
+      "provider": "gemini",
+      "provider_status": "ready",
+      "provider_reason": ""
     },
     {
       "id": "pipeline",
@@ -584,7 +671,10 @@
       "last_summary": "محلل خط المبيعات: احصر إجمالي عدد طلبات دعوات الفرح الإلكترونية المنفذة والمكت",
       "updated_at": "2026-12-28T14:49:43+00:00",
       "tokens_today": 0,
-      "model": "gemini-3.5-flash-lite"
+      "model": "gemini-3.5-flash-lite",
+      "provider": "gemini",
+      "provider_status": "ready",
+      "provider_reason": ""
     },
     {
       "id": "support_agent",
@@ -601,7 +691,10 @@
       "last_summary": "",
       "updated_at": "2026-12-28T15:13:45+02:00",
       "tokens_today": 0,
-      "model": "gemini-3.5-flash-lite"
+      "model": "gemini-3.5-flash-lite",
+      "provider": "gemini",
+      "provider_status": "ready",
+      "provider_reason": ""
     },
     {
       "id": "faq",
@@ -618,7 +711,10 @@
       "last_summary": "",
       "updated_at": "2026-12-28T15:13:45+02:00",
       "tokens_today": 0,
-      "model": "gemini-3.5-flash-lite"
+      "model": "gemini-3.5-flash-lite",
+      "provider": "gemini",
+      "provider_status": "ready",
+      "provider_reason": ""
     },
     {
       "id": "returns",
@@ -635,7 +731,10 @@
       "last_summary": "",
       "updated_at": "2026-12-28T15:13:45+02:00",
       "tokens_today": 0,
-      "model": "gemini-3.5-flash-lite"
+      "model": "gemini-3.5-flash-lite",
+      "provider": "gemini",
+      "provider_status": "ready",
+      "provider_reason": ""
     },
     {
       "id": "accountant",
@@ -652,7 +751,10 @@
       "last_summary": "محاسب ومتابع فلوس: تجميع إجمالي مصاريف الإعلانات ومصاريف التشغيل للشهر الحالي م",
       "updated_at": "2026-12-28T14:49:43+00:00",
       "tokens_today": 0,
-      "model": "gemini-3.5-flash-lite"
+      "model": "gemini-3.5-flash-lite",
+      "provider": "gemini",
+      "provider_status": "ready",
+      "provider_reason": ""
     },
     {
       "id": "unit_econ",
@@ -669,7 +771,10 @@
       "last_summary": "محلل تكلفة وهامش: حساب تكلفة التشغيل لكل دعوة إلكترونية وتحديد الحد الأدنى لها",
       "updated_at": "2026-12-28T15:32:38+00:00",
       "tokens_today": 0,
-      "model": "gemini-3.5-flash-lite"
+      "model": "gemini-3.5-flash-lite",
+      "provider": "gemini",
+      "provider_status": "ready",
+      "provider_reason": ""
     },
     {
       "id": "billing",
@@ -686,7 +791,10 @@
       "last_summary": "مسؤول فواتير ومدفوعات: مراجعة فواتير المدفوعات والتأكد من مطابقة الأرقام قبل تسليمه",
       "updated_at": "2026-12-28T14:49:43+00:00",
       "tokens_today": 0,
-      "model": "gemini-3.5-flash-lite"
+      "model": "gemini-3.5-flash-lite",
+      "provider": "gemini",
+      "provider_status": "ready",
+      "provider_reason": ""
     },
     {
       "id": "feedback",
@@ -703,7 +811,10 @@
       "last_summary": "مركّب ملاحظات العملاء: تجميع وتحليل ملاحظات العملاء وتحديد الشكاوى المتكررة الخاصة ",
       "updated_at": "2026-12-28T14:58:03+00:00",
       "tokens_today": 0,
-      "model": "gemini-3.5-flash-lite"
+      "model": "gemini-3.5-flash-lite",
+      "provider": "gemini",
+      "provider_status": "ready",
+      "provider_reason": ""
     },
     {
       "id": "priorities",
@@ -720,7 +831,10 @@
       "last_summary": "محدد أولويات: بناءً على التقرير والتكلفة والبيانات المتاحة فقط، حدد التوصي",
       "updated_at": "2026-12-28T15:22:58+00:00",
       "tokens_today": 0,
-      "model": "gemini-3.5-flash-lite"
+      "model": "gemini-3.5-flash-lite",
+      "provider": "gemini",
+      "provider_status": "ready",
+      "provider_reason": ""
     },
     {
       "id": "first_run",
@@ -737,7 +851,10 @@
       "last_summary": "مهندس أول تجربة: إعداد وثيقة مواصفات التغيير الأول وخطوات التنفيذ التقنية وال",
       "updated_at": "2026-12-28T14:58:03+00:00",
       "tokens_today": 0,
-      "model": "gemini-3.5-flash-lite"
+      "model": "gemini-3.5-flash-lite",
+      "provider": "gemini",
+      "provider_status": "ready",
+      "provider_reason": ""
     },
     {
       "id": "mgr_design",
@@ -753,8 +870,11 @@
       "tokens": 2958,
       "last_summary": "تم توزيع مهمة تحديد اللقطات البصرية على مسؤول الصور والخلفيات لضمان تسليم قائمة مقترحة ودقيقة لكل ريل.",
       "updated_at": "2026-12-28T15:38:04+00:00",
-      "tokens_today": 1396,
-      "model": "gemini-3.5-flash-lite"
+      "tokens_today": 0,
+      "model": "gemini-3.5-flash-lite",
+      "provider": "gemini",
+      "provider_status": "ready",
+      "provider_reason": ""
     },
     {
       "id": "mgr_engineering",
@@ -771,7 +891,10 @@
       "last_summary": "تم توزيع مهمة إصلاح الصوت وتعديل اسم العروسة وخطة النشر على مهندسي الواجهات والتشغيل والأتمتة.",
       "updated_at": "2026-12-28T14:45:57+00:00",
       "tokens_today": 0,
-      "model": "gemini-3.5-flash-lite"
+      "model": "gemini-3.5-flash-lite",
+      "provider": "gemini",
+      "provider_status": "ready",
+      "provider_reason": ""
     },
     {
       "id": "mgr_qa",
@@ -784,11 +907,14 @@
       "hired": true,
       "status": "done",
       "task": "خلّص",
-      "tokens": 8332,
-      "last_summary": "تم تكليف مدقق اللغة العربية بمرجعة أفكار الريلز لضمان سلامتها اللغوية وهويتها.",
-      "updated_at": "2026-12-28T15:38:04+00:00",
-      "tokens_today": 1382,
-      "model": "gemini-3.5-flash-lite"
+      "tokens": 9798,
+      "last_summary": "تم توزيع مهمة مراجعة محتوى وصياغة وأمان أفكار الريلز على موظفي قسم الجودة والأمان لضمان سلامة المحتوى وخلوه من بيانات العملاء ودقة الأرقام.",
+      "updated_at": "2026-12-28T15:44:03+00:00",
+      "tokens_today": 1466,
+      "model": "gemini-3.5-flash-lite",
+      "provider": "gemini",
+      "provider_status": "ready",
+      "provider_reason": ""
     },
     {
       "id": "mgr_marketing",
@@ -801,11 +927,14 @@
       "hired": true,
       "status": "done",
       "task": "خلّص",
-      "tokens": 4013,
-      "last_summary": "توزيع المهمة على كاتب المحتوى لتغطية الأفكار والأسعار بدقة تحت المراجعة.",
-      "updated_at": "2026-12-28T15:35:51+00:00",
-      "tokens_today": 0,
-      "model": "gemini-3.5-flash-lite"
+      "tokens": 5534,
+      "last_summary": "توزيع مهام أفكار الريلز على كاتب المحتوى ومسؤول السوشيال ومحلل النمو مع الالتزام بالبيانات والأسعار المعتمدة.",
+      "updated_at": "2026-12-28T15:44:03+00:00",
+      "tokens_today": 1521,
+      "model": "gemini-3.5-flash-lite",
+      "provider": "gemini",
+      "provider_status": "ready",
+      "provider_reason": ""
     },
     {
       "id": "mgr_media",
@@ -821,8 +950,11 @@
       "tokens": 2710,
       "last_summary": "توزيع مهمة كتابة الريلز على منتج الفيديو مع الالتزام بالمقاسات وتراخيص المحتوى والمراجعة الكاملة قبل التسليم.",
       "updated_at": "2026-12-28T15:38:04+00:00",
-      "tokens_today": 1347,
-      "model": "gemini-3.5-flash-lite"
+      "tokens_today": 0,
+      "model": "gemini-3.5-flash-lite",
+      "provider": "gemini",
+      "provider_status": "ready",
+      "provider_reason": ""
     },
     {
       "id": "mgr_research",
@@ -839,7 +971,10 @@
       "last_summary": "تمت تغطية المهمة عبر باحث السوق مع الالتزام التام بقواعد التحقق من المصادر والأرقام.",
       "updated_at": "2026-12-28T15:32:38+00:00",
       "tokens_today": 0,
-      "model": "gemini-3.5-flash-lite"
+      "model": "gemini-3.5-flash-lite",
+      "provider": "gemini",
+      "provider_status": "ready",
+      "provider_reason": ""
     },
     {
       "id": "mgr_sales",
@@ -856,7 +991,10 @@
       "last_summary": "تم توزيع مهمة حصر الطلبات بدقة على الفريق مع الالتزام بالمراجعة الكاملة قبل تسليمها.",
       "updated_at": "2026-12-28T14:49:43+00:00",
       "tokens_today": 0,
-      "model": "gemini-3.5-flash-lite"
+      "model": "gemini-3.5-flash-lite",
+      "provider": "gemini",
+      "provider_status": "ready",
+      "provider_reason": ""
     },
     {
       "id": "mgr_support",
@@ -873,7 +1011,10 @@
       "last_summary": "",
       "updated_at": "2026-12-28T15:13:45+02:00",
       "tokens_today": 0,
-      "model": "gemini-3.5-flash-lite"
+      "model": "gemini-3.5-flash-lite",
+      "provider": "gemini",
+      "provider_status": "ready",
+      "provider_reason": ""
     },
     {
       "id": "mgr_finance",
@@ -890,7 +1031,10 @@
       "last_summary": "توزيع المهمة على محلل التكلفة والهامش لضمان دقة الأرقام والالتزام بالقواعد المالية للقسم.",
       "updated_at": "2026-12-28T15:32:38+00:00",
       "tokens_today": 0,
-      "model": "gemini-3.5-flash-lite"
+      "model": "gemini-3.5-flash-lite",
+      "provider": "gemini",
+      "provider_status": "ready",
+      "provider_reason": ""
     },
     {
       "id": "mgr_product",
@@ -907,10 +1051,43 @@
       "last_summary": "توزيع المهمة على محدد الأولويات لتقديم التوصية السعرية بناءً على البيانات المتوفرة.",
       "updated_at": "2026-12-28T15:22:58+00:00",
       "tokens_today": 0,
-      "model": "gemini-3.5-flash-lite"
+      "model": "gemini-3.5-flash-lite",
+      "provider": "gemini",
+      "provider_status": "ready",
+      "provider_reason": ""
     }
   ],
   "proposals": [
+    {
+      "id": "prop-d6751a88",
+      "title": "مكتبة LangChain الإصدار المفتوح",
+      "why": "تساعد في ربط النماذج ببيانات الشركة الداخلية عبر مسارات محلية تمنع تسريب البيانات.",
+      "body": "المصدر: التوثيق الرسمي لمكتبة LangChain. خطوة التحقق: بناء سير عمل بسيط لتجربة قراءة مستند داخلي والتاكد من عدم خروج البيانات.",
+      "status": "معتمد للمراجعة",
+      "by": "المحدّث",
+      "created_at": "2026-12-28T15:43:05+00:00",
+      "notes": "موافقة: موديل Gemma 2 + أداة Ollama + مكتبة LangChain مع مصادر رسمية وخطوات تحقق واضحة — الدليل كافي."
+    },
+    {
+      "id": "prop-113f77a9",
+      "title": "أداة Ollama",
+      "why": "أداة لتشغيل الموديلات اللغوية محلياً لتوفير تكاليف واجهات البرمجة والتحكم الكامل في الخصوصية حسب شروط الاستخدام.",
+      "body": "المصدر: صفحة التوثيق الرسمية على GitHub. خطوة التحقق: تثبيت الأداة على جهاز تجريبي وفحص استهلاك الموارد وسرعة الاستجابة.",
+      "status": "معتمد للمراجعة",
+      "by": "المحدّث",
+      "created_at": "2026-12-28T15:43:05+00:00",
+      "notes": "موافقة: موديل Gemma 2 + أداة Ollama + مكتبة LangChain مع مصادر رسمية وخطوات تحقق واضحة — الدليل كافي."
+    },
+    {
+      "id": "prop-20862233",
+      "title": "موديل Gemma 2 من جوجل",
+      "why": "موديل مفتوح الأوزان يمكن تشغيله محلياً لمعالجة النصوص بدون إرسال بيانات العملاء لخوادم خارجية حسب المصدر الرسمي.",
+      "body": "المصدر: موقع Google AI الرسمي. خطوة التحقق: تحميل الموديل محلياً على بيئة اختبارIsolated واختبار دقته في تلخيص النصوص قبل الاعتماد عليه.",
+      "status": "معتمد للمراجعة",
+      "by": "المحدّث",
+      "created_at": "2026-12-28T15:43:05+00:00",
+      "notes": "موافقة: موديل Gemma 2 + أداة Ollama + مكتبة LangChain مع مصادر رسمية وخطوات تحقق واضحة — الدليل كافي."
+    },
     {
       "id": "prop-a4d4127f",
       "title": "مكتبة LangChain (نسخة Python الأساسية مفتوحة المصدر)",
@@ -1203,6 +1380,104 @@
   "reviews": [],
   "handoffs": [
     {
+      "id": "ho-270c45e67d",
+      "from": "reviewer",
+      "to": "mohamed",
+      "label": "التسليم جاهز",
+      "at": "2026-12-28T15:44:03+00:00"
+    },
+    {
+      "id": "ho-8b7e11b99d",
+      "from": "reviewer",
+      "to": "orchestrator",
+      "label": "تم: ٢) مراجعة محتوى الريلز",
+      "at": "2026-12-28T15:44:03+00:00"
+    },
+    {
+      "id": "ho-66045e5354",
+      "from": "qa_arabic",
+      "to": "reviewer",
+      "label": "حكم على: ٢) مراجعة محتوى الريلز",
+      "at": "2026-12-28T15:44:03+00:00"
+    },
+    {
+      "id": "ho-fc4dc6fd5a",
+      "from": "reviewer",
+      "to": "orchestrator",
+      "label": "تم: ١) تحديد ٣ أفكار ريلز",
+      "at": "2026-12-28T15:43:59+00:00"
+    },
+    {
+      "id": "ho-676d83be25",
+      "from": "copywriter",
+      "to": "reviewer",
+      "label": "حكم على: ١) تحديد ٣ أفكار ريلز",
+      "at": "2026-12-28T15:43:59+00:00"
+    },
+    {
+      "id": "ho-ace178a646",
+      "from": "updater",
+      "to": "reviewer",
+      "label": "مراجعة اقتراحات المحدّث",
+      "at": "2026-12-28T15:43:05+00:00"
+    },
+    {
+      "id": "ho-8e7a0a567a",
+      "from": "mgr_qa",
+      "to": "qa_mobile",
+      "label": "٢) مراجعة محتوى الريلز",
+      "at": "2026-12-28T15:43:01+00:00"
+    },
+    {
+      "id": "ho-b5861b7f0e",
+      "from": "mgr_qa",
+      "to": "security",
+      "label": "٢) مراجعة محتوى الريلز",
+      "at": "2026-12-28T15:43:01+00:00"
+    },
+    {
+      "id": "ho-d821f90035",
+      "from": "mgr_qa",
+      "to": "qa_arabic",
+      "label": "٢) مراجعة محتوى الريلز",
+      "at": "2026-12-28T15:43:01+00:00"
+    },
+    {
+      "id": "ho-c630f00fdc",
+      "from": "orchestrator",
+      "to": "mgr_qa",
+      "label": "٢) مراجعة محتوى الريلز",
+      "at": "2026-12-28T15:43:01+00:00"
+    },
+    {
+      "id": "ho-d40c7528b6",
+      "from": "mgr_marketing",
+      "to": "growth",
+      "label": "١) تحديد ٣ أفكار ريلز",
+      "at": "2026-12-28T15:42:52+00:00"
+    },
+    {
+      "id": "ho-08c6dab19c",
+      "from": "mgr_marketing",
+      "to": "social",
+      "label": "١) تحديد ٣ أفكار ريلز",
+      "at": "2026-12-28T15:42:52+00:00"
+    },
+    {
+      "id": "ho-3a1e422aa4",
+      "from": "mgr_marketing",
+      "to": "copywriter",
+      "label": "١) تحديد ٣ أفكار ريلز",
+      "at": "2026-12-28T15:42:52+00:00"
+    },
+    {
+      "id": "ho-73df863a53",
+      "from": "orchestrator",
+      "to": "mgr_marketing",
+      "label": "١) تحديد ٣ أفكار ريلز",
+      "at": "2026-12-28T15:42:52+00:00"
+    },
+    {
       "id": "ho-37d69fe75f",
       "from": "qa_arabic",
       "to": "mgr_qa",
@@ -1383,201 +1658,103 @@
       "to": "reviewer",
       "label": "حكم على: ١) تحليل تفاعل وزيارات القوالب",
       "at": "2026-12-28T14:57:51+00:00"
-    },
-    {
-      "id": "ho-aeb12a9621",
-      "from": "updater",
-      "to": "reviewer",
-      "label": "مراجعة اقتراحات المحدّث",
-      "at": "2026-12-28T14:57:26+00:00"
-    },
-    {
-      "id": "ho-e3df9cafc3",
-      "from": "mgr_product",
-      "to": "first_run",
-      "label": "٢) تحديد أول تغيير مقترح للقوالب",
-      "at": "2026-12-28T14:57:01+00:00"
-    },
-    {
-      "id": "ho-595badf77c",
-      "from": "mgr_product",
-      "to": "priorities",
-      "label": "٢) تحديد أول تغيير مقترح للقوالب",
-      "at": "2026-12-28T14:57:01+00:00"
-    },
-    {
-      "id": "ho-7e1b43ffe0",
-      "from": "mgr_product",
-      "to": "feedback",
-      "label": "٢) تحديد أول تغيير مقترح للقوالب",
-      "at": "2026-12-28T14:57:01+00:00"
-    },
-    {
-      "id": "ho-a3b9196b08",
-      "from": "orchestrator",
-      "to": "mgr_product",
-      "label": "٢) تحديد أول تغيير مقترح للقوالب",
-      "at": "2026-12-28T14:57:01+00:00"
-    },
-    {
-      "id": "ho-85febead5c",
-      "from": "mgr_research",
-      "to": "ui",
-      "label": "١) تحليل تفاعل وزيارات القوالب",
-      "at": "2026-12-28T14:56:56+00:00"
-    },
-    {
-      "id": "ho-bfd68c8299",
-      "from": "mgr_research",
-      "to": "sources",
-      "label": "١) تحليل تفاعل وزيارات القوالب",
-      "at": "2026-12-28T14:56:56+00:00"
-    },
-    {
-      "id": "ho-84d689268c",
-      "from": "mgr_research",
-      "to": "market",
-      "label": "١) تحليل تفاعل وزيارات القوالب",
-      "at": "2026-12-28T14:56:56+00:00"
-    },
-    {
-      "id": "ho-4bebc475b9",
-      "from": "orchestrator",
-      "to": "mgr_research",
-      "label": "١) تحليل تفاعل وزيارات القوالب",
-      "at": "2026-12-28T14:56:56+00:00"
-    },
-    {
-      "id": "ho-30371408d1",
-      "from": "reviewer",
-      "to": "mohamed",
-      "label": "التسليم جاهز",
-      "at": "2026-12-28T14:49:43+00:00"
-    },
-    {
-      "id": "ho-3cfb41be1c",
-      "from": "qa_mobile",
-      "to": "orchestrator",
-      "label": "تم: حساب تكلفة الطلب وهامش الربح",
-      "at": "2026-12-28T14:49:42+00:00"
-    },
-    {
-      "id": "ho-2afd080bcb",
-      "from": "unit_econ",
-      "to": "qa_mobile",
-      "label": "حكم على: حساب تكلفة الطلب وهامش الربح",
-      "at": "2026-12-28T14:49:42+00:00"
-    },
-    {
-      "id": "ho-f1bcd7ce5c",
-      "from": "reviewer",
-      "to": "orchestrator",
-      "label": "تم: استخراج بيانات الإعلانات والمصاريف",
-      "at": "2026-12-28T14:49:36+00:00"
-    },
-    {
-      "id": "ho-926ffd643b",
-      "from": "accountant",
-      "to": "reviewer",
-      "label": "حكم على: استخراج بيانات الإعلانات والمصاريف",
-      "at": "2026-12-28T14:49:36+00:00"
     }
   ],
   "last_run": {
-    "id": "run-20261228-145648-9e05",
-    "request": "ملاحظات العملاء على القوالب: إيه أكتر حاجة اتكررت، وإيه أول تغيير نعمله؟",
-    "goal": "تحليل ملاحظات العملاء على القوالب لتحديد المشكلة الأكثر تكراراً وأول تغيير مطلوب",
+    "id": "run-20261228-154236-bdff",
+    "request": "جهّز ٣ أفكار محتوى لريلز الأسبوع الجاي، كل فكرة بهوك ولقطات.",
+    "goal": "تجهيز 3 أفكار محتوى لريلز الأسبوع الجاي بهوك ولقطات بناءً على أرقام النظام.",
     "status": "done",
-    "at": "2026-12-28T14:58:03+00:00",
-    "deliverable": "run-20261228-145648-9e05.md",
-    "tokens": 20809,
+    "at": "2026-12-28T15:44:03+00:00",
+    "deliverable": "run-20261228-154236-bdff.md",
+    "tokens": 20109,
     "candidates": 3,
     "plan": [
       {
-        "title": "١) تحليل تفاعل وزيارات القوالب",
-        "brief": "مراجعة أرقام الزوار والإجمالي 1216 والطلبات 3 لتحديد القالب الأكثر طلباً والشكاوى المتكررة. القبول: تقرير من صفحة واحدة يوضح أكتر قالب اتطلب والشدو المتكرر.",
-        "dept": "research"
+        "title": "١) تحديد ٣ أفكار ريلز",
+        "brief": "كتابة ٣ أفكار محتوى لريلز الأسبوع الجاي، كل فكرة تضم هوك ولقطات حقيقية مناسبة لعرض المجاني الساري لحد 2027-01-01.",
+        "dept": "marketing"
       },
       {
-        "title": "٢) تحديد أول تغيير مقترح للقوالب",
-        "brief": "بناءً على نتيجة البحث، اقتراح أول تعديل تقني أو تصميمي على القوالب الحالية. القبول: وثيقة مواصفات التغيير الأول مع خطوات التنفيذ.",
-        "dept": "product"
+        "title": "٢) مراجعة محتوى الريلز",
+        "brief": "مراجعة الأفكار الـ ٣ للتأكد من خلوها من أي بيانات عملاء حقيقية وأنها تتوافق مع الأرقام المتاحة مثل إجمالي الزوار ١٢١٦.",
+        "dept": "qa"
       }
     ],
     "tasks": [
       {
-        "title": "١) تحليل تفاعل وزيارات القوالب",
-        "dept": "research",
+        "title": "١) تحديد ٣ أفكار ريلز",
+        "dept": "marketing",
         "verdict": "revise",
         "score": 3,
         "decision": "pick",
         "winner": 1,
-        "reason": "مانع: المرشح الأول قدم بيانات من الداتابيز ولكن التسليم مقتطع بسبب التوكن، ومع ذلك التزم بالبيانات المتاحة. المرشح الثاني حصل على صفر لوجود اقتطاع وعدم اكتمال التوثيق. المرشح الثالث حصل على صفر لوجود أرقام غير موثقة في الداتابيز ومخالفة لقواعد الأسعار والأرقام القياسية (رقم بلا مصدر). | بوابة الأرقام: مصمم واجهات: 1 رقم بلا مصدر",
-        "manager": "mgr_research",
-        "unsourced": 1,
+        "reason": "المرشح الأول ناقص وقصره السقف ولم يلتزم بتفاصيل المقاسات، والمرشح الثالث قدم تحليل نمو بدلاً من أفكار ريلز بهوك ولقطات للطلب. المرشح الثاني قدم خطة ريلز واضحة بها مقاسات ١٠٨٠×١٩٢٠ واستخدم الأرقام المتاحة مثل تاريخ انتهاء العرض 2027-01-01. | بوابات التحقق: مسؤول سوشيال: 1 رقم بلا مصدر، مسؤول سوشيال: 1 ادعاء بلا مصدر، محلل نمو: 1 رقم بلا مصدر | الحكم اتنقل لمرشح نضيف من غير أرقام ولا ادعاءات.",
+        "manager": "mgr_marketing",
+        "unsourced": 2,
         "count": 3,
         "candidates": [
           {
-            "seat_id": "market",
-            "seat_name": "باحث سوق",
-            "role": "منافسين وأسعار",
+            "seat_id": "copywriter",
+            "seat_name": "كاتب محتوى",
+            "role": "نصوص وكابشن",
             "score": 3,
             "chosen": true
           },
           {
-            "seat_id": "sources",
-            "seat_name": "باحث مصادر",
-            "role": "مصادر وحقوق",
+            "seat_id": "social",
+            "seat_name": "مسؤول سوشيال",
+            "role": "بوستات وستوري",
             "score": 0,
             "chosen": false
           },
           {
-            "seat_id": "ui",
-            "seat_name": "مصمم واجهات",
-            "role": "شكل الشاشات",
+            "seat_id": "growth",
+            "seat_name": "محلل نمو",
+            "role": "أرقام وتحويل",
             "score": 0,
             "chosen": false
           }
         ]
       },
       {
-        "title": "٢) تحديد أول تغيير مقترح للقوالب",
-        "dept": "product",
+        "title": "٢) مراجعة محتوى الريلز",
+        "dept": "qa",
         "verdict": "revise",
-        "score": 8,
+        "score": 3,
         "decision": "pick",
-        "winner": 2,
-        "reason": "مانع: المرشح ١ أخذ ٢/١٠ بسبب بتر النص وغياب أدلة دقيقة. المرشح ٣ أخذ ٣/١٠ لغياب أدلة ربط دقيقة بالأرقام المتاحة. الاختيار للمرشح رقم ٢ بدرجة ٨/١٠ لأنه ربط أولوية تعديل القوالب بالبيانات الحقيقية المذكورة في الطلب (صفر إيراد مؤكد و٣ طلبات مدفوعة مجانية من داتابيز موقع ڤاولي بتاريخ 2026-12-28) مع تحديد أثر وجهد قابل للتنفيذ بكرة ودليل سطر الداتابيز. | بوابة الأرقام: مهندس أول تجربة: 2 رقم بلا مصدر",
-        "manager": "mgr_product",
-        "unsourced": 2,
+        "winner": 1,
+        "reason": "مانع: المرشح ١ و٢ و٣ لم يقدموا أفكار ريلز بهوك ولقطات للطلب الأصلي واكتفوا بالمراجعة العامة، وتم خصم الدرجات لعدم وجود أدلة كاملة وأرقام مالية موثقة بلينك مصدر. الدمج ضروري لإنتاج المطلوب بالكامل بناء على الداتابيز: إجمالي الزوار ١٢١٦ وزيارة ١ سنة 2027. | بوابات التحقق: مسؤول أمان: 1 ادعاء بلا مصدر",
+        "manager": "mgr_qa",
+        "unsourced": 0,
         "count": 3,
         "candidates": [
           {
-            "seat_id": "feedback",
-            "seat_name": "مركّب ملاحظات العملاء",
-            "role": "من الشكاوى لتغيير",
-            "score": 2,
-            "chosen": false
-          },
-          {
-            "seat_id": "priorities",
-            "seat_name": "محدد أولويات",
-            "role": "اللي جاي واللي لأ",
-            "score": 8,
+            "seat_id": "qa_arabic",
+            "seat_name": "مدقق عربي واتجاه",
+            "role": "لغة وRTL",
+            "score": 3,
             "chosen": true
           },
           {
-            "seat_id": "first_run",
-            "seat_name": "مهندس أول تجربة",
-            "role": "أول ١٠ ثواني",
+            "seat_id": "security",
+            "seat_name": "مسؤول أمان",
+            "role": "مفاتيح وبيانات",
             "score": 0,
+            "chosen": false
+          },
+          {
+            "seat_id": "qa_mobile",
+            "seat_name": "مختبر موبايل",
+            "role": "اختبار على الأجهزة",
+            "score": 2,
             "chosen": false
           }
         ]
       }
     ]
   },
-  "server_time": "2026-12-28T15:38:05+00:00",
+  "server_time": "2026-12-28T15:44:04+00:00",
   "settings": {
     "model": "gemini-3.5-flash-lite",
     "candidates": 3,
