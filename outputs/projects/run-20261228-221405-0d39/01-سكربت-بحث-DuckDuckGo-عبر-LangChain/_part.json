@@ -1,0 +1,19 @@
+{
+  "id": "01-سكربت-بحث-DuckDuckGo-عبر-LangChain",
+  "title": "سكربت بحث DuckDuckGo عبر LangChain",
+  "dept": "engineering",
+  "owner": "مدير قسم الهندسة",
+  "purpose": "سكربت بحث DuckDuckGo عبر LangChain",
+  "files": [
+    {
+      "name": "01-المحتوى.md",
+      "lines": 10,
+      "bytes": 995
+    }
+  ],
+  "depends_on": [],
+  "provides": [
+    "المحتوى"
+  ],
+  "overflow": false
+}

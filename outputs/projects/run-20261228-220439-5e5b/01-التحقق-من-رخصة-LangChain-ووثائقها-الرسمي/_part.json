@@ -1,0 +1,19 @@
+{
+  "id": "01-التحقق-من-رخصة-LangChain-ووثائقها-الرسمي",
+  "title": "التحقق من رخصة LangChain ووثائقها الرسمية",
+  "dept": "research",
+  "owner": "مدير قسم البحث",
+  "purpose": "التحقق من رخصة LangChain ووثائقها الرسمية",
+  "files": [
+    {
+      "name": "01-المحتوى.md",
+      "lines": 5,
+      "bytes": 641
+    }
+  ],
+  "depends_on": [],
+  "provides": [
+    "المحتوى"
+  ],
+  "overflow": false
+}

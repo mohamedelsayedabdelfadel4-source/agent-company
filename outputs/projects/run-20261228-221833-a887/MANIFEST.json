@@ -1,0 +1,60 @@
+{
+  "project": "run-20261228-221833-a887",
+  "created_at": "2026-12-28T22:20:11+00:00",
+  "caps": {
+    "file_lines": 80,
+    "file_bytes": 6000,
+    "files_per_part": 24,
+    "parts": 8
+  },
+  "parts": [
+    {
+      "id": "01-تثبيت-Ollama-على-جهاز-تجريبي",
+      "title": "تثبيت Ollama على جهاز تجريبي",
+      "dept": "engineering",
+      "owner": "مدير قسم الهندسة",
+      "files": [
+        {
+          "name": "01-المحتوى.md",
+          "lines": 5,
+          "bytes": 742,
+          "sha256": "49be74ccc276fc3a"
+        }
+      ]
+    },
+    {
+      "id": "02-تشغيل-موديل-خفيف-محلياً",
+      "title": "تشغيل موديل خفيف محلياً",
+      "dept": "engineering",
+      "owner": "مدير قسم الهندسة",
+      "files": [
+        {
+          "name": "01-المحتوى.md",
+          "lines": 7,
+          "bytes": 1186,
+          "sha256": "5980beb248aad30f"
+        }
+      ]
+    },
+    {
+      "id": "03-اختبار-التشغيل-بدون-إنترنت",
+      "title": "اختبار التشغيل بدون إنترنت",
+      "dept": "qa",
+      "owner": "مدير قسم الجودة",
+      "files": [
+        {
+          "name": "01-المحتوى.md",
+          "lines": 7,
+          "bytes": 1065,
+          "sha256": "86da4ed0e39853a6"
+        }
+      ]
+    }
+  ],
+  "totals": {
+    "parts": 3,
+    "files": 3,
+    "lines": 19,
+    "bytes": 2993
+  }
+}

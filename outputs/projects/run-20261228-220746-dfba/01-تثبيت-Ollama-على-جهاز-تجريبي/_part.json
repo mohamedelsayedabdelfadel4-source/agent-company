@@ -1,0 +1,19 @@
+{
+  "id": "01-تثبيت-Ollama-على-جهاز-تجريبي",
+  "title": "تثبيت Ollama على جهاز تجريبي",
+  "dept": "qa",
+  "owner": "مدير قسم الجودة",
+  "purpose": "تثبيت Ollama على جهاز تجريبي",
+  "files": [
+    {
+      "name": "01-المحتوى.md",
+      "lines": 44,
+      "bytes": 3218
+    }
+  ],
+  "depends_on": [],
+  "provides": [
+    "المحتوى"
+  ],
+  "overflow": false
+}
