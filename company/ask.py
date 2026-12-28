@@ -11,6 +11,7 @@
 """
 from __future__ import annotations
 
+import re
 import uuid
 from datetime import datetime
 
@@ -75,10 +76,32 @@ def _gate(text: str, allowed: list[str]) -> dict:
     gated = claims["text"]
     removed = int(checked["count"]) + int(claims["count"])
     if removed:
-        kept = [line for line in gated.splitlines() if UNKNOWN not in line]
-        gated = "\n".join(kept).strip()
+        gated = _drop_unknown(gated)
     return {"text": gated, "unsourced": int(checked["count"]),
-            "claims": int(claims["count"])}
+            "claims": int(claims["count"]), "removed": removed}
+
+
+SENTENCE = re.compile(r"(?<=[.!؟])\s+")
+
+
+def _drop_unknown(text: str) -> str:
+    """بيشيل الجملة اللي فيها رقم اتشال، وبيسيب باقي الرد زي ما هو."""
+    out: list[str] = []
+    for line in (text or "").splitlines():
+        if UNKNOWN not in line:
+            out.append(line)
+            continue
+        kept = [part for part in SENTENCE.split(line) if UNKNOWN not in part]
+        joined = " ".join(part.strip() for part in kept if part.strip())
+        if joined.strip():
+            out.append(joined)
+    return "\n".join(out).strip()
+
+
+def _retry_brief(brief: str) -> str:
+    return (brief + "\n\nقاعدة صارمة في الرد ده: ممنوع أي رقم مخترع. استخدم بس الأرقام اللي "
+            "مكتوبة حرفيًا في البلوك اللي فوق، وأي رقم تاني اكتب مكانه «مش متأكد» — "
+            "الأرقام اللي بلا مصدر بتتشال من الرد قبل ما يوصل للمالك.")
 
 
 def _count(value, default: int) -> int:
@@ -157,7 +180,8 @@ class AskDesk:
                                            "reason": "مدير المشاريع مقسّمش السؤال لأي جزء."}],
                     "failed": True, "goal": goal, "plan_seat": plan_seat}
         rows = self._run_tasks(run_id, question, tasks, count)
-        return {"tasks": rows, "gaps": [r for r in rows if r.get("gap")],
+        return {"tasks": rows, "gaps": [{"title": r["title"], "reason": r["gap"]}
+                                        for r in rows if r.get("gap")],
                 "goal": goal, "plan_seat": plan_seat, "failed": False}
 
     def _dept_route(self, run_id: str, question: str, ask: dict) -> dict:
@@ -171,7 +195,8 @@ class AskDesk:
         count = _count(ask.get("count"), DEPT_ROUTE_COUNT)
         task = {"title": f"سؤال لقسم {_dept_name(dept)}", "brief": question, "dept": dept}
         rows = self._run_tasks(run_id, question, [task], count, plan_seat="")
-        return {"tasks": rows, "gaps": [r for r in rows if r.get("gap")],
+        return {"tasks": rows, "gaps": [{"title": r["title"], "reason": r["gap"]}
+                                        for r in rows if r.get("gap")],
                 "goal": f"سؤال مباشر لقسم {_dept_name(dept)}", "plan_seat": "",
                 "failed": False}
 
@@ -322,6 +347,19 @@ class AskDesk:
                 continue
             usage = out.get("usage") or {}
             gated = _gate(out["data"]["text"], [question, title, brief])
+            if not gated["text"].strip() and gated["removed"]:
+                # محاولة تانية بطلب صريح: من غير أي رقم مخترع
+                try:
+                    again = self.company._step(
+                        run_id, seat["id"], f"يرد تاني من غير أرقام: {title}",
+                        lambda seat=seat, item=item: agents.specialist(
+                            self.llm, seat, _retry_brief(item["brief"]), question, 1,
+                            lessons=self.company.lessons),
+                        task_key=title)
+                    usage = again.get("usage") or usage
+                    gated = _gate(again["data"]["text"], [question, title, brief])
+                except Exception:  # noqa: BLE001 - المحاولة التانية كمال، مش شرط
+                    pass
             if not gated["text"].strip():
                 row["gap"] = (f"{seat['name']} كتب أرقام بلا مصدر، فاتشال رده كله — "
                               "مفيش رد موثّق في الجزء ده.")
