@@ -50,11 +50,21 @@ async function fetchRepo(name, fallbackPath) {
 
 async function workerCall(action, payload) {
   const body = Object.assign({ action }, payload || {});
-  const res = await fetch(WORKER + "/", {
-    method: "POST",
-    headers: { "Content-Type": "application/json", "x-hire-key": keyGet() },
-    body: JSON.stringify(body),
-  });
+  const ctrl = typeof AbortController === "function" ? new AbortController() : null;
+  const timer = ctrl ? setTimeout(() => ctrl.abort(), 12000) : null;
+  let res;
+  try {
+    res = await fetch(WORKER + "/", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "x-hire-key": keyGet() },
+      body: JSON.stringify(body),
+      signal: ctrl ? ctrl.signal : undefined,
+    });
+  } catch (err) {
+    if (timer) clearTimeout(timer);
+    return { status: 0, data: { ok: false, msg: "السيرفر ما ردّش في ١٢ ثانية — جرّب تاني." } };
+  }
+  if (timer) clearTimeout(timer);
   let data = null;
   try { data = await res.json(); } catch (e) { data = null; }
   return { status: res.status, data: data || {} };
@@ -300,14 +310,34 @@ function openKey(providerId) {
 }
 
 /* ---------- قرار على اقتراح ---------- */
-async function decideProposal(id, decision) {
-  const out = await api("decide", { id, decision });
-  toast(out.msg, out.ok ? "ok" : "bad");
-  if (!out.ok) return;
+async function decideProposal(id, decision, btn) {
+  const buttons = btn ? Array.from(btn.parentNode.querySelectorAll("[data-decide]")) : [];
+  const label = btn ? btn.textContent : "";
+  buttons.forEach((b) => { b.disabled = true; });
+  if (btn) btn.textContent = decision === "approve" ? "بنوافق…" : "بنرفض…";
+  const restore = () => {
+    buttons.forEach((b) => { b.disabled = false; });
+    if (btn) btn.textContent = label;
+  };
+  const started = Date.now();
+  let out;
+  try {
+    out = await api("decide", { id, decision });
+  } catch (err) {
+    out = { ok: false, msg: "مش قادر أوصل للسيرفر — جرّب تاني." };
+  }
+  if (!out || !out.ok) {
+    restore();
+    toast((out && out.msg) || "الطلب فشل — جرّب تاني.", "bad");
+    return;
+  }
+  toast(out.msg + " (" + ((Date.now() - started) / 1000).toFixed(1) + " ثانية)", "ok");
   try {
     DATA = await D.load();
     renderProps();
-  } catch (e) { /* المشهد بيفضل زي ما هو */ }
+  } catch (e) {
+    restore();
+  }
 }
 
 /* ---------- تبويب التحكم ---------- */
