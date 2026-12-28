@@ -101,7 +101,8 @@
       const meta = STATUS[status] || STATUS.idle;
       const provName = s.provider ? (provNames.get(s.provider) || s.provider) : "";
       const provStatus = s.provider_status === "ready" ? "جاهز"
-        : s.provider_status === "needs_key" ? "محتاج مفتاح" : (s.provider_status || "");
+        : s.provider_status === "needs_key" ? "محتاج مفتاح"
+        : s.provider_status === "busy" ? "مزحوم مؤقتًا" : (s.provider_status || "");
       return Object.assign({}, s, {
         providerLabel: provName ? provName + (provStatus ? " · " + provStatus : "") : "",
         providerStatusLabel: provStatus,
@@ -123,7 +124,7 @@
       d.working = d.seats.filter((s) => s.statusKey === "working").length;
       d.done = d.seats.filter((s) => s.statusKey === "done").length;
       /* أرقام القسم للتوزيع والشفافية: جاهز / محتاج مفتاح / مش بيتشغل + مزوّدين */
-      d.ready = d.seats.filter((s) => s.provider_status === "ready").length;
+      d.ready = d.seats.filter((s) => s.provider_status === "ready" || s.provider_status === "busy").length;
       d.needsKey = d.seats.filter((s) => s.provider_status === "needs_key").length;
       d.noApi = d.seats.filter((s) => s.provider_status && s.provider_status !== "ready"
         && s.provider_status !== "needs_key").length;

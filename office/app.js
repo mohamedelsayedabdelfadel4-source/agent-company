@@ -384,6 +384,7 @@ function provFailing(pid) {
 }
 function provShortReason(pid) {
   const row = provHealth(pid) || {};
+  if (row.kind === "busy") return "مزحوم مؤقتًا";
   const reason = String(row.reason || "");
   if (reason.indexOf("401") >= 0) return "٤٠١ مفتاح";
   if (reason.indexOf("429") >= 0) return "٤٢٩ سقف";
