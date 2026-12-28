@@ -992,6 +992,17 @@ SEAT_PLAYBOOK: dict[str, dict] = {
 
 }
 
+# ---------------------------------------------------------------- دفاتر الكراسي المضافة
+# نفس مصدر seats_extra.json: الكرسي اللي بيتضاف من المكتب بياخد دفتر شغل زي أي كرسي،
+# فالخطوات والتسليمات والممنوعات بتتحقن في برومبته من أول مهمة.
+try:  # جوّه الباكدج
+    from .extra import load_extra as _load_extra
+except ImportError:  # تشغيل الملف لوحده
+    from company.extra import load_extra as _load_extra
+
+SEAT_PLAYBOOK.update(_load_extra()["playbooks"])
+del _load_extra
+
 
 def playbook(seat_id: str) -> dict:
     return SEAT_PLAYBOOK.get(seat_id) or {}

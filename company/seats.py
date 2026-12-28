@@ -211,10 +211,38 @@ SEATS = [
              "مبني على دليل."},
 ]
 
+# ---------------------------------------------------------------- كراسي اتضافت من غير كود
+# محمد بيضيف موظف من صفحة المكتب، والووركفلو بيكتبه في company/seats_extra.json.
+# بنقراه هنا عشان الكرسي يبقى كرسي حقيقي: ليه قسم ومدير، وبياخد شغل زي أي حد،
+# وبيدخل في العدّ اللي المكتب بيعرضه. لو الملف مش موجود، مفيش أي حاجة بتتغير.
+try:  # جوّه الباكدج
+    from .extra import load_extra as _load_extra
+except ImportError:  # تشغيل الملف لوحده
+    from company.extra import load_extra as _load_extra
+
+_EXTRA_SEATS = _load_extra()["seats"]
+for _extra_seat in _EXTRA_SEATS:
+    if _extra_seat["id"] in {s["id"] for s in SEATS}:
+        continue
+    _dept = _extra_seat.get("dept") if _extra_seat.get("dept") in DEPT_BY_ID else "management"
+    _seat = {
+        "id": _extra_seat["id"],
+        "name": _extra_seat.get("name") or _extra_seat["id"],
+        "role": _extra_seat.get("role") or "موظف",
+        "dept": _dept,
+        "kind": _extra_seat.get("kind") or "agent",
+        "hired": _extra_seat.get("hired", True),
+        "duty": _extra_seat.get("duty") or "",
+    }
+    if _extra_seat.get("reports_to"):
+        _seat["reports_to"] = _extra_seat["reports_to"]
+    SEATS.append(_seat)
+del _EXTRA_SEATS
+
 SEAT_BY_ID = {s["id"]: s for s in SEATS}
 MANAGER_BY_DEPT = {s["dept"]: s["id"] for s in SEATS if s.get("manager")}
 DEPARTMENT_MANAGERS = {s["dept"]: s for s in SEATS if s.get("manager")}
 
 ACTIVE_SEATS = [s["id"] for s in SEATS if s.get("hired") and s["kind"] == "agent"]
-assert len(SEATS) == 49, len(SEATS)
+assert len(SEATS) >= 49, len(SEATS)
 assert set(MANAGER_BY_DEPT) == {d["id"] for d in DEPARTMENTS}, MANAGER_BY_DEPT

@@ -37,6 +37,87 @@ const view = {
 
 const $ = (id) => document.getElementById(id);
 
+/* ------------------------------------------------------------------ إضافة موظف
+
+   المكتب صفحة ثابتة على جيت هب بيدجز: مفيش توكن فيها ومينفعش تكتب في الريبو.
+   عشان كده الإضافة بتم من ووركفلو جوّه الريبو:
+   - زرار «ضيف موظف» بيفتح صفحة التشغيل اليدوي (workflow_dispatch).
+   - زرار «وظّف الكرسي ده» في اقتراح مسؤول التوظيف بيفتح Issue جاهز بالبيانات،
+     والووركفلو بيقراه ويضيف الكرسي لما محمد يدوس Submit.
+   الاتنين بيكتبوا الكرسي في company/seats_extra.json و state.json، فالمكتب
+   بيلاقيه لوحده في التحديث اللي بعده. */
+
+const REPO = "mohamedelsayedabdelfadel4-source/agent-company";
+const HIRE_URL = "https://github.com/" + REPO + "/actions/workflows/hire.yml";
+const FIRE_URL = "https://github.com/" + REPO + "/actions/workflows/fire.yml";
+const ISSUE_URL = "https://github.com/" + REPO + "/issues/new";
+
+function deptLabel(id) {
+  const dept = ((view.data && view.data.departments) || []).find((d) => d.id === id);
+  return dept ? dept.name : String(id || "");
+}
+
+function isHireItem(item) {
+  if (!item) return false;
+  return item.kind === "new_seat" || String(item.by || "").indexOf("التوظيف") >= 0;
+}
+
+function hireIssueURL(item) {
+  const name = String(item.title || "").trim();
+  const duty = String(item.duty || item.body || "").trim();
+  const dept = String(item.dept || "").trim();
+  const payload = {
+    name: name,
+    role: duty.slice(0, 70),
+    dept: dept,
+    duty: duty,
+    proposal: String(item.id || ""),
+    why: String(item.why || ""),
+  };
+  const marker = "<!-- hire-request " + JSON.stringify(payload).replace(/--/g, "- -") + " -->";
+  const lines = [
+    "طلب توظيف جاهز من المكتب. دوس Submit new issue وبس — البيانات اللي تحت الخط هي الطلب.",
+    "",
+    "**الكرسي:** " + name,
+    dept ? "**القسم:** " + deptLabel(dept) : null,
+    duty ? "**الوظيفة:** " + duty : null,
+    item.why ? "**ليه:** " + item.why : null,
+    "",
+    "---",
+    marker,
+  ].filter((line) => line !== null);
+  return ISSUE_URL + "?title=" + encodeURIComponent("توظيف: " + (name || "كرسي جديد")) +
+    "&body=" + encodeURIComponent(lines.join("\n"));
+}
+
+function hireLinkHTML(item, label) {
+  return '<a class="btn tiny primary" style="display:inline-block;text-decoration:none" href="' +
+    esc(hireIssueURL(item)) + '" target="_blank" rel="noopener">' +
+    esc(label || "وظّف الكرسي ده") + "</a>";
+}
+
+function openHireHelp() {
+  openModal(
+    "<h3>ضيف موظف جديد</h3>" +
+    '<div class="m-sub">من غير كود، من الموبايل في ٣ لمسات. الكرسي بيظهر هنا لوحده بعد دقيقة.</div>' +
+    '<div class="m-label">١ — افتح صفحة التوظيف</div>' +
+    '<div class="m-task">دوس الزرار اللي تحت، وبعدين «Run workflow» (زرار أخضر على اليمين فوق).</div>' +
+    '<div class="m-actions"><a class="btn primary" style="display:inline-block;text-decoration:none" href="' +
+      HIRE_URL + '" target="_blank" rel="noopener">افتح صفحة التوظيف</a></div>' +
+    '<div class="m-label">٢ — اكتب الكرسي</div>' +
+    '<div class="m-task">الاسم، الدور في سطر، القسم من اللستة، والشغل بالتفصيل (بيعمل إيه وبيسلّم إيه). ' +
+      "خانة «تحت مين» اختيارية: سيبها فاضية يبقى تحت مدير قسمه.</div>" +
+    '<div class="m-label">٣ — دوس Run workflow</div>' +
+    '<div class="m-task">استنى دقيقة وارجع للمكتب: المكتب الجديد هيبقى في قسمه، والعدّ زاد واحد. ' +
+      "لو التشغيل طلع فيه خطأ أحمر، افتحه وشوف آخر سطر — بيقول ناقص إيه.</div>" +
+    '<div class="m-label">شيل موظف</div>' +
+    '<div class="m-task">نفس الطريقة من <a href="' + FIRE_URL + '" target="_blank" rel="noopener">صفحة الشيل</a>: ' +
+      "اكتب اسم الكرسي أو رقمه. الكراسي الأساسية مش بتتشال من هنا.</div>" +
+    '<div class="m-label">ملاحظة</div>' +
+    '<div class="m-task">الووركفلو بيكتب الكرسي في الريبو ويعمل كوميت. مفيش أي توكن محفوظ في الصفحة دي.</div>'
+  );
+}
+
 function fmtNum(n) {
   return new Intl.NumberFormat("en-US").format(Number(n) || 0);
 }
@@ -1312,7 +1393,7 @@ function renderTeam(seats, departments) {
     if (!groups.has(seat.dept)) groups.set(seat.dept, []);
     groups.get(seat.dept).push(seat);
   });
-  let html = "";
+  let html = '<button class="scan-btn" id="hire-btn" type="button">＋ ضيف موظف للشركة</button>';
   departments.forEach((dept) => {
     const list = groups.get(dept.id) || [];
     if (!list.length) return;
@@ -1334,6 +1415,8 @@ function renderTeam(seats, departments) {
     });
   });
   box.innerHTML = html;
+  const hireBtn = $("hire-btn");
+  if (hireBtn) hireBtn.addEventListener("click", openHireHelp);
   box.querySelectorAll("[data-seat]").forEach((node) => {
     node.addEventListener("click", () => openSeatPanel(node.getAttribute("data-seat")));
   });
@@ -1439,6 +1522,10 @@ function reviewCard(review) {
   const decision = (review.decision_note || review.apply_note)
     ? '<div class="rev-note">' + esc(review.apply_note || review.decision_note) + "</div>"
     : "";
+  const hire = isHireItem(review) && status === "pending"
+    ? (review.hired_seat ? '<div class="rev-actions"><span class="chip ok">اتوظف ✓</span></div>'
+      : '<div class="rev-actions">' + hireLinkHTML(review) + "</div>")
+    : "";
   const actions = status === "pending" && !STATIC
     ? '<div class="rev-actions">' +
       '<button class="btn tiny primary" type="button" data-decide="' + esc(review.id) + '" data-approve="1">موافق — طبّقه</button>' +
@@ -1451,7 +1538,7 @@ function reviewCard(review) {
     "<h4>" + esc(review.title || "") + "</h4>" +
     (review.why ? '<p class="rev-why">' + esc(review.why) + "</p>" : "") +
     (review.body ? '<p class="rev-body">' + esc(review.body) + "</p>" : "") +
-    repeat + decision + actions +
+    repeat + decision + hire + actions +
     '<div class="rev-foot">نوع التغيير: ' + esc(review.kind || "—") +
     (review.target ? " · " + esc(review.target) : "") +
     " · كلّفت " + fmtNum(review.tokens) + " توكن</div>" +
@@ -1505,9 +1592,16 @@ function renderProps() {
   } else {
     html += view.proposals.map((prop) => {
       const ok = prop.status === "معتمد للمراجعة";
+      const hire = isHireItem(prop);
+      const action = prop.hired_seat
+        ? '<span class="chip ok">اتوظف ✓</span>'
+        : (hire ? hireLinkHTML(prop) : "");
       return '<div class="prop"><h4>' + esc(prop.title) + "</h4><p>" + esc(prop.why) + "</p>" +
+        (hire && prop.duty ? '<p style="margin-top:6px">' + esc(prop.duty) + "</p>" : "") +
         '<div class="pfoot"><span class="chip ' + (ok ? "ok" : "bad") + '">' + esc(prop.status) + "</span>" +
-        '<span>' + fmtTime(prop.created_at) + "</span></div></div>";
+        '<span>' + fmtTime(prop.created_at) + "</span></div>" +
+        (action ? '<div class="pfoot" style="margin-top:8px">' + action + "</div>" : "") +
+        "</div>";
     }).join("");
   }
   html += '<div class="empty" style="padding:14px 6px;text-align:start">المحدّث بيقترح من معرفة الموديل، ' +

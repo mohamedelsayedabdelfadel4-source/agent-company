@@ -542,6 +542,8 @@ class Company:
             self.db.add_proposal(pid, "hr", item["title"], body, item["why"], "قيد المراجعة")
             self.store.add_proposal({
                 "id": pid, "title": item["title"], "why": item["why"], "body": body,
+                "dept": item.get("dept", ""), "duty": item.get("duty", ""),
+                "verify": item.get("verify", ""),
                 "status": "قيد المراجعة", "by": "مسؤول التوظيف", "kind": "new_seat",
                 "note": "محتاج موافقة محمد — مفيش كرسي بيتضاف لوحده",
                 "created_at": now_iso(),
