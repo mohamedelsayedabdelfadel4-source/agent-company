@@ -479,6 +479,221 @@ def reviewer(llm, request: str, task_title: str, text: str, round_no: int = 0) -
             "raw": out["text"], "summary": f"{verdict} — {score}/10", "usage": out}
 
 
+# ---------------------------------------------------------------- مراجعة الملفات (ملف ملف)
+# قاعدة محمد (٢٨ ديسمبر ٢٠٢٦): «الملف بيتعمل له مراجعة كملف، مش للبرنامج كله على
+# بعضه، وبعد ما بيتربطوا ببعض بيتعمل لهم مراجعة تاني».
+# فالنداء هنا بياخد ملفات الجزء، وبيرجّع قرار لكل ملف لوحده بعينين مع بعض:
+# Reality Checker (دليل مش انطباع) وEvidence Collector (دليل مذكور لكل قبول).
+# نداء واحد لكل مجموعة ملفات عشان سقف التوكن — لكن القرار والدرجة والدليل لكل
+# ملف لوحده، ومفيش قرار واحد للبرنامج كله.
+
+FILE_REVIEW_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "files": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "name": {"type": "string"},
+                    "reality": {
+                        "type": "object",
+                        "properties": {
+                            "verdict": {"type": "string", "enum": ["pass", "revise"]},
+                            "score": {"type": "integer"},
+                            "notes": {"type": "string"},
+                        },
+                        "required": ["verdict", "notes"],
+                    },
+                    "evidence": {
+                        "type": "object",
+                        "properties": {
+                            "verdict": {"type": "string", "enum": ["pass", "revise"]},
+                            "items": {"type": "array", "items": {"type": "string"}},
+                            "missing": {"type": "string"},
+                        },
+                        "required": ["verdict"],
+                    },
+                },
+                "required": ["name", "reality", "evidence"],
+            },
+        },
+        "part_notes": {"type": "string"},
+    },
+    "required": ["files"],
+}
+
+FILE_REVIEW_SYSTEM = (
+    "انت مراجعة ملفات في شركة وكلاء، وبتشتغل بعينين مع بعض في نفس الوقت: "
+    "Reality Checker: بتفترض إن الملف ناقص لحد ما تلاقي دليل مذكور، وبترفض بموضع محدد. "
+    "Evidence Collector: لكل قبول لازم دليل مكتوب (رقم، سطر، عنوان، خطوة تكرار). "
+    "بتراجع كل ملف لوحده، مش البرنامج كله: "
+    "الملف اللي فيه أكتر من مسؤولية واحدة = revise (لازم يتقسم). "
+    "الملف اللي مش بيرد على الجزء اللي هو فيه = revise. "
+    "أي رقم أو سعر أو موعد من غير مصدر مقروء = revise واكتب «رقم بلا مصدر». "
+    "أي بيانات عميل حقيقية = revise. "
+    "متجاملش، ومفيش ملاحظة عامة زي «حسّن الشكل»: كل ملاحظة بموضعها في الملف. "
+    + rules_block("reviewer") + " "
+    "ردّك JSON فقط، ولكل ملف في المدخل قرار لوحده: "
+    '{"files": [{"name": "اسم الملف", "reality": {"verdict": "pass" أو "revise", '
+    '"score": من ٠ لـ ١٠, "notes": "ملاحظة بموضعها"}, '
+    '"evidence": {"verdict": "pass" أو "revise", "items": ["الدليل المذكور"], '
+    '"missing": "الدليل الناقص"}}], "part_notes": "سطر عن الجزء كله"}'
+)
+
+
+def _dry_file_review(files: list[dict]) -> dict:
+    out = []
+    for item in files:
+        body = item.get("content") or ""
+        lines = int(item.get("lines") or len(body.splitlines()))
+        heads = body.count("\n## ")
+        ok = lines >= 3 and bool(body.lstrip().startswith("#"))
+        out.append({
+            "name": item.get("name"),
+            "reality": {
+                "verdict": "pass" if ok else "revise",
+                "score": 7 if ok else 4,
+                "notes": (f"الملف مسؤولية واحدة ({lines} سطر) وفيه عنوان واضح." if ok
+                          else "الملف قصير أو من غير عنوان — محتاج يتكتب من جديد."),
+            },
+            "evidence": {
+                "verdict": "pass" if ok else "revise",
+                "items": [f"حجم الملف: {lines} سطر", f"عناوين جوّاه: {heads}"],
+                "missing": "" if ok else "محتوى كفاية للحكم",
+            },
+        })
+    return {"files": out, "part_notes": "مراجعة في وضع التجربة (قالب محلي)."}
+
+
+def file_review(llm, request: str, files: list[dict], part_title: str = "",
+                max_chars: int = 600) -> dict:
+    """مراجعة ملف ملف: Reality Checker + Evidence Collector في نداء واحد."""
+    parts = [f"طلب المالك:\n{request}", f"الجزء: {part_title}", ""]
+    for item in files[:8]:
+        body = (item.get("content") or "").strip()
+        if len(body) > max_chars:
+            body = body[:max_chars] + "\n… (اتقصّر عشان سقف التوكن)"
+        parts.append(f"--- ملف: {item.get('name')} ({item.get('lines')} سطر) ---")
+        parts.append(body)
+        parts.append("")
+    parts.append("راجع كل ملف لوحده بالعينين، ومفيش أي كلام خارج JSON.")
+    out = llm.complete(
+        "reviewer", FILE_REVIEW_SYSTEM + _extra("reviewer"), "\n".join(parts),
+        dry_fn=lambda: json.dumps(_dry_file_review(files), ensure_ascii=False),
+        temperature=0.2, max_output_tokens=700, schema=FILE_REVIEW_SCHEMA,
+    )
+    data = out.get("json") or _safe_json(out["text"], lambda: _dry_file_review(files))
+    rows = data.get("files") if isinstance(data.get("files"), list) else []
+    by_name = {str(r.get("name") or ""): r for r in rows if isinstance(r, dict)}
+    result = []
+    for index, item in enumerate(files[:8]):
+        row = by_name.get(str(item.get("name"))) or (rows[index] if index < len(rows)
+                                                      and isinstance(rows[index], dict) else {})
+        reality = row.get("reality") if isinstance(row.get("reality"), dict) else {}
+        evidence = row.get("evidence") if isinstance(row.get("evidence"), dict) else {}
+        verdict = str(reality.get("verdict") or "").lower()
+        if verdict not in ("pass", "revise"):
+            verdict = "revise"
+        ev_verdict = str(evidence.get("verdict") or "").lower()
+        if ev_verdict not in ("pass", "revise"):
+            ev_verdict = verdict
+        try:
+            score = max(0, min(10, int(float(reality.get("score", 0)))))
+        except (TypeError, ValueError):
+            score = 0
+        result.append({
+            "name": item.get("name"),
+            "reality": {"verdict": verdict, "score": score,
+                        "notes": str(reality.get("notes") or "").strip()[:400]},
+            "evidence": {"verdict": ev_verdict,
+                         "items": _clean_list(evidence.get("items"), 4),
+                         "missing": str(evidence.get("missing") or "").strip()[:200]},
+        })
+    return {"data": {"files": result, "part_notes": str(data.get("part_notes") or "")[:300]},
+            "raw": out["text"],
+            "summary": f"مراجعة {len(result)} ملف — "
+                       + ", ".join(f"{r['name']}: {r['reality']['verdict']}" for r in result)[:120],
+            "usage": out}
+
+
+INTEGRATION_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "verdict": {"type": "string", "enum": ["pass", "revise"]},
+        "score": {"type": "integer"},
+        "gaps": {"type": "array", "items": {"type": "string"}},
+        "notes": {"type": "string"},
+    },
+    "required": ["verdict", "notes"],
+}
+
+INTEGRATION_SYSTEM = (
+    "انت بوابة المراجعة التكاملية في شركة وكلاء: بتراجع المشروع بعد ما أجزاءه "
+    "اتربطت ببعض. الأجزاء اتقسمت لملفات صغيرة، وكل ملف اتراجع لوحده — "
+    "شغلك انت حاجة واحدة: هل المجموع بعد الربط بيرد على الطلب كامل؟ "
+    "دور على: فجوة (حاجة في الطلب مفيش ليها جزء)، تعارض (جزء بيقول حاجة وجزء "
+    "بيقول عكسها)، تكرار (نفس المسؤولية في جزئين)، وكسر في عقد الربط (جزء "
+    "بياخد مخرجات مش موجودة). "
+    "لو فيه أي واحدة من دول: revise واكتبها في gaps بموضعها (اسم الجزء والملف). "
+    "لو الربط سليم والتغطية كاملة: pass. متجاملش ومتخترعش عيوب مش موجودة. "
+    + rules_block("reviewer") + " "
+    "ردّك JSON فقط: "
+    '{"verdict": "pass" أو "revise", "score": من ٠ لـ ١٠, "gaps": ["الفجوة بموضعها"], '
+    '"notes": "سطرين"}'
+)
+
+
+def _dry_integration(rows: list[dict], links: dict) -> dict:
+    bad = [r for r in rows if r.get("verdict") == "block"]
+    if bad:
+        return {"verdict": "revise", "score": 4,
+                "gaps": [f"{r.get('path')}: ملف موقوف" for r in bad],
+                "notes": "فيه ملفات موقوفة، فالربط مش كامل."}
+    return {"verdict": "pass", "score": 8, "gaps": [],
+            "notes": (f"{len(rows)} ملف في {len((links or {}).get('order') or [])} جزء، "
+                      "والعقد بينهم مكتوب ومتصل.")}
+
+
+def integration_review(llm, request: str, goal: str, index_text: str, links: dict,
+                       rows: list[dict], max_chars: int = 2600) -> dict:
+    """المراجعة التانية: بعد ما الأجزاء تترابط، على المجموع."""
+    table = "\n".join(f"- {r.get('path')}: {r.get('verdict')}" for r in rows[:40])
+    index_text = (index_text or "")[:max_chars]
+    prompt = (f"طلب المالك:\n{request}\n\nالهدف: {goal}\n\n"
+              f"عقد الربط (LINKS.json):\n{json.dumps(links, ensure_ascii=False)[:1200]}\n\n"
+              f"فهرس المشروع:\n{index_text}\n\n"
+              f"قرار المراجعة لكل ملف:\n{table}\n\n"
+              "راجع المجموع بعد الربط. مفيش أي كلام خارج JSON.")
+    out = llm.complete(
+        "reviewer", INTEGRATION_SYSTEM + _extra("reviewer"), prompt,
+        dry_fn=lambda: json.dumps(_dry_integration(rows, links), ensure_ascii=False),
+        temperature=0.2, max_output_tokens=500, schema=INTEGRATION_SCHEMA,
+    )
+    data = out.get("json") or _safe_json(out["text"], lambda: _dry_integration(rows, links))
+    verdict = str(data.get("verdict") or "").lower()
+    if verdict not in ("pass", "revise"):
+        verdict = "revise"
+    try:
+        score = max(0, min(10, int(float(data.get("score", 0)))))
+    except (TypeError, ValueError):
+        score = 0
+    return {"data": {"verdict": verdict, "score": score,
+                     "gaps": _clean_list(data.get("gaps"), 6),
+                     "notes": str(data.get("notes") or "").strip()[:400]},
+            "raw": out["text"], "summary": f"تكامل: {verdict} — {score}/10",
+            "usage": out}
+
+
+def security_officer(report: dict) -> dict:
+    """مسؤول الأمان بيمضي على تقرير الماسح: قرار بوابة، مش رأي ولا انطباع."""
+    from .security import officer_verdict
+
+    decision = officer_verdict(report or {})
+    return {"data": {"verdict": decision["verdict"], "note": decision["note"]},
+            "raw": decision["note"], "summary": f"أمن: {decision['verdict']}", "usage": {}}
+
+
 # ---------------------------------------------------------------- المحدّث
 
 UPDATER_SYSTEM = (
@@ -1005,6 +1220,9 @@ REGISTRY = {
     "specialist": specialist,
     "judge": judge,
     "reviewer": reviewer,
+    "file_review": file_review,
+    "integration_review": integration_review,
+    "security_officer": security_officer,
     "updater": updater,
 }
 

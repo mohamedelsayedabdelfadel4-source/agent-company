@@ -1,0 +1,394 @@
+{
+  "project": "run-20261228-181506-2445",
+  "run_id": "run-20261228-181506-2445",
+  "at": "2026-12-28T18:15:07+02:00",
+  "status": "pass",
+  "files_total": 12,
+  "files_pass": 12,
+  "files_revise": 0,
+  "files_block": 0,
+  "deferred": 0,
+  "structure": [],
+  "integration": {
+    "verdict": "pass",
+    "score": 8,
+    "gaps": [],
+    "notes": "12 ملف في 2 جزء، والعقد بينهم مكتوب ومتصل."
+  },
+  "security": {
+    "verdict": "pass",
+    "counts": {
+      "files": 12,
+      "block": 0,
+      "warn": 0,
+      "files_block": 0,
+      "files_warn": 0
+    },
+    "decision": {
+      "verdict": "pass",
+      "note": "مسؤول الأمان: 12 ملف اتفحصوا على 29 قاعدة، مفيش مخالفة."
+    }
+  },
+  "files": [
+    {
+      "part": "01-الرد-والعرض",
+      "path": "01-الرد-والعرض/00-مقدمة.md",
+      "name": "00-مقدمة.md",
+      "title": "مقدمة",
+      "lines": 5,
+      "numbers": 0,
+      "claims": 0,
+      "removed": [],
+      "rewritten": false,
+      "security": "pass",
+      "findings": [],
+      "lenses": {
+        "reality": {
+          "verdict": "pass",
+          "score": 7,
+          "notes": "الملف مسؤولية واحدة (5 سطر) وفيه عنوان واضح."
+        },
+        "evidence": {
+          "verdict": "pass",
+          "items": [
+            "حجم الملف: 5 سطر",
+            "عناوين جوّاه: 0"
+          ],
+          "missing": ""
+        }
+      },
+      "verdict": "pass",
+      "deferred": false
+    },
+    {
+      "part": "01-الرد-والعرض",
+      "path": "01-الرد-والعرض/01-الخلاصة-في-سطر.md",
+      "name": "01-الخلاصة-في-سطر.md",
+      "title": "الخلاصة في سطر",
+      "lines": 3,
+      "numbers": 0,
+      "claims": 0,
+      "removed": [],
+      "rewritten": false,
+      "security": "pass",
+      "findings": [],
+      "lenses": {
+        "reality": {
+          "verdict": "pass",
+          "score": 7,
+          "notes": "الملف مسؤولية واحدة (3 سطر) وفيه عنوان واضح."
+        },
+        "evidence": {
+          "verdict": "pass",
+          "items": [
+            "حجم الملف: 3 سطر",
+            "عناوين جوّاه: 0"
+          ],
+          "missing": ""
+        }
+      },
+      "verdict": "pass",
+      "deferred": false
+    },
+    {
+      "part": "01-الرد-والعرض",
+      "path": "01-الرد-والعرض/02-المهمة-زي-ما-هي.md",
+      "name": "02-المهمة-زي-ما-هي.md",
+      "title": "المهمة زي ما هي",
+      "lines": 3,
+      "numbers": 0,
+      "claims": 0,
+      "removed": [],
+      "rewritten": false,
+      "security": "pass",
+      "findings": [],
+      "lenses": {
+        "reality": {
+          "verdict": "pass",
+          "score": 7,
+          "notes": "الملف مسؤولية واحدة (3 سطر) وفيه عنوان واضح."
+        },
+        "evidence": {
+          "verdict": "pass",
+          "items": [
+            "حجم الملف: 3 سطر",
+            "عناوين جوّاه: 0"
+          ],
+          "missing": ""
+        }
+      },
+      "verdict": "pass",
+      "deferred": false
+    },
+    {
+      "part": "01-الرد-والعرض",
+      "path": "01-الرد-والعرض/03-بيانات-حقيقية-من-داتابيز-الموقع-مش-متاحة.md",
+      "name": "03-بيانات-حقيقية-من-داتابيز-الموقع-مش-متاحة.md",
+      "title": "بيانات حقيقية من داتابيز الموقع: مش متاحة",
+      "lines": 3,
+      "numbers": 0,
+      "claims": 0,
+      "removed": [],
+      "rewritten": false,
+      "security": "pass",
+      "findings": [],
+      "lenses": {
+        "reality": {
+          "verdict": "pass",
+          "score": 7,
+          "notes": "الملف مسؤولية واحدة (3 سطر) وفيه عنوان واضح."
+        },
+        "evidence": {
+          "verdict": "pass",
+          "items": [
+            "حجم الملف: 3 سطر",
+            "عناوين جوّاه: 0"
+          ],
+          "missing": ""
+        }
+      },
+      "verdict": "pass",
+      "deferred": false
+    },
+    {
+      "part": "01-الرد-والعرض",
+      "path": "01-الرد-والعرض/04-اللي-بيتنفذ.md",
+      "name": "04-اللي-بيتنفذ.md",
+      "title": "اللي بيتنفذ",
+      "lines": 5,
+      "numbers": 0,
+      "claims": 0,
+      "removed": [],
+      "rewritten": false,
+      "security": "pass",
+      "findings": [],
+      "lenses": {
+        "reality": {
+          "verdict": "pass",
+          "score": 7,
+          "notes": "الملف مسؤولية واحدة (5 سطر) وفيه عنوان واضح."
+        },
+        "evidence": {
+          "verdict": "pass",
+          "items": [
+            "حجم الملف: 5 سطر",
+            "عناوين جوّاه: 0"
+          ],
+          "missing": ""
+        }
+      },
+      "verdict": "pass",
+      "deferred": false
+    },
+    {
+      "part": "01-الرد-والعرض",
+      "path": "01-الرد-والعرض/05-اللي-محتاج-قرار-محمد.md",
+      "name": "05-اللي-محتاج-قرار-محمد.md",
+      "title": "اللي محتاج قرار محمد",
+      "lines": 5,
+      "numbers": 0,
+      "claims": 0,
+      "removed": [],
+      "rewritten": false,
+      "security": "pass",
+      "findings": [],
+      "lenses": {
+        "reality": {
+          "verdict": "pass",
+          "score": 7,
+          "notes": "الملف مسؤولية واحدة (5 سطر) وفيه عنوان واضح."
+        },
+        "evidence": {
+          "verdict": "pass",
+          "items": [
+            "حجم الملف: 5 سطر",
+            "عناوين جوّاه: 0"
+          ],
+          "missing": ""
+        }
+      },
+      "verdict": "pass",
+      "deferred": false
+    },
+    {
+      "part": "02-المتابعة-والقياس",
+      "path": "02-المتابعة-والقياس/00-مقدمة.md",
+      "name": "00-مقدمة.md",
+      "title": "مقدمة",
+      "lines": 5,
+      "numbers": 0,
+      "claims": 0,
+      "removed": [],
+      "rewritten": false,
+      "security": "pass",
+      "findings": [],
+      "lenses": {
+        "reality": {
+          "verdict": "pass",
+          "score": 7,
+          "notes": "الملف مسؤولية واحدة (5 سطر) وفيه عنوان واضح."
+        },
+        "evidence": {
+          "verdict": "pass",
+          "items": [
+            "حجم الملف: 5 سطر",
+            "عناوين جوّاه: 0"
+          ],
+          "missing": ""
+        }
+      },
+      "verdict": "pass",
+      "deferred": false
+    },
+    {
+      "part": "02-المتابعة-والقياس",
+      "path": "02-المتابعة-والقياس/01-الخلاصة-في-سطر.md",
+      "name": "01-الخلاصة-في-سطر.md",
+      "title": "الخلاصة في سطر",
+      "lines": 3,
+      "numbers": 0,
+      "claims": 0,
+      "removed": [],
+      "rewritten": false,
+      "security": "pass",
+      "findings": [],
+      "lenses": {
+        "reality": {
+          "verdict": "pass",
+          "score": 7,
+          "notes": "الملف مسؤولية واحدة (3 سطر) وفيه عنوان واضح."
+        },
+        "evidence": {
+          "verdict": "pass",
+          "items": [
+            "حجم الملف: 3 سطر",
+            "عناوين جوّاه: 0"
+          ],
+          "missing": ""
+        }
+      },
+      "verdict": "pass",
+      "deferred": false
+    },
+    {
+      "part": "02-المتابعة-والقياس",
+      "path": "02-المتابعة-والقياس/02-المهمة-زي-ما-هي.md",
+      "name": "02-المهمة-زي-ما-هي.md",
+      "title": "المهمة زي ما هي",
+      "lines": 3,
+      "numbers": 0,
+      "claims": 0,
+      "removed": [],
+      "rewritten": false,
+      "security": "pass",
+      "findings": [],
+      "lenses": {
+        "reality": {
+          "verdict": "pass",
+          "score": 7,
+          "notes": "الملف مسؤولية واحدة (3 سطر) وفيه عنوان واضح."
+        },
+        "evidence": {
+          "verdict": "pass",
+          "items": [
+            "حجم الملف: 3 سطر",
+            "عناوين جوّاه: 0"
+          ],
+          "missing": ""
+        }
+      },
+      "verdict": "pass",
+      "deferred": false
+    },
+    {
+      "part": "02-المتابعة-والقياس",
+      "path": "02-المتابعة-والقياس/03-بيانات-حقيقية-من-داتابيز-الموقع-مش-متاحة.md",
+      "name": "03-بيانات-حقيقية-من-داتابيز-الموقع-مش-متاحة.md",
+      "title": "بيانات حقيقية من داتابيز الموقع: مش متاحة",
+      "lines": 3,
+      "numbers": 0,
+      "claims": 0,
+      "removed": [],
+      "rewritten": false,
+      "security": "pass",
+      "findings": [],
+      "lenses": {
+        "reality": {
+          "verdict": "pass",
+          "score": 7,
+          "notes": "الملف مسؤولية واحدة (3 سطر) وفيه عنوان واضح."
+        },
+        "evidence": {
+          "verdict": "pass",
+          "items": [
+            "حجم الملف: 3 سطر",
+            "عناوين جوّاه: 0"
+          ],
+          "missing": ""
+        }
+      },
+      "verdict": "pass",
+      "deferred": false
+    },
+    {
+      "part": "02-المتابعة-والقياس",
+      "path": "02-المتابعة-والقياس/04-اللي-بيتنفذ.md",
+      "name": "04-اللي-بيتنفذ.md",
+      "title": "اللي بيتنفذ",
+      "lines": 5,
+      "numbers": 0,
+      "claims": 0,
+      "removed": [],
+      "rewritten": false,
+      "security": "pass",
+      "findings": [],
+      "lenses": {
+        "reality": {
+          "verdict": "pass",
+          "score": 7,
+          "notes": "الملف مسؤولية واحدة (5 سطر) وفيه عنوان واضح."
+        },
+        "evidence": {
+          "verdict": "pass",
+          "items": [
+            "حجم الملف: 5 سطر",
+            "عناوين جوّاه: 0"
+          ],
+          "missing": ""
+        }
+      },
+      "verdict": "pass",
+      "deferred": false
+    },
+    {
+      "part": "02-المتابعة-والقياس",
+      "path": "02-المتابعة-والقياس/05-اللي-محتاج-قرار-محمد.md",
+      "name": "05-اللي-محتاج-قرار-محمد.md",
+      "title": "اللي محتاج قرار محمد",
+      "lines": 5,
+      "numbers": 0,
+      "claims": 0,
+      "removed": [],
+      "rewritten": false,
+      "security": "pass",
+      "findings": [],
+      "lenses": {
+        "reality": {
+          "verdict": "pass",
+          "score": 7,
+          "notes": "الملف مسؤولية واحدة (5 سطر) وفيه عنوان واضح."
+        },
+        "evidence": {
+          "verdict": "pass",
+          "items": [
+            "حجم الملف: 5 سطر",
+            "عناوين جوّاه: 0"
+          ],
+          "missing": ""
+        }
+      },
+      "verdict": "pass",
+      "deferred": false
+    }
+  ]
+}

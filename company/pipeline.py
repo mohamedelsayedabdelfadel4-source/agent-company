@@ -17,7 +17,8 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 from pathlib import Path
 
-from . import agents, realdata
+from . import agents, parts, realdata
+from .filegate import FileGate, GateSkipped
 from .lessons import Lessons
 from .claims import audit_claims, note as claims_note
 from .numbers import audit
@@ -80,6 +81,22 @@ def _verdict_ar(decision: str) -> str:
     return "دمج" if decision == "merge" else "اختيار"
 
 
+def _mark_ar(value, deferred: bool = False) -> str:
+    if value == "pass":
+        return "عدّى"
+    if value == "revise":
+        return "محتاج شغل"
+    if value == "block":
+        return "موقوف"
+    if value == "warn":
+        return "تحذير"
+    if value == "pass_with_notes":
+        return "عدّى بملاحظات"
+    if value == "error":
+        return "وقفت"
+    return "مؤجل" if deferred else "—"
+
+
 class Budget:
     """بوابة الصرف: بتتحسب قبل كل خطوة، والخطوة اللي مش مسموح بيها بترجع مستنية."""
 
@@ -121,9 +138,14 @@ class Company:
         self.outputs_dir.mkdir(parents=True, exist_ok=True)
         self._run_lock = threading.Lock()
         self.budget = Budget(cfg, db)
-        self.lessons = Lessons(Path(self.outputs_dir).parent / "lessons.json")
+        lessons_path = Path(getattr(cfg, "lessons_path", "")
+                            or (Path(self.outputs_dir).parent / "lessons.json"))
+        self.lessons = Lessons(lessons_path)
         self.rate = RateGate(int(getattr(cfg, "rate_per_min", 15) or 15))
         self._touched: set[str] = set()
+        # بوابة الملفات: كل ملف لوحده + الأمن + المراجعة التكاملية بعد الربط
+        self.projects_dir = self.outputs_dir / "projects"
+        self.gate = FileGate(cfg, db, llm)
         # عدد المرشحين المطلوب للطلب الحالي (بيتحدد لكل طلب، والافتراضي من الإعدادات)
         self._run_candidates = int(getattr(cfg, "candidates", 3) or 3)
 
@@ -305,9 +327,11 @@ class Company:
                 except Exception as exc:  # noqa: BLE001 - التوظيف مش يوقف التسليم
                     hr_block = {"proposals": [], "error": str(exc)}
 
-        # ٣) تجميع التسليم
+        # ٣) تجميع التسليم: شجرة فولدرات (جزء لكل مهمة، وملف صغير لكل مسؤولية)،
+        #    وبعدها بوابة الملفات: كل ملف لوحده، الأمن، والمراجعة التكاملية بعد الربط.
+        project, gate = self._build_and_gate(run_id, request, goal, results)
         deliverable_path, text = self._compose(run_id, request, goal, results, updater_block,
-                                               hr_block, facts)
+                                               hr_block, facts, project, gate)
         total_tokens = sum(int(s["tokens"] or 0) for s in self.db.run_steps(run_id))
 
         def done(state: dict) -> None:
@@ -321,6 +345,7 @@ class Company:
                 "at": now_iso(), "deliverable": deliverable_path.name, "tokens": total_tokens,
                 "candidates": int(self._run_candidates),
                 "plan": tasks,
+                "project": self._project_summary(project, gate),
                 "tasks": [{"title": r["title"], "dept": r["dept"], "verdict": r["verdict"],
                            "score": r["score"], "decision": r["decision"],
                            "winner": r["winner"], "reason": r["reason"],
@@ -336,6 +361,75 @@ class Company:
         self.store.update(done)
         self.db.finish_run(run_id, "done", total_tokens)
         self._finish_seats()
+
+    def _fail(self, run_id: str, request: str, message: str) -> None:
+        def mutate(state: dict) -> None:
+            totals = state.setdefault("totals", {})
+            totals["running"] = False
+            totals["tasks_failed"] = int(totals.get("tasks_failed", 0)) + 1
+            state["last_run"] = {"id": run_id, "request": request, "status": "failed",
+                                 "error": message, "at": now_iso(), "deliverable": ""}
+        self.store.update(mutate)
+        self.store.reset_statuses()
+        self.db.finish_run(run_id, "failed", 0, message)
+        print(f"[فشل] {message}")
+
+    # ------------------------------------------------------------------ بوابة الملفات
+    def _gate_step(self, run_id: str):
+        """بتحوّل سقف التوكن إلى «مؤجل» في البوابة بدل ما تسقط المشروع كله."""
+        def step(pool, label, make_fn, task_key=""):
+            try:
+                return self._step_pool(run_id, pool, label, make_fn, task_key)
+            except BudgetHold as exc:
+                raise GateSkipped(str(exc)) from exc
+        return step
+
+    def _build_and_gate(self, run_id: str, request: str, goal: str,
+                        results: list[dict]) -> tuple[dict | None, dict]:
+        """شجرة الفولدرات + بوابة الملفات. عطل في البوابة يظهر في التسليم، ميسقطش الشركة."""
+        project: dict | None = None
+        try:
+            project = parts.build_project(
+                self.projects_dir, run_id, request, goal,
+                [{"title": r["title"], "dept": r["dept"],
+                  "owner": SEAT_BY_ID.get(r.get("manager") or "", {}).get("name", ""),
+                  "text": r["text"]} for r in results])
+            gate = self.gate.run(project, request, goal, self._gate_step(run_id), run_id=run_id)
+            print(f"[بوابة] {gate['status']}: {gate['files_total']} ملف، أمن "
+                  f"{gate['security']['verdict']}، تكامل {(gate.get('integration') or {}).get('verdict')}")
+            return project, gate
+        except Exception as exc:  # noqa: BLE001 - البوابة ما تسقطش التسليم، بس بتقول إنها وقعت
+            print(f"[بوابة] ما اشتغلتش: {exc}")
+            return project, {
+                "status": "error", "message": str(exc), "files_total": 0, "files_pass": 0,
+                "files_revise": 0, "files_block": 0, "deferred": 0, "structure": [],
+                "files": [],
+                "integration": {"verdict": "deferred", "score": 0, "gaps": [],
+                                "notes": f"بوابة الملفات ما اشتغلتش: {exc}"},
+                "security": {"verdict": "unknown", "counts": {},
+                             "decision": {"verdict": "unknown",
+                                          "note": f"مسؤول الأمان ما فحصش: {exc}"}},
+            }
+
+    @staticmethod
+    def _project_summary(project: dict | None, gate: dict) -> dict:
+        """ملخص الشجرة والبوابة للمكتب: أرقام بس، من غير نص."""
+        if not project:
+            return {}
+        integration = gate.get("integration") or {}
+        security_ = gate.get("security") or {}
+        return {
+            "dir": f"projects/{project['id']}",
+            "parts": len(project["parts"]),
+            "files": sum(len(p["files"]) for p in project["parts"]),
+            "gate": gate.get("status", ""),
+            "files_pass": gate.get("files_pass", 0),
+            "files_revise": gate.get("files_revise", 0),
+            "files_block": gate.get("files_block", 0),
+            "deferred": gate.get("deferred", 0),
+            "security": security_.get("verdict", ""),
+            "integration": integration.get("verdict", ""),
+        }
 
     def _fail(self, run_id: str, request: str, message: str) -> None:
         def mutate(state: dict) -> None:
@@ -750,7 +844,8 @@ class Company:
     # ------------------------------------------------------------------ التسليم
     def _compose(self, run_id: str, request: str, goal: str, results: list[dict],
                  updater_block: dict | None, hr_block: dict | None = None,
-                 facts: dict | None = None):
+                 facts: dict | None = None, project: dict | None = None,
+                 gate: dict | None = None):
         dept_names = {d["id"]: d["name"] for d in agents.DEPARTMENTS}
         lines = ["# تسليم شركة محمد", "",
                  f"**الطلب:** {request}",
@@ -759,6 +854,16 @@ class Company:
                  f"**المرشحين لكل مهمة:** {int(self._run_candidates)}",
                  f"**الوضع:** {'تجربة بدون مفتاح' if self.cfg.dry_run else 'متصل بـ ' + self.cfg.model}",
                  ""]
+        status = (gate or {}).get("status")
+        if status == "block":
+            lines += ["> 🛑 بوابة الملفات: التسليم فيه ملف موقوف (أمنيًا أو مخالف للشجرة). "
+                      "متبعتش لصاحب الطلب قبل ما يتصلح — التفاصيل تحت.", ""]
+        elif status == "error":
+            lines += ["> ⚠️ بوابة الملفات ما اشتغلتش على التسليم ده. مفيش مراجعة ملفات "
+                      "ولا فحص أمني — راجعه باليد قبل أي استخدام.", ""]
+        elif status in ("revise", "deferred"):
+            lines += [f"> ⚠️ بوابة الملفات: {_mark_ar(status)} — شوف قسم "
+                      "«مراجعة الملفات» تحت قبل ما تعتمد التسليم.", ""]
         body_text = "\n".join([str(r.get("text") or "") for r in results] + [request, goal])
         if _looks_private(body_text):
             lines.append("> ⚠️ تنبيه خصوصية: التسليم فيه حاجة شكلها بيانات عميل "
@@ -767,10 +872,12 @@ class Company:
         for i, item in enumerate(results, 1):
             lines.append(f"## {i}. {item['title']}")
             mgr = SEAT_BY_ID.get(item.get("manager") or "", {}).get("name", "")
+            part = project["parts"][i - 1] if project and i - 1 < len(project["parts"]) else None
             lines.append(f"*القسم: {dept_names.get(item['dept'], item['dept'])}"
                          + (f" · مدير القسم: {mgr}" if mgr else "") + " · "
                          f"{len(item['candidates'])} مرشحين · بوابة الجودة: "
-                         f"{_verdict_ar(item['decision'])} — {item['score']}/10*")
+                         f"{_verdict_ar(item['decision'])} — {item['score']}/10"
+                         + (f" · الفولدر: `{part['id']}`" if part else "") + "*")
             if item["reason"]:
                 lines.append(f"> {item['reason']}")
             lines.append("")
@@ -785,6 +892,7 @@ class Company:
                 if not cand["chosen"]:
                     lines.append(cand["text"])
                     lines.append("")
+        lines += self._gate_lines(run_id, project, gate)
         if updater_block and updater_block.get("proposals"):
             lines.append("## اقتراحات المحدّث (محتاجة قرار محمد)")
             lines.append(f"*الحالة: {updater_block.get('status', 'قيد المراجعة')}*")
@@ -805,6 +913,64 @@ class Company:
         path = self.outputs_dir / f"{run_id}.md"
         path.write_text(text, encoding="utf-8")
         return path, text
+
+    def _gate_lines(self, run_id: str, project: dict | None, gate: dict | None) -> list[str]:
+        """قسم التسليم اللي بيوري الطريقة الجديدة: الشجرة، مراجعة كل ملف، التكامل، والأمن."""
+        if not gate:
+            return []
+        lines = ["## شجرة الفولدرات", "",
+                 f"*`projects/{run_id}` — جزء لكل مهمة، وملف صغير لكل مسؤولية.*", ""]
+        if project:
+            lines += ["```", parts.render_tree(project["dir"], f"projects/{run_id}"), "```", ""]
+        lines += [f"**قرار بوابة الملفات:** {_mark_ar(gate.get('status'))} · "
+                  f"{gate.get('files_total', 0)} ملف · عدّى {gate.get('files_pass', 0)} · "
+                  f"محتاج شغل {gate.get('files_revise', 0)} · موقوف {gate.get('files_block', 0)}"
+                  + (f" · مؤجل {gate['deferred']}" if gate.get("deferred") else ""), ""]
+        if gate.get("message"):
+            lines += [f"> ⚠️ بوابة الملفات ما اشتغلتش: {gate['message']}", ""]
+        for problem in gate.get("structure") or []:
+            lines.append(f"- مخالفة شجرة: {problem}")
+        if gate.get("structure"):
+            lines.append("")
+        lines += ["## مراجعة الملفات — ملف ملف", "",
+                  "| الملف | سطر | Reality Checker | Evidence Collector | أمن | القرار |",
+                  "| --- | --- | --- | --- | --- | --- |"]
+        for row in gate.get("files") or []:
+            lens = row.get("lenses") or {}
+            reality = lens.get("reality") or {}
+            evidence = lens.get("evidence") or {}
+            lines.append(
+                f"| `{row['path']}` | {row['lines']} | "
+                f"{_mark_ar(reality.get('verdict'), row.get('deferred'))}"
+                f" ({reality.get('score', 0)}/10) | "
+                f"{_mark_ar(evidence.get('verdict'), row.get('deferred'))} | "
+                f"{_mark_ar(row.get('security'))} | {_mark_ar(row.get('verdict'))} |")
+        lines.append("")
+        for row in (gate.get("files") or [])[:40]:
+            note = ((row.get("lenses") or {}).get("reality") or {}).get("notes")
+            if note:
+                lines.append(f"- `{row['path']}`: {note}")
+            if row.get("removed"):
+                lines.append(f"- `{row['path']}`: اتشال {len(row['removed'])} رقم/ادعاء بلا مصدر.")
+            if row.get("findings"):
+                titles = "، ".join(sorted({f["title"] for f in row["findings"]}))
+                lines.append(f"- `{row['path']}`: أمن — {titles}.")
+        lines.append("")
+        integration = gate.get("integration") or {}
+        lines += ["## المراجعة التكاملية بعد الربط", "",
+                  f"**{_mark_ar(integration.get('verdict'))}** — "
+                  f"{integration.get('score', 0)}/10 · {integration.get('notes', '')}"]
+        for gap in integration.get("gaps") or []:
+            lines.append(f"- فجوة: {gap}")
+        lines.append("")
+        decision = (gate.get("security") or {}).get("decision") or {}
+        counts = (gate.get("security") or {}).get("counts") or {}
+        lines += ["## التقرير الأمني — مسؤول الأمان", "", decision.get("note", ""), "",
+                  f"خطر مانع: {counts.get('block', 0)} · تحذير: {counts.get('warn', 0)} · "
+                  f"ملفات مفحوصة: {counts.get('files', 0)}", "",
+                  f"التفاصيل: `projects/{run_id}/SECURITY.md`، و`_security.md` جوّه كل فولدر جزء.",
+                  ""]
+        return lines
 
     # ------------------------------------------------------------------ نهاية الشغل
     def _finish_seats(self) -> None:

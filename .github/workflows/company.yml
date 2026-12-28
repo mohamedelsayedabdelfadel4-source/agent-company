@@ -36,13 +36,19 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: فحص بوابات الأرقام والبيانات والمزوّدين
+      - name: فحص بوابات الأرقام والبيانات والمزوّدين والتقسيم والأمان
         run: |
           python3 tests/check_numbers.py
           python3 tests/check_claims.py
           python3 tests/check_realdata.py
           python3 tests/check_proposals.py
           python3 tests/check_providers.py
+          # التقسيم: فولدر لكل جزء وملف صغير لكل مسؤولية
+          python3 tests/check_parts.py
+          # بوابة الملفات: قرار لكل ملف + مراجعة تكاملية بعد الربط
+          python3 tests/check_gate.py
+          # مسؤول الأمان: أسرار/حقن/صلاحيات + فحص كود الشركة نفسه
+          python3 tests/check_security.py
 
       - name: تشغيل دورة واحدة
         env:
