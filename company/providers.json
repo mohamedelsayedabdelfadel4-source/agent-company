@@ -20,6 +20,7 @@
         "gemini-3.5-flash-lite"
       ],
       "notes_ar": "الفري تير شغال فعلًا: موديلات زي gemini-helium وgemini-4-hydrogen مجانية بالكامل (صفحة أسعار جوجل)، والحدود لكل مشروع وبتتشوف في AI Studio. ده المزود الوحيد اللي الشركة بتشتغل عليه دلوقتي.",
+      "base_url": "https://generativelanguage.googleapis.com/v1beta",
       "key_check": null
     },
     {
@@ -39,6 +40,7 @@
         "qwen/qwen4-35b-a3b-uncensored"
       ],
       "notes_ar": "مجاني ومتحقق إنه شغال بمفتاح محمد (٢٨ ديسمبر ٢٠٢٦). أول واحد في سلّم المجانيين. الموديل بيفكّر قبل ما يرد، فعدد التوكنز ليه حد أدنى ١٠٢٤ وإلا الرد بيرجع فاضي.",
+      "base_url": "https://api.inferway.ai/v1",
       "key_check": null
     },
     {
@@ -63,7 +65,12 @@
         "deepseek-v4.1-flash-1017"
       ],
       "notes_ar": "رصيد مجاني مليون توكن كل ٣٠ يوم، وclaude-haiku-5.5 متحقق إنه شغال. لما الرصيد يخلص بيرجع 402، وساعتها السلّم بيكمّل على اللي بعده لوحده.",
-      "key_check": null
+      "base_url": "https://freemodel.in/v1",
+      "key_check": {
+        "method": "GET",
+        "path": "/models",
+        "note_ar": "GET /v1/models بيرجع 401 للمفتاح الغلط و200 للسليم، فمش محتاجين نداء شات ندفع فيه توكنز."
+      }
     },
     {
       "id": "malibu",
@@ -82,7 +89,12 @@
         "glm-5.3-flash-free"
       ],
       "notes_ar": "المجاني الوحيد هو glm-5.3-flash-free ومتحقق إنه شغال. الموديل الـuncensored عندهم بيرجع 402 على الخطة المجانية، فمش محطوط في القايمة أصلًا عشان محدش يختاره بالغلط. السعة المجانية ممكن ترجع 429 وقت الزحمة.",
-      "key_check": null
+      "base_url": "https://api.malibu.tech/v1",
+      "key_check": {
+        "method": "GET",
+        "path": "/models",
+        "note_ar": "GET /v1/models بيرجع 401 invalid_api_key للمفتاح الغلط."
+      }
     },
     {
       "id": "inferaft",
@@ -101,7 +113,12 @@
         "deepseek-v4.1-flash"
       ],
       "notes_ar": "المفتاح سليم، بس المجاني مربوط بسقف يومي لكل شبكة: العناوين المشتركة (زي عناوين GitHub Actions) ممكن تلاقي السقف خلصان من ناس تانية وترجع رفض. عشان كده هو آخر واحد في سلّم المجانيين، ولو وقع السلّم بيكمّل.",
-      "key_check": null
+      "base_url": "https://inferaft.com/v1",
+      "key_check": {
+        "method": "GET",
+        "path": "/models",
+        "note_ar": "GET /v1/models بيرجع 401 invalid_api_key للمفتاح الغلط، و429 لو السقف اليومي خلص."
+      }
     },
     {
       "id": "openai",
@@ -123,6 +140,7 @@
         "gpt-6.3-astra"
       ],
       "notes_ar": "API مدفوع بالدفع المقدّم (أقل شحنة ٥ دولار). صفحة حدود OpenAI الرسمية بتعرض طبقة اسمها Free (جغرافيا مسموحة، سقف استخدام ١٠٠ دولار في الشهر)، بس مفيش رصيد مجاني مضمون: اعتبره مدفوع.",
+      "base_url": "https://api.openai.com/v1",
       "key_check": null
     },
     {
@@ -145,6 +163,7 @@
         "claude-fable-5-2"
       ],
       "notes_ar": "مدفوع بكريدت مقدّمة في Claude Console. الاشتراكات (Max/Ultra/Team) فيها كريدت API شهري بيتحوّل للحساب، بس من غير اشتراك مفيش فري تير.",
+      "base_url": "https://api.anthropic.com/v1",
       "key_check": null
     },
     {
@@ -165,6 +184,7 @@
         "deepseek-v4-pro"
       ],
       "notes_ar": "مدفوع برصيد مقدّم، وأرخصهم في السوق تقريبًا. سعر الأوف-بيك نص السعر (البيك ٠١:٠٠-٠٤:٠٠ و٠٦:٠٠-١٠:٠٠ UTC أيام الأسبوع). مفيش فري تير في التوثيق.",
+      "base_url": "https://api.deepseek.com",
       "key_check": null
     },
     {
@@ -187,6 +207,7 @@
         "grok-4.7"
       ],
       "notes_ar": "مدفوع بكريدت مقدّمة من console.x.ai. التوثيق الرسمي مبيذكرش رصيد مجاني؛ أي كلام عن ٢٥ أو ١٥٠ دولار مجاني مش مؤكد من المصدر الرسمي. أرخص موديل: grok-4.3.",
+      "base_url": "https://api.x.ai/v1",
       "key_check": null
     },
     {
@@ -208,6 +229,7 @@
         "qwen4-max"
       ],
       "notes_ar": "فيه فري كوتا للمستخدم الجديد في منطقة سنغافورة بس: عادةً مليون توكن لكل موديل، صالحة ٩٠ يوم وبعدها بتتحوّل لمدفوع. العنوان فيه رقم الـworkspace فلازم QWEN_BASE_URL كامل مع المفتاح.",
+      "base_url": "https://{workspace}.ap-southeast-1.maas.aliyuncs.com/compatible-mode/v1",
       "key_check": null
     },
     {
@@ -229,6 +251,7 @@
         "muse-wonder-1.0"
       ],
       "notes_ar": "ميوز بقى عيلة موديلات ميتا وفيه Model API عام متوافق مع OpenAI. مدفوع بالاستخدام من غير حد أدنى. موديلات Contributor (اللي بتوافق على استخدام شغلك للتدريب) اتشالت من الـAPI في ١٦ ديسمبر ٢٠٢٦.",
+      "base_url": "https://api.meta.ai/v1",
       "key_check": null
     },
     {
@@ -246,6 +269,7 @@
       "default_model": "",
       "models": [],
       "notes_ar": "مش موديل محادثة: API مهام غير متزامن (task.create ثم polling). بيستهلك كريدت من الحساب، والخطة المجانية كريدتها محدود جدًا. الكرسي بيدفع مهمة ويستنى النتيجة، فبطيء وبياخد دقايق.",
+      "base_url": "https://api.manus.ai",
       "key_check": null
     },
     {
@@ -268,6 +292,7 @@
         "openai/gpt-6-luna"
       ],
       "notes_ar": "مفتاح واحد يفتح ٤٩١ موديل. الموديلات المجانية (~١٨) كلها أوزان مفتوحة ومنها Gemma 4 وNemotron؛ مفيش نسخة مجانية من OpenAI أو Anthropic أو DeepSeek أو Grok. المجاني ليه سقف طلبات يومي (بتشوفه من GET /api/v1/key).",
+      "base_url": "https://openrouter.ai/api/v1",
       "key_check": {
         "method": "GET",
         "path": "/auth/key",
@@ -291,6 +316,7 @@
         "llama-3.3-70b-versatile"
       ],
       "notes_ar": "كان موجود في الكود كدلو احتياطي. الفري تير محدود يوميًا، والحد الرسمي بيتشوف في console.groq.com.",
+      "base_url": "https://api.groq.com/openai/v1",
       "key_check": null
     },
     {
@@ -308,6 +334,7 @@
       "default_model": "",
       "models": [],
       "notes_ar": "تطبيق مساعد شخصي (وبلتحويل لمسنجر)، مالوش API عام ولا توثيق مطورين. عنده Custom MCPs يعني هو اللي بيتصل بأدواتك، مش العكس. مينفعش موظف حقيقي.",
+      "base_url": "https://wabi.ai/",
       "key_check": null
     },
     {
@@ -325,6 +352,7 @@
       "default_model": "",
       "models": [],
       "notes_ar": "تطبيق وكلاء شخصيين (تليفون ومحفظة وإيميل خاص)، مالوش API عام ولا توثيق مطورين؛ مركز المساعدة مافيهوش قسم للمطورين. مينفعش موظف حقيقي.",
+      "base_url": "https://cue.im/",
       "key_check": null
     },
     {
@@ -342,6 +370,7 @@
       "default_model": "",
       "models": [],
       "notes_ar": "مزوّد تجريبي لاختبار حفظ المفاتيح بس. مش بيتشغل في الشركة، ومينفعش كرسي. المفتاح بيتحفظ على TEST_API_KEY ومش بيروح لأي حد.",
+      "base_url": "",
       "key_check": null
     }
   ]

@@ -79,6 +79,8 @@ PROVIDERS: dict[str, dict] = {
         "free_tier": True, "works": True, "reasoning": True,
         "notes_ar": "رصيد مجاني مليون توكن كل ٣٠ يوم، وclaude-haiku-5.5 متحقق إنه شغال. "
                     "لما الرصيد يخلص بيرجع 402، وساعتها السلّم بيكمّل على اللي بعده لوحده.",
+        "key_check": {"method": "GET", "path": "/models",
+                      "note_ar": "GET /v1/models بيرجع 401 للمفتاح الغلط و200 للسليم، فمش محتاجين نداء شات ندفع فيه توكنز."},
     },
     "malibu": {
         "id": "malibu", "name": "Malibu", "name_ar": "ماليبو",
@@ -92,6 +94,8 @@ PROVIDERS: dict[str, dict] = {
         "notes_ar": "المجاني الوحيد هو glm-5.3-flash-free ومتحقق إنه شغال. الموديل الـ"
                     "uncensored عندهم بيرجع 402 على الخطة المجانية، فمش محطوط في القايمة "
                     "أصلًا عشان محدش يختاره بالغلط. السعة المجانية ممكن ترجع 429 وقت الزحمة.",
+        "key_check": {"method": "GET", "path": "/models",
+                      "note_ar": "GET /v1/models بيرجع 401 invalid_api_key للمفتاح الغلط."},
     },
     "inferaft": {
         "id": "inferaft", "name": "Inferaft", "name_ar": "إنفرافت",
@@ -105,6 +109,8 @@ PROVIDERS: dict[str, dict] = {
         "notes_ar": "المفتاح سليم، بس المجاني مربوط بسقف يومي لكل شبكة: العناوين المشتركة "
                     "(زي عناوين GitHub Actions) ممكن تلاقي السقف خلصان من ناس تانية وترجع "
                     "رفض. عشان كده هو آخر واحد في سلّم المجانيين، ولو وقع السلّم بيكمّل.",
+        "key_check": {"method": "GET", "path": "/models",
+                      "note_ar": "GET /v1/models بيرجع 401 invalid_api_key للمفتاح الغلط، و429 لو السقف اليومي خلص."},
     },
     "openai": {
         "id": "openai", "name": "ChatGPT (OpenAI)", "name_ar": "شات جي بي تي",
@@ -524,6 +530,7 @@ def catalog() -> dict:
                 "default_model": spec.get("default_model", ""),
                 "models": list(spec.get("models") or []),
                 "notes_ar": spec.get("notes_ar", ""),
+                "base_url": spec.get("base_url", ""),
                 "key_check": spec.get("key_check"),
             }
             for pid, spec in PROVIDERS.items()
