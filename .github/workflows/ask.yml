@@ -88,7 +88,7 @@ jobs:
           git config user.email "agent-company@users.noreply.github.com"
           git add -A
           git commit -m "ask: رد على سؤال من المكتب [skip ci]"
-          # ممكن تشغيل الساعة يكتب state.json في نفس اللحظة: بنرفع فوق أحدث main
+          # ممكن تشغيل الساعة أو سؤال تاني يكتبوا في نفس اللحظة: بنرفع فوق أحدث main
           for attempt in 1 2 3 4; do
             if git push; then
               echo "اتدفع (محاولة $attempt)."
@@ -96,7 +96,26 @@ jobs:
             fi
             echo "الدفع اترفض — بنجيب آخر main ونعيد فوقه (محاولة $attempt)."
             git fetch origin main
-            git rebase -X ours origin/main || git rebase --abort
+            # أسئلة تانية ممكن تكون اتكتبت في نفس الوقت: بنضم أسئلتهم لأسئلتنا
+            # بالمعرّف، وبنحتفظ بنسختنا للعنصر المشترك (احنا اللي خلصناه).
+            if git show origin/main:asks.json > /tmp/remote-asks.json 2>/dev/null; then
+              REMOTE_ASKS=/tmp/remote-asks.json python3 - <<'ASK_MERGE'
+import json, os
+from pathlib import Path
+local = json.loads(Path("asks.json").read_text(encoding="utf-8"))
+remote = json.loads(Path(os.environ["REMOTE_ASKS"]).read_text(encoding="utf-8"))
+by_id = {item.get("id"): item for item in remote}
+for item in local:
+    by_id[item.get("id")] = item
+merged = sorted(by_id.values(), key=lambda item: str(item.get("asked_at") or ""))
+Path("asks.json").write_text(json.dumps(merged[-50:], ensure_ascii=False, indent=2) + "\n",
+                             encoding="utf-8")
+ASK_MERGE
+              git add asks.json
+              git commit --amend --no-edit --quiet || true
+            fi
+            # -X theirs في rebase معناها نسختنا احنا اللي تكسب عند التعارض
+            git rebase -X theirs origin/main || git rebase --abort
           done
           echo "مش قادر أدفع بعد ٤ محاولات."
           exit 1
