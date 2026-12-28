@@ -37,7 +37,7 @@ class StubLLM:
         self.calls: list[dict] = []
 
     def complete(self, agent_key, system, prompt, dry_fn=None, temperature=0.6,
-                 max_output_tokens=None, schema=None):
+                 max_output_tokens=None, schema=None, seat=None):
         kind = "writer"
         if schema is agents.ORCH_SCHEMA:
             kind = "orchestrator"

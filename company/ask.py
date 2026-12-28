@@ -29,6 +29,17 @@ def now_iso() -> str:
     return datetime.now().astimezone().replace(microsecond=0).isoformat()
 
 
+def _reason(exc: Exception) -> str:
+    """سبب مفهوم للصفحة: سقف، مفتاح ناقص، أو عطل — من غير أي تفاصيل تقنية زيادة."""
+    text = str(exc).strip()
+    name = type(exc).__name__
+    if name == "NeedsKey":
+        return text or "الكرسي محتاج مفتاح المزود بتاعه."
+    if name == "RateLimited":
+        return text or "سقف الموديل خلص — السؤال يستنى."
+    return text[:300] or name
+
+
 def clean_question(text, limit: int = 1200) -> str:
     value = " ".join(str(text or "").split())
     return value[:limit]
@@ -109,9 +120,9 @@ class AskDesk:
             plan_seat, plan = self.company._step_pool(
                 run_id, ("orchestrator", "product"), "يفهم السؤال ويقسّمه على الأقسام",
                 lambda seat_id: (lambda: agents.orchestrator(self.llm, question)))
-        except BudgetHold as exc:
-            return {"tasks": [], "gaps": [{"title": "السؤال كله", "reason": str(exc)}],
-                    "failed": True, "error": str(exc), "goal": "", "plan_seat": ""}
+        except Exception as exc:  # noqa: BLE001 - عطل الموديل يبان كسبب، مش انفجار
+            return {"tasks": [], "gaps": [{"title": "السؤال كله", "reason": _reason(exc)}],
+                    "failed": True, "error": _reason(exc), "goal": "", "plan_seat": ""}
         data = plan["data"]
         goal = str(data.get("goal") or "").strip()
         tasks = [t for t in data.get("tasks") or []][:MAX_ASK_TASKS]
@@ -161,9 +172,9 @@ class AskDesk:
                 lambda: agents.specialist(self.llm, seat, question, question, 1,
                                           lessons=self.company.lessons),
                 task_key=label)
-        except BudgetHold as exc:
+        except Exception as exc:  # noqa: BLE001
             return {"tasks": [], "failed": True, "goal": "", "plan_seat": "",
-                    "gaps": [{"title": label, "reason": str(exc)}]}
+                    "gaps": [{"title": label, "reason": _reason(exc)}]}
         usage = out.get("usage") or {}
         row = {"title": label, "brief": question, "dept": seat["dept"],
                "dept_name": _dept_name(seat["dept"]), "manager": "", "manager_name": "",
@@ -240,8 +251,8 @@ class AskDesk:
                     self.llm, SEAT_BY_ID[mgr_id], {"title": title, "brief": brief},
                     question, crew, min(count, len(crew)))),
                 task_key=title)
-        except BudgetHold as exc:
-            row["gap"] = str(exc)
+        except Exception as exc:  # noqa: BLE001
+            row["gap"] = _reason(exc)
             return row
         row["manager"] = mgr_seat
         row["manager_name"] = SEAT_BY_ID[mgr_seat]["name"]
@@ -265,7 +276,7 @@ class AskDesk:
                         lessons=self.company.lessons),
                     task_key=title)
             except BudgetHold as exc:
-                row["gap"] = str(exc)
+                row["gap"] = _reason(exc)
                 break
             except Exception as exc:  # noqa: BLE001 - كرسي وقع مش يوقف باقي السؤال
                 row["gap"] = f"{seat['name']} وقف: {exc}"[:200]
