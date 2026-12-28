@@ -44,10 +44,7 @@
       "model": "llama-3.3-70b-versatile"
     },
     "manus": {},
-    "test": {
-      "key_last4": "2333",
-      "key_updated": "2026-12-28T17:23:04+00:00"
-    }
+    "test": {}
   },
   "autohire": {
     "enabled": true,
