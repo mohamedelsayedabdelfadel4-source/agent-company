@@ -29,7 +29,7 @@ from pathlib import Path
 MAX_FILE_LINES = 80         # أقصى سطور في الملف الواحد (نصوص)
 MAX_FILE_LINES_CODE = 200   # أقصى سطور لملف كود — الكود بيتقسم على المسؤولية مش بالسطور
 MAX_FILE_BYTES = 6000       # أقصى بايت في الملف الواحد
-MAX_FILES_PER_PART = 16     # أقصى ملفات في الجزء الواحد
+MAX_FILES_PER_PART = 24     # أقصى ملفات في الجزء الواحد
 MAX_PARTS = 8               # أقصى أجزاء في المشروع الواحد
 MIN_FILE_CHARS = 20         # أقل من كده = ملف فاضي، والبواية بترفضه
 
@@ -191,7 +191,7 @@ def part_files(text: str) -> list[dict]:
                           "content": body + "\n"})
         return files[:MAX_FILES_PER_PART]
 
-    files = []
+    files: list[dict] = []
     counter = 0
     for index, (title, lines) in enumerate(sections(text), 1):
         if not any(line.strip() for line in lines):
@@ -204,7 +204,21 @@ def part_files(text: str) -> list[dict]:
             name = f"{counter:02d}-{slug(title)}" + (f"-{k}" if len(pieces) > 1 else "") + ".md"
             files.append({"name": name, "title": title,
                           "content": head + "\n\n" + piece.strip("\n") + "\n"})
-    return files[:MAX_FILES_PER_PART]
+    if len(files) <= MAX_FILES_PER_PART:
+        return files
+    # جزء فيه عناوين أكتر من السقف: مفيش حاجة بتتشال — الباقي بيتحول ملفات
+    # مقصوصة بالسقف، والجزء بيتعلّم عليه إنه محتاج يتقسم (check_tree).
+    keep = files[: MAX_FILES_PER_PART - 1]
+    overflow: list[str] = []
+    for item in files[MAX_FILES_PER_PART - 1:]:
+        overflow.extend(item["content"].splitlines())
+        overflow.append("")
+    extra = []
+    for k, piece in enumerate(chunk(overflow, MAX_FILE_LINES - 2), 1):
+        extra.append({"name": f"{MAX_FILES_PER_PART:02d}-باقي-{k}.md",
+                      "title": "باقي الأجزاء", "overflow": True,
+                      "content": f"# باقي الأجزاء ({k})\n\n{piece.strip(chr(10))}\n"})
+    return keep + extra
 
 
 # ---------------------------------------------------------------- بناء الشجرة
@@ -254,6 +268,7 @@ def build_project(root: Path, run_id: str, request: str, goal: str,
             "files": [{"name": f["name"], "lines": f["lines"], "bytes": f["bytes"]} for f in written],
             "depends_on": [out_parts[-1]["id"]] if out_parts else [],
             "provides": [f["title"] for f in written],
+            "overflow": any(item.get("overflow") for item in files),
         }
         (pdir / "_part.json").write_text(
             json.dumps(meta, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -266,6 +281,7 @@ def build_project(root: Path, run_id: str, request: str, goal: str,
             "purpose": meta["purpose"],
             "files": written,
             "depends_on": meta["depends_on"],
+            "overflow": meta["overflow"],
         })
 
     project = {
@@ -404,6 +420,9 @@ def check_tree(project: dict) -> list[str]:
         if len(part["files"]) > MAX_FILES_PER_PART:
             problems.append(f"الجزء `{part['id']}` فيه {len(part['files'])} ملف "
                             f"(السقف {MAX_FILES_PER_PART}).")
+        if part.get("overflow"):
+            problems.append(f"الجزء `{part['id']}` فيه عناوين أكتر من {MAX_FILES_PER_PART}، "
+                            "والباقي اتجمع في ملف — الجزء محتاج يتقسم أجزاء.")
         for item in part["files"]:
             key = f"{part['id']}/{item['name']}"
             if key in seen:

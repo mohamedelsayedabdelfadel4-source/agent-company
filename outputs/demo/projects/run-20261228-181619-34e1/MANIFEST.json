@@ -1,10 +1,10 @@
 {
-  "project": "run-20261228-181506-2445",
-  "created_at": "2026-12-28T18:15:07+02:00",
+  "project": "run-20261228-181619-34e1",
+  "created_at": "2026-12-28T18:16:19+02:00",
   "caps": {
     "file_lines": 80,
     "file_bytes": 6000,
-    "files_per_part": 16,
+    "files_per_part": 24,
     "parts": 8
   },
   "parts": [
