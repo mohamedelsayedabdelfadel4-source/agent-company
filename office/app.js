@@ -344,7 +344,8 @@ function seatRow(seat) {
   btn.innerHTML =
     '<span class="p-dot" style="background:' + seat.statusColor + '"></span>' +
     "<span class=\"p-main\"><b>" + D.esc(seat.name) + "</b><small>" + D.esc(seat.role) + "</small>" +
-      (seat.providerLabel ? '<small class="p-prov">' + D.esc(seat.providerLabel) + "</small>" : "") + "</span>" +
+      (seat.providerLabel ? '<small class="p-prov">' + D.esc(seat.providerLabel) + "</small>" : "") +
+      hrBadges(seat) + "</span>" +
     '<span class="p-meta"><em>' + D.esc(seat.statusLabel) + "</em>" +
       (seat.tokens ? D.num(seat.tokens) + " توكن" : "—") + "</span>";
   row.appendChild(btn);
@@ -361,6 +362,7 @@ function seatRow(seat) {
           ? "<div><small>المزود</small><b>" + D.esc(seat.providerLabel) + "</b></div>" +
             "<div><small>حالة المزود</small><b>" + D.esc(seat.providerStatusLabel || "—") + "</b></div>"
           : "") +
+        hrDetail(seat) +
       "</div>" +
       '<div class="p-actions">' +
         '<button class="ask-btn" type="button" data-ask="' + D.esc(seat.id) + '">اسأله</button>' +
@@ -389,6 +391,70 @@ function provShortReason(pid) {
   if (reason.indexOf("401") >= 0) return "٤٠١ مفتاح";
   if (reason.indexOf("429") >= 0) return "٤٢٩ سقف";
   return "مش بينفذ";
+}
+
+
+/* ---------- الموارد البشرية والمشاعر والتصعيد ---------- */
+function hrBadges(seat) {
+  const bits = [];
+  if (seat.hr_tier === "star") bits.push('<span class="hr-badge star">⭐ نجم</span>');
+  if (seat.probation) bits.push('<span class="hr-badge prob">تحت المراقبة</span>');
+  if (seat.mood_label) bits.push('<span class="hr-badge mood">' + D.esc(seat.mood_label) + "</span>");
+  if (seat.on_leave_until && seat.statusKey === "on_leave")
+    bits.push('<span class="hr-badge leave">إجازة لحد ' + D.esc(seat.on_leave_until) + "</span>");
+  return bits.length ? '<small class="hr-badges">' + bits.join("") + "</small>" : "";
+}
+function hrDetail(seat) {
+  const cell = (label, val) => val === "" || val == null ? ""
+    : "<div><small>" + label + "</small><b>" + D.esc(String(val)) + "</b></div>";
+  const pay = seat.pay || {};
+  return cell("الدرجة", seat.hr_score == null ? "" : seat.hr_score + (seat.tierLabel ? " · " + seat.tierLabel : ""))
+    + cell("المزاج", seat.mood_label ? seat.mood_label + " (" + seat.mood + ")" : "")
+    + cell("النوع", seat.genderLabel)
+    + cell("صافي المرتب الاسمي", pay.net == null ? "" : D.num(pay.net) + " جنيه")
+    + cell("الخصومات", pay.deductions_pct == null ? "" : pay.deductions_pct + "٪")
+    + cell("حضور النهارده", seat.attendanceToday)
+    + cell("الإجازة لحد", seat.on_leave_until)
+    + cell("الشريك", seat.partner)
+    + cell("الحيوان الأليف", seat.pet);
+}
+function renderHR() {
+  const box = document.getElementById("hr");
+  if (!box || !DATA) return;
+  const hr = DATA.hr || {};
+  const pay = DATA.payroll || {};
+  const escOpen = (DATA.escalations || []).filter((e) => e.status === "open");
+  const mood = hr.mood_distribution || {};
+  const gc = hr.gender_counts || {};
+  const names = (list) => (list || []).map((r) => D.esc(r.name) + " (" + r.score + ")").join(" · ") || "—";
+  const card = (title, body) => '<div class="card"><div class="c-top"><b>' + title +
+    '</b></div><p class="c-why">' + body + "</p></div>";
+  let html = "";
+  html += card("المزاج العام",
+    ["متحمس", "سعيد", "عادي", "متضايق", "محبط"].map((k) =>
+      k + " " + D.num(mood[k] || 0)).join(" · "));
+  html += card("الموظفين", "ذكور " + D.num(gc.male || 0) + " · إناث " + D.num(gc.female || 0)
+    + " · يوم التعارف: " + D.esc(hr.get_to_know_day || "الخميس"));
+  html += card("النجوم ⭐", names(hr.stars));
+  html += card("تحت المراقبة", names(hr.probation));
+  if ((hr.low_mood || []).length)
+    html += card("محبطين ومحتاجين دعم", hr.low_mood.map((id) => {
+      const s = seatById(id); return D.esc(s ? s.name : id);
+    }).join(" · "));
+  if (pay.rows)
+    html += card("كشف مرتبات " + D.esc(pay.month || ""),
+      "صافي إجمالي " + D.num(pay.total_net) + " جنيه اسمي · خصومات "
+      + D.num(pay.total_deducted) + " · " + D.num(pay.rows.length) + " موظف");
+  html += card("التصعيدات المفتوحة (" + D.num(escOpen.length) + ")",
+    escOpen.length ? escOpen.slice(0, 10).map((e) =>
+      D.esc(e.seat_name || e.seat_id) + " ← " + D.esc(e.escalated_to_name || e.escalated_to)
+      + ": " + D.esc(String(e.problem || "").slice(0, 90))).join("<br>")
+      : "مفيش تصعيدات مفتوحة. أي عطل يرجع للمسؤول أو المختص وبيبان هنا.");
+  const notices = (DATA.notices || []).slice(-8).reverse();
+  if (notices.length)
+    html += card("إعلانات ولائحة الشركة",
+      notices.map((n) => D.esc(n.text || "")).join("<br><br>"));
+  box.innerHTML = html;
 }
 
 /* أرقام كل قسم في نظرة واحدة: كام كرسي، كام جاهز، كام محتاج مفتاح، كام مش بيتشغل، ومزوّدينه */
@@ -689,7 +755,7 @@ function renderHeader() {
 }
 
 /* ---------- التبويبات ---------- */
-const PANES = { team: "pane-team", log: "pane-log", props: "pane-props", cands: "pane-cands", ctl: "pane-ctl" };
+const PANES = { team: "pane-team", log: "pane-log", props: "pane-props", cands: "pane-cands", hr: "pane-hr", ctl: "pane-ctl" };
 
 function switchTab(tab) {
   if (!PANES[tab]) tab = "team";
@@ -702,6 +768,7 @@ function switchTab(tab) {
     document.getElementById(PANES[k]).hidden = k !== tab;
   });
   if (tab === "ctl" && typeof window.renderCtl === "function") window.renderCtl();
+  if (tab === "hr") renderHR();
 }
 
 /* ---------- التحديد ---------- */
@@ -819,6 +886,7 @@ async function poll() {
       if (document.getElementById("pane-team").hidden === false) renderTeam();
       if (document.getElementById("pane-log").hidden === false) renderLog();
       if (document.getElementById("pane-props").hidden === false) renderProps();
+      if (document.getElementById("pane-hr").hidden === false) renderHR();
     }
   } catch (err) { /* نسيب آخر نسخة معروضة */ }
 }

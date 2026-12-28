@@ -10,6 +10,7 @@
     done: { label: "خلّص", color: "#6a9bd8" },
     idle: { label: "واقف", color: "#79838f" },
     unhired: { label: "مش متوظف", color: "#4a5158" },
+    on_leave: { label: "في إجازة", color: "#c084fc" },
   };
 
   const nf = new Intl.NumberFormat("en-US");
@@ -95,6 +96,14 @@
     const byId = new Map(depts.map((d) => [d.id, d]));
     /* اسم المزود بالعربي وحالته: الكارت لازم يقول مزوّده وموديله وحالته */
     const provNames = new Map(((state.providers || []) || []).map((p) => [p.id, p.name_ar || p.name || p.id]));
+    const payById = new Map(((state.payroll || {}).rows || []).map((r) => [r.seat_id, r]));
+    const todayKey = new Date().toISOString().slice(0, 10);
+    const attToday = (state.attendance || {})[todayKey] || {};
+    const attOf = (id) => (attToday.present || []).includes(id) ? "حاضر"
+      : (attToday.on_leave || []).includes(id) ? "إجازة"
+      : (attToday.absent || []).includes(id) ? "غايب" : "";
+    const TIER = { star: "نجم ⭐", good: "كويس", watch: "تحت العين",
+      probation: "تحت المراقبة", no_work: "لسه ما اتقيّمش" };
     const seats = (state.seats || []).map((s) => {
       const dept = byId.get(s.dept) || { name: "", color: "#79838f" };
       const status = s.hired === false ? "unhired" : (s.status || "idle");
@@ -113,6 +122,10 @@
         statusKey: status,
         statusLabel: meta.label,
         statusColor: meta.color,
+        genderLabel: s.gender === "male" ? "ذكر" : s.gender === "female" ? "أنثى" : "",
+        tierLabel: TIER[s.hr_tier] || "",
+        pay: payById.get(s.id) || null,
+        attendanceToday: attOf(s.id),
       });
     });
     const bySeat = new Map(seats.map((s) => [s.id, s]));
@@ -147,6 +160,9 @@
 
     return {
       raw: state, log, health, depts, seats, bySeat, byId, handoffs, totals,
+      hr: state.hr || {}, payroll: state.payroll || {},
+      attendance: state.attendance || {},
+      escalations: state.escalations || [], notices: state.notices || [],
       company: state.company || {},
       counts: {
         hired: seats.filter((s) => s.hired !== false).length,

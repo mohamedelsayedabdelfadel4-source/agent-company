@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#08090c">
-<meta name="build" content="20261228-1855">
+<meta name="build" content="20261228-2135">
 <title>شركة محمد — المكتب</title>
-<link rel="stylesheet" href="fonts/fonts.css?v=20261228-1917">
-<link rel="stylesheet" href="style.css?v=20261228-1917">
-<link rel="stylesheet" href="control.css?v=20261228-1917">
+<link rel="stylesheet" href="fonts/fonts.css?v=20261228-2135">
+<link rel="stylesheet" href="style.css?v=20261228-2135">
+<link rel="stylesheet" href="control.css?v=20261228-2135">
 </head>
 <body>
 <div class="shell">
@@ -18,7 +18,7 @@
       <span class="brand-txt">
         <b>شركة محمد</b>
         <i>المكتب · الطابق الواحد</i>
-        <i class="build" id="build-line">نسخة 20261228-1855</i>
+        <i class="build" id="build-line">نسخة 20261228-2135</i>
       </span>
     </div>
 
@@ -60,6 +60,7 @@
         <button class="tab" data-tab="log" type="button" role="tab">السجل</button>
         <button class="tab" data-tab="props" type="button" role="tab">المقترحات</button>
         <button class="tab" data-tab="cands" type="button" role="tab">الترشيحات</button>
+        <button class="tab" data-tab="hr" type="button" role="tab">الموارد البشرية</button>
         <button class="tab" data-tab="ctl" type="button" role="tab">التحكم</button>
       </div>
 
@@ -98,6 +99,14 @@
           <p id="cands-sub">المرشحين اللي بيسدّوا فجوة في الكراسي.</p>
         </div>
         <div class="cards" id="cands"></div>
+      </div>
+      <div class="pane" id="pane-hr" hidden>
+        <div class="rail-head">
+          <div class="eyebrow">تقييم ومكافأة وعقاب وإجازات ومشاعر وتصعيد</div>
+          <h2>الموارد البشرية</h2>
+          <p id="hr-sub">درجة ومزاج ومرتب وحضور كل موظف، والتصعيدات المفتوحة ولائحة الشركة.</p>
+        </div>
+        <div class="cards" id="hr"></div>
       </div>
       <div class="pane" id="pane-ctl" hidden>
         <div class="rail-head">
@@ -150,9 +159,9 @@
 
 <!-- API واحد في مكان واحد: بروكسي pages.dev اللي بيوصل من مصر (workers.dev محجوب على شبكات مصرية) -->
 <script>window.OFFICE_API = "https://agent-company-api.pages.dev/api";</script>
-<script src="data-snapshot.js?v=20261228-1917"></script>
-<script src="data.js?v=20261228-1917"></script>
-<script src="app.js?v=20261228-1917"></script>
-<script src="control.js?v=20261228-1917"></script>
+<script src="data-snapshot.js?v=20261228-2135"></script>
+<script src="data.js?v=20261228-2135"></script>
+<script src="app.js?v=20261228-2135"></script>
+<script src="control.js?v=20261228-2135"></script>
 </body>
 </html>

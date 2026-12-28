@@ -429,3 +429,14 @@ button{font-family:inherit;color:inherit}
 .mk-office{margin-top:8px;padding:8px 10px;border-radius:10px;font-size:11.5px;line-height:1.7}
 .mk-office.ok{border:1px solid rgba(79,191,143,.35);color:#bfe9d3}
 .mk-office.bad{border:1px solid rgba(216,90,90,.45);color:#f0bcbc}
+
+/* الموارد البشرية والمشاعر — ألوان هادية، من غير أحمر تقيل */
+.hr-badges{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px}
+.hr-badge{font-size:10px;line-height:1.6;padding:0 7px;border-radius:99px;
+  background:rgba(216,164,71,.14);color:#d8a447;border:1px solid rgba(216,164,71,.35)}
+.hr-badge.star{background:rgba(216,164,71,.22)}
+.hr-badge.prob{background:rgba(216,164,71,.10);color:#c9a86a}
+.hr-badge.mood{background:rgba(106,155,216,.14);color:#8fb4e0;border-color:rgba(106,155,216,.35)}
+.hr-badge.leave{background:rgba(192,132,252,.14);color:#c9a0f5;border-color:rgba(192,132,252,.35)}
+#pane-hr .card{margin-bottom:10px}
+#pane-hr .c-why{line-height:1.9}
