@@ -1,0 +1,88 @@
+{
+  "project": "run-20261228-224417-1949",
+  "run_id": "run-20261228-224417-1949",
+  "at": "2026-12-28T22:52:16+00:00",
+  "status": "revise",
+  "files_total": 3,
+  "files_pass": 2,
+  "files_revise": 1,
+  "files_block": 0,
+  "deferred": 3,
+  "structure": [],
+  "integration": {
+    "verdict": "deferred",
+    "score": 0,
+    "gaps": [],
+    "notes": "المراجعة التكاملية مؤجلة: سقف الموظف اليومي (30000 توكن) خلص للكرسي security."
+  },
+  "security": {
+    "verdict": "pass",
+    "counts": {
+      "files": 3,
+      "block": 0,
+      "warn": 0,
+      "files_block": 0,
+      "files_warn": 0
+    },
+    "decision": {
+      "verdict": "pass",
+      "note": "مسؤول الأمان: 3 ملف اتفحصوا على 31 قاعدة، مفيش مخالفة."
+    }
+  },
+  "files": [
+    {
+      "part": "01-كتابة-سكريبت-ريل-١٥-ثانية-لقالب-بدر",
+      "path": "01-كتابة-سكريبت-ريل-١٥-ثانية-لقالب-بدر/01-المحتوى.md",
+      "name": "01-المحتوى.md",
+      "title": "المحتوى",
+      "lines": 3,
+      "numbers": 5,
+      "claims": 0,
+      "removed": [
+        "0",
+        "7",
+        "7",
+        "11",
+        "11"
+      ],
+      "rewritten": true,
+      "security": "pass",
+      "findings": [],
+      "lenses": {},
+      "verdict": "revise",
+      "deferred": true
+    },
+    {
+      "part": "02-تجهيز-لقطات-القالب-وإشعارات-الواتساب",
+      "path": "02-تجهيز-لقطات-القالب-وإشعارات-الواتساب/01-المحتوى.md",
+      "name": "01-المحتوى.md",
+      "title": "المحتوى",
+      "lines": 3,
+      "numbers": 0,
+      "claims": 0,
+      "removed": [],
+      "rewritten": false,
+      "security": "pass",
+      "findings": [],
+      "lenses": {},
+      "verdict": "pass",
+      "deferred": true
+    },
+    {
+      "part": "03-مراجعة-الالتزام-قبل-التسليم",
+      "path": "03-مراجعة-الالتزام-قبل-التسليم/01-المحتوى.md",
+      "name": "01-المحتوى.md",
+      "title": "المحتوى",
+      "lines": 1,
+      "numbers": 0,
+      "claims": 0,
+      "removed": [],
+      "rewritten": false,
+      "security": "pass",
+      "findings": [],
+      "lenses": {},
+      "verdict": "pass",
+      "deferred": true
+    }
+  ]
+}
