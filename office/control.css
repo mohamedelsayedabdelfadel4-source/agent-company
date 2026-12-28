@@ -75,6 +75,7 @@
 }
 .fld-inline input[data-set="model"],.fld-inline input[data-set="model_ladder"]{width:150px;font-size:11px}
 .ctl-note{font-size:10.5px;color:var(--dim);line-height:1.8;margin:8px 0}
+.ctl-note.bad{color:#ffb3ab;background:rgba(200,80,70,.14);padding:8px 10px;border-radius:8px}
 .switch{
   display:inline-flex;align-items:center;gap:8px;border-radius:999px;cursor:pointer;
   border:1px solid var(--line-2);background:rgba(255,255,255,.04);color:var(--dim);

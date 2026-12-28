@@ -21,6 +21,9 @@ function openModal(title, html) {
   document.body.classList.add("modal-open");
   return body;
 }
+/* المفتاح اللي على الجهاز اترفض من السيرفر: بنعرض له منين يهاته بدل ما نسأله كل مرة */
+let KEY_BAD = false;
+
 /* حفظ جاري: ممنوع أي إغلاق (خلفية / Esc / ×) لحد ما يخلص */
 let SAVING = false;
 function modalTyped() {
@@ -188,14 +191,16 @@ async function api(action, payload, ms) {
   }
   let out = await workerCall(action, payload, ms);
   if (out.status === 401) {
-    keyClear();
-    const ok = await askKey("المفتاح اللي محفوظ مش مقبول. اكتبه تاني.");
-    if (!ok) {
-      const res = { ok: false, msg: "المفتاح مش مقبول — اكتبه تاني.", status: 401, action: action };
-      setStatus("bad", action, res);
-      return res;
-    }
-    out = await workerCall(action, payload, ms);
+    /* المفتاح مش شغال: ما نمسحوش من الجهاز وما نسألش تاني — نقول له منين يهاته */
+    KEY_BAD = true;
+    const res = {
+      ok: false, status: 401, action: action, needKey: true,
+      msg: "المفتاح مش شغال — هاته من الرابط اللي معاك",
+    };
+    setLast(false, res.msg);
+    setStatus("bad", action, res);
+    if (typeof renderCtl === "function" && !document.getElementById("pane-ctl").hidden) renderCtl();
+    return res;
   }
   const data = out.data || {};
   const ok = out.status >= 200 && out.status < 300 && data.ok !== false;
@@ -666,10 +671,13 @@ async function renderCtl() {
     '<div class="last-line" id="last-line">' +
     (CTL.last ? (CTL.last.ok ? "✓ " : "× ") + D.esc(CTL.last.msg) : "لسه مفيش أكشن من الجهاز ده.") +
     "</div>";
-  if (!keyGet()) {
+  if (KEY_BAD) {
+    html += '<div class="ctl-note bad">المفتاح مش شغال — هاته من الرابط اللي معاك. ' +
+      '<button class="linkish" id="change-key" type="button">حط مفتاح جديد</button></div>';
+  } else if (!keyGet()) {
     html += '<div class="ctl-note">المفتاح مش محفوظ على الجهاز ده لسه — أول أكشن هيطلبه مرة واحدة.</div>';
   } else {
-    html += '<div class="ctl-note">المفتاح محفوظ على الجهاز ده. ' +
+    html += '<div class="ctl-note">المفتاح محفوظ على الجهاز ده وبيفضل بعد أي ريفريش. ' +
       '<button class="linkish" id="forget-key" type="button">امسحه</button></div>';
   }
   html += "</div>";
@@ -753,7 +761,14 @@ async function renderCtl() {
     });
   });
   const forget = box.querySelector("#forget-key");
-  if (forget) forget.addEventListener("click", () => { keyClear(); renderCtl(); toast("اتمسح من الجهاز.", "ok"); });
+  if (forget) forget.addEventListener("click", () => { keyClear(); KEY_BAD = false; renderCtl(); toast("اتمسح من الجهاز.", "ok"); });
+  const change = box.querySelector("#change-key");
+  if (change) {
+    change.addEventListener("click", async () => {
+      const ok = await askKey("المفتاح مش شغال — اكتب المفتاح الجديد.");
+      if (ok) { KEY_BAD = false; renderCtl(); toast("المفتاح اتحدث على الجهاز.", "ok"); }
+    });
+  }
 }
 
 async function runAction(btn, action, label) {
