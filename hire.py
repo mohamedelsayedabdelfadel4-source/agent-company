@@ -152,12 +152,17 @@ def add_seat_to_state(seat: dict) -> None:
         return
     seats = data.setdefault("seats", [])
     if not any(item.get("id") == seat["id"] for item in seats):
-        seats.append({
+        row = {
             "id": seat["id"], "name": seat["name"], "role": seat["role"],
             "dept": seat["dept"], "kind": "agent", "duty": seat["duty"],
             "manager": False, "hired": True, "status": "idle", "task": "",
             "tokens": 0, "last_summary": "", "updated_at": now_iso(),
-        })
+        }
+        # الكرسي المربوط بمزود لازم يفضل مربوط بيه في الحالة اللي الصفحة بتقراها
+        if seat.get("provider"):
+            row["provider"] = seat["provider"]
+            row["model"] = seat.get("model", "")
+        seats.append(row)
     write_state(data)
 
 

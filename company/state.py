@@ -98,6 +98,9 @@ class StateStore:
                 row["duty"] = seat.get("duty", "")
                 row["manager"] = bool(seat.get("manager"))
                 row["hired"] = bool(seat.get("hired"))
+                if seat.get("provider"):
+                    row["provider"] = seat["provider"]
+                    row["model"] = seat.get("model", "")
                 continue
             if seat["id"] not in known:
                 self.data["seats"].append({

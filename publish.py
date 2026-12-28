@@ -291,7 +291,11 @@ def main() -> int:
     write_json(TASKS, tasks)
 
     # بعد الشغل: الشركة بتكبر لوحدها لو فيه فجوة حقيقية ومزود مجاني جاهز
-    run_autohire(cfg, settings)
+    hired = run_autohire(cfg, settings)
+    if hired.get("hired"):
+        # الكرسي الجديد اتكتب في state.json على القرص؛ نعيد تحميله عشان
+        # الكتابة الجاية متشيلهوش (الـstore في الذاكرة اتعمل قبل التوظيف).
+        store.load()
 
     state = payload(cfg, store, db)
     write_json(STATE, state)
