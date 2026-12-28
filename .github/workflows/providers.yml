@@ -9,7 +9,12 @@ on:
         description: "المزود اللي عايز تجربه"
         type: choice
         options:
+          - all
           - gemini
+          - inferway
+          - freemodel
+          - malibu
+          - inferaft
           - openai
           - anthropic
           - deepseek
@@ -64,4 +69,12 @@ jobs:
           FREEMODEL_API_KEY: ${{ secrets.FREEMODEL_API_KEY }}
           MALIBU_API_KEY: ${{ secrets.MALIBU_API_KEY }}
           INFERAFT_API_KEY: ${{ secrets.INFERAFT_API_KEY }}
-        run: python3 tests/smoke_provider.py
+        run: |
+          if [ "$PROVIDER" = "all" ]; then
+            for p in gemini inferway freemodel malibu inferaft; do
+              echo "=================== $p"
+              PROVIDER="$p" timeout 90 python3 tests/smoke_provider.py || echo "FAILED:$p exit=$?"
+            done
+          else
+            python3 tests/smoke_provider.py
+          fi
