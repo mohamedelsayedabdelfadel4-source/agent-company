@@ -69,9 +69,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
+        with:
+          # تاريخ كامل: إعادة الدفع فوق كوميت تاني محتاجة نقطة الالتقاء
+          fetch-depth: 0
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
 
@@ -89,11 +92,23 @@ jobs:
         run: python3 hire.py
 
       - name: كوميت بس لما يحصل تغيير فعلي
+        # نفس بيئة خطوة التوظيف: لو الدفع اترفض بنعيد hire.py على آخر main،
+        # ومن غير البيئة دي الإعادة كانت بتشتغل فاضية وتفشل.
+        env:
+          ACTION: hire
+          NAME: ${{ inputs.name }}
+          ROLE: ${{ inputs.role }}
+          DEPT: ${{ inputs.department }}
+          DUTY: ${{ inputs.duty }}
+          REPORTS_TO: ${{ inputs.reports_to }}
+          PROVIDER: ${{ inputs.provider }}
+          MODEL: ${{ inputs.model }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
         run: |
           set -euo pipefail
           git config user.name "agent-company"
           git config user.email "agent-company@users.noreply.github.com"
-          # الشركة بتشتغل كل ٥ دقايق وبتكتب state.json، وممكن يكون فيه تشغيل تاني
+          # الشركة بتشتغل كل ساعة وبتكتب state.json، وممكن يكون فيه تشغيل تاني
           # في نفس اللحظة. لو الدفع اترفض، بناخد آخر نسخة من main وبنعيد الشغل
           # عليها — السكربت نفسه آمن لو اتعاد (بيتشيك على الاسم قبل ما يضيف).
           for attempt in 1 2 3 4; do

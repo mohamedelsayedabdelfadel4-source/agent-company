@@ -17,10 +17,6 @@ on:
           - run
           - review
         default: run
-      src:
-        description: "مصدر التشغيل: manual بإيد حد، cron من وركر كلاودفلير"
-        type: string
-        default: manual
 
 permissions:
   contents: write
@@ -36,11 +32,13 @@ jobs:
     steps:
       # التشغيل بياخد آخر كوميت على main وقت ما يبدأ فعلًا: تشغيل مستني في الطابور
       # ما يشتغلش بإعدادات قديمة، والنتيجة ما تتضربش بالمهمة اللي بعده.
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: main
+          # تاريخ كامل: إعادة الدفع فوق كوميت تاني (rebase) محتاجة نقطة الالتقاء
+          fetch-depth: 0
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
 
@@ -62,6 +60,10 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          INFERWAY_API_KEY: ${{ secrets.INFERWAY_API_KEY }}
+          FREEMODEL_API_KEY: ${{ secrets.FREEMODEL_API_KEY }}
+          MALIBU_API_KEY: ${{ secrets.MALIBU_API_KEY }}
+          INFERAFT_API_KEY: ${{ secrets.INFERAFT_API_KEY }}
           # مزوّدو الموديلات: كل واحد سرّ مستقل. الناقص = كرسي «محتاج مفتاح»،
           # ومش بيسقط التشغيل. المفاتيح عمرها ما بتتحفظ في ملف ولا في الريبو.
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
@@ -83,10 +85,7 @@ jobs:
           MODEL_LADDER: 'gemini-3.5-flash-lite,gemini-3.1-flash-lite,gemini-flash-lite-latest'
           RUNS_PER_DAY: '48'
           RUN_TIMEOUT: '240'
-          SRC: ${{ inputs.src || 'manual' }}
-        run: |
-          echo "مصدر التشغيل: $SRC"
-          python3 publish.py
+        run: python3 publish.py
 
       - name: كوميت بس لما يحصل تغيير فعلي
         run: |
@@ -99,5 +98,25 @@ jobs:
           git config user.email "agent-company@users.noreply.github.com"
           git add -A
           git commit -m "company: run $(date -u +%Y-%m-%dT%H:%MZ) [skip ci]"
-          # ممكن حد تاني يكون دفع في نفس اللحظة: نعيد المحاولة فوق أحدث كوميت
-          git push || (git pull --no-rebase -X ours --no-edit && git push)
+          # سؤال أو توظيف ممكن يدفعوا في نفس اللحظة (مجموعات concurrency مختلفة
+          # قصدًا، عشان مفيش طلب يتلغي وهو مستني). لو الدفع اترفض بنعيد الكوميت
+          # فوق أحدث main بـrebase — مش merge بـ-X ours اللي كان ممكن يبلع شغل
+          # غيرنا أو يفشل على النسخة الضحلة ويضيّع نتيجة التشغيل بعد صرف التوكن.
+          for attempt in 1 2 3 4; do
+            if git push; then
+              echo "اتدفع (محاولة $attempt)."
+              exit 0
+            fi
+            echo "الدفع اترفض — بنجيب آخر main ونعيد فوقه (محاولة $attempt)."
+            git fetch origin main
+            # أسئلة اتكتبت في نفس الوقت بتتضم بالمعرّف، ونسختنا تكسب في المشترك
+            if git show origin/main:asks.json > /tmp/remote-asks.json 2>/dev/null; then
+              python3 tests/merge_asks.py /tmp/remote-asks.json
+              git add asks.json
+              git commit --amend --no-edit --quiet || true
+            fi
+            # -X theirs في rebase معناها نسختنا احنا اللي تكسب عند التعارض
+            git rebase -X theirs origin/main || git rebase --abort
+          done
+          echo "مش قادر أدفع بعد ٤ محاولات."
+          exit 1

@@ -43,9 +43,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
+        with:
+          # تاريخ كامل: إعادة الدفع فوق كوميت تاني محتاجة نقطة الالتقاء
+          fetch-depth: 0
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
 
@@ -72,6 +75,7 @@ jobs:
         env:
           ISSUE_BODY: ${{ github.event.issue.body }}
           CANDIDATE: ${{ inputs.candidate }}
+          HIRE_NOTE: /tmp/hire-note.md
         run: |
           set -euo pipefail
           git config user.name "agent-company"
@@ -132,13 +136,17 @@ jobs:
         if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.candidate == '')
         env:
           GH_TOKEN: ${{ github.token }}
+          PUSHED: ${{ steps.commit.outputs.pushed }}
         run: |
           set -euo pipefail
           # Issue واحد بس للترشيحات: لو موجود بنحدّثه، مش بنفتح واحد كل يوم.
           N=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open \
                 --search 'in:title "ترشيحات التوظيف"' --json number \
                 --jq '.[0].number // empty')
-          if [ -n "$N" ]; then
+          if [ -n "$N" ] && [ "$PUSHED" != "true" ]; then
+            # الترشيحات زي ما هي والـIssue موجود: مفيش تعديل ولا تعليق يومي على الفاضي
+            echo "مفيش تغيير في الترشيحات، الـIssue رقم $N زي ما هو."
+          elif [ -n "$N" ]; then
             gh issue edit "$N" --repo "$GITHUB_REPOSITORY" --body-file /tmp/recruit-issue.md
             gh issue comment "$N" --repo "$GITHUB_REPOSITORY" \
               --body "اتحدّثت الترشيحات على كراسي النهاردة ($(date -u +%Y-%m-%d))."

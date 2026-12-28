@@ -6,21 +6,39 @@ on:
   workflow_dispatch:
     inputs:
       provider:
-        description: "المزود اللي عايز تجربه (gemini، openai، anthropic، deepseek، xai، qwen، meta، manus، openrouter، groq)"
-        type: string
+        description: "المزود اللي عايز تجربه"
+        type: choice
+        options:
+          - gemini
+          - openai
+          - anthropic
+          - deepseek
+          - xai
+          - qwen
+          - meta
+          - manus
+          - openrouter
+          - groq
         default: gemini
 
 permissions:
   contents: read
+
+# نداء حقيقي بيصرف من حصة المزود: تشغيل واحد في المرة، والباقي يستنى
+concurrency:
+  group: providers-smoke
+  cancel-in-progress: false
 
 jobs:
   smoke:
     runs-on: ubuntu-latest
     timeout-minutes: 6
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
 
@@ -42,4 +60,8 @@ jobs:
           MANUS_API_KEY: ${{ secrets.MANUS_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          INFERWAY_API_KEY: ${{ secrets.INFERWAY_API_KEY }}
+          FREEMODEL_API_KEY: ${{ secrets.FREEMODEL_API_KEY }}
+          MALIBU_API_KEY: ${{ secrets.MALIBU_API_KEY }}
+          INFERAFT_API_KEY: ${{ secrets.INFERAFT_API_KEY }}
         run: python3 tests/smoke_provider.py

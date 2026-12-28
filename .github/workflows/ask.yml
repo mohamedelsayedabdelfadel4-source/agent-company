@@ -49,9 +49,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
+        with:
+          # تاريخ كامل: إعادة الدفع فوق كوميت تاني محتاجة نقطة الالتقاء
+          fetch-depth: 0
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
 
@@ -62,6 +65,22 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          INFERWAY_API_KEY: ${{ secrets.INFERWAY_API_KEY }}
+          FREEMODEL_API_KEY: ${{ secrets.FREEMODEL_API_KEY }}
+          MALIBU_API_KEY: ${{ secrets.MALIBU_API_KEY }}
+          INFERAFT_API_KEY: ${{ secrets.INFERAFT_API_KEY }}
+          # كرسي مربوط بمزود تاني محتاج مفتاحه هنا كمان، زي company بالظبط:
+          # من غيره السؤال لكرسي على OpenAI/Claude/غيرهم بيقع بـ«محتاج مفتاح».
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          XAI_API_KEY: ${{ secrets.XAI_API_KEY }}
+          DASHSCOPE_API_KEY: ${{ secrets.DASHSCOPE_API_KEY }}
+          QWEN_BASE_URL: ${{ secrets.QWEN_BASE_URL }}
+          QWEN_WORKSPACE_ID: ${{ secrets.QWEN_WORKSPACE_ID }}
+          META_API_KEY: ${{ secrets.META_API_KEY }}
+          MANUS_API_KEY: ${{ secrets.MANUS_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           # قراءة إجماليات داتابيز الموقع (قراءة فقط)
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_D1_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: 'f1df10033ad3065d1e9828ad2687c335'
