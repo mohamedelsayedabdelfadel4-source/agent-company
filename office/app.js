@@ -162,9 +162,12 @@ async function fetchData() {
       enableStaticMode();
     }
   }
-  const state = await getJSON("../state.json");
+  // كسر الكاش: جيت هب بيدجز بيسيب state.json في كاش المتصفح ١٠ دقايق،
+  // ومحمد مستني يشوف الكرسي الجديد بعد التوظيف على طول.
+  const bust = "?t=" + Date.now();
+  const state = await getJSON("../state.json" + bust);
   let log = {};
-  try { log = await getJSON("../log.json"); } catch (e) { log = {}; }
+  try { log = await getJSON("../log.json" + bust); } catch (e) { log = {}; }
   return [state, log];
 }
 
