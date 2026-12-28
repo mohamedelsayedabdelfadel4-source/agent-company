@@ -24,7 +24,7 @@ import argparse
 import json
 import os
 import sys
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
 
 BASE = Path(__file__).resolve().parent
@@ -39,7 +39,8 @@ RECRUIT_URL = f"https://github.com/{REPO}/actions/workflows/recruit.yml"
 
 
 def now_iso() -> str:
-    return datetime.now().astimezone().replace(microsecond=0).isoformat()
+    """الوقت UTC عشان الـIssue واحد في أي توقيت بيتشغّل منه الووركفلو."""
+    return datetime.now(timezone.utc).replace(microsecond=0).isoformat()
 
 
 def build(limit: int = 6) -> dict:
@@ -75,7 +76,7 @@ def issue_body(data: dict) -> str:
         "",
         f"اتحسبت من كراسي الشركة نفسها ({data['seats_total']} كرسي) — "
         f"كل مرشح هنا بيسد قدرة مطلوبة في قسم ومفيش كرسي مسؤول عنها دلوقتي. "
-        f"آخر تحديث: {data['generated_at'][:16].replace('T', ' ')}.",
+        f"آخر تحديث: {data['generated_at'][:16].replace('T', ' ')} UTC.",
         "",
     ]
     if data["gaps"]:
