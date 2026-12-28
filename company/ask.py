@@ -14,9 +14,9 @@ from __future__ import annotations
 import uuid
 from datetime import datetime
 
-from . import agents
+from . import agents, realdata
 from .claims import audit_claims
-from .numbers import audit
+from .numbers import UNKNOWN, audit
 from .pipeline import BudgetHold
 from .seats import DEPT_BY_ID, DEPARTMENTS, MANAGER_BY_DEPT, SEAT_BY_ID, SEATS
 
@@ -64,10 +64,20 @@ def _any_specialist() -> list[dict]:
 
 
 def _gate(text: str, allowed: list[str]) -> dict:
-    """بوابة الأرقام والادعاءات: أي رقم أو ادعاء بلا مصدر مقروء بيتشال من الرد."""
+    """بوابة الأرقام والادعاءات: أي رقم أو ادعاء بلا مصدر مقروء بيتشال من الرد.
+
+    اللي بيتشال بيتشال بجملته: رد مليان «غير معروف جنيه» مش رد، وقراية محمد
+    ليه أسوأ من إنه يقول «الجزء ده مفيش فيه رد موثّق». فالسطور اللي فيها رقم
+    اتشال بتخرج من الرد، والسبب بيتكتب تحته.
+    """
     checked = audit(text or "", allowed)
     claims = audit_claims(checked["text"], allowed)
-    return {"text": claims["text"], "unsourced": int(checked["count"]),
+    gated = claims["text"]
+    removed = int(checked["count"]) + int(claims["count"])
+    if removed:
+        kept = [line for line in gated.splitlines() if UNKNOWN not in line]
+        gated = "\n".join(kept).strip()
+    return {"text": gated, "unsourced": int(checked["count"]),
             "claims": int(claims["count"])}
 
 
@@ -99,6 +109,10 @@ class AskDesk:
         if not question:
             raise ValueError("السؤال فاضي.")
         self.store.set_totals(running=True)
+        try:
+            self.facts_text = str((realdata.snapshot() or {}).get("text") or "")
+        except Exception:  # noqa: BLE001 - البيانات الحقيقية مش شرط لرد على سؤال
+            self.facts_text = ""
         self.store.set_last_ask({"id": run_id, "route": route, "question": question,
                                  "status": "running", "at": now_iso(), "answer": ""})
         if route == "seat":
@@ -188,6 +202,10 @@ class AskDesk:
                     "gaps": [{"title": label, "reason": _reason(exc)}]}
         usage = out.get("usage") or {}
         gated = _gate(out["data"]["text"], [question, label])
+        if not gated["text"].strip():
+            return {"tasks": [], "failed": True, "goal": "", "plan_seat": "",
+                    "gaps": [{"title": label, "reason": "الكرسي كتب أرقام بلا مصدر، "
+                                                        "فاتشال رده كله."}]}
         row = {"title": label, "brief": question, "dept": seat["dept"],
                "unsourced": gated["unsourced"], "claims": gated["claims"],
                "dept_name": _dept_name(seat["dept"]), "manager": "", "manager_name": "",
@@ -215,6 +233,9 @@ class AskDesk:
                   plan_seat: str = "", used: set[str] | None = None) -> dict:
         title = str(task.get("title") or "جزء من السؤال")[:80]
         brief = str(task.get("brief") or question)[:800]
+        facts = getattr(self, "facts_text", "")
+        if facts:
+            brief = (brief + "\n\n" + facts)[:1600]
         dept = str(task.get("dept") or "")
         if dept not in DEPT_BY_ID:
             dept = agents.guess_dept(title + " " + brief)
@@ -245,6 +266,10 @@ class AskDesk:
                 return row
             usage = out.get("usage") or {}
             gated = _gate(out["data"]["text"], [question, title, brief])
+            if not gated["text"].strip():
+                row["gap"] = (f"{seat['name']} كتب أرقام بلا مصدر، فاتشال رده كله — "
+                              "مفيش رد موثّق في الجزء ده.")
+                return row
             row.update({"manager": seat["id"], "manager_name": seat["name"],
                         "seat_id": seat["id"], "seat_name": seat["name"],
                         "role": seat.get("role", ""), "answer": gated["text"],
@@ -297,6 +322,10 @@ class AskDesk:
                 continue
             usage = out.get("usage") or {}
             gated = _gate(out["data"]["text"], [question, title, brief])
+            if not gated["text"].strip():
+                row["gap"] = (f"{seat['name']} كتب أرقام بلا مصدر، فاتشال رده كله — "
+                              "مفيش رد موثّق في الجزء ده.")
+                continue
             answers.append({"seat_id": seat["id"], "seat_name": seat["name"],
                             "role": seat.get("role", ""), "text": gated["text"],
                             "unsourced": gated["unsourced"], "claims": gated["claims"],
