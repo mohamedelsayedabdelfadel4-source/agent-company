@@ -148,6 +148,40 @@ def check_bindings() -> None:
           "حالة المزوّدين فيها مفتاح! لازم بوليانات بس")
 
 
+def check_autohire() -> None:
+    """التوظيف التلقائي: بسقف، على مزود جاهز، ولفجوة حقيقية بس."""
+    from company import autohire
+
+    # ١) من غير أي مفتاح: مفيش توظيف
+    plan = autohire.plan(FakeCfg(), {})
+    check(plan["hired"] == [], "من غير أي مفتاح مفيش توظيف تلقائي")
+
+    # ٢) جيميناي جاهز: كرسي واحد بالكتير، على جيميناي، ولفجوة حقيقية
+    plan = autohire.plan(FakeCfg({"gemini": "k"}),
+                         {"autohire": {"per_run": 1, "max_total": 3}})
+    check(len(plan["hired"]) <= 1, "per_run=1 لازم يحدد كرسي واحد بالكتير")
+    for row in plan["hired"]:
+        check(row["provider"] == "gemini", "الكرسي التلقائي لازم يكون على جيميناي")
+        check(bool(row["candidate"].get("fills")), "الكرسي التلقائي لازم يسد فجوة حقيقية")
+
+    # ٣) مقفول من الإعدادات
+    plan = autohire.plan(FakeCfg({"gemini": "k"}), {"autohire": {"enabled": False}})
+    check(plan["hired"] == [], "التوظيف التلقائي المقفول مابيوظفش")
+
+    # ٤) السقف الكلي صفر
+    plan = autohire.plan(FakeCfg({"gemini": "k"}), {"autohire": {"max_total": 0}})
+    check(plan["hired"] == [], "max_total=0 مابيوظفش")
+
+    # ٥) مزود مدفوع بس، والشركة مطلوب منها المجاني
+    plan = autohire.plan(FakeCfg({"openai": "k"}), {})
+    check(plan["hired"] == [], "مزود مدفوع بس مع free_only مابيوظفش")
+
+    # ٦) أوبن راوتر: لازم يختار موديل مجاني عشان الفاتورة تفضل صفر
+    plan = autohire.plan(FakeCfg({"openrouter": "k"}), {})
+    for row in plan["hired"]:
+        check(row["model"] == "openrouter/free", "أوبن راوتر لازم يختار موديل مجاني")
+
+
 def check_extra_seats() -> None:
     try:
         data = json.loads(EXTRA.read_text(encoding="utf-8"))
@@ -170,6 +204,7 @@ def main() -> int:
     check_registry()
     check_catalog_file()
     check_bindings()
+    check_autohire()
     check_extra_seats()
     if problems:
         print("بوابة المزوّدين: " + str(len(problems)) + " مشكلة")

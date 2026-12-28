@@ -15,5 +15,12 @@
     "gemini-3.1-flash-lite",
     "gemini-flash-lite-latest"
   ],
-  "providers": {}
+  "providers": {},
+  "autohire": {
+    "enabled": true,
+    "per_run": 1,
+    "max_total": 3,
+    "free_only": true,
+    "min_score": 6
+  }
 }

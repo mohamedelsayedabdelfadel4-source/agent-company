@@ -11,6 +11,13 @@ ROOT = Path(__file__).resolve().parent.parent
 SETTINGS_PATH = ROOT / "settings.json"
 
 DEFAULT_CANDIDATES = 3
+
+# التوظيف التلقائي: الشركة بتكبر لوحدها على المزودين المجانيين، بس بسقف.
+# كل الأرقام دي بتتغير من تبويب التحكم في المكتب (settings.json).
+DEFAULT_AUTOHIRE = {"enabled": True, "per_run": 1, "max_total": 3,
+                    "free_only": True, "min_score": 6}
+MAX_AUTOHIRE_PER_RUN = 3
+MAX_AUTOHIRE_TOTAL = 25
 MAX_CANDIDATES = 4
 DEFAULT_CAPS = {"per_request": 800, "per_day": 20000, "per_agent": 2000}
 
@@ -43,6 +50,29 @@ def candidates(data: dict | None) -> int:
     except (TypeError, ValueError):
         value = DEFAULT_CANDIDATES
     return max(1, min(MAX_CANDIDATES, value))
+
+
+def autohire(data: dict | None) -> dict:
+    """إعدادات التوظيف التلقائي: الافتراضي محافظ، والملف بيعدّله."""
+    raw = (data or {}).get("autohire")
+    raw = raw if isinstance(raw, dict) else {}
+
+    def as_int(key: str, low: int, high: int) -> int:
+        try:
+            value = int(raw.get(key, DEFAULT_AUTOHIRE[key]))
+        except (TypeError, ValueError):
+            value = DEFAULT_AUTOHIRE[key]
+        return max(low, min(high, value))
+
+    enabled = raw.get("enabled", DEFAULT_AUTOHIRE["enabled"])
+    free_only = raw.get("free_only", DEFAULT_AUTOHIRE["free_only"])
+    return {
+        "enabled": enabled if isinstance(enabled, bool) else DEFAULT_AUTOHIRE["enabled"],
+        "per_run": as_int("per_run", 1, MAX_AUTOHIRE_PER_RUN),
+        "max_total": as_int("max_total", 0, MAX_AUTOHIRE_TOTAL),
+        "free_only": free_only if isinstance(free_only, bool) else DEFAULT_AUTOHIRE["free_only"],
+        "min_score": as_int("min_score", 0, 100),
+    }
 
 
 def apply(cfg, data: dict | None) -> None:

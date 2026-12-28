@@ -43,7 +43,8 @@ PROVIDERS: dict[str, dict] = {
         "key_env": "GEMINI_API_KEY", "key_url": "https://aistudio.google.com/apikey",
         "model_env": "GEMINI_MODEL", "default_model": "gemini-helium",
         "models": ["gemini-helium", "gemini-4-hydrogen", "gemini-3.5-flash-lite"],
-        "free": "فري تير", "works": True,
+        "free": "فري تير",
+        "free_tier": True, "works": True,
         "notes_ar": "الفري تير شغال فعلًا: موديلات زي gemini-helium وgemini-4-hydrogen مجانية بالكامل "
                     "(صفحة أسعار جوجل)، والحدود لكل مشروع وبتتشوف في AI Studio. ده المزود الوحيد "
                     "اللي الشركة بتشتغل عليه دلوقتي.",
@@ -55,7 +56,8 @@ PROVIDERS: dict[str, dict] = {
         "key_env": "OPENAI_API_KEY", "key_url": "https://platform.openai.com/api-keys",
         "model_env": "OPENAI_MODEL", "default_model": "gpt-6-luna",
         "models": ["gpt-6-luna", "gpt-6.1-terra", "gpt-6.2-sol", "gpt-6.3-astra"],
-        "free": "لا", "works": True,
+        "free": "لا",
+        "free_tier": False, "works": True,
         "notes_ar": "API مدفوع بالدفع المقدّم (أقل شحنة ٥ دولار). صفحة حدود OpenAI الرسمية "
                     "بتعرض طبقة اسمها Free (جغرافيا مسموحة، سقف استخدام ١٠٠ دولار في الشهر)، "
                     "بس مفيش رصيد مجاني مضمون: اعتبره مدفوع.",
@@ -67,7 +69,8 @@ PROVIDERS: dict[str, dict] = {
         "key_env": "ANTHROPIC_API_KEY", "key_url": "https://platform.claude.com/settings/keys",
         "model_env": "ANTHROPIC_MODEL", "default_model": "claude-haiku-5-5",
         "models": ["claude-haiku-5-5", "claude-sonnet-5-6", "claude-opus-5-6", "claude-fable-5-2"],
-        "free": "لا", "works": True,
+        "free": "لا",
+        "free_tier": False, "works": True,
         "notes_ar": "مدفوع بكريدت مقدّمة في Claude Console. الاشتراكات (Max/Ultra/Team) فيها "
                     "كريدت API شهري بيتحوّل للحساب، بس من غير اشتراك مفيش فري تير.",
     },
@@ -78,7 +81,8 @@ PROVIDERS: dict[str, dict] = {
         "key_env": "DEEPSEEK_API_KEY", "key_url": "https://platform.deepseek.com/api_keys",
         "model_env": "DEEPSEEK_MODEL", "default_model": "deepseek-flash",
         "models": ["deepseek-flash", "deepseek-v4-pro"],
-        "free": "لا", "works": True,
+        "free": "لا",
+        "free_tier": False, "works": True,
         "notes_ar": "مدفوع برصيد مقدّم، وأرخصهم في السوق تقريبًا. سعر الأوف-بيك نص السعر "
                     "(البيك ٠١:٠٠-٠٤:٠٠ و٠٦:٠٠-١٠:٠٠ UTC أيام الأسبوع). مفيش فري تير في التوثيق.",
     },
@@ -89,7 +93,8 @@ PROVIDERS: dict[str, dict] = {
         "key_env": "XAI_API_KEY", "key_url": "https://console.x.ai",
         "model_env": "XAI_MODEL", "default_model": "grok-4.3",
         "models": ["grok-4.3", "grok-4.5", "grok-4.6", "grok-4.7"],
-        "free": "لا", "works": True,
+        "free": "لا",
+        "free_tier": False, "works": True,
         "notes_ar": "مدفوع بكريدت مقدّمة من console.x.ai. التوثيق الرسمي مبيذكرش رصيد مجاني؛ "
                     "أي كلام عن ٢٥ أو ١٥٠ دولار مجاني مش مؤكد من المصدر الرسمي. أرخص موديل: grok-4.3.",
     },
@@ -100,7 +105,8 @@ PROVIDERS: dict[str, dict] = {
         "key_env": "DASHSCOPE_API_KEY", "key_url": "https://modelstudio.console.alibabacloud.com/",
         "model_env": "QWEN_MODEL", "default_model": "qwen3.8-flash",
         "models": ["qwen3.8-flash", "qwen3.7-plus", "qwen4-max"],
-        "free": "فري كوتا للمستخدم الجديد", "works": True,
+        "free": "فري كوتا للمستخدم الجديد",
+        "free_tier": True, "works": True,
         "notes_ar": "فيه فري كوتا للمستخدم الجديد في منطقة سنغافورة بس: عادةً مليون توكن لكل "
                     "موديل، صالحة ٩٠ يوم وبعدها بتتحوّل لمدفوع. العنوان فيه رقم الـworkspace "
                     "فلازم QWEN_BASE_URL كامل مع المفتاح.",
@@ -112,7 +118,8 @@ PROVIDERS: dict[str, dict] = {
         "key_env": "META_API_KEY", "key_url": "https://dev.meta.ai/",
         "model_env": "META_MODEL", "default_model": "muse-ember-1.1",
         "models": ["muse-ember-1.1", "muse-spark-1.3", "muse-wonder-1.0"],
-        "free": "لا", "works": True,
+        "free": "لا",
+        "free_tier": False, "works": True,
         "notes_ar": "ميوز بقى عيلة موديلات ميتا وفيه Model API عام متوافق مع OpenAI. "
                     "مدفوع بالاستخدام من غير حد أدنى. موديلات Contributor (اللي بتوافق على "
                     "استخدام شغلك للتدريب) اتشالت من الـAPI في ١٦ ديسمبر ٢٠٢٦.",
@@ -124,7 +131,8 @@ PROVIDERS: dict[str, dict] = {
         "key_env": "MANUS_API_KEY", "key_url": "https://manus.im/app",
         "model_env": "MANUS_MODEL", "default_model": "",
         "models": [],
-        "free": "كريدت", "works": True,
+        "free": "كريدت",
+        "free_tier": False, "works": True,
         "notes_ar": "مش موديل محادثة: API مهام غير متزامن (task.create ثم polling). بيستهلك "
                     "كريدت من الحساب، والخطة المجانية كريدتها محدود جدًا. الكرسي بيدفع مهمة "
                     "ويستنى النتيجة، فبطيء وبياخد دقايق.",
@@ -137,7 +145,8 @@ PROVIDERS: dict[str, dict] = {
         "model_env": "OPENROUTER_MODEL", "default_model": "openrouter/free",
         "models": ["openrouter/free", "google/gemma-4-31b-it:free",
                    "deepseek/deepseek-v4.1-flash-1214", "openai/gpt-6-luna"],
-        "free": "موديلات مجانية", "works": True,
+        "free": "موديلات مجانية",
+        "free_tier": True, "works": True,
         "notes_ar": "مفتاح واحد يفتح ٤٩١ موديل. الموديلات المجانية (~١٨) كلها أوزان مفتوحة "
                     "ومنها Gemma 4 وNemotron؛ مفيش نسخة مجانية من OpenAI أو Anthropic أو "
                     "DeepSeek أو Grok. المجاني ليه سقف طلبات يومي (بتشوفه من GET /api/v1/key).",
@@ -149,7 +158,8 @@ PROVIDERS: dict[str, dict] = {
         "key_env": "GROQ_API_KEY", "key_url": "https://console.groq.com/keys",
         "model_env": "GROQ_MODEL", "default_model": "llama-3.3-70b-versatile",
         "models": ["llama-3.3-70b-versatile"],
-        "free": "فري تير", "works": True,
+        "free": "فري تير",
+        "free_tier": True, "works": True,
         "notes_ar": "كان موجود في الكود كدلو احتياطي. الفري تير محدود يوميًا، والحد الرسمي "
                     "بيتشوف في console.groq.com.",
     },
@@ -160,7 +170,8 @@ PROVIDERS: dict[str, dict] = {
         "key_env": "", "key_url": "",
         "model_env": "", "default_model": "",
         "models": [],
-        "free": "—", "works": False,
+        "free": "—",
+        "free_tier": False, "works": False,
         "notes_ar": "تطبيق مساعد شخصي (وبلتحويل لمسنجر)، مالوش API عام ولا توثيق مطورين. "
                     "عنده Custom MCPs يعني هو اللي بيتصل بأدواتك، مش العكس. مينفعش موظف حقيقي.",
     },
@@ -171,7 +182,8 @@ PROVIDERS: dict[str, dict] = {
         "key_env": "", "key_url": "",
         "model_env": "", "default_model": "",
         "models": [],
-        "free": "—", "works": False,
+        "free": "—",
+        "free_tier": False, "works": False,
         "notes_ar": "تطبيق وكلاء شخصيين (تليفون ومحفظة وإيميل خاص)، مالوش API عام ولا توثيق "
                     "مطورين؛ مركز المساعدة مافيهوش قسم للمطورين. مينفعش موظف حقيقي.",
     },
@@ -249,6 +261,7 @@ def providers_state(cfg) -> list[dict]:
             "kind": spec.get("kind", ""),
             "route": spec.get("route", ""),
             "free": spec.get("free", ""),
+            "free_tier": bool(spec.get("free_tier")),
             "works": works,
             "status": status,
             "model": provider_model(cfg, pid) if works else "",
@@ -272,6 +285,7 @@ def catalog() -> dict:
                 "kind": spec.get("kind", ""),
                 "route": spec.get("route", ""),
                 "free": spec.get("free", ""),
+                "free_tier": bool(spec.get("free_tier")),
                 "works": bool(spec.get("works")),
                 "key_env": spec.get("key_env", ""),
                 "key_url": spec.get("key_url", ""),

@@ -138,19 +138,43 @@ def merged_log(state: dict, db: DB) -> dict:
 
 
 def refresh_providers(cfg: Config) -> None:
-    """يحدّث حالة المزوّدين في state.json حتى لو مفيش مهمة اشتغلت.
+    """يحدّث حالة المزوّدين والكراسي في state.json حتى لو مفيش مهمة اشتغلت.
 
-    بيتكتب بس لما الحالة تتغير، عشان الوركفلو ما يعملش كوميت كل ساعة على الفاضي.
+    لما مفتاح مزود يوصل، الكراسي اللي كانت «محتاج مفتاح» بتتحول ready هنا لوحدها
+    في التشغيل اللي بعده. بيتكتب بس لما الحالة تتغير، عشان مفيش كوميتات فاضية.
     """
     state = load_json(STATE, {}) or {}
     fresh = providers_state(cfg)
-    if state.get("providers") == fresh:
+    seats = state.get("seats") or []
+    before = [(s.get("id"), s.get("provider"), s.get("provider_status")) for s in seats]
+    for seat in seats:
+        if seat.get("kind") != "agent":
+            continue
+        binding = seat_binding(cfg, seat)
+        seat["provider"] = binding["provider"]
+        seat["provider_status"] = binding["status"]
+        seat["provider_reason"] = binding["reason"]
+        seat["model"] = binding["model"] or cfg.model_for(seat.get("id", ""))
+    after = [(s.get("id"), s.get("provider"), s.get("provider_status")) for s in seats]
+    if state.get("providers") == fresh and before == after:
         return
     state["providers"] = fresh
     state["server_time"] = now_iso()
     write_json(STATE, state)
+    flipped = sum(1 for old, new in zip(before, after)
+                  if old[2] != new[2] and new[2] == "ready")
     print(f"حالة المزوّدين اتحدّثت: {sum(1 for p in fresh if p['status'] == 'ready')} جاهز، "
-          f"{sum(1 for p in fresh if p['status'] == 'needs_key')} محتاج مفتاح.")
+          f"{sum(1 for p in fresh if p['status'] == 'needs_key')} محتاج مفتاح."
+          + (f" و{flipped} كرسي بقى جاهز." if flipped else ""))
+
+
+def run_autohire(cfg: Config, settings: dict) -> dict:
+    """التوظيف التلقائي: كرسي جديد على مزود مجاني جاهز، بسقف من الإعدادات."""
+    from company import autohire
+
+    result = autohire.apply(cfg, settings)
+    print(autohire.summary(result))
+    return result
 
 
 def run_one(cfg: Config, store: StateStore, db: DB, request: str,
@@ -203,6 +227,7 @@ def main() -> int:
         return 0
     pending = [t for t in tasks if isinstance(t, dict) and t.get("status") == "pending"]
     if not pending:
+        run_autohire(cfg, settings)
         refresh_providers(cfg)
         print("مفيش مهام مستنية في tasks.json.")
         return 0
@@ -264,6 +289,9 @@ def main() -> int:
             else:
                 task["error"] = (last.get("error") or status)[:300]
     write_json(TASKS, tasks)
+
+    # بعد الشغل: الشركة بتكبر لوحدها لو فيه فجوة حقيقية ومزود مجاني جاهز
+    run_autohire(cfg, settings)
 
     state = payload(cfg, store, db)
     write_json(STATE, state)
