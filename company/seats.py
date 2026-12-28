@@ -257,15 +257,14 @@ DEPT_PROVIDER = {
     "finance": "inferway", "product": "freemodel",
 }
 SEAT_PROVIDER = {"reviewer": "gemini", "security": "gemini", "qa_arabic": "freemodel"}
-# إنهاء عقود (٢٨/١٢/٢٠٢٦): كراسي مكررة أو صفر شغل من يوم ما اتوظفت.
-FIRED = {"live", "pricing", "community", "analytics", "partners", "legal",
-         "custom", "a11y", "photo", "returns"}
+# إنهاء العقود (٢٨/١٢/٢٠٢٦): اتشال في كوميت a17425a من غير أرقام ولا موافقة،
+# ورجعنا العشرة كلهم hired=true بناءً على كلام محمد (شوف company/fired_log.json).
+# من هنا ورايح مفيش فصل تلقائي في الكود: الفصل بيتم بالأرقام وبموافقة صريحة.
+FIRED: set = set()
 for _seat in SEATS:
     if _seat["kind"] == "agent":
         _seat["provider"] = SEAT_PROVIDER.get(_seat["id"], DEPT_PROVIDER.get(_seat["dept"], "gemini"))
         _seat.pop("model", None)
-    if _seat["id"] in FIRED:
-        _seat["hired"] = False
 
 SEAT_BY_ID = {s["id"]: s for s in SEATS}
 MANAGER_BY_DEPT = {s["dept"]: s["id"] for s in SEATS if s.get("manager")}
