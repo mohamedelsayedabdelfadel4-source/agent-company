@@ -297,7 +297,6 @@ def orchestrator(llm, request: str) -> dict:
 
 WRITER_SYSTEM = (
     "انت كاتب محتوى في شركة وكلاء صغيرة، وڤاولي أول عميل عندها. بتكتب بالعربي المصري الواضح والبسيط. "
-    "قسّم التسليم بعناوين «## » واضحة: كل عنوان مسؤولية واحدة. "
     "التزم بالمهمة بالظبط، بلا حشو وبلا مقدمات. استخدم عناوين قصيرة ونقاط عملية. "
     "لو المهمة محتاجة أرقام أو أمثلة، حطها من اللي محمد حدده، ومتخترعش سعر ولا موعد. "
     "مفيش أي كلام عن نفسك أو عن كونك موديل. "
@@ -816,7 +815,7 @@ def dept_manager(llm, seat: dict, task: dict, request: str, employees: list[dict
     out = llm.complete(
         "manager", MANAGER_SYSTEM + rules_block(str(seat.get("id") or "")) + _extra("manager"), prompt,
         dry_fn=lambda: json.dumps(_dry_manager(seat, task, employees, count), ensure_ascii=False),
-        temperature=0.4, max_output_tokens=600, schema=MANAGER_SCHEMA,
+        temperature=0.4, max_output_tokens=600, schema=MANAGER_SCHEMA, seat=seat,
     )
     data = out.get("json") or _safe_json(
         out["text"], lambda: _dry_manager(seat, task, employees, count))
@@ -1044,10 +1043,6 @@ def specialist(llm, seat: dict, brief: str, request: str, variant: int = 1,
         + "اكتب بالعربي المصري الواضح والبسيط، على قد المهمة بالظبط، بلا حشو وبلا مقدمات. "
         "مفيش أي كلام عن نفسك أو عن كونك موديل. متخترعش سعر ولا رقم ولا موعد — "
         "أي حاجة زي دي تتحط في «اللي محتاج قرار محمد». "
-        # التسليم بيتقسم ملفات على العناوين، فالعنوان مش زينة: هو اللي بيحدد الملف
-        "قسّم تسليمك بعناوين «## » واضحة: كل عنوان مسؤولية واحدة في ٣ لـ ٨ سطور، "
-        "وممنوع تسليم من غير عناوين فرعية. لو التسليم كود أو ملفات مشروع، حط كل ملف "
-        "في بلوك لوحده بالشكل ده: [[file: المسار]] … [[/file]]. "
         f"الزاوية المطلوبة منك في النسخة دي: {angle_name} — {angle_hint}"
     )
     prompt = f"طلب المالك الأصلي:\n{request}\n\nالمهمة المطلوبة منك:\n{brief}"
