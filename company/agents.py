@@ -430,6 +430,7 @@ REVIEW_SYSTEM = (
     "ابدأ من «محتاج شغل»، ووافق (pass) بس لما يبقى فيه دليل مذكور في التسليم نفسه "
     "(رقم قياس، صورة، أو سطر سجل) إنه بيرد على الطلب وقابل للتنفيذ من غير خطوة ناقصة. ارفض أي سعر أو رقم أو موعد متخترع، وأي كلام فاضي أو وعود وهمية. "
     "غير كده ارفض (revise) واكتب ملاحظات محددة وقابلة للتنفيذ بموضعها. "
+    "ارفض أي رقم أو سعر من غير لينك مصدر مقروء في نفس النص، واكتب: «رقم بلا مصدر». "
     "ارفض أي بيانات عميل حقيقية: اسم كامل، رقم موبايل، إيميل، أو عنوان — الأمثلة لازم "
     "تكون بأسماء أولى وتاريخ وقاعة وهمية. "
     + rules_block("reviewer") + " "
@@ -878,7 +879,8 @@ JUDGE_SYSTEM = (
     "باسم الموظف اللي كتبه. مهمتك: تقيّم كل مرشح من ١٠ مقابل الطلب، وتختار الأحسن، "
     "أو تدمج أحسن أجزاء المرشحين في نسخة واحدة أحسن منهم كلهم. "
     "قواعد: مفيش مجاملة، والدرجة لازم تفرّق بينهم. المرشح اللي بيتنفذ بكرة بيفضل على اللي شكله حلو "
-    "ومش قابل للتنفيذ. أي سعر أو رقم متخترع بيرجع صفر. "
+    "ومش قابل للتنفيذ. أي رقم أو سعر من غير لينك مصدر مقروء في نفس النص = صفر للمرشح ده، "
+    "وقول في السبب: «رقم بلا مصدر». مفيش استثناء ومفيش تقدير. "
     "لو الدمج هيطلع أحسن، اكتب النسخة المدموجة كاملة. "
     "السبب لازم يقول بالظبط ليه اختارت ده وليه رفضت التانيين، ومعاه الدليل: رقم قياس، "
     "صورة، أو سطر من التسليم نفسه. مفيش درجة من غير دليل مذكور. "
@@ -920,11 +922,26 @@ def _dry_judge(request: str, task_title: str, candidates: list[dict], dept: str 
             "merged_title": "", "merged_body": ""}
 
 
-def judge(llm, request: str, task_title: str, candidates: list[dict], dept: str = "") -> dict:
+def judge(llm, request: str, task_title: str, candidates: list[dict], dept: str = "",
+          max_tokens: int | None = None) -> dict:
     parts = [f"طلب المالك:\n{request}", f"المهمة: {task_title}", ""]
+    # سقف التوكن بيتفرض على اللي بيتبعت فعلًا: بنقصّر نصوص المرشحين لو لازم.
+    # first_cap هو اللي بنطلبه فعلاً من الموديل، فحساب المساحة بيتعمل عليه
+    # (مش على 900 القديمة) عشان النداء ميتعدّاش سقف الكرسي.
+    first_cap = 1400
+    if max_tokens:
+        first_cap = max(600, min(1400, int(max_tokens) - 200))
+        system_len = len(JUDGE_SYSTEM + rules_block("reviewer"))
+        room = max(400, int((max_tokens - first_cap - system_len / 4 - 200) * 4))
+    else:
+        room = None
+    share = int(room / max(1, len(candidates))) if room else None
     for index, cand in enumerate(candidates, 1):
+        body = cand.get("text") or ""
+        if share and len(body) > share:
+            body = body[: max(200, share)] + "\n… (اتقصّر عشان سقف التوكن)"
         parts.append(f"--- المرشح {index} — {cand.get('seat_name', '')} ({cand.get('role', '')}) ---")
-        parts.append(cand.get("text") or "")
+        parts.append(body)
         parts.append("")
     parts.append("قيّم كل مرشح، واختار أو ادمج. مفيش أي كلام خارج JSON.")
     dry = lambda: json.dumps(_dry_judge(request, task_title, candidates, dept),  # noqa: E731
@@ -932,7 +949,7 @@ def judge(llm, request: str, task_title: str, candidates: list[dict], dept: str 
     try:
         out = llm.complete(
             "reviewer", JUDGE_SYSTEM + _extra("reviewer"), "\n".join(parts),
-            dry_fn=dry, temperature=0.2, max_output_tokens=1400, schema=JUDGE_SCHEMA,
+            dry_fn=dry, temperature=0.2, max_output_tokens=first_cap, schema=JUDGE_SCHEMA,
         )
     except InvalidJSON as exc:
         # الرد طلع مش JSON أو اتقطع: محاولة واحدة بمطلب أضيق (درجات وقرار بس،

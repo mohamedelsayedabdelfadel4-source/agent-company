@@ -19,6 +19,7 @@ from pathlib import Path
 
 from . import agents
 from .lessons import Lessons
+from .numbers import audit
 from .llm import RateLimited
 from .seats import MANAGER_BY_DEPT, SEAT_BY_ID, SEATS
 
@@ -265,6 +266,7 @@ class Company:
                            "score": r["score"], "decision": r["decision"],
                            "winner": r["winner"], "reason": r["reason"],
                            "manager": r.get("manager", ""),
+                           "unsourced": int(r.get("unsourced") or 0),
                            "count": len(r["candidates"]),
                            "candidates": [{"seat_id": c["seat_id"], "seat_name": c["seat_name"],
                                            "role": c["role"], "score": c["score"],
@@ -298,6 +300,13 @@ class Company:
                 return seat_id, ""
             why = reason
         return None, why or "مفيش كرسي فاضي في ميزانية اليوم."
+
+    def _seat_room(self, seat_id: str) -> int | None:
+        """باقي سقف التوكن للكرسي النهاردة — بيتحسب قبل النداء مش بعده."""
+        cap = int(getattr(self.cfg, "per_agent_cap", 0) or 0)
+        if not cap:
+            return None
+        return max(0, cap - self.db.tokens_today(seat_id))
 
     def _step_pool(self, run_id: str, pool, label: str, make_fn, task_key: str = ""):
         """خطوة إشراف (تخطيط أو حكم): بتاخد أول كرسي فاضي، ولو اتزحم بين اتنين بتجرّب اللي بعده."""
@@ -393,6 +402,14 @@ class Company:
         return {"id": cid, "seat_id": seat["id"], "seat_name": seat["name"], "role": seat["role"],
                 "text": text, "score": 0, "chosen": False}
 
+    def _judge_step(self, seat_id: str, request: str, title: str,
+                    candidates: list[dict], dept: str) -> dict:
+        """الحكم بسقف توكن الكرسي: النداء بيتقصّر ليدخل في السقف، ولو مش كفاية ننتقل لكرسي تاني."""
+        room = self._seat_room(seat_id)
+        if room is not None and room < 700:
+            raise BudgetHold(f"سقف توكن الحكم ({room}) مش كفاية لمراجعة {len(candidates)} مرشحين.")
+        return agents.judge(self.llm, request, title, candidates, dept, max_tokens=room)
+
     def _task_round(self, run_id: str, idx: int, task: dict, request: str,
                     plan_seat: str = "orchestrator") -> dict:
         title = task["title"]
@@ -464,7 +481,7 @@ class Company:
 
         judge_seat, judged = self._step_pool(
             run_id, JUDGE_POOL, f"يحكم على مرشحي: {title}",
-            lambda seat_id: (lambda: agents.judge(self.llm, request, title, candidates, dept)),
+            lambda seat_id: (lambda: self._judge_step(seat_id, request, title, candidates, dept)),
             task_key=title)
         self.store.add_handoff(pool_seats[0][0]["id"], judge_seat, f"حكم على: {title}")
         data = judged["data"]
@@ -473,17 +490,40 @@ class Company:
         winner = data["winner"]
         reason = data["reason"]
 
+        # بوابة الأرقام: رقم من غير لينك مصدر (أو مش من كلام المالك) بيتشال،
+        # والمرشح اللي فيه أرقام كده بيرجع صفر مهما كان شكل التسليم حلو.
+        allowed = [request, title, str(task.get("brief") or "")]
+        dirty: list[str] = []
+        for cand in candidates:
+            res = audit(cand.get("text") or "", allowed)
+            cand["clean_text"] = res["text"]
+            cand["unsourced"] = res["count"]
+            cand["removed"] = res["removed"][:6]
+            if res["count"]:
+                dirty.append(f"{cand['seat_name']}: {res['count']} رقم بلا مصدر")
+
         for position, cand in enumerate(candidates):
-            cand["score"] = scores[position] if position < len(scores) else 0
+            score = scores[position] if position < len(scores) else 0
+            if cand.get("unsourced"):
+                score = 0
+            cand["score"] = score
+        if dirty:
+            reason = (reason + " | بوابة الأرقام: " + "، ".join(dirty)).strip()
+            # لو فيه مرشح نضيف، بنقدّم النضيف على اللي فيه أرقام مخترعة
+            clean = [i for i, c in enumerate(candidates) if not c.get("unsourced")]
+            if clean and (winner - 1) not in clean:
+                winner = clean[0] + 1
+                decision = "pick"
+                reason += " | الحكم اتنقل لمرشح نضيف من غير أرقام."
         chosen_index = winner - 1 if decision == "pick" else -1
         if decision == "merge":
-            final_text = data["merged_body"].strip()
+            final_text = audit(data["merged_body"].strip(), allowed)["text"]
             if data["merged_title"] and not final_text.lstrip().startswith("#"):
                 final_text = "# " + data["merged_title"] + "\n\n" + final_text
             best = max(range(len(candidates)), key=lambda i: candidates[i]["score"])
             winner = best + 1
         else:
-            final_text = candidates[chosen_index]["text"]
+            final_text = candidates[chosen_index].get("clean_text") or candidates[chosen_index]["text"]
 
         for position, cand in enumerate(candidates):
             if decision == "merge":
@@ -502,11 +542,17 @@ class Company:
 
         best_score = max([c["score"] for c in candidates] or [0])
         verdict = "pass" if best_score >= PASS_SCORE else "revise"
+        missing = sum(int(c.get("unsourced") or 0) for c in candidates)
+        if missing:
+            verdict = "revise"
+            final_text += ("\n\n> ⚠️ بوابة الأرقام: " + str(missing) +
+                           " رقم اتشال من التسليم لعدم وجود لينك مصدر، واتحول لـ«غير معروف». "
+                           "مفيش تسليم بيتقبل بأرقام من غير مصدر مقروء.\n")
         self.store.add_handoff(judge_seat, plan_seat, f"تم: {title}")
         return {"title": title, "dept": dept, "text": final_text, "verdict": verdict,
                 "score": best_score, "decision": decision, "winner": winner,
                 "reason": reason, "candidates": candidates, "manager": mgr_seat,
-                "notes": reason}
+                "unsourced": missing, "notes": reason}
 
     def _updater_round(self, run_id: str) -> dict:
         out = self._step(run_id, "updater", "بيدوّر على موديلات وأدوات مجانية",
