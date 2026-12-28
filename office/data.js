@@ -1,0 +1,122 @@
+/* ============================================================
+   بيانات الشركة — مشتركة بين الاتجاهات التلاتة
+   بتقرا state.json و log.json (نفس مصدر الصفحة الحالية).
+   لو مفيش شبكة، بترجع لنسخة محفوظة جوه data-snapshot.js.
+   ============================================================ */
+(function () {
+  const STATUS = {
+    working: { label: "شغّال", color: "#4fbf8f" },
+    waiting: { label: "مستني", color: "#d8a447" },
+    done: { label: "خلّص", color: "#6a9bd8" },
+    idle: { label: "واقف", color: "#79838f" },
+    unhired: { label: "مش متوظف", color: "#4a5158" },
+  };
+
+  const nf = new Intl.NumberFormat("en-US");
+
+  function num(n) { return nf.format(Number(n) || 0); }
+
+  function plural(n, one, two, few, many) {
+    n = Number(n) || 0;
+    if (n === 1) return one;
+    if (n === 2) return two;
+    if (n >= 3 && n <= 10) return n + " " + few;
+    return n + " " + many;
+  }
+
+  function relTime(iso) {
+    const d = new Date(iso);
+    if (!iso || isNaN(d.getTime())) return "";
+    const m = Math.max(0, Math.floor((Date.now() - d.getTime()) / 60000));
+    if (m < 1) return "دلوقتي";
+    if (m < 60) return "قبل " + plural(m, "دقيقة", "دقيقتين", "دقايق", "دقيقة");
+    const h = Math.floor(m / 60);
+    if (h < 24) return "قبل " + plural(h, "ساعة", "ساعتين", "ساعات", "ساعة");
+    return "قبل " + plural(Math.floor(h / 24), "يوم", "يومين", "أيام", "يوم");
+  }
+
+  function clock(iso) {
+    const d = new Date(iso);
+    if (!iso || isNaN(d.getTime())) return "";
+    return d.toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit" });
+  }
+
+  function dateLine(iso) {
+    const d = new Date(iso);
+    if (!iso || isNaN(d.getTime())) return "";
+    return d.toLocaleDateString("ar-EG", { day: "numeric", month: "long", year: "numeric" });
+  }
+
+  function esc(v) {
+    return String(v == null ? "" : v).replace(/[&<>"']/g, (c) => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+    }[c]));
+  }
+
+  async function getJSON(url) {
+    const res = await fetch(url, { cache: "no-store" });
+    if (!res.ok) throw new Error(String(res.status));
+    return res.json();
+  }
+
+  async function load() {
+    let state = null;
+    let log = null;
+    try { state = await getJSON("../state.json"); } catch (e) { state = null; }
+    try { log = await getJSON("../log.json"); } catch (e) { log = null; }
+    if (!state) state = (window.__SNAPSHOT__ || {}).state || null;
+    if (!log) log = (window.__SNAPSHOT__ || {}).log || {};
+    if (!state) throw new Error("مفيش بيانات");
+
+    const depts = (state.departments || []).map((d) => Object.assign({}, d));
+    const byId = new Map(depts.map((d) => [d.id, d]));
+    const seats = (state.seats || []).map((s) => {
+      const dept = byId.get(s.dept) || { name: "", color: "#79838f" };
+      const status = s.hired === false ? "unhired" : (s.status || "idle");
+      const meta = STATUS[status] || STATUS.idle;
+      return Object.assign({}, s, {
+        deptName: dept.name,
+        deptColor: dept.color,
+        isManager: s.manager === true,
+        isHuman: s.kind === "human",
+        statusKey: status,
+        statusLabel: meta.label,
+        statusColor: meta.color,
+      });
+    });
+    const bySeat = new Map(seats.map((s) => [s.id, s]));
+
+    depts.forEach((d) => {
+      d.seats = seats.filter((s) => s.dept === d.id);
+      d.manager = d.seats.find((s) => s.isManager) || null;
+      d.staff = d.seats.filter((s) => !s.isManager);
+      d.working = d.seats.filter((s) => s.statusKey === "working").length;
+      d.done = d.seats.filter((s) => s.statusKey === "done").length;
+    });
+
+    const handoffs = (state.handoffs || []).slice().reverse().map((h) => {
+      const from = bySeat.get(h.from) || null;
+      const to = bySeat.get(h.to) || null;
+      return Object.assign({}, h, { fromSeat: from, toSeat: to });
+    });
+
+    const totals = Object.assign({
+      tasks_done: 0, tasks_failed: 0, running: false, tokens_today: 0,
+    }, state.totals || {});
+
+    return {
+      raw: state, log, depts, seats, bySeat, byId, handoffs, totals,
+      company: state.company || {},
+      counts: {
+        hired: seats.filter((s) => s.hired !== false).length,
+        working: seats.filter((s) => s.statusKey === "working").length,
+        waiting: seats.filter((s) => s.statusKey === "waiting").length,
+        done: seats.filter((s) => s.statusKey === "done").length,
+        idle: seats.filter((s) => s.statusKey === "idle").length,
+        dry: (state.company || {}).mode === "dry",
+      },
+    };
+  }
+
+  window.OfficeData = { load, STATUS, num, plural, relTime, clock, dateLine, esc };
+})();
