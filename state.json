@@ -1257,6 +1257,21 @@
       "provider_status": "ready",
       "provider_reason": "",
       "model": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "custom",
+      "name": "مهندس اختبار آلي",
+      "role": "فحص بيتكرر لوحده",
+      "dept": "qa",
+      "kind": "agent",
+      "duty": "يحوّل الفحوصات اللي بتتكرر لكل نشر لسكربت بيشتغل لوحده، ويطلّع نتيجة أخضر/أحمر.",
+      "manager": false,
+      "hired": true,
+      "status": "idle",
+      "task": "",
+      "tokens": 0,
+      "last_summary": "",
+      "updated_at": "2026-12-28T17:46:42+00:00"
     }
   ],
   "proposals": [
