@@ -823,10 +823,19 @@ class Company:
     def _file_notes(row: dict) -> str:
         """سبب رفض الملف في سطر واحد مقروء: أرقام، ادعاءات، وعيون المراجعة."""
         bits: list[str] = []
+
+        def as_text(val) -> str:
+            # القيمة ممكن تكون عدد أو قايمة أو نص — كلها بتتحول لنص من غير ما تقع
+            if isinstance(val, str):
+                return val
+            if isinstance(val, (list, tuple, set)):
+                return ", ".join(str(v) for v in val)
+            return str(val)
+
         for key, label in (("numbers", "أرقام بلا مصدر"), ("claims", "ادعاءات بلا مصدر")):
             val = row.get(key)
             if val:
-                bits.append(f"{label}: {val if isinstance(val, str) else ', '.join(map(str, val))[:200]}")
+                bits.append(f"{label}: {as_text(val)[:200]}")
         lens = row.get("lenses") or {}
         for key in ("reality", "evidence"):
             part = lens.get(key) or {}
