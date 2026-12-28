@@ -17,7 +17,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 from pathlib import Path
 
-from . import agents
+from . import agents, realdata
 from .lessons import Lessons
 from .numbers import audit
 from .llm import RateLimited
@@ -207,10 +207,15 @@ class Company:
         self.store.set_totals(running=True)
         self.store.set_last_run({"id": run_id, "request": request, "status": "running",
                                  "at": now_iso(), "deliverable": ""})
+        # ٠) بيانات حقيقية من داتابيز الموقع (قراءة فقط، إجماليات بس).
+        #    لو مش متاحة، النص بيقول كده والأرقام المالية تفضل «غير معروف».
+        facts = realdata.snapshot()
+        print(f"[بيانات] داتابيز الموقع: {facts['status']}")
+        brief_request = request + "\n\n" + facts["text"]
         # ١) مدير المشاريع يقسّم الطلب ويحدد قسم كل مهمة
         plan_seat, plan = self._step_pool(
             run_id, PLAN_POOL, "بيخطّط للطلب",
-            lambda seat_id: (lambda: agents.orchestrator(self.llm, request)))
+            lambda seat_id: (lambda: agents.orchestrator(self.llm, brief_request)))
         goal = plan["data"]["goal"]
         tasks = plan["data"]["tasks"][: self.cfg.max_tasks]
         self.store.set_seat(plan_seat, last_summary=f"قسّم الطلب لـ {len(tasks)} مهام")
@@ -220,7 +225,7 @@ class Company:
         updater_block = None
         hr_block = None
         with ThreadPoolExecutor(max_workers=max(1, len(tasks)) + 2) as pool:
-            task_futures = [pool.submit(self._task_round, run_id, idx, task, request, plan_seat)
+            task_futures = [pool.submit(self._task_round, run_id, idx, task, brief_request, plan_seat)
                             for idx, task in enumerate(tasks)]
             updater_future = None
             if self.cfg.updater_every_run:
@@ -248,7 +253,7 @@ class Company:
 
         # ٣) تجميع التسليم
         deliverable_path, text = self._compose(run_id, request, goal, results, updater_block,
-                                               hr_block)
+                                               hr_block, facts)
         total_tokens = sum(int(s["tokens"] or 0) for s in self.db.run_steps(run_id))
 
         def done(state: dict) -> None:
@@ -660,7 +665,8 @@ class Company:
 
     # ------------------------------------------------------------------ التسليم
     def _compose(self, run_id: str, request: str, goal: str, results: list[dict],
-                 updater_block: dict | None, hr_block: dict | None = None):
+                 updater_block: dict | None, hr_block: dict | None = None,
+                 facts: dict | None = None):
         dept_names = {d["id"]: d["name"] for d in agents.DEPARTMENTS}
         lines = ["# تسليم شركة محمد", "",
                  f"**الطلب:** {request}",
@@ -706,6 +712,11 @@ class Company:
         if self.cfg.dry_run:
             lines.append("---")
             lines.append("_وضع التجربة: مفيش مفتاح موديل، فالنصوص دي قوالب محلية مش ناتج ذكاء اصطناعي._")
+            lines.append("")
+        if facts is not None:
+            lines.append("---")
+            lines.append(realdata.provenance(facts))
+            lines.append("")
         text = "\n".join(lines)
         path = self.outputs_dir / f"{run_id}.md"
         path.write_text(text, encoding="utf-8")

@@ -21,12 +21,14 @@ agent-company/
 ├── docs/prompts.md      ← كل برومبتات الوكلاء زي ما هي في الكود
 ├── docs/agency-agents-merge.md ← خريطة تقوية الكراسي من agency-agents
 ├── docs/privacy.md      ← قاعدة منع بيانات العملاء (الريبو عام)
+├── docs/realdata.md     ← قراءة الأرقام الحقيقية من داتابيز الموقع (إجماليات بس)
+├── manual-metrics.json  ← أرقام محمد اللي مالهاش مصدر آلي (مصروف الإعلانات)
 ├── lessons.json         ← ذاكرة تعلّم كل كرسي (متسجلة في جيت، كل كرسي لوحده)
 ├── THIRD-PARTY-NOTICES.md ← رخصة MIT للمصدر
 ├── run.py               ← تشغيل على جهازك (سيرفر محلي + المتصفح)
 ├── publish.py           ← تشغيلة واحدة؛ ده اللي جيت هب أكشنز بينده عليه
 ├── start.bat            ← دبل كليك على ويندوز
-├── company/             ← الكود: seats, playbooks, agents, pipeline, review, state, llm, db, server
+├── company/             ← الكود: seats, playbooks, agents, pipeline, review, state, llm, db, server, realdata
 ├── office/              ← صفحة المكتب ثلاثية الأبعاد
 ├── overview/            ← صفحة شرح ثابتة للنظام
 ├── index.html           ← بتحوّل على office/

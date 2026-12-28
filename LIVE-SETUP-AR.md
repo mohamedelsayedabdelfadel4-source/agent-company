@@ -36,6 +36,7 @@ GitHub → New repository → الاسم `agent-company` → Public → **من �
 | --- | --- | --- |
 | `GEMINI_API_KEY` | **أيوه** — من غيره الشركة بتفضل وضع تجربة | https://aistudio.google.com/apikey (مجاني) |
 | `GROQ_API_KEY` | اختياري — دلو احتياطي لما سقف Gemini يخلص | لوحة Groq على console.groq.com |
+| `CLOUDFLARE_D1_TOKEN` | **أيوه** — من غيره الشركة مش بتقرا أرقام الموقع الحقيقية | توكن كلاودفلير بصلاحية D1 (التفاصيل في `docs/realdata.md`) |
 
 مفيش أي مفتاح بيتكتب في ملف في الريبو. لو حطيته في ملف، اتمسح فورًا من الكود
 ومن تاريخ الكوميتات، وبعدين اعمله rotate من الاستوديو.
