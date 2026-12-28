@@ -62,8 +62,10 @@
   async function load() {
     let state = null;
     let log = null;
-    try { state = await getJSON("../state.json"); } catch (e) { state = null; }
-    try { log = await getJSON("../log.json"); } catch (e) { log = null; }
+    /* ?t= عشان كاش جيت هب بيدّي نسخة قديمة دقيقة أو أكتر بعد أي كوميت */
+    const bust = "?t=" + Date.now();
+    try { state = await getJSON("../state.json" + bust); } catch (e) { state = null; }
+    try { log = await getJSON("../log.json" + bust); } catch (e) { log = null; }
     if (!state) state = (window.__SNAPSHOT__ || {}).state || null;
     if (!log) log = (window.__SNAPSHOT__ || {}).log || {};
     if (!state) throw new Error("مفيش بيانات");
