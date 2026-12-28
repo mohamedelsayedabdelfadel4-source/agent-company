@@ -42,6 +42,10 @@
     },
     "groq": {
       "model": "llama-3.3-70b-versatile"
+    },
+    "manus": {
+      "key_last4": "2333",
+      "key_updated": "2026-12-28T17:15:24+00:00"
     }
   },
   "autohire": {
