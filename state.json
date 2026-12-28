@@ -1130,6 +1130,21 @@
       "tokens": 0,
       "last_summary": "",
       "updated_at": "2026-12-28T16:38:23+00:00"
+    },
+    {
+      "id": "community",
+      "name": "مسؤول مجتمع",
+      "role": "تعليقات وتفاعل",
+      "dept": "marketing",
+      "kind": "agent",
+      "duty": "يرد على التعليقات والرسائل، يطلّع منها الأسئلة المتكررة، ويحوّل اللي بيسأل لخطوة واحدة واضحة.",
+      "manager": false,
+      "hired": true,
+      "status": "idle",
+      "task": "",
+      "tokens": 0,
+      "last_summary": "",
+      "updated_at": "2026-12-28T16:43:54+00:00"
     }
   ],
   "proposals": [

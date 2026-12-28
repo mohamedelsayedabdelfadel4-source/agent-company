@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T16:38:23+00:00",
+  "generated_at": "2026-12-28T16:43:54+00:00",
   "seats_total": 49,
   "gaps": {
     "engineering": [
@@ -98,24 +98,6 @@
       "reports_to_name": "مدير قسم الهندسة",
       "agency": [
         "Performance Benchmarker"
-      ]
-    },
-    {
-      "id": "community",
-      "name": "مسؤول مجتمع",
-      "role": "تعليقات وتفاعل",
-      "duty": "يرد على التعليقات والرسائل، يطلّع منها الأسئلة المتكررة، ويحوّل اللي بيسأل لخطوة واحدة واضحة.",
-      "dept": "marketing",
-      "dept_name": "التسويق",
-      "score": 16,
-      "fills": [
-        "مجتمع"
-      ],
-      "reason": "قسم التسويق: بيسد «مجتمع» — القدرات دي مطلوبة في القسم ومفيش كرسي مسؤول عنها دلوقتي (5 وكيل في القسم).",
-      "reports_to": "mgr_marketing",
-      "reports_to_name": "مدير قسم التسويق",
-      "agency": [
-        "Community Manager"
       ]
     },
     {
