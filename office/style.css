@@ -405,3 +405,18 @@ button{font-family:inherit;color:inherit}
 .build-pill button{border-radius:8px;border:1px solid rgba(201,169,106,.5);background:rgba(201,169,106,.16);
   color:#f0e7d2;font-size:11px;padding:6px 10px;min-height:32px}
 .build-pill #build-later{border-color:rgba(255,255,255,.18);background:transparent;color:#aab2bd;padding:6px 9px}
+
+/* أرقام الأقسام: كراسي / جاهز / محتاج مفتاح / مش بيتشغل + مزوّدين كل قسم */
+.dept-sum{padding:0 12px 10px;max-height:38vh;overflow-y:auto}
+.dsum{border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:9px 11px;margin-bottom:7px;background:rgba(255,255,255,.02)}
+.dsum.on{border-color:rgba(214,169,86,.45);background:rgba(214,169,86,.06)}
+.ds-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ds-name{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600}
+.ds-name i{width:7px;height:7px;border-radius:50%;display:inline-block}
+.ds-top b{font-size:11.5px;color:var(--muted);font-weight:500}
+.ds-nums{display:flex;flex-wrap:wrap;gap:8px;margin-top:5px;font-size:10.5px}
+.ds-nums .ok{color:#8fd7b4}
+.ds-nums .bad{color:#e7b27a}
+.ds-nums .off{color:#8a929b}
+.ds-prov{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.ds-prov .pm{font-size:10px;padding:2px 7px;border-radius:99px;border:1px solid rgba(255,255,255,.1);color:var(--muted)}

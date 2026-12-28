@@ -118,6 +118,16 @@
       d.staff = d.seats.filter((s) => !s.isManager);
       d.working = d.seats.filter((s) => s.statusKey === "working").length;
       d.done = d.seats.filter((s) => s.statusKey === "done").length;
+      /* أرقام القسم للتوزيع والشفافية: جاهز / محتاج مفتاح / مش بيتشغل + مزوّدين */
+      d.ready = d.seats.filter((s) => s.provider_status === "ready").length;
+      d.needsKey = d.seats.filter((s) => s.provider_status === "needs_key").length;
+      d.noApi = d.seats.filter((s) => s.provider_status && s.provider_status !== "ready"
+        && s.provider_status !== "needs_key").length;
+      d.provMix = (() => {
+        const m = new Map();
+        d.seats.forEach((s) => { if (s.provider) m.set(s.provider, (m.get(s.provider) || 0) + 1); });
+        return Array.from(m.entries()).map(([id, n]) => ({ id: id, n: n, name: provNames.get(id) || id }));
+      })();
     });
 
     const handoffs = (state.handoffs || []).slice().reverse().map((h) => {

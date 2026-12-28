@@ -373,6 +373,27 @@ function seatRow(seat) {
   return row;
 }
 
+/* أرقام كل قسم في نظرة واحدة: كام كرسي، كام جاهز، كام محتاج مفتاح، كام مش بيتشغل، ومزوّدينه */
+function renderDeptSum(active) {
+  const box = document.getElementById("dept-sum");
+  if (!box) return;
+  const rows = (DATA.depts || []).filter((d) => d.seats && d.seats.length).map((d) => {
+    const mix = (d.provMix || []).map((p) =>
+      '<span class="pm">' + D.esc(p.name) + " " + D.num(p.n) + "</span>").join("");
+    return '<div class="dsum' + (d.id === active ? " on" : "") + '">' +
+      '<div class="ds-top"><span class="ds-name"><i style="background:' + (d.color || "#79838f") +
+        '"></i>' + D.esc(d.name) + '</span><b>' + D.num(d.seats.length) + " كرسي</b></div>" +
+      '<div class="ds-nums">' +
+        '<span class="ok">' + D.num(d.ready || 0) + " جاهز</span>" +
+        '<span class="bad">' + D.num(d.needsKey || 0) + " محتاج مفتاح</span>" +
+        '<span class="off">' + D.num(d.noApi || 0) + " مش بيتشغل</span>" +
+      "</div>" +
+      (mix ? '<div class="ds-prov">' + mix + "</div>" : "") +
+    "</div>";
+  }).join("");
+  box.innerHTML = '<div class="eyebrow">أرقام الأقسام — الكراسي ومزوّديها</div>' + rows;
+}
+
 function renderTeam() {
   const dept = DATA.byId.get(activeDept);
   if (!dept) return;
@@ -382,6 +403,7 @@ function renderTeam() {
     dept.seats.length + " كراسي · " + (dept.manager ? "المدير: " + dept.manager.name : "من غير مدير") +
     " · " + dept.working + " شغّال";
 
+  renderDeptSum(dept.id);
   const team = document.getElementById("team");
   const seats = [].concat(dept.manager ? [dept.manager] : [], dept.staff);
   team.innerHTML = "";
