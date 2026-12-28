@@ -399,10 +399,10 @@
     {
       "id": "security",
       "name": "مسؤول أمان",
-      "role": "مفاتيح وبيانات",
+      "role": "أمن وسايبر سيكيورتي",
       "dept": "qa",
       "kind": "agent",
-      "duty": "يتأكد إن المفاتيح والبيانات محمية، وإن مفيش سر مكتوب في ملف بيتنشر.",
+      "duty": "يفحص كل ملف وكل جزء بتعمله الشركة من ناحية الثغرات: أسرار ومفاتيح في الكود، صلاحيات واسعة، حقن، تسريب بيانات. بيكتب تقرير أمني لكل جزء، وقراره بوابة: أي ملف فيه خطر مانع ما يعدّيش قبل ما يتصلح. وبيحمي الشركة نفسها: فحص كودها في الاختبارات والوركفلو، ومنع أي سر من إنه يتكتب في ملف بيتنشر.",
       "manager": false,
       "hired": true,
       "status": "done",
@@ -1089,6 +1089,25 @@
       "tokens": 0,
       "last_summary": "",
       "updated_at": "2026-12-28T16:14:35+00:00",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "provider_status": "ready",
+      "provider_reason": ""
+    },
+    {
+      "id": "perf",
+      "name": "مهندس أداء",
+      "role": "سرعة وتحميل",
+      "dept": "engineering",
+      "kind": "agent",
+      "duty": "يقيس سرعة الصفحات ويشيل اللي بيبطّأها، ويحافظ على الأرقام دي في كل نشر.",
+      "manager": false,
+      "hired": true,
+      "status": "idle",
+      "task": "",
+      "tokens": 0,
+      "last_summary": "",
+      "updated_at": "2026-12-28T16:19:33+00:00",
       "provider": "gemini",
       "model": "gemini-3.5-flash-lite",
       "provider_status": "ready",
@@ -1862,7 +1881,7 @@
       }
     ]
   },
-  "server_time": "2026-12-28T16:14:35+00:00",
+  "server_time": "2026-12-28T16:19:33+00:00",
   "settings": {
     "model": "gemini-3.5-flash-lite",
     "candidates": 3,
