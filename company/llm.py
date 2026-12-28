@@ -457,11 +457,17 @@ def providers_state(cfg) -> list[dict]:
     """حالة كل مزود للتسليم وللصفحة: مفيش أي سرّ، بوليانات بس."""
     keys = provider_keys(cfg)
     out: list[dict] = []
+    health = provider_health()
     for pid, spec in PROVIDERS.items():
         works = bool(spec.get("works"))
         base = provider_base(cfg, pid)
         ready = works and bool(keys.get(pid)) and bool(base) and "{" not in base
-        status = "ready" if ready else ("needs_key" if works else "no_api")
+        hrow = health.get(pid) or {}
+        failing = bool(hrow) and not hrow.get("ok", True)
+        if ready and failing:
+            status = "failing"      # المفتاح موجود بس النداء الحقيقي فشل
+        else:
+            status = "ready" if ready else ("needs_key" if works else "no_api")
         out.append({
             "id": pid,
             "name": spec.get("name", pid),
@@ -473,6 +479,8 @@ def providers_state(cfg) -> list[dict]:
             "reasoning": bool(spec.get("reasoning")),
             "works": works,
             "status": status,
+            "health_reason": (hrow.get("reason") or "") if failing else "",
+            "health_checked_at": (health.get("checked_at") or "") if hrow else "",
             "model": provider_model(cfg, pid) if works else "",
             "models": list(spec.get("models") or []),
             "key_env": spec.get("key_env", ""),
