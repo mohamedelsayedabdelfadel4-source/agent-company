@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-28T19:04:00+00:00",
+  "checked_at": "2026-12-28T19:06:00+00:00",
   "run_id": "52353933424",
   "note": "نداء حقيقي صغير لكل مزوّد من ووركفلو providers (provider=all). اللي فشل بيخرج من التوزيع.",
   "providers": {
@@ -56,6 +56,13 @@
       "model": "deepseek-flash",
       "checked_at": "2026-12-28T19:04:00+00:00",
       "reason": "GET https://api.deepseek.com/models رجع 200 — المفتاح شغال واتحفظ في DEEPSEEK_API_KEY"
+    },
+    "openai": {
+      "ok": true,
+      "kind": "ok",
+      "model": "gpt-6-luna",
+      "checked_at": "2026-12-28T19:06:00+00:00",
+      "reason": "GET https://api.openai.com/v1/models رجع 200 — المفتاح شغال واتحفظ في OPENAI_API_KEY (بعد ما محمد بعت القيمة الصح)"
     }
   }
 }
