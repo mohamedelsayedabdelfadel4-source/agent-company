@@ -3,13 +3,13 @@
     "name": "شركة محمد",
     "owner": "محمد",
     "version": "1.0.0",
-    "mode": "dry",
+    "mode": "live",
     "model": "gemini-3.5-flash-lite",
     "created_at": "2026-12-28T15:13:45+02:00",
-    "updated_at": "2026-12-28T15:13:50+02:00",
+    "updated_at": "2026-12-28T14:02:00+00:00",
     "usage": {
       "date": "2026-12-28",
-      "runs": 1
+      "runs": 2
     }
   },
   "departments": [
@@ -71,9 +71,9 @@
   ],
   "totals": {
     "tasks_done": 1,
-    "tasks_failed": 0,
+    "tasks_failed": 1,
     "running": false,
-    "tokens_today": 0
+    "tokens_today": 6437
   },
   "seats": [
     {
@@ -119,12 +119,12 @@
       "duty": "بياخد طلب محمد، يفهمه، ويقسّمه لمهام صغيرة على القسم الصح ويشغّلهم مع بعض.",
       "manager": false,
       "hired": true,
-      "status": "done",
-      "task": "خلّص",
-      "tokens": 555,
-      "last_summary": "قسّم الطلب لـ 2 مهام",
-      "updated_at": "2026-12-28T15:13:50+02:00",
-      "tokens_today": 0,
+      "status": "idle",
+      "task": "",
+      "tokens": 1478,
+      "last_summary": "قسّم الطلب لـ 3 مهام",
+      "updated_at": "2026-12-28T14:01:24+00:00",
+      "tokens_today": 923,
       "model": "gemini-3.5-flash-lite"
     },
     {
@@ -172,10 +172,10 @@
       "hired": true,
       "status": "idle",
       "task": "",
-      "tokens": 0,
-      "last_summary": "",
-      "updated_at": "2026-12-28T15:13:45+02:00",
-      "tokens_today": 0,
+      "tokens": 1143,
+      "last_summary": "مصمم واجهات: فحص وتحديث تصميم العدّاد والمسافات على مقاس 390 بكسل، مع ضبط",
+      "updated_at": "2026-12-28T14:01:38+00:00",
+      "tokens_today": 1143,
       "model": "gemini-3.5-flash-lite"
     },
     {
@@ -207,8 +207,8 @@
       "status": "idle",
       "task": "",
       "tokens": 0,
-      "last_summary": "",
-      "updated_at": "2026-12-28T15:13:45+02:00",
+      "last_summary": "وقف: gemini-3.5-flash-lite مشغول دلوقتي (429). استنى 20 ثانية وجرّب تاني.",
+      "updated_at": "2026-12-28T14:01:56+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -224,8 +224,8 @@
       "status": "idle",
       "task": "",
       "tokens": 0,
-      "last_summary": "",
-      "updated_at": "2026-12-28T15:13:45+02:00",
+      "last_summary": "وقف: Gemini رجّع خطأ (503). {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high de",
+      "updated_at": "2026-12-28T14:01:56+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -241,8 +241,8 @@
       "status": "idle",
       "task": "",
       "tokens": 0,
-      "last_summary": "",
-      "updated_at": "2026-12-28T15:13:45+02:00",
+      "last_summary": "وقف: Gemini رجّع خطأ (503). {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high de",
+      "updated_at": "2026-12-28T14:01:32+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -274,10 +274,10 @@
       "hired": true,
       "status": "idle",
       "task": "",
-      "tokens": 0,
-      "last_summary": "",
-      "updated_at": "2026-12-28T15:13:45+02:00",
-      "tokens_today": 0,
+      "tokens": 916,
+      "last_summary": "مهندس تشغيل: اعداد خطة النشر والنسخ الاحتياطي وإجراء نسخة رجوع جاهزة فور ",
+      "updated_at": "2026-12-28T14:01:38+00:00",
+      "tokens_today": 916,
       "model": "gemini-3.5-flash-lite"
     },
     {
@@ -291,10 +291,10 @@
       "hired": true,
       "status": "idle",
       "task": "",
-      "tokens": 0,
-      "last_summary": "",
-      "updated_at": "2026-12-28T15:13:45+02:00",
-      "tokens_today": 0,
+      "tokens": 1057,
+      "last_summary": "مهندس أتمتة: ربط أدوات القياس والمتابعة للتحقق من الأداء بعد النشر على ال",
+      "updated_at": "2026-12-28T14:01:38+00:00",
+      "tokens_today": 1057,
       "model": "gemini-3.5-flash-lite"
     },
     {
@@ -326,8 +326,8 @@
       "status": "idle",
       "task": "",
       "tokens": 0,
-      "last_summary": "",
-      "updated_at": "2026-12-28T15:13:45+02:00",
+      "last_summary": "وقف: gemini-3.5-flash-lite مشغول دلوقتي (429). استنى 20 ثانية وجرّب تاني.",
+      "updated_at": "2026-12-28T14:01:44+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -343,8 +343,8 @@
       "status": "idle",
       "task": "",
       "tokens": 0,
-      "last_summary": "",
-      "updated_at": "2026-12-28T15:13:45+02:00",
+      "last_summary": "وقف: gemini-3.5-flash-lite مشغول دلوقتي (429). استنى 20 ثانية وجرّب تاني.",
+      "updated_at": "2026-12-28T14:01:59+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -360,8 +360,8 @@
       "status": "idle",
       "task": "",
       "tokens": 0,
-      "last_summary": "",
-      "updated_at": "2026-12-28T15:13:45+02:00",
+      "last_summary": "وقف: Gemini رجّع خطأ (503). {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high de",
+      "updated_at": "2026-12-28T14:01:59+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -527,11 +527,11 @@
       "duty": "بيدوّر على موديلات وأدوات مجانية جديدة تنفع الشركة ويقترحها. عمره ما بيستخدم حاجة لوحده — كل اقتراح بيتراجع الأول.",
       "manager": false,
       "hired": true,
-      "status": "done",
-      "task": "خلّص",
+      "status": "idle",
+      "task": "",
       "tokens": 410,
-      "last_summary": "اقترح 3 حاجات (معتمد للمراجعة)",
-      "updated_at": "2026-12-28T15:13:50+02:00",
+      "last_summary": "وقف: Gemini رجّع خطأ (503). {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high de",
+      "updated_at": "2026-12-28T14:01:31+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -750,10 +750,10 @@
       "hired": true,
       "status": "idle",
       "task": "",
-      "tokens": 0,
-      "last_summary": "",
-      "updated_at": "2026-12-28T15:13:45+02:00",
-      "tokens_today": 0,
+      "tokens": 721,
+      "last_summary": "تم توجيه المهمة لمصمم الواجهات المتخصص لفحص وتحديث عناصر العرض على مقاس 390 بكسل بدقة.",
+      "updated_at": "2026-12-28T14:01:36+00:00",
+      "tokens_today": 721,
       "model": "gemini-3.5-flash-lite"
     },
     {
@@ -767,10 +767,10 @@
       "hired": true,
       "status": "idle",
       "task": "",
-      "tokens": 0,
-      "last_summary": "",
-      "updated_at": "2026-12-28T15:13:45+02:00",
-      "tokens_today": 0,
+      "tokens": 860,
+      "last_summary": "تم توزيع المهام بين مهندس الواجهات لتنفيذ التعديلات التقنية، ومهندس التشغيل لإدارة النسخ الاحتياطي والنشر والرجوع، ومهندس الأتمتة لربط أدوات القياس بعد النشر.",
+      "updated_at": "2026-12-28T14:01:26+00:00",
+      "tokens_today": 860,
       "model": "gemini-3.5-flash-lite"
     },
     {
@@ -784,10 +784,10 @@
       "hired": true,
       "status": "idle",
       "task": "",
-      "tokens": 0,
-      "last_summary": "",
-      "updated_at": "2026-12-28T15:13:45+02:00",
-      "tokens_today": 0,
+      "tokens": 817,
+      "last_summary": "تم توزيع فحص صفحة القوالب على مختبر الموبايل ومدقق الاتجاه ومسؤول الأمان لضمان سلامة العرض والتصميم والأمان.",
+      "updated_at": "2026-12-28T14:01:39+00:00",
+      "tokens_today": 817,
       "model": "gemini-3.5-flash-lite"
     },
     {
@@ -956,6 +956,90 @@
   "reviews": [],
   "handoffs": [
     {
+      "id": "ho-c985af13be",
+      "from": "mgr_qa",
+      "to": "security",
+      "label": "فحص الجودة والأمان لصفحة القوالب",
+      "at": "2026-12-28T14:01:39+00:00"
+    },
+    {
+      "id": "ho-b2c579c4b3",
+      "from": "mgr_qa",
+      "to": "qa_arabic",
+      "label": "فحص الجودة والأمان لصفحة القوالب",
+      "at": "2026-12-28T14:01:39+00:00"
+    },
+    {
+      "id": "ho-26d2366462",
+      "from": "mgr_qa",
+      "to": "qa_mobile",
+      "label": "فحص الجودة والأمان لصفحة القوالب",
+      "at": "2026-12-28T14:01:39+00:00"
+    },
+    {
+      "id": "ho-63041fc7f9",
+      "from": "orchestrator",
+      "to": "mgr_qa",
+      "label": "فحص الجودة والأمان لصفحة القوالب",
+      "at": "2026-12-28T14:01:39+00:00"
+    },
+    {
+      "id": "ho-da6a4a748d",
+      "from": "mgr_design",
+      "to": "art",
+      "label": "فحص وتحديث تصميم العدّاد والمسافات على 390 بكسل",
+      "at": "2026-12-28T14:01:36+00:00"
+    },
+    {
+      "id": "ho-5365bbbc8d",
+      "from": "mgr_design",
+      "to": "motion",
+      "label": "فحص وتحديث تصميم العدّاد والمسافات على 390 بكسل",
+      "at": "2026-12-28T14:01:36+00:00"
+    },
+    {
+      "id": "ho-ebfb8e6cae",
+      "from": "mgr_design",
+      "to": "ui",
+      "label": "فحص وتحديث تصميم العدّاد والمسافات على 390 بكسل",
+      "at": "2026-12-28T14:01:36+00:00"
+    },
+    {
+      "id": "ho-57f7ca18f3",
+      "from": "orchestrator",
+      "to": "mgr_design",
+      "label": "فحص وتحديث تصميم العدّاد والمسافات على 390 بكسل",
+      "at": "2026-12-28T14:01:36+00:00"
+    },
+    {
+      "id": "ho-20a0a26d8d",
+      "from": "mgr_engineering",
+      "to": "automation",
+      "label": "تعديل الكود البرمجي للتمرير وتخطيط الصفحة",
+      "at": "2026-12-28T14:01:26+00:00"
+    },
+    {
+      "id": "ho-3d8f475556",
+      "from": "mgr_engineering",
+      "to": "devops",
+      "label": "تعديل الكود البرمجي للتمرير وتخطيط الصفحة",
+      "at": "2026-12-28T14:01:26+00:00"
+    },
+    {
+      "id": "ho-8a01939d84",
+      "from": "mgr_engineering",
+      "to": "frontend",
+      "label": "تعديل الكود البرمجي للتمرير وتخطيط الصفحة",
+      "at": "2026-12-28T14:01:26+00:00"
+    },
+    {
+      "id": "ho-6bcdcf3441",
+      "from": "orchestrator",
+      "to": "mgr_engineering",
+      "label": "تعديل الكود البرمجي للتمرير وتخطيط الصفحة",
+      "at": "2026-12-28T14:01:26+00:00"
+    },
+    {
       "id": "ho-7901b62a79",
       "from": "reviewer",
       "to": "mohamed",
@@ -1062,98 +1146,14 @@
     }
   ],
   "last_run": {
-    "id": "run-20261228-151345-952f",
-    "request": "اكتب ٣ سكريبتات ريلز ١٥ ثانية لقالب فرح جديد، هوك في أول ٣ ثواني، وكل واحد بلقطاته من تسجيل الشاشة.",
-    "goal": "تنفيذ الطلب: اكتب ٣ سكريبتات ريلز ١٥ ثانية لقالب فرح جديد، هوك في أول ٣ ثواني، وكل واحد بلقطاته من تسجي…",
-    "status": "done",
-    "at": "2026-12-28T15:13:50+02:00",
-    "deliverable": "run-20261228-151345-952f.md",
-    "tokens": 9145,
-    "candidates": 3,
-    "plan": [
-      {
-        "title": "الزاوية والكابشن",
-        "brief": "نفّذ الجزء الأساسي من الطلب: اكتب ٣ سكريبتات ريلز ١٥ ثانية لقالب فرح جديد، هوك في أول ٣ ثواني، وكل واحد بلقطاته من تسجيل الشاشة.",
-        "dept": "marketing"
-      },
-      {
-        "title": "الخطة والقياس",
-        "brief": "كمّل الجزء التاني من نفس الطلب، وسلّمه في نقاط قصيرة: اكتب ٣ سكريبتات ريلز ١٥ ثانية لقالب فرح جديد، هوك في أول ٣ ثواني، وكل واحد بلقطاته من تسجيل الشاشة.",
-        "dept": "marketing"
-      }
-    ],
-    "tasks": [
-      {
-        "title": "الزاوية والكابشن",
-        "dept": "marketing",
-        "verdict": "pass",
-        "score": 10,
-        "decision": "pick",
-        "winner": 1,
-        "reason": "اخترت كاتب محتوى لأنه من قسم المهمة وأوضح واحد في الرد على «الزاوية والكابشن». اترفض: مسؤول سوشيال (10/10)، مسؤول إعلانات (10/10).",
-        "manager": "mgr_marketing",
-        "count": 3,
-        "candidates": [
-          {
-            "seat_id": "copywriter",
-            "seat_name": "كاتب محتوى",
-            "role": "نصوص وكابشن",
-            "score": 10,
-            "chosen": true
-          },
-          {
-            "seat_id": "social",
-            "seat_name": "مسؤول سوشيال",
-            "role": "بوستات وستوري",
-            "score": 10,
-            "chosen": false
-          },
-          {
-            "seat_id": "ads",
-            "seat_name": "مسؤول إعلانات",
-            "role": "حملات واستهداف",
-            "score": 10,
-            "chosen": false
-          }
-        ]
-      },
-      {
-        "title": "الخطة والقياس",
-        "dept": "marketing",
-        "verdict": "pass",
-        "score": 10,
-        "decision": "pick",
-        "winner": 1,
-        "reason": "اخترت كاتب محتوى لأنه من قسم المهمة وأوضح واحد في الرد على «الخطة والقياس». اترفض: مسؤول سوشيال (10/10)، مسؤول إعلانات (10/10).",
-        "manager": "mgr_marketing",
-        "count": 3,
-        "candidates": [
-          {
-            "seat_id": "copywriter",
-            "seat_name": "كاتب محتوى",
-            "role": "نصوص وكابشن",
-            "score": 10,
-            "chosen": true
-          },
-          {
-            "seat_id": "social",
-            "seat_name": "مسؤول سوشيال",
-            "role": "بوستات وستوري",
-            "score": 10,
-            "chosen": false
-          },
-          {
-            "seat_id": "ads",
-            "seat_name": "مسؤول إعلانات",
-            "role": "حملات واستهداف",
-            "score": 10,
-            "chosen": false
-          }
-        ]
-      }
-    ]
+    "id": "run-20261228-140113-7df3",
+    "request": "راجع صفحة القوالب على ٣٩٠ بكسل: ترتيب العدّاد في RTL، والمسافة بين العنوان والنافبار، والتمرير.",
+    "status": "failed",
+    "error": "gemini-3.5-flash-lite مشغول دلوقتي (429). استنى 20 ثانية وجرّب تاني.",
+    "at": "2026-12-28T14:01:59+00:00",
+    "deliverable": ""
   },
-  "server_time": "2026-12-28T15:13:50+02:00",
+  "server_time": "2026-12-28T14:02:00+00:00",
   "settings": {
     "model": "gemini-3.5-flash-lite",
     "candidates": 3,
