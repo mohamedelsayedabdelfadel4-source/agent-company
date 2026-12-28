@@ -177,6 +177,33 @@ def run_autohire(cfg: Config, settings: dict) -> dict:
     return result
 
 
+def task_outcome(last: dict) -> tuple[str, dict]:
+    """حالة المهمة من نتيجة التشغيل.
+
+    - بوابة الملفات منعت التسليم → `blocked` (مش done)، وسبب المنع معاه.
+    - غير كده الشغل المعتاد بيتكمل في main زي ما هو.
+    """
+    project = (last or {}).get("project") or {}
+    gate = str(project.get("gate") or "")
+    if gate not in ("block", "error"):
+        return "", {}
+    reason = str((last or {}).get("blocked_reason") or "").strip()
+    if not reason:
+        security_ = project.get("security")
+        reason = ("التسليم موقوف على بوابة الملفات" if gate == "block"
+                  else "بوابة الملفات ما اشتغلتش") + (f" (الأمن: {security_})" if security_ else "")
+    return "blocked", {
+        "run_id": (last or {}).get("id") or "",
+        "deliverable": (last or {}).get("deliverable") or "",
+        "blocked_reason": reason[:300],
+        "gate": {"status": gate, "security": project.get("security"),
+                 "integration": project.get("integration"),
+                 "files_block": project.get("files_block"),
+                 "files_revise": project.get("files_revise"),
+                 "deferred": project.get("deferred")},
+    }
+
+
 def run_one(cfg: Config, store: StateStore, db: DB, request: str,
             candidates: int | None = None) -> dict:
     company = Company(cfg, store, db, LLM(cfg), OUTPUTS)
@@ -251,7 +278,14 @@ def main() -> int:
     store.update(lambda st: st["company"].__setitem__("usage", usage))
 
     status = last.get("status") or "unknown"
-    if status == "running":
+    outcome, fields = task_outcome(last)
+    if outcome == "blocked":
+        # التسليم اللي البوابة منعته ما بيتقفلش done، ولا بيرجع للطابور لوحده:
+        # بيتقفل blocked بسببه، ومحمد بيشوفه في الطابور وفي سطر الحركة.
+        task.update({"status": "blocked", "finished_at": now_iso(), **fields})
+        task.pop("retries", None)
+        print(f"تسليم موقوف: {fields['blocked_reason']}")
+    elif status == "running":
         # التشغيل لسه مكمّلش في الوقت المسموح: المهمة ترجع مستنية زي ما كانت
         print("التشغيل لسه شغّال وخلص الوقت المسموح، المهمة رجعت مستنية.")
         task.update({"status": "pending", "run_id": last.get("id") or ""})
