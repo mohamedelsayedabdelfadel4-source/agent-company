@@ -34,6 +34,7 @@ MAX_PARTS = 8               # أقصى أجزاء في المشروع الواح
 MIN_FILE_CHARS = 20         # أقل من كده = ملف فاضي، والبواية بترفضه
 
 FILE_BLOCK = re.compile(r"\[\[file:\s*([^\]\n]+?)\s*\]\](.*?)\[\[/file\]\]", re.S)
+HEADING1 = re.compile(r"^#\s+(.+?)\s*$")
 HEADING2 = re.compile(r"^##\s+(.+?)\s*$")
 HEADING3 = re.compile(r"^###\s+(.+?)\s*$")
 FENCE = "```"
@@ -105,7 +106,7 @@ def sections(text: str, level: int = 2) -> list[tuple[str, list[str]]]:
     lines = (text or "").splitlines()
     heads: list[tuple[int, str]] = []
     in_fence = False
-    pattern = HEADING2 if level == 2 else HEADING3
+    pattern = {1: HEADING1, 2: HEADING2, 3: HEADING3}.get(level, HEADING2)
     for i, line in enumerate(lines):
         if line.strip().startswith(FENCE):
             in_fence = not in_fence
@@ -116,7 +117,16 @@ def sections(text: str, level: int = 2) -> list[tuple[str, list[str]]]:
         if match:
             heads.append((i, match.group(1)))
     if not heads:
-        return sections(text, level=3) if level == 2 else [("المحتوى", lines)]
+        if level == 2:
+            return sections(text, level=3)
+        if level == 3:
+            return sections(text, level=1)
+        return [("المحتوى", lines)]
+    if level == 1:
+        # عنوان المستند في أول سطر مش قسم: بيتشال من التقسيم قبل حساب المقدمة
+        heads = [(i, t) for i, t in heads if i > 0]
+        if not heads:
+            return [("المحتوى", lines)]
     out: list[tuple[str, list[str]]] = []
     pre = lines[: heads[0][0]]
     if sum(1 for line in pre if line.strip()) > 1:
