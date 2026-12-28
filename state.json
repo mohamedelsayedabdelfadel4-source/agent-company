@@ -1207,6 +1207,21 @@
       "tokens": 0,
       "last_summary": "",
       "updated_at": "2026-12-28T17:09:14+00:00"
+    },
+    {
+      "id": "a11y",
+      "name": "مدقق إتاحة",
+      "role": "استخدام لكل الناس",
+      "dept": "qa",
+      "kind": "agent",
+      "duty": "يتأكد إن الموقع بيتقرا ويتستخدم بلمسة واحدة، وبتباين كافي، ومع قارئ شاشة.",
+      "manager": false,
+      "hired": true,
+      "status": "idle",
+      "task": "",
+      "tokens": 0,
+      "last_summary": "",
+      "updated_at": "2026-12-28T17:09:55+00:00"
     }
   ],
   "proposals": [
