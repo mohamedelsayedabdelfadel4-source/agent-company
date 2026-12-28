@@ -347,6 +347,85 @@ def seat_binding(cfg, seat: dict | None) -> dict:
     return {"provider": pid, "model": model, "status": "ready", "reason": ""}
 
 
+def ready_providers(cfg) -> list[str]:
+    """المزوّدين الجاهزين فعلًا: مفتاح موجود + عنوان سليم، و«test» مستثنى دايمًا."""
+    keys = provider_keys(cfg)
+    out: list[str] = []
+    for pid, spec in PROVIDERS.items():
+        if pid == "test" or not spec.get("works"):
+            continue
+        base = provider_base(cfg, pid)
+        if not base or "{" in base or not keys.get(pid):
+            continue
+        out.append(pid)
+    return out
+
+
+def provider_of_model(cfg, model: str) -> str:
+    """المزوّد اللي بيشغّل الموديل ده — لتحليل السجل."""
+    model = str(model or "").strip()
+    if not model:
+        return "gemini"
+    for pid, spec in PROVIDERS.items():
+        if model in (spec.get("models") or []):
+            return pid
+        try:
+            if provider_model(cfg, pid) == model:
+                return pid
+        except Exception:  # noqa: BLE001 - موديل غريب ما يوقفش التحليل
+            continue
+    if model.startswith("gemini"):
+        return "gemini"
+    return "unknown"
+
+
+def provider_scores(cfg, steps) -> dict:
+    """نسبة نجاح كل مزوّد من خطوات السجل: {pid: ٠–١}. اللي ملوش سجل مش هنا."""
+    tally: dict = {}
+    for step in steps or []:
+        pid = provider_of_model(cfg, step.get("model") or "")
+        if pid == "unknown":
+            continue
+        row = tally.setdefault(pid, [0, 0])
+        row[0] += 1
+        if step.get("status") == "done":
+            row[1] += 1
+    return {pid: (ok / n if n else 0.0) for pid, (n, ok) in tally.items()}
+
+
+def plan_providers(cfg, seats, steps=None, seed: str = "") -> dict:
+    """توزيع الكراسي على المزوّدين الجاهزين بالحمل والكفاءة.
+
+    - المزوّد لازم يكون جاهز (مفتاح + عنوان)، و«test» مستثنى.
+    - الكفاءة من السجل: الوزن = ٠٫٥ + نسبة النجاح، واللي ملوش سجل وزنه ٠٫٧٥
+      (بنشجّع تجربته من غير ما نبني عليه).
+    - الحمل = عدد الكراسي اللي خدت المزوّد. كل كرسي بيروح للمزوّد اللي
+      (حمله ÷ وزنه) أقل، فاللي كفاءته أعلى بياخد شغل أكتر.
+    - حتمي: الترتيب بـ hash(seed + seat_id) فالتوزيع ثابت وما بيتنقلش كل تشغيل.
+    - كرسي متثبّت من الصفحة (provider_pin) بيتحترم زي ما هو.
+    """
+    import hashlib as _h
+    pids = ready_providers(cfg)
+    if not pids:
+        return {}
+    scores = provider_scores(cfg, steps)
+    weight = {pid: (0.5 + scores[pid]) if pid in scores else 0.75 for pid in pids}
+    load = {pid: 0 for pid in pids}
+    order = sorted([s for s in (seats or []) if s.get("kind") != "human"],
+                   key=lambda s: _h.md5((seed + str(s.get("id") or "")).encode("utf-8")).hexdigest())
+    plan: dict = {}
+    for seat in order:
+        pin = str(seat.get("provider_pin") or "").strip().lower()
+        if pin in pids:
+            plan[seat["id"]] = pin
+            load[pin] += 1
+            continue
+        pid = min(pids, key=lambda p: (load[p] / weight[p], p))
+        plan[seat["id"]] = pid
+        load[pid] += 1
+    return plan
+
+
 def providers_state(cfg) -> list[dict]:
     """حالة كل مزود للتسليم وللصفحة: مفيش أي سرّ، بوليانات بس."""
     keys = provider_keys(cfg)

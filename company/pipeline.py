@@ -22,7 +22,7 @@ from .filegate import FileGate, GateSkipped
 from .lessons import Lessons
 from .claims import audit_claims, note as claims_note
 from .numbers import audit
-from .llm import RateLimited, NeedsKey, seat_binding
+from .llm import RateLimited, NeedsKey, seat_binding, plan_providers
 from .seats import MANAGER_BY_DEPT, SEAT_BY_ID, SEATS
 
 DONE_HOLD_SECONDS = 14
@@ -170,6 +170,9 @@ class Company:
         self.lessons = Lessons(lessons_path)
         self.rate = RateGate(int(getattr(cfg, "rate_per_min", 15) or 15))
         self._touched: set[str] = set()
+        self._provider_plan: dict[str, str] = {}
+        self._prov_load: dict[str, int] = {}
+        self._prov_lock = threading.Lock()
         # بوابة الملفات: كل ملف لوحده + الأمن + المراجعة التكاملية بعد الربط
         self.projects_dir = self.outputs_dir / "projects"
         self.gate = FileGate(cfg, db, llm)
@@ -177,6 +180,47 @@ class Company:
         self._run_candidates = int(getattr(cfg, "candidates", 3) or 3)
 
     # ------------------------------------------------------------------ عام
+    # ------------------------------------------------------------------ توزيع المزوّدين
+    def _provider_plan_for(self, run_id: str) -> dict:
+        """خطة توزيع الكراسي على المزوّدين الجاهزين: حمل + كفاءة، وحتمية per run."""
+        try:
+            steps = self.db.recent_steps(300)
+        except Exception:  # noqa: BLE001 - السجل مش ضروري للتوزيع
+            steps = []
+        plan = plan_providers(self.cfg, SEATS, steps, seed=run_id)
+        if plan:
+            self._provider_plan = plan
+            self._prov_load = {pid: 0 for pid in set(plan.values())}
+            # التوزيع بيبان في الصفحة: مزوّد كل كرسي في state.json
+            def mutate(state: dict) -> None:
+                for seat in state.get("seats", []):
+                    pid = plan.get(seat.get("id"))
+                    if pid:
+                        seat["provider"] = pid
+                        seat["provider_status"] = "ready"
+                        seat["provider_reason"] = ""
+                state["provider_plan"] = plan
+                state["provider_plan_at"] = now_iso()
+            self.store.update(mutate)
+        return plan
+
+    def _task_provider(self, dept: str) -> str:
+        """مزوّد واحد للمهمة كلها: الأقل حملًا بين الجاهزين، ويثبت معاها لآخرها."""
+        pids = sorted(set((self._provider_plan or {}).values()))
+        if not pids:
+            return ""
+        with self._prov_lock:
+            pid = min(pids, key=lambda p: (self._prov_load.get(p, 0), p))
+            self._prov_load[pid] = self._prov_load.get(pid, 0) + 1
+        return pid
+
+    @staticmethod
+    def _on(seat: dict, pid: str) -> dict:
+        """نسخة من الكرسي على مزوّد المهمة، من غير ما نلمس الكرسي الأصلي."""
+        if not pid or not seat:
+            return seat
+        return dict(seat, provider=pid, model="")
+
     def busy(self) -> bool:
         return self._run_lock.locked()
 
@@ -327,6 +371,13 @@ class Company:
         facts = realdata.snapshot()
         print(f"[بيانات] داتابيز الموقع: {facts['status']}")
         brief_request = request + "\n\n" + facts["text"]
+        # ٠٫٥) توزيع الكراسي على المزوّدين الجاهزين (حمل + كفاءة) قبل أي شغل
+        plan_map = self._provider_plan_for(run_id)
+        if plan_map:
+            counts = {}
+            for pid in plan_map.values():
+                counts[pid] = counts.get(pid, 0) + 1
+            print(f"[توزيع] {counts}")
         # ١) مدير المشاريع يقسّم الطلب ويحدد قسم كل مهمة
         plan_seat, plan = self._step_pool(
             run_id, PLAN_POOL, "بيخطّط للطلب",
@@ -671,6 +722,7 @@ class Company:
 
         # ١) مدير القسم يستلم المهمة ويوزّعها على موظفينه.
         #    الموظف ميعرفش غير قسمه، فالتوزيع بيحصل جوّه القسم وبس.
+        tpid = self._task_provider(dept)   # مزوّد المهمة: واحد لكل المهمة
         dept_mgr = MANAGER_BY_DEPT.get(dept) or "orchestrator"
         if dept_mgr == "instinct" or SEAT_BY_ID.get(dept_mgr, {}).get("kind") != "agent":
             dept_mgr = "orchestrator"   # الإدارة مديرها بشري: الشغل بيمرّ من مدير المشاريع
@@ -688,7 +740,7 @@ class Company:
         mgr_seat, dist = self._step_pool(
             run_id, (dept_mgr,), f"يوزّع شغل القسم: {title}",
             lambda seat_id: (lambda: agents.dept_manager(
-                self.llm, SEAT_BY_ID[dept_mgr], task, request, employees, count)),
+                self.llm, self._on(SEAT_BY_ID[dept_mgr], tpid), task, request, employees, count)),
             task_key=title)
         self.store.add_handoff(plan_seat, mgr_seat, title)
         assignments = dist["data"]["assignments"]
@@ -702,7 +754,7 @@ class Company:
                 continue
             ok, _ = self.budget.check(seat["id"])
             if ok:
-                pool_seats.append((seat, item["brief"]))
+                pool_seats.append((self._on(seat, tpid), item["brief"]))
         # لو القسم كله على السقف، بنكمّل من أقرب الأقسام بدل ما المهمة تقف
         if len(pool_seats) < count:
             have = {s["id"] for s, _ in pool_seats}
@@ -713,7 +765,7 @@ class Company:
                     continue
                 ok, _ = self.budget.check(seat["id"])
                 if ok:
-                    pool_seats.append((seat, task["brief"]))
+                    pool_seats.append((self._on(seat, tpid), task["brief"]))
         for seat, _brief in pool_seats:
             self.store.add_handoff(mgr_seat, seat["id"], title)
 
