@@ -33,8 +33,9 @@ PLAN = {"goal": "رأي في سعر الدعوة", "tasks": [
 class StubLLM:
     """بيرد ردود محددة حسب نوع النداء، ويسجّل كل نداء عشان نعرف مين اتكلّم."""
 
-    def __init__(self) -> None:
+    def __init__(self, plan=None) -> None:
         self.calls: list[dict] = []
+        self.plan = plan or PLAN
 
     def complete(self, agent_key, system, prompt, dry_fn=None, temperature=0.6,
                  max_output_tokens=None, schema=None, seat=None):
@@ -47,7 +48,7 @@ class StubLLM:
             kind = "specialist"
         self.calls.append({"kind": kind, "system": system, "prompt": prompt})
         if kind == "orchestrator":
-            data = PLAN
+            data = self.plan
         elif kind == "manager":
             dept = ""
             for seat in SEATS:
@@ -64,12 +65,14 @@ class StubLLM:
                                     for s in crew[:2]]}
         else:
             who = prompt.splitlines()[-1][:40]
-            data = {"title": "رد", "body": f"رد من {agent_key} على: {who}", "notes": ""}
+            # رقم بلا مصدر: لازم بوابة الأرقام تشيله من الرد النهائي
+            data = {"title": "رد", "body": f"رد من {agent_key} على: {who}\n\nالسعر ٣٥٠ جنيه.",
+                    "notes": ""}
         text = json.dumps(data, ensure_ascii=False)
         return {"text": text, "json": data, "in": 10, "out": 10, "mode": "stub", "model": "stub"}
 
 
-def build(tmp: Path, caps=(0, 0)):
+def build(tmp: Path, caps=(0, 0), plan=None):
     cfg = Config()
     cfg.dry_run = False          # عشان نستخدم الـstub مش القوالب
     cfg.step_delay = 0
@@ -78,7 +81,7 @@ def build(tmp: Path, caps=(0, 0)):
     cfg.per_day_cap, cfg.per_agent_cap = caps
     store = StateStore(tmp / "state.json", "live", cfg.model)
     db = DB(tmp / "company.db")
-    company = Company(cfg, store, db, StubLLM(), tmp / "outputs")
+    company = Company(cfg, store, db, StubLLM(plan), tmp / "outputs")
     return company, store, db
 
 
@@ -119,6 +122,14 @@ def main() -> int:
             problems.append("المدير: الرد النهائي مش موجود")
         if result.get("answer", "").count("## ") < 2:
             problems.append("المدير: الرد مش متجمّع في أقسام")
+        humans = {"mohamed", "instinct"}
+        answered = {a["seat_id"] for t in tasks for a in t.get("answers") or []}
+        if answered & humans:
+            problems.append(f"المدير: كرسي بشري رد على شغل: {answered & humans}")
+        if not any(int(t.get("unsourced") or 0) for t in tasks):
+            problems.append("المدير: بوابة الأرقام مشتغلتش")
+        if "٣٥٠" in (result.get("answer") or ""):
+            problems.append("المدير: رقم بلا مصدر فضل في الرد النهائي")
         state = store.snapshot()
         if not state.get("asks"):
             problems.append("المدير: السؤال مش متسجل في state.json")
@@ -166,6 +177,14 @@ def main() -> int:
             problems.append("كرسي غلط: المفروض يفشل ويقول السبب")
         if company.llm.calls:
             problems.append("كرسي غلط: ندّى موديل من غير سبب")
+
+        # ٦) قسم الإدارة ملهوش موظفين متخصصين: مدير المشاريع يرد بنفسه، مش محمد
+        company, store, db = build(tmp / "f", plan={"goal": "قرار", "tasks": [
+            {"title": "قرار السعر النهائي", "brief": "حدد السعر", "dept": "management"}]})
+        run_id, result = run(company, "manager")
+        tasks = result.get("tasks") or []
+        if not tasks or tasks[0].get("seat_id") != "orchestrator":
+            problems.append(f"الإدارة: المفروض مدير المشاريع يرد، طلع {tasks and tasks[0].get('seat_id')}")
 
         # ٥) السقف مقفول: مفيش رد، بس فيه سبب واضح ومفيش انفجار
         company, store, db = build(tmp / "e", caps=(1, 1))
