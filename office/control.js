@@ -1,0 +1,440 @@
+"use strict";
+/* لوحة التحكم: كل حاجة بتغيّر في الشركة بتمر على وركر كلاودفلير (agent-company-hire).
+   المفتاح بيتخزن في المتصفح (localStorage)، ومش بيتبعت لأي حد غير الوركر.
+   القراية كلها من غير مفتاح — المفتاح مطلوب بس للأكشنز. */
+
+const WORKER = "https://agent-company-hire.mohamedelsayedabdelfadel4.workers.dev";
+const KEY_STORE = "office.hire.key";
+const CTL = { settings: null, status: null, last: null, busy: false };
+
+function keyGet() { try { return localStorage.getItem(KEY_STORE) || ""; } catch (e) { return ""; } }
+function keySet(v) { try { localStorage.setItem(KEY_STORE, v); } catch (e) { /* مش مهم */ } }
+function keyClear() { try { localStorage.removeItem(KEY_STORE); } catch (e) { /* مش مهم */ } }
+
+/* ---------- نافذة ---------- */
+function openModal(title, html) {
+  document.getElementById("modal-title").textContent = title;
+  const body = document.getElementById("modal-body");
+  body.innerHTML = html;
+  document.getElementById("modal").hidden = false;
+  document.body.classList.add("modal-open");
+  return body;
+}
+function closeModal() {
+  document.getElementById("modal").hidden = true;
+  document.getElementById("modal-body").innerHTML = "";
+  document.body.classList.remove("modal-open");
+}
+
+let toastTimer = null;
+function toast(msg, kind) {
+  const node = document.getElementById("toast");
+  node.textContent = msg;
+  node.className = "toast" + (kind ? " " + kind : "");
+  node.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { node.hidden = true; }, 5200);
+}
+
+/* ---------- النداء ---------- */
+async function workerCall(action, payload) {
+  const body = Object.assign({ action }, payload || {});
+  const res = await fetch(WORKER + "/", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "x-hire-key": keyGet() },
+    body: JSON.stringify(body),
+  });
+  let data = null;
+  try { data = await res.json(); } catch (e) { data = null; }
+  return { status: res.status, data: data || {} };
+}
+
+function setLast(ok, msg) {
+  CTL.last = { ok, msg, at: Date.now() };
+  const node = document.getElementById("last-line");
+  if (node) {
+    node.className = "last-line " + (ok ? "ok" : "bad");
+    node.textContent = (ok ? "✓ " : "× ") + msg;
+  }
+}
+
+function askKey(message) {
+  return new Promise((resolve) => {
+    const body = openModal("مفتاح المكتب",
+      '<p class="m-sub">' + esc(message || "اكتب المفتاح مرة واحدة، وهيفضل محفوظ على الجهاز ده.") + "</p>" +
+      '<label class="fld"><span>المفتاح</span>' +
+        '<input id="k-in" type="password" inputmode="text" autocomplete="off" placeholder="office-…"></label>' +
+      '<div class="m-actions"><button class="go" id="k-save" type="button">احفظ</button>' +
+        '<button class="ghost" id="k-cancel" type="button">إلغاء</button></div>' +
+      '<div class="m-note">المفتاح بيتحفظ على جهازك بس، ومش بيتبعت لحد غير الوركر.</div>');
+    const input = body.querySelector("#k-in");
+    const done = (value) => { closeModal(); resolve(!!value); };
+    body.querySelector("#k-save").addEventListener("click", () => {
+      const value = input.value.trim();
+      if (!value) { input.focus(); return; }
+      keySet(value);
+      done(true);
+    });
+    body.querySelector("#k-cancel").addEventListener("click", () => done(false));
+    input.addEventListener("keydown", (ev) => { if (ev.key === "Enter") body.querySelector("#k-save").click(); });
+    setTimeout(() => input.focus(), 60);
+  });
+}
+
+async function api(action, payload) {
+  if (!keyGet()) {
+    const ok = await askKey();
+    if (!ok) return { ok: false, msg: "محتاج المفتاح الأول." };
+  }
+  let out = await workerCall(action, payload);
+  if (out.status === 401) {
+    keyClear();
+    const ok = await askKey("المفتاح اللي محفوظ مش مقبول. اكتبه تاني.");
+    if (!ok) return { ok: false, msg: "المفتاح غلط." };
+    out = await workerCall(action, payload);
+  }
+  const data = out.data || {};
+  const ok = out.status >= 200 && out.status < 300 && data.ok !== false;
+  const msg = data.msg || (ok ? "تم." : "فشل (HTTP " + out.status + ").");
+  setLast(ok, msg);
+  return Object.assign({ ok, msg }, data);
+}
+
+/* ---------- ضيف موظف ---------- */
+function openHire() {
+  const opts = DATA.depts.map((d) =>
+    '<option value="' + d.id + '">' + D.esc(d.name) + "</option>").join("");
+  const body = openModal("ضيف موظف",
+    '<p class="m-sub">الكرسي بينزل في قسمه على طول، من غير ما تفتح جيت هب.</p>' +
+    '<label class="fld"><span>الاسم</span><input id="h-name" maxlength="60" placeholder="مثال: منسّق متابعة بعد التسليم"></label>' +
+    '<label class="fld"><span>الدور في سطر</span><input id="h-role" maxlength="90" placeholder="مثال: يتابع التسليمات ويرجع بالأرقام"></label>' +
+    '<label class="fld"><span>القسم</span><select id="h-dept">' + opts + "</select></label>" +
+    '<label class="fld"><span>المهمة بالتفصيل</span><textarea id="h-duty" rows="3" maxlength="800" ' +
+      'placeholder="بيعمل إيه، وبيسلّم إيه، وإزاي نعرف إنه نجح"></textarea></label>' +
+    '<div class="m-actions"><button class="go" id="h-go" type="button">وظّف الكرسي</button>' +
+      '<button class="ghost" id="h-cancel" type="button">إلغاء</button></div>' +
+    '<div class="m-note" id="h-note"></div>');
+
+  const note = body.querySelector("#h-note");
+  body.querySelector("#h-cancel").addEventListener("click", closeModal);
+  const btn = body.querySelector("#h-go");
+  btn.addEventListener("click", async () => {
+    const name = body.querySelector("#h-name").value.trim();
+    const role = body.querySelector("#h-role").value.trim();
+    const department = body.querySelector("#h-dept").value;
+    const duty = body.querySelector("#h-duty").value.trim();
+    if (!name) { note.textContent = "اكتب الاسم."; return; }
+    if (!duty) { note.textContent = "اكتب الموظف بيعمل إيه."; return; }
+    btn.disabled = true;
+    btn.textContent = "بنوظّف…";
+    note.textContent = "";
+    const out = await api("hire", { name, role, department, duty });
+    if (!out.ok) {
+      btn.disabled = false;
+      btn.textContent = "وظّف الكرسي";
+      note.textContent = out.msg;
+      return;
+    }
+    closeModal();
+    toast(out.msg, "ok");
+    waitForSeat(name);
+  });
+  setTimeout(() => body.querySelector("#h-name").focus(), 80);
+}
+
+/* بعد أي توظيف: بنستنى الكرسي يظهر في state.json */
+function waitForSeat(name) {
+  const started = Date.now();
+  const tick = async () => {
+    try {
+      const next = await D.load();
+      DATA = next;
+      renderHeader();
+      renderPlan();
+      paintSelection();
+      renderTeam();
+      const seat = next.seats.find((s) => s.name === name);
+      if (seat) {
+        select(seat.id);
+        toast("«" + name + "» بقى في " + (next.byId.get(seat.dept) || {}).name + ".", "ok");
+        setLast(true, "الكرسي نزل: " + name + " في " + (next.byId.get(seat.dept) || {}).name + ".");
+        return;
+      }
+    } catch (e) { /* لسه */ }
+    if (Date.now() - started < 150000) {
+      setTimeout(tick, 5000);
+    } else {
+      toast("الطلب اتبعت بس الكرسي لسه ما ظهرش — بص عليه بعد شوية.", "bad");
+    }
+  };
+  setTimeout(tick, 5000);
+}
+
+/* ---------- شيل موظف ---------- */
+/* الكراسي الأساسية مكتوبة في company/seats.py ومش بتتشال؛ أي كرسي في
+   company/seats_extra.json هو اللي اتضاف من المكتب وينفع يتشال. */
+let EXTRA_IDS = new Set();
+
+async function loadExtra() {
+  try {
+    const res = await fetch("../company/seats_extra.json?t=" + Date.now(), { cache: "no-store" });
+    if (!res.ok) return;
+    const data = await res.json();
+    EXTRA_IDS = new Set(((data && data.seats) || []).map((s) => s.id));
+    if (typeof renderTeam === "function") renderTeam();
+  } catch (e) { /* اللي في الحالة يكفي */ }
+}
+
+function canFire(seat) {
+  if (!seat) return false;
+  if (EXTRA_IDS.has(seat.id)) return true;
+  return !!(seat.added_at || seat.source === "office" || seat.source === "recruit");
+}
+
+async function fireSeat(seat) {
+  if (!seat) return;
+  const ok = window.confirm("نشيل «" + seat.name + "» من الشركة؟ الكراسي الأساسية مش بتتشال.");
+  if (!ok) return;
+  const out = await api("fire", { seat: seat.id });
+  toast(out.msg, out.ok ? "ok" : "bad");
+  if (out.ok) {
+    const started = Date.now();
+    const tick = async () => {
+      try {
+        const next = await D.load();
+        DATA = next;
+        renderHeader();
+        renderPlan();
+        paintSelection();
+        renderTeam();
+        if (!next.bySeat.has(seat.id)) {
+          toast("«" + seat.name + "» خرج من الشركة.", "ok");
+          return;
+        }
+      } catch (e) { /* لسه */ }
+      if (Date.now() - started < 150000) setTimeout(tick, 5000);
+    };
+    setTimeout(tick, 5000);
+  }
+}
+
+/* ---------- الترشيحات: وظّف بضغطة ---------- */
+async function hireCandidate(card, cand) {
+  const btn = card.querySelector(".hire");
+  if (btn.dataset.busy === "1") return;
+  btn.dataset.busy = "1";
+  btn.classList.add("busy");
+  btn.textContent = "بنوظّف…";
+  const out = await api("hire", { candidate: cand.id });
+  if (!out.ok) {
+    btn.dataset.busy = "";
+    btn.classList.remove("busy");
+    btn.textContent = "وظّف";
+    toast(out.msg, "bad");
+    return;
+  }
+  btn.textContent = "اتوظف ✓";
+  toast(out.msg, "ok");
+  waitForSeat(cand.name);
+}
+
+/* ---------- تبويب التحكم ---------- */
+const SETTING_ROWS = [
+  { key: "model", label: "الموديل الأساسي", hint: "الموديل اللي الشركة بتكتب وتراجع بيه.", type: "text" },
+  { key: "model_ladder", label: "الموديلات البديلة", hint: "لو الأساسي مشغول أو واقع، بتجرب اللي بعده بالترتيب (بينهم فاصلة).", type: "ladder" },
+  { key: "caps.per_day", label: "حد التوكن اليومي", hint: "أقصى توكن في اليوم للشركة كلها. صفر = مفتوح.", type: "number" },
+  { key: "caps.per_agent", label: "سقف الكرسي", hint: "أقصى توكن لموظف واحد في المهمة.", type: "number" },
+  { key: "caps.per_request", label: "سقف الطلب الواحد", hint: "أقصى طول رد واحد.", type: "number" },
+  { key: "candidates", label: "عدد الموظفين في التشغيل", hint: "كام موظف بيشتغلوا على المهمة الواحدة (١–٤).", type: "number" },
+  { key: "daily_review", label: "المراجعة اليومية", hint: "مدير المنتج يراجع النهاردة ويقترح حاجة واحدة.", type: "bool" },
+  { key: "dry_run", label: "وضع التجربة", hint: "ردود من قوالب محلية من غير أي مفتاح — للتجربة بس.", type: "bool" },
+];
+
+function getPath(obj, path) {
+  return path.split(".").reduce((acc, k) => (acc == null ? acc : acc[k]), obj);
+}
+
+async function loadSettings() {
+  try {
+    const res = await fetch("../settings.json?t=" + Date.now(), { cache: "no-store" });
+    if (res.ok) return await res.json();
+  } catch (e) { /* نحاول من الحالة */ }
+  return (DATA.raw && DATA.raw.settings) || {};
+}
+
+async function loadStatus() {
+  try {
+    const res = await fetch(WORKER + "/?t=" + Date.now(), { cache: "no-store" });
+    if (res.ok) return await res.json();
+  } catch (e) { /* مش متاح */ }
+  return null;
+}
+
+function agoText(iso) {
+  if (!iso) return "—";
+  return D.relTime(iso);
+}
+
+async function renderCtl() {
+  const box = document.getElementById("ctl");
+  box.innerHTML = '<div class="empty">بنجهّز التحكم…</div>';
+  const [settings, status] = await Promise.all([loadSettings(), loadStatus()]);
+  CTL.settings = settings;
+  CTL.status = status;
+
+  const run = status && status.last_company_run;
+  const sched = status ? status.schedule : null;
+  const ladder = Array.isArray(settings.model_ladder) ? settings.model_ladder.join(", ") : (settings.model_ladder || "");
+
+  let html = "";
+  html += '<div class="ctl-sec"><div class="eyebrow sub">التشغيل</div>';
+  html += '<div class="ctl-run">' +
+    '<button class="ctl-btn primary" id="run-now" type="button">شغّل الشركة</button>' +
+    '<button class="ctl-btn" id="run-review" type="button">راجع النهاردة</button>' +
+  "</div>";
+  html += '<div class="ctl-row"><div class="ctl-l"><b>الجدول التلقائي</b>' +
+    '<small>الشركة بتشتغل لوحدها كل ساعة. لو وقفته، مفيش تشغيل غير لما تدوس «شغّل الشركة».</small></div>' +
+    '<button class="switch ' + (sched ? "on" : "") + '" id="sched-sw" type="button" ' +
+    'aria-pressed="' + (sched ? "true" : "false") + '"><i></i><span>' + (sched ? "شغال" : "واقف") + "</span></button></div>";
+  if (run) {
+    html += '<div class="ctl-note">آخر تشغيل: ' + D.esc(agoText(run.created_at)) + " · " +
+      D.esc(run.conclusion === "success" ? "نجح" : (run.status === "in_progress" ? "شغال دلوقتي" : (run.conclusion || run.status))) + "</div>";
+  }
+  html += "</div>";
+
+  html += '<div class="ctl-sec"><div class="eyebrow sub">الإعدادات</div>';
+  SETTING_ROWS.forEach((row) => {
+    const raw = getPath(settings, row.key);
+    if (row.type === "bool") {
+      html += '<div class="ctl-row"><div class="ctl-l"><b>' + row.label + "</b><small>" + row.hint + "</small></div>" +
+        '<button class="switch ' + (raw ? "on" : "") + '" data-bool="' + row.key + '" type="button" ' +
+        'aria-pressed="' + (raw ? "true" : "false") + '"><i></i><span>' + (raw ? "شغال" : "واقف") + "</span></button></div>";
+    } else {
+      const value = row.type === "ladder" ? ladder : (raw == null ? "" : String(raw));
+      html += '<label class="ctl-row fld-inline"><span class="ctl-l"><b>' + row.label + "</b><small>" + row.hint + "</small></span>" +
+        '<input data-set="' + row.key + '" value="' + D.esc(value) + '" ' +
+        (row.type === "number" ? 'inputmode="numeric" type="number" ' : 'type="text" ') + "></label>";
+    }
+  });
+  const extra = Object.keys(settings).filter((k) =>
+    ["model", "model_ladder", "caps", "candidates", "daily_review", "dry_run", "updated_at", "updated_by"].indexOf(k) < 0);
+  if (extra.length) {
+    html += '<div class="ctl-note">باقي المفاتيح في الملف: ' + D.esc(extra.join("، ")) + "</div>";
+  }
+  html += '<div class="ctl-run"><button class="ctl-btn primary" id="save-set" type="button">حفظ التعديلات</button></div>';
+  if (settings.updated_by) {
+    html += '<div class="ctl-note">آخر تعديل: ' + D.esc(settings.updated_by) + "</div>";
+  }
+  html += "</div>";
+
+  html += '<div class="ctl-sec"><div class="eyebrow sub">آخر نتيجة</div>' +
+    '<div class="last-line" id="last-line">' +
+    (CTL.last ? (CTL.last.ok ? "✓ " : "× ") + D.esc(CTL.last.msg) : "لسه مفيش أكشن من الجهاز ده.") +
+    "</div>";
+  if (!keyGet()) {
+    html += '<div class="ctl-note">المفتاح مش محفوظ على الجهاز ده لسه — أول أكشن هيطلبه مرة واحدة.</div>';
+  } else {
+    html += '<div class="ctl-note">المفتاح محفوظ على الجهاز ده. ' +
+      '<button class="linkish" id="forget-key" type="button">امسحه</button></div>';
+  }
+  html += "</div>";
+
+  box.innerHTML = html;
+
+  box.querySelector("#run-now").addEventListener("click", (ev) => runAction(ev.target, "run", "شغّل الشركة"));
+  box.querySelector("#run-review").addEventListener("click", (ev) => runAction(ev.target, "review", "راجع النهاردة"));
+  box.querySelector("#sched-sw").addEventListener("click", async (ev) => {
+    const btn = ev.currentTarget;
+    const next = btn.getAttribute("aria-pressed") !== "true";
+    btn.disabled = true;
+    const out = await api("schedule", { on: next });
+    btn.disabled = false;
+    if (out.ok) {
+      btn.classList.toggle("on", next);
+      btn.setAttribute("aria-pressed", next ? "true" : "false");
+      btn.querySelector("span").textContent = next ? "شغال" : "واقف";
+    }
+    toast(out.msg, out.ok ? "ok" : "bad");
+  });
+  box.querySelectorAll("[data-bool]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const on = btn.getAttribute("aria-pressed") !== "true";
+      btn.classList.toggle("on", on);
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+      btn.querySelector("span").textContent = on ? "شغال" : "واقف";
+    });
+  });
+  box.querySelector("#save-set").addEventListener("click", async (ev) => {
+    const btn = ev.currentTarget;
+    const payload = { action: "settings", caps: {} };
+    box.querySelectorAll("[data-set]").forEach((input) => {
+      const key = input.getAttribute("data-set");
+      if (key === "caps.per_day" || key === "caps.per_agent" || key === "caps.per_request") {
+        payload.caps[key.split(".")[1]] = input.value;
+      } else if (key === "model_ladder") {
+        payload.model_ladder = input.value;
+      } else {
+        payload[key] = input.value;
+      }
+    });
+    box.querySelectorAll("[data-bool]").forEach((node) => {
+      payload[node.getAttribute("data-bool")] = node.getAttribute("aria-pressed") === "true";
+    });
+    btn.disabled = true;
+    btn.textContent = "بنحفظ…";
+    const out = await api("settings", payload);
+    btn.disabled = false;
+    btn.textContent = "حفظ التعديلات";
+    toast(out.msg, out.ok ? "ok" : "bad");
+    if (out.ok) {
+      if (out.settings) CTL.settings = out.settings;
+      renderCtl();
+    }
+  });
+  const forget = box.querySelector("#forget-key");
+  if (forget) forget.addEventListener("click", () => { keyClear(); renderCtl(); toast("اتمسح من الجهاز.", "ok"); });
+}
+
+async function runAction(btn, action, label) {
+  btn.disabled = true;
+  const old = btn.textContent;
+  btn.textContent = "…";
+  const out = await api(action);
+  btn.disabled = false;
+  btn.textContent = old || label;
+  toast(out.msg, out.ok ? "ok" : "bad");
+}
+
+/* ---------- ربط ---------- */
+function initControl() {
+  document.getElementById("add-btn").addEventListener("click", openHire);
+  document.getElementById("modal-close").addEventListener("click", closeModal);
+  document.getElementById("modal").addEventListener("click", (ev) => {
+    if (ev.target === document.getElementById("modal")) closeModal();
+  });
+  window.addEventListener("keydown", (ev) => { if (ev.key === "Escape") closeModal(); });
+
+  /* زر التشغيل في الكومبوزر */
+  const go = document.getElementById("go");
+  go.addEventListener("click", async () => {
+    const out = await api("run");
+    toast(out.msg, out.ok ? "ok" : "bad");
+  }, true);
+
+  /* التبويب */
+  document.querySelectorAll(".tab").forEach((node) => {
+    if (node.getAttribute("data-tab") === "ctl") {
+      node.addEventListener("click", () => { renderCtl(); });
+    }
+  });
+  if (!document.getElementById("pane-ctl").hidden) renderCtl();
+  loadExtra();
+}
+
+(function waitForBoot() {
+  if (typeof DATA !== "undefined" && DATA && typeof switchTab === "function") {
+    initControl();
+  } else {
+    setTimeout(waitForBoot, 120);
+  }
+})();
