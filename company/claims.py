@@ -45,6 +45,15 @@ PHRASES = (
 )
 
 
+# استثناءات: كلام عادي فيه نفس الكلمة بس مش ادعاء عن الشركة
+EXEMPT = (
+    re.compile(r"معتمد\s+لل(?:مراجعة|نشر|موافقة|تنفيذ|استخدام|تعديل)"),
+    re.compile(r"(?:سياسة|شروط|اتفاقية)\s+(?:الاستخدام\s+و)?\s*الترخيص"),
+    re.compile(r"ترخيص\s+(?:المكتبات|الأدوات|الموديل|الكود|البرمجيات|المصدر)"),
+    re.compile(r"شهاد[ةه]\s+(?:الجامعية|المدرسية|الثانوية)"),
+)
+
+
 def _bare(word: str) -> str:
     """يشيل التشكيل والبادئات (ال، و، ب، ل، ف) عشان المقارنة تبقى عادلة."""
     w = DIACRITICS.sub("", word or "")
@@ -52,6 +61,14 @@ def _bare(word: str) -> str:
         if w.startswith(pre) and len(w) - len(pre) >= 3:
             return w[len(pre):]
     return w
+
+
+def _exempt(text: str, start: int, end: int) -> bool:
+    for pattern in EXEMPT:
+        for m in pattern.finditer(text):
+            if m.start() <= start and end <= m.end():
+                return True
+    return False
 
 
 def _url_near(text: str, start: int, end: int, window: int = 120) -> bool:
@@ -82,6 +99,8 @@ def audit_claims(text: str, allowed_texts=()) -> dict:
     for pattern, label in PHRASES:
         def phrase_repl(match, label=label):
             phrase = match.group(0)
+            if _exempt(text, match.start(), match.end()):
+                return phrase
             if _url_near(text, match.start(), match.end()):
                 return phrase
             if phrase in allowed_text:
@@ -96,7 +115,8 @@ def audit_claims(text: str, allowed_texts=()) -> dict:
         bare = _bare(raw)
         for pattern, label in WORD_PATTERNS:
             if pattern.match(bare):
-                if _url_near(text, match.start(), match.end()) or bare in words:
+                if (_exempt(text, match.start(), match.end())
+                        or _url_near(text, match.start(), match.end()) or bare in words):
                     return raw
                 removed.append(label)
                 return MARK
