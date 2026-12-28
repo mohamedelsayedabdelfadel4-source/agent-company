@@ -85,10 +85,22 @@
   {
     "id": "t-010",
     "request": "اكتب سكريبت ريلز ١٥ ثانية لقالب بدر: إشعارات واتساب بتسأل الفرح امتى وفين، العريس يبعت اللينك، القالب الحقيقي يشتغل بملء الشاشة. النص اللي يظهر هو اللي يتقال، وآخره: مجانًا لحد 1/1/2027 وبعدها الحجز بتمن 3 أكواب قهوة. ممنوع ذكر تأكيد حضور RSVP.",
-    "status": "pending",
+    "status": "blocked",
     "added_at": "2026-12-28T19:35:00+02:00",
-    "note": "إعادة تشغيل تانية لاختبار حلقة التعديل بعد إصلاح _file_notes",
-    "run_id": "run-20261228-195113-ba6e"
+    "note": "إعادة تشغيل لاختبار حلقة التعديل (٢٩/١٢)",
+    "run_id": "run-20261228-222218-0a33",
+    "finished_at": "2026-12-28T22:24:10+00:00",
+    "deliverable": "run-20261228-222218-0a33.md",
+    "blocked_reason": "بوابة الملفات ما اشتغلتش: 'int' object is not iterable",
+    "revise_rounds": 0,
+    "gate": {
+      "status": "error",
+      "security": "unknown",
+      "integration": "deferred",
+      "files_block": 0,
+      "files_revise": 0,
+      "deferred": 0
+    }
   },
   {
     "id": "t-011",
@@ -304,49 +316,114 @@
   {
     "id": "t-021",
     "request": "نفّذ المقترح المعتمد: موديل Llama 3.1 8B. ليه: مناسب للتشغيل المحلي ومعالجة النصوص بدون إرسال بيانات العملاء لخوادم خارجية حسب شروط الترخيص المعلنة في مستودع ميتا الرسمي. التفاصيل والتحقق: المصدر: مستودع ميتا الرسمي على جيثب. خطوات التحقق: حمّل الموديل على بيئة معزولة، واختبر استجابته على عينة نصية صغيرة، وقارن سرعة الاستجابة واستهلاك الموارد. القسم: الهندسة. سلّم خطوات قابلة للتنفيذ، وأي رقم معاه مصدره.",
-    "status": "pending",
+    "status": "blocked",
     "added_at": "2026-12-28T18:04:23+00:00",
     "note": "مقترح معتمد من محمد · prop-3cf98a43",
     "proposal_id": "prop-3cf98a43",
     "dept": "engineering",
-    "seat": "mgr_engineering"
+    "seat": "mgr_engineering",
+    "finished_at": "2026-12-28T22:28:36+00:00",
+    "run_id": "run-20261228-222410-7f0c",
+    "deliverable": "run-20261228-222410-7f0c.md",
+    "blocked_reason": "بوابة الملفات ما اشتغلتش: 'int' object is not iterable",
+    "revise_rounds": 0,
+    "gate": {
+      "status": "error",
+      "security": "unknown",
+      "integration": "deferred",
+      "files_block": 0,
+      "files_revise": 0,
+      "deferred": 0
+    }
   },
   {
     "id": "t-022",
     "request": "نفّذ المقترح المعتمد: موديل Gemma 2 من Google. ليه: موديل مفتوح الأوزان يمكن تشغيله محلياً لدعم المهام الداخلية بدون إرسال بيانات لجهات خارجية، حسب وثائق جوجل الرسمية. التفاصيل والتحقق: المصدر: موقع Google AI / Hugging Face. التحقق: قم بتحميل الموديل على بيئة معزولة واختبره على مهمة نصية واحدة للمقارنة مع النماذج الحالية قبل أي اعتماد رسمي. القسم: الدعم. سلّم خطوات قابلة للتنفيذ، وأي رقم معاه مصدره.",
-    "status": "pending",
+    "status": "blocked",
     "added_at": "2026-12-28T19:00:30+00:00",
     "note": "مقترح معتمد من محمد · prop-c0367d20",
     "proposal_id": "prop-c0367d20",
     "dept": "support",
-    "seat": "mgr_support"
+    "seat": "mgr_support",
+    "finished_at": "2026-12-28T22:30:23+00:00",
+    "run_id": "run-20261228-222836-4bf7",
+    "deliverable": "run-20261228-222836-4bf7.md",
+    "blocked_reason": "بوابة الملفات ما اشتغلتش: 'int' object is not iterable",
+    "revise_rounds": 0,
+    "gate": {
+      "status": "error",
+      "security": "unknown",
+      "integration": "deferred",
+      "files_block": 0,
+      "files_revise": 0,
+      "deferred": 0
+    }
   },
   {
     "id": "t-023",
     "request": "نفّذ المقترح المعتمد: مكتبة LangChain المحلية. ليه: مكتبة مجانية ومفتوحة المصدر لبناء تطبيقات الذكاء الاصطناعي وفقاً لتوثيقهم الرسمي. التفاصيل والتحقق: خطوة التحقق: قم بتثبيت المكتبة في بيئة تجريبية معزولة وافحص التبعيات الأمنية قبل اعتمادها. القسم: الهندسة. سلّم خطوات قابلة للتنفيذ، وأي رقم معاه مصدره.",
-    "status": "pending",
+    "status": "blocked",
     "added_at": "2026-12-28T19:00:30+00:00",
     "note": "مقترح معتمد من محمد · prop-f12fa369",
     "proposal_id": "prop-f12fa369",
     "dept": "engineering",
-    "seat": "mgr_engineering"
+    "seat": "mgr_engineering",
+    "finished_at": "2026-12-28T22:32:13+00:00",
+    "run_id": "run-20261228-223023-1b55",
+    "deliverable": "run-20261228-223023-1b55.md",
+    "blocked_reason": "بوابة الملفات ما اشتغلتش: 'int' object is not iterable",
+    "revise_rounds": 0,
+    "gate": {
+      "status": "error",
+      "security": "unknown",
+      "integration": "deferred",
+      "files_block": 0,
+      "files_revise": 0,
+      "deferred": 0
+    }
   },
   {
     "id": "t-024",
     "request": "نفّذ المقترح المعتمد: أداة Hugging Face TGI. ليه: أداة مجانية ومفتوحة المصدر لإدارة ونشر الموديلات حسب وثائقهم الرسمية لتنظيم سير العمل. التفاصيل والتحقق: خطوة التحقق: راجع ترخيص الاستخدام على GitHub واقفل أي ثغرة تتعلق بتسريب البيانات قبل الربط بالأنظمة. القسم: الجودة والأمان. سلّم خطوات قابلة للتنفيذ، وأي رقم معاه مصدره.",
-    "status": "pending",
+    "status": "blocked",
     "added_at": "2026-12-28T19:00:30+00:00",
     "note": "مقترح معتمد من محمد · prop-cbe18658",
     "proposal_id": "prop-cbe18658",
     "dept": "qa",
-    "seat": "mgr_qa"
+    "seat": "mgr_qa",
+    "finished_at": "2026-12-28T22:35:17+00:00",
+    "run_id": "run-20261228-223213-8788",
+    "deliverable": "run-20261228-223213-8788.md",
+    "blocked_reason": "بوابة الملفات ما اشتغلتش: 'int' object is not iterable",
+    "revise_rounds": 0,
+    "gate": {
+      "status": "error",
+      "security": "unknown",
+      "integration": "deferred",
+      "files_block": 0,
+      "files_revise": 0,
+      "deferred": 0
+    }
   },
   {
     "id": "t-025",
     "request": "راجع موقع ڤاولي كله كضيف على الموبايل: الصفحة الرئيسية، ترتيب الأقسام (الخطوبة ثم كتب كتاب ثم الحنة ثم الفرح)، وكل قالب بيفتح من الكارت بتاعه. سلّم قائمة مشاكل مرتبة بالأهمية مع مكان كل مشكلة. موقع ڤاولي الرسمي vowly-9gb.pages.dev والتجريبي vowly-lab.pages.dev. قواعد ثابتة: السعر مجانًا لحد 1/1/2027 وبعدها الحجز بتمن 3 أكواب قهوة من غير رقم بالجنيه، ممنوع ادعاء تأكيد حضور RSVP، ممنوع نسخ منافس، الأسماء جوه الدعوة بس مش على الوش، وكل قالب ليه فكرته.",
-    "status": "queued",
+    "status": "blocked",
     "added_at": "2026-12-28T21:22:00+02:00",
-    "note": "ڤاولي — الموقع على الشركة، توزيع Muse وإنستنكت"
+    "note": "ڤاولي — الموقع على الشركة، توزيع Muse وإنستنكت",
+    "finished_at": "2026-12-28T22:36:54+00:00",
+    "run_id": "run-20261228-223517-3faa",
+    "deliverable": "run-20261228-223517-3faa.md",
+    "blocked_reason": "بوابة الملفات ما اشتغلتش: 'int' object is not iterable",
+    "revise_rounds": 0,
+    "gate": {
+      "status": "error",
+      "security": "unknown",
+      "integration": "deferred",
+      "files_block": 0,
+      "files_revise": 0,
+      "deferred": 0
+    }
   },
   {
     "id": "t-026",
