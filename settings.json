@@ -41,7 +41,9 @@
       "model": "qwen3.8-flash"
     },
     "meta": {
-      "model": "muse-ember-1.1"
+      "model": "muse-ember-1.1",
+      "key_last4": "Ve4k",
+      "key_updated": "2026-12-28T19:16:09+00:00"
     },
     "openrouter": {
       "model": "openrouter/free",
