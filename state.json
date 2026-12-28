@@ -923,6 +923,21 @@
       "tokens": 0,
       "last_summary": "",
       "updated_at": "2026-12-28T14:20:42+00:00"
+    },
+    {
+      "id": "custom-2",
+      "name": "منسّق متابعة بعد التسليم",
+      "role": "يتابع التسليمات اللي طلعت",
+      "dept": "research",
+      "kind": "agent",
+      "duty": "يتابع التسليمات اللي طلعت من الشركة ويشوف بتتستخدم ولا لأ ويرجع بالأرقام",
+      "manager": false,
+      "hired": true,
+      "status": "idle",
+      "task": "",
+      "tokens": 0,
+      "last_summary": "",
+      "updated_at": "2026-12-28T14:21:34+00:00"
     }
   ],
   "proposals": [
