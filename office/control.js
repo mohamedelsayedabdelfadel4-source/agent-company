@@ -615,7 +615,13 @@ async function renderCtl() {
     const saved = (settings.providers && settings.providers[p.id]) || {};
     const current = saved.model || p.model || spec.default_model || "";
     const hasKey = !!saved.key_last4;
-    const status = hasKey ? "متصل" : p.status === "ready" ? "جاهز" : p.status === "needs_key" ? "محتاج مفتاح" : "مش متاح";
+    /* مزوّد مالوش مفتاح أصلًا (زي كيوه) ما ينفعش نحط له مفتاح: بنخفي الزرار واللينك */
+    const keyEnv = String(p.key_env || spec.key_env || "").trim();
+    const keyUrl = String(p.key_url || spec.key_url || "").trim();
+    const status = hasKey ? "متصل"
+      : p.status === "ready" ? "جاهز"
+      : p.status === "needs_key" ? "محتاج مفتاح"
+      : p.works === false ? "مش بيتشغل" : "مش متاح";
     const last4 = hasKey
       ? "آخر ٤: " + saved.key_last4 + (saved.key_updated ? " · اتحفظ " + D.relTime(saved.key_updated) : "")
       : "";
@@ -623,15 +629,17 @@ async function renderCtl() {
       ' <span class="pstat ' + D.esc(hasKey ? "ready" : (p.status || "")) + '">' + D.esc(status) + "</span></b>" +
       "<small>" + D.esc(p.notes_ar || "") + "</small>" +
       (last4 ? '<small class="mask">' + D.esc(last4) + "</small>" : "") +
-      '<small><a class="linkish" href="' + D.esc(p.key_url || "#") + '" target="_blank" rel="noopener">هات المفتاح من هنا</a></small>' +
+      (keyUrl ? '<small><a class="linkish" href="' + D.esc(keyUrl) + '" target="_blank" rel="noopener">هات المفتاح من هنا</a></small>' : "") +
       "</div>" +
       (p.works === false
         ? '<span class="nowork">مينفعش موظف</span>'
         : '<select class="prov-model" data-provider="' + D.esc(p.id) + '">' +
             models.map((m) => '<option value="' + D.esc(m) + '"' + (m === current ? " selected" : "") + ">" + D.esc(m) + "</option>").join("") +
           "</select>") +
-      /* زرار المفتاح لكل المزوّدين: حتى اللي مينفعش موظف (زي مزوّد test) بتحفظ عليه مفتاح للتجربة */
-      '<button class="key-btn" type="button" data-key="' + D.esc(p.id) + '">' + (saved.key_last4 ? "استبدل" : "حط المفتاح") + "</button>" +
+      /* زرار المفتاح لكل مزوّد عنده مكان للمفتاح: حتى اللي مينفعش موظف (زي test) بتحفظ عليه للتجربة */
+      (keyEnv
+        ? '<button class="key-btn" type="button" data-key="' + D.esc(p.id) + '">' + (saved.key_last4 ? "استبدل" : "حط المفتاح") + "</button>"
+        : "") +
       "</div>";
   });
   html += "</div>";
