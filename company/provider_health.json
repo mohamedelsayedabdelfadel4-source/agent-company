@@ -1,7 +1,7 @@
 {
-  "checked_at": "2026-12-28T19:09:00+00:00",
+  "checked_at": "2026-12-28T21:16:00+02:00",
   "run_id": "52353933424",
-  "note": "نداء حقيقي صغير لكل مزوّد من ووركفلو providers (provider=all). اللي فشل بيخرج من التوزيع.",
+  "note": "نداء حقيقي صغير لكل مزوّد من ووركفلو providers (provider=all). اللي فشل بيخرج من التوزيع. (ميوز اتضاف بفحص مفتاح حقيقي من المكتب.)",
   "providers": {
     "gemini": {
       "ok": true,
@@ -70,6 +70,16 @@
       "model": "claude-haiku-5-5",
       "checked_at": "2026-12-28T19:09:00+00:00",
       "reason": "GET https://api.anthropic.com/v1/models بهيدر x-api-key + anthropic-version رجع 200 — المفتاح شغال واتحفظ في ANTHROPIC_API_KEY"
+    },
+    "meta": {
+      "ok": true,
+      "ms": 4100,
+      "model": "",
+      "tokens": "",
+      "check": "GET https://api.meta.ai/v1/models بـBearer → 200",
+      "note": "اتأكد من المكتب ٢٨/١٢/٢٠٢٦ ٩:١٦ م: المفتاح شكله LLM_… والمزوّد رد ٢٠٠ على مسار التحقق. نداء شات حقيقي هيتأكد في التشغيل الجاي.",
+      "source": "office-key-check",
+      "checked_at": "2026-12-28T21:16:00+02:00"
     }
   }
 }
