@@ -83,6 +83,10 @@
     /* ?t= عشان كاش جيت هب بيدّي نسخة قديمة دقيقة أو أكتر بعد أي كوميت */
     try { state = await getFile("state.json"); } catch (e) { state = null; }
     try { log = await getFile("log.json"); } catch (e) { log = null; }
+    /* فحص حقيقي لكل مزوّد (company/provider_health.json): مين شغال ومين واقف وليه */
+    let health = {};
+    try { health = await getFile("company/provider_health.json"); } catch (e) { health = {}; }
+    if (!health || !health.providers) health = { providers: {} };
     if (!state) state = (window.__SNAPSHOT__ || {}).state || null;
     if (!log) log = (window.__SNAPSHOT__ || {}).log || {};
     if (!state) throw new Error("مفيش بيانات");
@@ -141,7 +145,7 @@
     }, state.totals || {});
 
     return {
-      raw: state, log, depts, seats, bySeat, byId, handoffs, totals,
+      raw: state, log, health, depts, seats, bySeat, byId, handoffs, totals,
       company: state.company || {},
       counts: {
         hired: seats.filter((s) => s.hired !== false).length,

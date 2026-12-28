@@ -373,16 +373,41 @@ function seatRow(seat) {
   return row;
 }
 
+/* المزوّد الواقف: هل فحص النداء الحقيقي قال إنه فشل؟ وإيه السبب المختصر */
+function provHealth(pid) {
+  const rows = (DATA.health && DATA.health.providers) || {};
+  return rows[pid] || null;
+}
+function provFailing(pid) {
+  const row = provHealth(pid);
+  return !!row && row.ok === false;
+}
+function provShortReason(pid) {
+  const row = provHealth(pid) || {};
+  const reason = String(row.reason || "");
+  if (reason.indexOf("401") >= 0) return "٤٠١ مفتاح";
+  if (reason.indexOf("429") >= 0) return "٤٢٩ سقف";
+  return "مش بينفذ";
+}
+
 /* أرقام كل قسم في نظرة واحدة: كام كرسي، كام جاهز، كام محتاج مفتاح، كام مش بيتشغل، ومزوّدينه */
 function renderDeptSum(active) {
   const box = document.getElementById("dept-sum");
   if (!box) return;
   const rows = (DATA.depts || []).filter((d) => d.seats && d.seats.length).map((d) => {
-    const mix = (d.provMix || []).map((p) =>
-      '<span class="pm">' + D.esc(p.name) + " " + D.num(p.n) + "</span>").join("");
+    const mix = (d.provMix || []).map((p) => {
+      const bad = provFailing(p.id);
+      return '<span class="pm' + (bad ? " bad" : "") + '"' +
+        (bad ? ' title="' + D.esc(provShortReason(p.id)) + '"' : "") + ">" +
+        D.esc(p.name) + " " + D.num(p.n) + (bad ? " · " + D.esc(provShortReason(p.id)) : "") +
+        "</span>";
+    }).join("");
+    const willMove = (d.provMix || []).some((p) => provFailing(p.id));
     return '<div class="dsum' + (d.id === active ? " on" : "") + '">' +
       '<div class="ds-top"><span class="ds-name"><i style="background:' + (d.color || "#79838f") +
-        '"></i>' + D.esc(d.name) + '</span><b>' + D.num(d.seats.length) + " كرسي</b></div>" +
+        '"></i>' + D.esc(d.name) + (willMove
+          ? ' <span class="ds-move" title="فيه كرسي مربوط بمزوّد واقف — الشغل هيتحول على مزوّد شغال أوتوماتيك">هيتحول</span>'
+          : "") + '</span><b>' + D.num(d.seats.length) + " كرسي</b></div>" +
       '<div class="ds-nums">' +
         '<span class="ok">' + D.num(d.ready || 0) + " جاهز</span>" +
         '<span class="bad">' + D.num(d.needsKey || 0) + " محتاج مفتاح</span>" +
@@ -634,7 +659,7 @@ function renderHeader() {
   const stamp = DATA.company.updated_at;
   document.getElementById("stamp").textContent = "آخر تحديث " + D.relTime(stamp);
   /* العنوان بيقول الحقيقة: كام مزوّد جاهز وكام كرسي، والتوزيع الفعلي — مش موديل واحد */
-  const provs = (DATA.raw.providers || []).filter((p) => p.status === "ready");
+  const provs = (DATA.raw.providers || []).filter((p) => p.status === "ready" && !provFailing(p.id));
   const plan = DATA.raw.provider_plan || {};
   const nameOf = (pid) => {
     const p = (DATA.raw.providers || []).find((x) => x.id === pid);

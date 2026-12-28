@@ -420,3 +420,7 @@ button{font-family:inherit;color:inherit}
 .ds-nums .off{color:#8a929b}
 .ds-prov{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
 .ds-prov .pm{font-size:10px;padding:2px 7px;border-radius:99px;border:1px solid rgba(255,255,255,.1);color:var(--muted)}
+
+/* مزوّد واقف: شريحة حمرا بسببها، وقسم فيه كرسي عليه بيتكتب «هيتحول» */
+.ds-prov .pm.bad{color:#f0bcbc;border-color:rgba(216,90,90,.5);background:rgba(216,90,90,.08)}
+.ds-move{font-size:9.5px;padding:1px 6px;border-radius:99px;color:#e7b27a;border:1px solid rgba(231,178,122,.45);font-weight:500}
