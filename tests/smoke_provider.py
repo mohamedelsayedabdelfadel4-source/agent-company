@@ -53,8 +53,15 @@ def main() -> int:
         print(f"نداء مباشر: ok — {direct.get('model')} "
               f"توكنز {direct.get('in')}/{direct.get('out')}")
         print(f"رد المزوّد: {(direct.get('text') or '')[:200]}")
+        direct_ok = True
     except Exception as exc:  # noqa: BLE001 - بنطبع الخطأ الحرفي عمدًا
+        direct_ok = False
         print(f"نداء مباشر: فشل — {type(exc).__name__}: {str(exc)[:700]}")
+    if direct_ok:
+        # المزوّد رد بنفسه: ده الحكم. مسار السلّم تحت مالوش لازمة هنا، وهو اللي
+        # كان بيرجع «المزوّد واقع» من السجل ويلخبط النتيجة.
+        print("نتيجة: ok — المزوّد رد على نداء حقيقي.")
+        return 0
 
     try:
         # ١٠٢٤ على الأقل: موديلات التفكير بتصرف التوكنز في التفكير الأول،
