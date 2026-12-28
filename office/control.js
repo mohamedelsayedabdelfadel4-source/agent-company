@@ -205,8 +205,10 @@ async function api(action, payload, ms) {
   const data = out.data || {};
   const ok = out.status >= 200 && out.status < 300 && data.ok !== false;
   const msg = data.msg || (ok ? "تم." : "فشل (HTTP " + out.status + ").");
-  setLast(ok, msg);
   const res = Object.assign({ ok, msg, status: out.status, action: action }, data);
+  /* 429 = «استنى شوية» مش خطأ: بنعرض عدّاد في التوست، ومش بنلوّث سطر الأخطاء */
+  if (out.status === 429) return res;
+  setLast(ok, msg);
   if (!ok) setStatus("bad", action, res);
   return res;
 }
@@ -243,7 +245,7 @@ async function writeAction(btn, opts) {
     let left = Math.max(1, Math.round(out.retry_after));
     const tick = () => {
       if (left <= 0) { toast("جرّب تاني دلوقتي.", "ok"); return; }
-      toast("فاضل " + left + " ثانية — جرّب تاني بعدها.", "bad");
+      toast("فاضل " + left + " ثانية — جرّب تاني بعدها.");
       left -= 1;
       setTimeout(tick, 1000);
     };
