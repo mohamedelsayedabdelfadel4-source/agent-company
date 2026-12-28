@@ -40,6 +40,13 @@ function toast(msg, kind) {
 /* ---------- النداء ---------- */
 /* ملفات الريبو بتتقرا من الوركر الأول (كاش جيت هب بيأخر التحديث) */
 async function fetchRepo(name, fallbackPath) {
+  /* على السيرفر المحلي الأسئلة بتتقرا من الـAPI المحلي، مش من جيت هب */
+  if (name === "asks" && /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) {
+    const local = await fetch("/api/asks?limit=50", { cache: "no-store" });
+    if (!local.ok) throw new Error(String(local.status));
+    const data = await local.json();
+    return Array.isArray(data) ? data : (data.asks || []);
+  }
   try {
     const res = await fetch(WORKER + "/?file=" + encodeURIComponent(name) + "&t=" + Date.now(), { cache: "no-store" });
     if (res.ok) return await res.json();
@@ -64,7 +71,10 @@ async function workerCall(action, payload, ms) {
     });
   } catch (err) {
     if (timer) clearTimeout(timer);
-    return { status: 0, data: { ok: false, timeout: true, msg: "السيرفر مش بيرد (استنيت " + Math.round(limit / 1000) + " ثانية) — جرّب تاني." } };
+    const aborted = err && (err.name === "AbortError" || err.code === 20);
+    return { status: 0, data: { ok: false, timeout: aborted, msg: aborted
+      ? "السيرفر أخد وقت أطول من " + Math.round(limit / 1000) + " ثانية — ممكن يكون الطلب وصل فعلًا، استنى ثواني وحدّث الصفحة قبل ما تعيد."
+      : "مش قادر أوصل لسيرفر الشركة — اتأكد من النت وجرّب تاني." } };
   }
   if (timer) clearTimeout(timer);
   let data = null;
@@ -83,15 +93,34 @@ function setLast(ok, msg) {
 
 function askKey(message) {
   return new Promise((resolve) => {
+    /* النافذة اللي تحت (مفتاح مزود / توظيف) بتتحفظ بعناصرها وترجع زي ما هي،
+       عشان مفتاح المزود اللي اتكتب ما يضيعش لما نطلب مفتاح المكتب */
+    const modalEl = document.getElementById("modal");
+    const titleEl = document.getElementById("modal-title");
+    const bodyEl = document.getElementById("modal-body");
+    const savedTitle = titleEl.textContent;
+    const savedNodes = Array.from(bodyEl.childNodes);
+    const wasOpen = !modalEl.hidden && savedNodes.length > 0;
     const body = openModal("مفتاح المكتب",
-      '<p class="m-sub">' + esc(message || "اكتب المفتاح مرة واحدة، وهيفضل محفوظ على الجهاز ده.") + "</p>" +
+      '<p class="m-sub">' + D.esc(message || "اكتب المفتاح مرة واحدة، وهيفضل محفوظ على الجهاز ده.") + "</p>" +
       '<label class="fld"><span>المفتاح</span>' +
         '<input id="k-in" type="password" inputmode="text" autocomplete="off" placeholder="office-…"></label>' +
       '<div class="m-actions"><button class="go" id="k-save" type="button">احفظ</button>' +
         '<button class="ghost" id="k-cancel" type="button">إلغاء</button></div>' +
       '<div class="m-note">المفتاح بيتحفظ على جهازك بس، ومش بيتبعت لحد غير الوركر.</div>');
     const input = body.querySelector("#k-in");
-    const done = (value) => { closeModal(); resolve(!!value); };
+    const done = (value) => {
+      if (wasOpen) {
+        titleEl.textContent = savedTitle;
+        bodyEl.innerHTML = "";
+        savedNodes.forEach((n) => bodyEl.appendChild(n));
+        modalEl.hidden = false;
+        document.body.classList.add("modal-open");
+      } else {
+        closeModal();
+      }
+      resolve(!!value);
+    };
     body.querySelector("#k-save").addEventListener("click", () => {
       const value = input.value.trim();
       if (!value) { input.focus(); return; }
@@ -150,10 +179,10 @@ async function api(action, payload, ms) {
   return res;
 }
 
-/* المكوّن الواحد لكل أزرار الكتابة: idle → بيتنفذ → نجاح أو فشل، ومهلة ١٠ ثواني،
+/* المكوّن الواحد لكل أزرار الكتابة: idle → بيتنفذ → نجاح أو فشل، ومهلة ٣٠ ثانية،
    والزرار بيرجع حالته في كل الحالات (حتى لو النداء رمى استثناء) */
 async function writeAction(btn, opts) {
-  const o = Object.assign({ busy: "بيتنفذ…", timeout: 10000, action: "", payload: {} }, opts || {});
+  const o = Object.assign({ busy: "بيتنفذ…", timeout: 30000, action: "", payload: {} }, opts || {});
   if (btn && btn.dataset && btn.dataset.busy === "1") return null;
   const label = btn ? btn.textContent : "";
   if (btn) {
@@ -243,7 +272,7 @@ function openHire() {
       onFail: (o) => { note.textContent = (o && o.msg) || "التوظيف فشل — جرّب تاني."; },
     });
   });
-  setTimeout(() => body.querySelector("#h-name").focus(), 80);
+  setTimeout(() => { const n = body.querySelector("#h-name"); if (n) n.focus(); }, 80);
 }
 
 /* بعد أي توظيف: بنستنى الكرسي يظهر في state.json */
@@ -394,6 +423,7 @@ function openKey(providerId) {
     setState("", "بنبعت المفتاح للسيرفر…");
     await writeAction(btn, {
       busy: "بيتحفظ…",
+      timeout: 45000,
       action: "secret",
       payload: { provider: providerId, key: value },
       onOk: (o, secs) => {
@@ -409,7 +439,7 @@ function openKey(providerId) {
       onFail: (o) => setState("bad", (o && o.msg) || "الحفظ فشل — جرّب تاني."),
     });
   });
-  setTimeout(() => body.querySelector("#mk-in").focus(), 80);
+  setTimeout(() => { const n = body.querySelector("#mk-in"); if (n) n.focus(); }, 80);
 }
 
 /* ---------- قرار على اقتراح ---------- */
@@ -844,7 +874,11 @@ function wireChat() {
     const q = node.value.trim();
     if (!q) return;
     node.value = "";
-    sendAsk(q, routeNode.value, routeNode.value === "seat" ? selected : "", routeNode.value === "dept" ? deptNode.value : "");
+    /* المحادثة المفتوحة على كرسي بتكلم الكرسي ده نفسه، مش آخر كرسي اتداس عليه
+       في المخطط، و«مهمة للطابور» مش مسار سؤال أصلًا فبيروح للمدير. */
+    if (CHAT.seat) { sendAsk(q, "seat", CHAT.seat, ""); return; }
+    const route = routeNode.value === "task" ? "manager" : routeNode.value;
+    sendAsk(q, route, route === "seat" ? selected : "", route === "dept" ? deptNode.value : "");
   });
   loadAsks().then(renderChat);
 }

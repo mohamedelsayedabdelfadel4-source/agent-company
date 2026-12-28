@@ -27,12 +27,18 @@ WORD_PATTERNS = (
     (re.compile(r"^(?:موثّ?ق|مصدّ?ق)"), "توثيق"),
     (re.compile(r"^معتمد"), "اعتماد"),
     (re.compile(r"^(?:أيزو|ايزو)$"), "ISO"),
+    (re.compile(r"^(?:موثوق|مضمون)"), "موثوق/مضمون"),
+    (re.compile(r"^(?:licensed|certified|guaranteed)$", re.I), "licensed/certified"),
     (re.compile(r"^(?:ISO)$", re.I), "ISO"),
 )
 
 # جملة كاملة (أو جملتين) لازمة عشان تبقى ادعاء
 PHRASES = (
-    (re.compile(r"سجل\s+تجاري"), "سجل تجاري"),
+    (re.compile(r"سجلّ?\s+تجاري"), "سجل تجاري"),
+    (re.compile(r"اعتماد\s+(?:رسمي|دولي|معتمد)"), "اعتماد رسمي"),
+    (re.compile(r"تسجيل\s+(?:رسمي|كامل)"), "تسجيل رسمي"),
+    (re.compile(r"شركة\s+رسمي[ةه]"), "شركة رسمية"),
+    (re.compile(r"ضمان\s+(?:كامل|شامل)"), "ضمان كامل"),
     (re.compile(r"بطاقة\s+ضريبية"), "بطاقة ضريبية"),
     (re.compile(r"رقم\s+ضريبي"), "رقم ضريبي"),
     (re.compile(r"شريك\s+(?:رسمي|معتمد)"), "شريك رسمي"),
@@ -73,7 +79,10 @@ def _exempt(text: str, start: int, end: int) -> bool:
 
 def _url_near(text: str, start: int, end: int, window: int = 120) -> bool:
     for m in URL.finditer(text):
-        if abs(m.start() - end) <= window or abs(start - m.end()) <= window:
+        if abs(m.start() - end) > window and abs(start - m.end()) > window:
+            continue
+        between = text[min(end, m.end()):max(start, m.start())]
+        if "\n" not in between:   # نفس السطر بس
             return True
     return False
 

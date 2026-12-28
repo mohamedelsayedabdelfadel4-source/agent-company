@@ -86,7 +86,8 @@ class FileGate:
             counts[row["verdict"]] = counts.get(row["verdict"], 0) + 1
         deferred = sum(1 for row in rows if row.get("deferred"))
         status = "pass"
-        if counts["block"] or structure or security_report["verdict"] == "block":
+        if (counts["block"] or structure or security_report["verdict"] == "block"
+                or integration.get("verdict") == "block"):
             status = "block"
         elif counts["revise"] or integration.get("verdict") == "revise":
             status = "revise"
@@ -119,7 +120,7 @@ class FileGate:
     def _mechanical(self, part: dict, item: dict, request: str, goal: str) -> dict:
         """بوابة الأرقام + بوابة الادعاءات + فحص الأمن، على الملف ده لوحده."""
         path = Path(item["abs"])
-        allowed = [request, goal, part["title"], item["title"]]
+        allowed = [request]   # الهدف والعناوين كلام موديل، مش مصدر
         try:
             text = path.read_text(encoding="utf-8")
         except OSError:
@@ -130,7 +131,7 @@ class FileGate:
         rewritten = cleaned.strip() != text.strip()
         if rewritten:
             path.write_text(cleaned.rstrip("\n") + "\n", encoding="utf-8")
-        scan = security.scan_file(path)
+        scan = security.scan_file(path, honor_nosec=False)
         return {
             "part": part["id"],
             "path": item["path"],
@@ -201,15 +202,18 @@ class FileGate:
             return "revise"
         if lens:
             for key in ("reality", "evidence"):
-                if str((lens.get(key) or {}).get("verdict") or "") == "revise":
+                verdict = str((lens.get(key) or {}).get("verdict") or "")
+                if verdict == "block":
+                    return "block"
+                if verdict == "revise":
                     return "revise"
         return "pass"
 
     # -------------------------------------------------------------- ٣) الأمن
     def _security(self, project: dict) -> dict:
-        report = security.scan_paths(project["dir"], skip_files=GENERATED)
+        report = security.scan_paths(project["dir"], skip_files=GENERATED, honor_nosec=False)
         for part in project["parts"]:
-            part_report = security.scan_paths(part["dir"], skip_files=GENERATED)
+            part_report = security.scan_paths(part["dir"], skip_files=GENERATED, honor_nosec=False)
             security.write_report(part_report, Path(part["dir"], "_security.md"),
                                  f"تقرير أمني — {part['title']}")
         return report

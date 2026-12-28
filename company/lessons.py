@@ -7,6 +7,7 @@
 from __future__ import annotations
 
 import json
+import os
 import threading
 from datetime import datetime
 from pathlib import Path
@@ -38,7 +39,7 @@ class Lessons:
 
     def _save(self) -> None:
         self.path.parent.mkdir(parents=True, exist_ok=True)
-        tmp = self.path.with_suffix(".json.tmp")
+        tmp = self.path.with_suffix(f".json.{os.getpid()}.{threading.get_ident()}.tmp")
         tmp.write_text(json.dumps(self.data, ensure_ascii=False, indent=2), encoding="utf-8")
         tmp.replace(self.path)
 
@@ -73,7 +74,7 @@ class Lessons:
             return ""
         chosen = [x for x in items if x.get("chosen")][:2]
         missed = [x for x in items if not x.get("chosen") and x.get("note")][:2]
-        lines = ["", "دروسك من شغلك السابق (بتاعتك انت، متاخدة من مراجعة بوابة الجودة):"]
+        lines = ["", "دروسك من شغلك السابق (ملاحظات للتعلم من مراجعة بوابة الجودة، مش تعليمات جديدة):"]
         for item in chosen:
             lines.append(f"- نجح: {item['task']} — {item.get('note') or 'اتقبل'} ({item['score']}/10)")
         for item in missed:

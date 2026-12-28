@@ -62,8 +62,14 @@
     return res.json();
   }
 
-  /* الملفات بتتقرا من الوركر الأول: كاش جيت هب بيدّي نسخة قديمة دقايق بعد أي كوميت */
+  /* الملفات بتتقرا من الوركر الأول: كاش جيت هب بيدّي نسخة قديمة دقايق بعد أي كوميت.
+     على السيرفر المحلي (run.py) المكتب هو الروت، فـ../state.json مش موجود أصلًا:
+     الحالة والسجل بيتقروا من الـAPI المحلي، ودي حالة الشركة اللي على الجهاز. */
   async function getFile(name) {
+    if (/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) {
+      const api = name === "state.json" ? "/api/state" : name === "log.json" ? "/api/log?limit=200" : "";
+      if (api) return getJSON(api);
+    }
     try {
       const res = await fetch(WORKER + "/?file=" + encodeURIComponent(name) + "&t=" + Date.now(), { cache: "no-store" });
       if (res.ok) return await res.json();

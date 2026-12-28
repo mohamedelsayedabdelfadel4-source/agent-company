@@ -233,10 +233,15 @@ for _extra_seat in _EXTRA_SEATS:
         "name": _extra_seat.get("name") or _extra_seat["id"],
         "role": _extra_seat.get("role") or "موظف",
         "dept": _dept,
-        "kind": _extra_seat.get("kind") or "agent",
+        "kind": "agent",   # كرسي إضافي دايمًا وكيل، مش بشري
         "hired": _extra_seat.get("hired", True),
         "duty": _extra_seat.get("duty") or "",
     }
+    # المزوّد والموديل اللي اتوظف عليهم (autohire بيختار مزود مجاني):
+    # من غيرهم الكرسي بيشتغل على الافتراضي واختيار المزود بيضيع.
+    for _key in ("provider", "model", "source"):
+        if _extra_seat.get(_key):
+            _seat[_key] = _extra_seat[_key]
     if _extra_seat.get("reports_to"):
         _seat["reports_to"] = _extra_seat["reports_to"]
     SEATS.append(_seat)

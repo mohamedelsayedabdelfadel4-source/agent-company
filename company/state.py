@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import os
 import threading
 import uuid
 from datetime import datetime
@@ -71,6 +72,14 @@ class StateStore:
                     if not isinstance(self.data, dict) or "seats" not in self.data:
                         raise ValueError("bad state")
                 except (OSError, ValueError, json.JSONDecodeError):
+                    try:
+                        backup = self.path.with_suffix(
+                            ".json.bak-" + datetime.now().strftime("%Y%m%d%H%M%S"))
+                        backup.write_bytes(self.path.read_bytes())
+                        print(f"[حالة] state.json بايظ — اتحفظت نسخة في {backup.name} "
+                              "والحالة اتصفّرت.")
+                    except OSError:
+                        pass
                     self.data = init_state(self.mode, self.model)
             else:
                 self.data = init_state(self.mode, self.model)
@@ -86,6 +95,18 @@ class StateStore:
         self.data.setdefault("handoffs", [])
         self.data.setdefault("reviews", [])
         # أي كرسي جديد في seats.py بيتضاف، والمتعيّن بيتحدّث من غير ما نمسح الحالة القديمة
+        live_ids = {seat["id"] for seat in SEATS}
+        self.data["seats"] = [s for s in self.data.get("seats", [])
+                              if s.get("id") in live_ids]
+        # تشغيل وقع أو عملية قفلت قبل ما المؤقّت يرجّع الكراسي idle:
+        # الحالة المحفوظة ما تفضلش «شغال/خلّص» للأبد والمكتب بيوريها كده.
+        # التحميل بيحصل عند بدء عملية جديدة (أو بعد ما تشغيل خلص)، فمفيش
+        # شغل حي دلوقتي: أي «شغال» محفوظة هي بقايا تشغيل وقع.
+        self.data.setdefault("totals", {})["running"] = False
+        for row in self.data["seats"]:
+            if row.get("status") in ("working", "waiting", "done"):
+                row["status"] = "idle"
+                row["task"] = ""
         known = {s.get("id") for s in self.data.get("seats", [])}
         by_id = {s.get("id"): s for s in self.data.get("seats", [])}
         for seat in SEATS:
@@ -114,7 +135,7 @@ class StateStore:
 
     def _write(self) -> None:
         self.path.parent.mkdir(parents=True, exist_ok=True)
-        tmp = self.path.with_suffix(".json.tmp")
+        tmp = self.path.with_suffix(f".json.{os.getpid()}.{threading.get_ident()}.tmp")
         tmp.write_text(json.dumps(self.data, ensure_ascii=False, indent=2), encoding="utf-8")
         tmp.replace(self.path)
 

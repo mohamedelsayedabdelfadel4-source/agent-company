@@ -27,7 +27,8 @@ SOURCE = "autohire"
 
 # ترتيب الأرخص والأبسط: جيميناي شغال أصلًا، وبعده الفري تير، وأوبن راوتر آخر واحد
 # لأنه بيدور على موديلات مفتوحة الوزن (أضعف من موديلات الشركات).
-PROVIDER_ORDER = {"gemini": 0, "groq": 1, "qwen": 2, "openrouter": 3}
+PROVIDER_ORDER = {"inferway": 0, "freemodel": 1, "malibu": 2, "inferaft": 3,
+                  "gemini": 4, "groq": 5, "qwen": 6, "openrouter": 7}
 
 
 def free_providers(cfg, free_only: bool = True) -> list[dict]:

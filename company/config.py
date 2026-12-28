@@ -23,7 +23,11 @@ def load_env(path: Path | None = None) -> None:
             continue
         key, value = line.split("=", 1)
         key = key.strip()
-        value = value.strip().strip('"').strip("'")
+        if key.startswith("export "):   # سطر منسوخ من الشل بيشتغل برضه
+            key = key[len("export "):].strip()
+        value = value.strip()
+        if len(value) >= 2 and value[0] == value[-1] and value[0] in "\"'":
+            value = value[1:-1]
         if key and key not in os.environ:
             os.environ[key] = value
 
@@ -49,7 +53,7 @@ class Config:
             "hr": os.environ.get("MODEL_HR", "").strip() or cheap,
         }
         ladder = [m.strip() for m in os.environ.get("MODEL_LADDER", "").split(",") if m.strip()]
-        self.model_ladder = ladder or list(dict.fromkeys([self.model, cheap]))
+        self.model_ladder = list(dict.fromkeys(ladder)) or list(dict.fromkeys([self.model, cheap]))
         self.groq_api_key = os.environ.get("GROQ_API_KEY", "").strip()
         self.groq_model = os.environ.get("GROQ_MODEL", "").strip() or "llama-3.3-70b-versatile"
         # مزوّدو الموديلات (سجل المزوّدين في llm.py): المفاتيح من الأسرار بس.
@@ -67,13 +71,25 @@ class Config:
             "meta": os.environ.get("META_MODEL", "").strip(),
             "manus": os.environ.get("MANUS_MODEL", "").strip(),
             "openrouter": os.environ.get("OPENROUTER_MODEL", "").strip(),
+            "inferway": os.environ.get("INFERWAY_MODEL", "").strip(),
+            "freemodel": os.environ.get("FREEMODEL_MODEL", "").strip(),
+            "malibu": os.environ.get("MALIBU_MODEL", "").strip(),
+            "inferaft": os.environ.get("INFERAFT_MODEL", "").strip(),
         }
         # عنوان المزوّد لو مش ثابت (Qwen بيروح على workspace بتاعك)
         self.provider_bases: dict[str, str] = {
             "qwen": os.environ.get("QWEN_BASE_URL", "").strip(),
         }
-        # من غير مفتاح = وضع تجربة دايمًا، حتى لو DRY_RUN=0
-        self.dry_run = (not self.api_key) or _flag("DRY_RUN")
+        # من غير أي مفتاح خالص = وضع تجربة دايمًا، حتى لو DRY_RUN=0. أي مفتاح
+        # مزود (مجاني أو مدفوع) بيخلي الشركة حية: قبل كده مفتاح Inferway لوحده
+        # كان بيخليها في وضع التجربة عشان الشرط كان مربوط بجيميناي بس.
+        key_envs = ("GEMINI_API_KEY", "GROQ_API_KEY", "INFERWAY_API_KEY",
+                    "FREEMODEL_API_KEY", "MALIBU_API_KEY", "INFERAFT_API_KEY",
+                    "OPENAI_API_KEY", "ANTHROPIC_API_KEY", "DEEPSEEK_API_KEY",
+                    "XAI_API_KEY", "DASHSCOPE_API_KEY", "META_API_KEY",
+                    "MANUS_API_KEY", "OPENROUTER_API_KEY")
+        self.has_any_key = any(os.environ.get(name, "").strip() for name in key_envs)
+        self.dry_run = (not self.has_any_key) or _flag("DRY_RUN")
         self.host = os.environ.get("HOST", "0.0.0.0").strip() or "0.0.0.0"
         try:
             self.port = int(os.environ.get("PORT", "8000"))
@@ -96,11 +112,11 @@ class Config:
         except ValueError:
             self.max_tasks = 3
         try:
-            self.max_output_tokens = int(os.environ.get("MAX_OUTPUT_TOKENS", "1200"))
+            self.max_output_tokens = max(1, int(os.environ.get("MAX_OUTPUT_TOKENS", "1200")))
         except ValueError:
             self.max_output_tokens = 1200
         try:
-            self.review_token_cap = int(os.environ.get("REVIEW_TOKEN_CAP", "1500"))
+            self.review_token_cap = max(1, int(os.environ.get("REVIEW_TOKEN_CAP", "1500")))
         except ValueError:
             self.review_token_cap = 1500
         # سقوف الكوتة: صفر معناها مفتوح. لوحة التحكم هي اللي بتحطها في settings.json

@@ -13,17 +13,30 @@
 """
 from __future__ import annotations
 
+import io
 import json
 import os
 import sys
+import urllib.error
+import urllib.request
 from pathlib import Path
 
 BASE = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(BASE))
 
+from company import llm as llm_mod  # noqa: E402
 from company.llm import (  # noqa: E402
-    PROVIDERS, NeedsKey, LLM, catalog, providers_state, seat_binding,
+    FREE_LADDER, PROVIDERS, NeedsKey, LLM, catalog, providers_state, seat_binding,
 )
+
+# الاختبار أوفلاين تمامًا: مفاتيح البيئة الحقيقية (أسرار CI مثلًا) لازم تتشال
+# قبل أي فحص، وإلا «من غير مفتاح» هتبقى كدبة والنتائج هتتغير حسب المكان.
+for _spec in PROVIDERS.values():
+    for _env in (_spec.get("key_env"), _spec.get("model_env"), _spec.get("base_env")):
+        if _env:
+            os.environ.pop(_env, None)
+os.environ.pop("QWEN_WORKSPACE_ID", None)
+os.environ["GEMINI_MIN_INTERVAL"] = "0"
 
 KINDS = {"gemini", "openai", "anthropic", "manus", "browser"}
 ROUTES = {"api", "api_task", "aggregator", "browser"}
@@ -182,6 +195,191 @@ def check_autohire() -> None:
         check(row["model"] == "openrouter/free", "أوبن راوتر لازم يختار موديل مجاني")
 
 
+# ---------------------------------------------------------------- ردود وهمية
+class _FakeResponse:
+    def __init__(self, body: bytes) -> None:
+        self._body = body
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *exc):
+        return False
+
+    def read(self) -> bytes:
+        return self._body
+
+
+def _chat_body(text: str, reasoning: str = "", finish: str = "stop") -> dict:
+    message = {"content": text}
+    if reasoning:
+        message["reasoning_content"] = reasoning
+    return {"choices": [{"message": message, "finish_reason": finish}],
+            "usage": {"prompt_tokens": 10, "completion_tokens": 20}}
+
+
+def _run_mocked(script: dict, fn):
+    """بيشغّل fn وurlopen متبدل بردود وهمية حسب اسم المضيف في العنوان.
+
+    script: {جزء من العنوان: [("ok", dict) أو ("http", كود, نص), ...]}
+    بيرجع (نتيجة fn، قايمة النداءات [(العنوان، الـpayload، الهيدرز)]).
+    """
+    calls: list = []
+    queues = {host: list(outcomes) for host, outcomes in script.items()}
+
+    def fake_urlopen(request, timeout=None):
+        url = request.full_url
+        payload = json.loads(request.data.decode("utf-8")) if request.data else {}
+        calls.append((url, payload, dict(request.headers)))
+        for host, queue in queues.items():
+            if host in url:
+                if not queue:
+                    raise AssertionError(f"نداء زيادة غير متوقع: {url}")
+                outcome = queue.pop(0)
+                if outcome[0] == "http":
+                    raise urllib.error.HTTPError(
+                        url, outcome[1], "error", {},
+                        io.BytesIO(outcome[2].encode("utf-8")))
+                return _FakeResponse(json.dumps(outcome[1]).encode("utf-8"))
+        raise AssertionError(f"نداء لعنوان مش في السيناريو: {url}")
+
+    original = urllib.request.urlopen
+    urllib.request.urlopen = fake_urlopen
+    try:
+        return fn(), calls
+    finally:
+        urllib.request.urlopen = original
+
+
+def check_free_ladder() -> None:
+    """المجانيين الأربعة: عناوين ومفاتيح وموديلات زي ما اتحقق منها فعلًا."""
+    expected = {
+        "inferway": ("https://api.inferway.ai/v1", "INFERWAY_API_KEY",
+                     "qwen/qwen4-35b-a3b-uncensored"),
+        "freemodel": ("https://freemodel.in/v1", "FREEMODEL_API_KEY", "claude-haiku-5.5"),
+        "malibu": ("https://api.malibu.tech/v1", "MALIBU_API_KEY", "glm-5.3-flash-free"),
+        "inferaft": ("https://inferaft.com/v1", "INFERAFT_API_KEY", "deepseek-v4.1-flash"),
+    }
+    check(FREE_LADDER == ("inferway", "freemodel", "malibu", "inferaft"),
+          "ترتيب سلّم المجانيين اتغير")
+    for pid, (base, key_env, model) in expected.items():
+        spec = PROVIDERS.get(pid) or {}
+        check(spec.get("base_url") == base, f"{pid}: العنوان غلط ({spec.get('base_url')})")
+        check(spec.get("key_env") == key_env, f"{pid}: اسم متغير المفتاح غلط")
+        check(spec.get("default_model") == model, f"{pid}: الموديل الافتراضي غلط")
+        check(spec.get("kind") == "openai", f"{pid}: لازم يبقى متوافق مع OpenAI")
+        check(bool(spec.get("free_tier")), f"{pid}: لازم يبقى free_tier")
+        check(bool(spec.get("reasoning")), f"{pid}: لازم يتعلم reasoning عشان حد التوكنز")
+    check(PROVIDERS["malibu"]["models"] == ["glm-5.3-flash-free"],
+          "Malibu: الموديل الـuncensored بيرجع 402 على المجاني، ماينفعش يبقى في القايمة")
+    check(PROVIDERS["freemodel"]["models"] == [
+        "claude-haiku-5.5", "gpt-6-luna", "gpt-6.2-astra", "grok-4.7",
+        "glm-5.3-flash", "deepseek-v4.1-flash-1017"], "FreeModel: قايمة الموديلات اتغيرت")
+
+    # كرسي افتراضي بمفتاح مجاني بس = جاهز على أول مزود في السلّم
+    bound = seat_binding(FakeCfg({"inferway": "k"}), {"id": "writer"})
+    check(bound["status"] == "ready" and bound["provider"] == "inferway",
+          "كرسي افتراضي بمفتاح Inferway بس لازم يبقى ready على Inferway")
+    # كرسي مربوط بجيميناي صراحة ومفيش مفتاحه = needs_key حتى لو فيه مجاني
+    bound = seat_binding(FakeCfg({"inferway": "k"}), {"id": "x", "provider": "gemini"})
+    check(bound["status"] == "needs_key",
+          "كرسي جيميناي الصريح من غير مفتاحه لازم يبقى needs_key")
+
+
+def check_mocked_fallback() -> None:
+    """سلّم المجانيين بردود وهمية: نجاح، رد فاضي مع تفكير، 429، 402، 401."""
+    all_keys = {pid: "k" for pid in FREE_LADDER}
+
+    # ١) Inferway بيرد على طول، وحد التوكنز بيترفع لـ١٠٢٤ رغم طلب ١٢٠
+    llm = LLM(FakeCfg(all_keys))
+    out, calls = _run_mocked(
+        {"api.inferway.ai": [("ok", _chat_body("الشركة شغالة."))]},
+        lambda: llm.complete("writer", "sys", "prompt", max_output_tokens=120))
+    check(out["provider"] == "inferway" and out["text"] == "الشركة شغالة.",
+          "النداء الافتراضي لازم يروح Inferway الأول")
+    check(calls[0][1].get("max_tokens", 0) >= 1024,
+          "موديل التفكير لازم ياخد max_tokens على الأقل ١٠٢٤")
+    check(calls[0][2].get("Authorization") == "Bearer k",
+          "المفتاح لازم يتبعت Authorization: Bearer")
+    check(calls[0][0] == "https://api.inferway.ai/v1/chat/completions",
+          "عنوان Inferway غلط")
+
+    # ٢) رد فاضي والتفكير أكل السقف: إعادة مرة بسقف أكبر، وبعدها السلّم بيكمّل
+    llm = LLM(FakeCfg(all_keys))
+    out, calls = _run_mocked(
+        {"api.inferway.ai": [("ok", _chat_body("", reasoning="بيفكر", finish="length")),
+                             ("ok", _chat_body("", reasoning="لسه بيفكر", finish="length"))],
+         "freemodel.in": [("ok", _chat_body("رد فري موديل."))]},
+        lambda: llm.complete("writer", "sys", "prompt", max_output_tokens=120))
+    check(out["provider"] == "freemodel", "الرد الفاضي لازم يعدّي للي بعده في السلّم")
+    check(out.get("fallback_from") == "inferway", "النتيجة لازم تقول جاية من احتياط مين")
+    inferway_calls = [c for c in calls if "inferway" in c[0]]
+    check(len(inferway_calls) == 2
+          and inferway_calls[1][1]["max_tokens"] > inferway_calls[0][1]["max_tokens"],
+          "الرد الفاضي مع تفكير لازم يتعاد مرة بسقف توكنز أكبر")
+
+    # ٣) 429 ثم 402 ثم 401: السلّم بيعدّيهم كلهم ويوصل Inferaft بالترتيب
+    llm = LLM(FakeCfg(all_keys))
+    out, calls = _run_mocked(
+        {"api.inferway.ai": [("http", 429, "rate limit")],
+         "freemodel.in": [("http", 402, "balance exhausted")],
+         "api.malibu.tech": [("http", 401, "bad key")],
+         "inferaft.com": [("ok", _chat_body("رد إنفرافت."))]},
+        lambda: llm.complete("writer", "sys", "prompt"))
+    check(out["provider"] == "inferaft", "429 و402 و401 لازم يعدّوا في السلّم بالترتيب")
+    hosts = [c[0].split("/")[2] for c in calls]
+    check(hosts == ["api.inferway.ai", "freemodel.in", "api.malibu.tech", "inferaft.com"],
+          f"ترتيب نداءات السلّم غلط: {hosts}")
+
+    # ٤) الأربعة واقعين: جيميناي بيكمّل، والنتيجة بتقول إنها احتياط
+    llm = LLM(FakeCfg({**all_keys, "gemini": "k"}))
+    gemini_body = {"candidates": [{"content": {"parts": [{"text": "رد جيميناي."}]},
+                                   "finishReason": "STOP"}],
+                   "usageMetadata": {"promptTokenCount": 5, "candidatesTokenCount": 5}}
+    out, _calls = _run_mocked(
+        {"api.inferway.ai": [("http", 429, "daily limit reached")],
+         "freemodel.in": [("http", 402, "balance exhausted")],
+         "api.malibu.tech": [("http", 429, "busy")],
+         "inferaft.com": [("http", 403, "network cap")],
+         "generativelanguage.googleapis.com": [("ok", gemini_body)]},
+        lambda: llm.complete("writer", "sys", "prompt"))
+    check(out["provider"] == "gemini" and out["text"] == "رد جيميناي.",
+          "لو المجانيين كلهم وقعوا جيميناي لازم يكمّل")
+    check(bool(out.get("fallback_from")), "رد جيميناي الاحتياطي لازم يتعلم fallback_from")
+
+    # ٥) JSON جوّه ``` من مزود مجاني بيتقرا صح
+    llm = LLM(FakeCfg({"freemodel": "k"}))
+    out, calls = _run_mocked(
+        {"freemodel.in": [("ok", _chat_body('```json\n{"title": "تمام"}\n```'))]},
+        lambda: llm.complete("writer", "sys", "prompt", schema={"type": "object"}))
+    check(out["json"] == {"title": "تمام"}, "JSON المزوّد المجاني لازم يتقرا")
+    check(calls[0][1].get("response_format") == {"type": "json_object"},
+          "طلب الـJSON لازم يتبعت response_format")
+
+
+def check_config_dry() -> None:
+    """مفتاح مجاني لوحده بيخلي الشركة حية، ومن غير أي مفتاح وضع تجربة."""
+    from company.config import Config
+
+    key_envs = [spec["key_env"] for spec in PROVIDERS.values() if spec.get("key_env")]
+    saved = {name: os.environ.get(name) for name in key_envs + ["DRY_RUN"]}
+    try:
+        for name in key_envs:
+            os.environ[name] = ""
+        os.environ["DRY_RUN"] = "0"
+        os.environ["INFERWAY_API_KEY"] = "k"
+        check(Config().dry_run is False,
+              "مفتاح Inferway لوحده لازم يخلي الشركة حية مش وضع تجربة")
+        os.environ["INFERWAY_API_KEY"] = ""
+        check(Config().dry_run is True, "من غير أي مفتاح لازم وضع تجربة")
+    finally:
+        for name, value in saved.items():
+            if value is None:
+                os.environ.pop(name, None)
+            else:
+                os.environ[name] = value
+
+
 def check_extra_seats() -> None:
     try:
         data = json.loads(EXTRA.read_text(encoding="utf-8"))
@@ -204,6 +402,9 @@ def main() -> int:
     check_registry()
     check_catalog_file()
     check_bindings()
+    check_free_ladder()
+    check_mocked_fallback()
+    check_config_dry()
     check_autohire()
     check_extra_seats()
     if problems:

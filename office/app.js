@@ -706,7 +706,7 @@ function wire() {
     if (b) select(b.getAttribute("data-seat"));
   });
 
-  document.getElementById("go").addEventListener("click", runRequest);
+  /* زرار «اسأل» مربوط في control.js بس: ربطه هنا كمان كان بيبعت الطلب مرتين */
 
   const rail = document.getElementById("rail");
   const openSheet = () => { rail.classList.add("open"); document.body.classList.add("sheet-open"); };
@@ -727,32 +727,6 @@ function wire() {
   }
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(relayout);
   window.addEventListener("load", relayout);
-}
-
-async function runRequest() {
-  const input = document.getElementById("req");
-  const note = document.getElementById("note");
-  const text = input.value.trim();
-  if (!text) { note.textContent = "اكتب طلب الأول."; input.focus(); return; }
-  const local = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
-  if (!local) {
-    note.textContent = "دي نسخة منشورة للعرض بس. تشغيل الشركة من تبويب Actions في الريبو.";
-    return;
-  }
-  try {
-    note.textContent = "بنسلّم الطلب لمدير المشاريع…";
-    const res = await fetch("/api/run", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ request: text, candidates: 3 }),
-    });
-    if (!res.ok) throw new Error(String(res.status));
-    input.value = "";
-    note.textContent = "الشركة بدأت. تابع الوكلاء في المخطط.";
-    await poll();
-  } catch (err) {
-    note.textContent = "مش قادر أوصل للسيرفر: " + err.message;
-  }
 }
 
 /* ---------- التشغيل ---------- */
@@ -789,7 +763,7 @@ async function boot() {
   lastSig = JSON.stringify([DATA.company.updated_at, DATA.seats.map((s) => s.statusKey + s.tokens)]);
   const lastStep = (DATA.log.steps || []).slice(-1)[0];
   const seedSeat = lastStep && DATA.bySeat.get(lastStep.seat_id);
-  selected = seedSeat ? seedSeat.id : ((DATA.byId.get("management").manager || {}).id || null);
+  selected = seedSeat ? seedSeat.id : (((DATA.byId.get("management") || {}).manager || {}).id || null);
   activeDept = seedSeat ? seedSeat.dept : "management";
   renderAll();
   renderPlan();

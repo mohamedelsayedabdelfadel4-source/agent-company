@@ -104,7 +104,9 @@ def _number_kept(line: str, start: int, end: int, raw: str, marker_end: int,
         return True
     if _label_before(line, start):                # مرشح 1
         return True
-    if numbers._safe_neighbor(line, end):         # 84.2% · 1200 توكن
+    if numbers._safe_neighbor(line, end):         # 1200 توكن
+        return True
+    if line[end:end + 1] in ("%", "٪"):           # نسبة محسوبة في الرد (84.2%)
         return True
     return False
 
@@ -229,7 +231,8 @@ class AskDesk:
                        "asked_by": str(ask.get("asked_by") or "محمد"),
                        "at": now_iso()})
         result["tokens"] = sum(int(s.get("tokens") or 0) for s in self.db.run_steps(run_id))
-        result["status"] = "done" if (result.get("tasks") and not result.get("failed")) else "failed"
+        answered = any(t.get("answer") for t in result.get("tasks") or [])
+        result["status"] = "done" if (answered and not result.get("failed")) else "failed"
         text = self._compose(result)
         path = self.outputs_dir / f"{run_id}.md"
         path.write_text(text, encoding="utf-8")
@@ -370,7 +373,7 @@ class AskDesk:
                 row["gap"] = str(exc)
                 return row
             usage = out.get("usage") or {}
-            gated = _gate(out["data"]["text"], [question, title, brief])
+            gated = _gate(out["data"]["text"], [question, facts])   # البريف كلام موديل
             if not gated["text"].strip():
                 row["gap"] = (f"{seat['name']} كتب أرقام بلا مصدر، فاتشال رده كله — "
                               "مفيش رد موثّق في الجزء ده.")
@@ -426,7 +429,7 @@ class AskDesk:
                 row["gap"] = f"{seat['name']} وقف: {exc}"[:200]
                 continue
             usage = out.get("usage") or {}
-            gated = _gate(out["data"]["text"], [question, title, brief])
+            gated = _gate(out["data"]["text"], [question, facts])   # البريف كلام موديل
             if not gated["text"].strip() and gated["removed"]:
                 # محاولة تانية بطلب صريح: من غير أي رقم مخترع
                 try:
@@ -437,7 +440,7 @@ class AskDesk:
                             lessons=self.company.lessons),
                         task_key=title)
                     usage = again.get("usage") or usage
-                    gated = _gate(again["data"]["text"], [question, title, brief])
+                    gated = _gate(again["data"]["text"], [question, facts])
                 except Exception:  # noqa: BLE001 - المحاولة التانية كمال، مش شرط
                     pass
             if not gated["text"].strip():

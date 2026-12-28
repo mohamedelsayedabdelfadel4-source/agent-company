@@ -194,8 +194,9 @@ def _prices(rows: list[dict]) -> dict:
 
 
 def _offer(rows: list[dict]) -> dict:
-    until = "2027-01-01"
-    on = True
+    # مفيش صف عرض = مش معروف. ما نخترعش «شغال لحد 2027» من عندنا.
+    until = ""
+    on = None
     if rows:
         try:
             cfg = json.loads(rows[0].get("v") or "{}")
@@ -205,6 +206,8 @@ def _offer(rows: list[dict]) -> dict:
             until = cfg["until"]
         if cfg.get("on") is False:
             on = False
+        elif cfg.get("on") is True:
+            on = True
     return {"on": on, "until": until[:10]}
 
 
@@ -280,11 +283,13 @@ def _text(facts: dict, at: datetime) -> str:
         f"- الطلبات: الإجمالي {_ar(o['total'])} · مدفوعة {_ar(o['paid'])} · "
         f"مدفوعة ومجانية {_ar(o['paid_free'])} · مستنية الدفع {_ar(o['unpaid'])} · "
         f"مؤرشفة {_ar(o['archived'])} · آخر ٣٠ يوم {_ar(o['last30'])}",
-        f"- إيراد مؤكد {money(facts['revenue_egp'])} جنيه (محسوب بأسعار الموقع الحالية "
+        f"- إيراد محسوب بأسعار الموقع الحالية (تقدير، مش مؤكد) {money(facts['revenue_egp'])} جنيه (محسوب بأسعار الموقع الحالية "
         f"على الطلبات المدفوعة اللي مش مجانية) · متوسط الطلب المدفوع "
         f"{money(facts['avg_order_egp'])} جنيه",
         f"- أسعار الموقع دلوقتي: {price_line}",
-        f"- عرض المجاني: {'شغال لحد ' + facts['offer']['until'] if facts['offer']['on'] else 'مقفول'}",
+        "- عرض المجاني: " + (
+            ("شغال لحد " + facts["offer"]["until"]) if facts["offer"]["on"] is True
+            else "مقفول" if facts["offer"]["on"] is False else "غير معروف"),
         f"- الزوار: النهاردة {_ar(v['today']['s'])} موقع + {_ar(v['today']['i'])} دعوات · "
         f"آخر ٧ أيام {_ar(v['week']['s'])} + {_ar(v['week']['i'])} · "
         f"الإجمالي {_ar(v['total']['s'])} + {_ar(v['total']['i'])}",
