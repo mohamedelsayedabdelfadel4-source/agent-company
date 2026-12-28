@@ -424,3 +424,8 @@ button{font-family:inherit;color:inherit}
 /* مزوّد واقف: شريحة حمرا بسببها، وقسم فيه كرسي عليه بيتكتب «هيتحول» */
 .ds-prov .pm.bad{color:#f0bcbc;border-color:rgba(216,90,90,.5);background:rgba(216,90,90,.08)}
 .ds-move{font-size:9.5px;padding:1px 6px;border-radius:99px;color:#e7b27a;border:1px solid rgba(231,178,122,.45);font-weight:500}
+
+/* مفتاح المكتب جوه نافذة مفتاح المزوّد: سطر منفصل بلون واضح */
+.mk-office{margin-top:8px;padding:8px 10px;border-radius:10px;font-size:11.5px;line-height:1.7}
+.mk-office.ok{border:1px solid rgba(79,191,143,.35);color:#bfe9d3}
+.mk-office.bad{border:1px solid rgba(216,90,90,.45);color:#f0bcbc}

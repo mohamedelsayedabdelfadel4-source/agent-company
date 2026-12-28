@@ -453,6 +453,26 @@ function openKey(providerId) {
   const state = document.createElement("div");
   state.className = "m-note mk-state";
   note.parentNode.insertBefore(state, note);
+  /* سطر مفتاح المكتب جوه النافذة: من غيره الطلب كله بيترفض 401 قبل ما يوصل للمزوّد */
+  const office = document.createElement("div");
+  office.className = "m-note mk-office";
+  note.parentNode.insertBefore(office, note);
+  const paintOffice = () => {
+    const have = keyGet() && !KEY_BAD;
+    office.className = "m-note mk-office " + (have ? "ok" : "bad");
+    office.innerHTML = have
+      ? "مفتاح المكتب مسجل على الجهاز ✓ — ده غير مفتاح المزوّد اللي بتحفظه هنا."
+      : 'مفتاح المكتب مش متسجل — الصقه الأول. ' +
+        '<button class="linkish" id="mk-office-btn" type="button">حط مفتاح المكتب</button>';
+    const b = office.querySelector("#mk-office-btn");
+    if (b) {
+      b.addEventListener("click", async () => {
+        const ok = await askKey("الصق مفتاح المكتب (office-…)");
+        if (ok) { KEY_BAD = false; paintOffice(); }
+      });
+    }
+  };
+  paintOffice();
   const setState = (kind, text) => {
     state.className = "m-note mk-state " + kind;
     state.textContent = text;
@@ -464,6 +484,11 @@ function openKey(providerId) {
   btn.addEventListener("click", async () => {
     const input = body.querySelector("#mk-in");
     const value = input.value.trim();
+    if (!keyGet() || KEY_BAD) {
+      setState("bad", "مفتاح المكتب مش متسجل — الصقه الأول من الزرار تحت، وبعدها احفظ مفتاح المزوّد.");
+      paintOffice();
+      return;
+    }
     if (value.length < 8) { setState("bad", "المفتاح قصير — أقل من ٨ حروف."); return; }
     setState("", "بنبعت المفتاح للسيرفر…");
     SAVING = true;
@@ -485,6 +510,12 @@ function openKey(providerId) {
       /* الفشل: النافذة تفضل مفتوحة والمفتاح ما يتمسحش من الخانة */
       onFail: (o) => {
         SAVING = false;
+        if (o && o.needKey) {
+          KEY_BAD = true;
+          setState("bad", "مفتاح المكتب مش شغال — الصقه من الزرار تحت. ده مش عيب في مفتاح المزوّد.");
+          paintOffice();
+          return;
+        }
         setState("bad", (o && o.msg) || "الحفظ فشل — جرّب تاني.");
       },
     });
@@ -575,6 +606,17 @@ async function renderCtl() {
   const ladder = Array.isArray(settings.model_ladder) ? settings.model_ladder.join(", ") : (settings.model_ladder || "");
 
   let html = "";
+  /* مفتاح المكتب: حالة ظاهرة دايم + زرار، عشان ما يتلخبطش مع مفاتيح المزوّدين */
+  const haveOfficeKey = !!keyGet();
+  html += '<div class="ctl-sec"><div class="eyebrow sub">مفتاح المكتب</div>' +
+    '<div class="ctl-row"><div class="ctl-l"><b>' +
+      (haveOfficeKey && !KEY_BAD ? "مسجل على الجهاز ✓" : (KEY_BAD ? "مرفوض — محتاج مفتاح جديد" : "مش مسجل")) +
+      "</b><small>مفتاح المكتب بيفتح أزرار التحكم كلها، وهو حاجة تانية خالص غير مفاتيح المزوّدين اللي تحت. " +
+      "بيتحفظ على جهازك وبيفضل بعد الريفريش.</small></div>" +
+    '<button class="ctl-btn" id="office-key-btn" type="button">حط مفتاح المكتب</button></div>' +
+    (haveOfficeKey ? '<div class="ctl-note">لو المفتاح اتغير، امسحه من هنا وحط الجديد: ' +
+      '<button class="linkish" id="forget-key" type="button">امسح مفتاح المكتب</button></div>' : "") +
+    "</div>";
   html += '<div class="ctl-sec"><div class="eyebrow sub">التشغيل</div>';
   html += '<div class="ctl-run">' +
     '<button class="ctl-btn primary" id="run-now" type="button">شغّل الشركة</button>' +
@@ -684,15 +726,6 @@ async function renderCtl() {
     '<div class="last-line" id="last-line">' +
     (CTL.last ? (CTL.last.ok ? "✓ " : "× ") + D.esc(CTL.last.msg) : "لسه مفيش أكشن من الجهاز ده.") +
     "</div>";
-  if (KEY_BAD) {
-    html += '<div class="ctl-note bad">المفتاح مش شغال — هاته من الرابط اللي معاك. ' +
-      '<button class="linkish" id="change-key" type="button">حط مفتاح جديد</button></div>';
-  } else if (!keyGet()) {
-    html += '<div class="ctl-note">المفتاح مش محفوظ على الجهاز ده لسه — أول أكشن هيطلبه مرة واحدة.</div>';
-  } else {
-    html += '<div class="ctl-note">المفتاح محفوظ على الجهاز ده وبيفضل بعد أي ريفريش. ' +
-      '<button class="linkish" id="forget-key" type="button">امسحه</button></div>';
-  }
   html += "</div>";
 
   box.innerHTML = html;
@@ -775,11 +808,11 @@ async function renderCtl() {
   });
   const forget = box.querySelector("#forget-key");
   if (forget) forget.addEventListener("click", () => { keyClear(); KEY_BAD = false; renderCtl(); toast("اتمسح من الجهاز.", "ok"); });
-  const change = box.querySelector("#change-key");
-  if (change) {
-    change.addEventListener("click", async () => {
-      const ok = await askKey("المفتاح مش شغال — اكتب المفتاح الجديد.");
-      if (ok) { KEY_BAD = false; renderCtl(); toast("المفتاح اتحدث على الجهاز.", "ok"); }
+  const officeBtn = box.querySelector("#office-key-btn");
+  if (officeBtn) {
+    officeBtn.addEventListener("click", async () => {
+      const ok = await askKey("الصق مفتاح المكتب (office-…). ده مش مفتاح مزوّد.");
+      if (ok) { KEY_BAD = false; renderCtl(); toast("مفتاح المكتب اتحدث على الجهاز.", "ok"); }
     });
   }
 }
