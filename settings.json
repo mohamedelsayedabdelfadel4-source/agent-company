@@ -25,7 +25,9 @@
       "key_updated": "2026-12-28T19:06:24+00:00"
     },
     "anthropic": {
-      "model": "claude-haiku-5-5"
+      "model": "claude-haiku-5-5",
+      "key_last4": "2QAA",
+      "key_updated": "2026-12-28T19:09:05+00:00"
     },
     "deepseek": {
       "model": "deepseek-flash",
