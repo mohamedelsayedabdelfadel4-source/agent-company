@@ -23,7 +23,7 @@ sys.path.insert(0, str(BASE))
 
 from company.config import Config  # noqa: E402
 from company.db import DB  # noqa: E402
-from company.llm import LLM  # noqa: E402
+from company.llm import LLM, providers_state, seat_binding  # noqa: E402
 from company.pipeline import Company  # noqa: E402
 from company.review import DailyReview  # noqa: E402
 from company.state import StateStore  # noqa: E402
@@ -79,7 +79,16 @@ def payload(cfg: Config, store: StateStore, db: DB) -> dict:
     by_seat = db.tokens_by_seat_today()
     for seat in state.get("seats", []):
         seat["tokens_today"] = by_seat.get(seat["id"], 0)
-        seat["model"] = cfg.model_for(seat["id"]) if seat.get("kind") == "agent" else ""
+        # المزود اللي الكرسي مربوط بيه وحالته: ready أو needs_key (مش عطل).
+        binding = (seat_binding(cfg, seat) if seat.get("kind") == "agent"
+                   else {"provider": "", "model": "", "status": "", "reason": ""})
+        seat["provider"] = binding["provider"]
+        seat["provider_status"] = binding["status"]
+        seat["provider_reason"] = binding["reason"]
+        seat["model"] = ((binding["model"] or cfg.model_for(seat["id"]))
+                         if seat.get("kind") == "agent" else "")
+    # سجل المزوّدين وحالتهم: الصفحة بتقراه من state.json (مفيش أسرار، بوليانات بس)
+    state["providers"] = providers_state(cfg)
     totals = state.setdefault("totals", {})
     totals["tokens_today"] = db.tokens_today()
     totals["running"] = False

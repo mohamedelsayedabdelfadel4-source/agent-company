@@ -21,7 +21,7 @@ from . import agents, realdata
 from .lessons import Lessons
 from .claims import audit_claims, note as claims_note
 from .numbers import audit
-from .llm import RateLimited
+from .llm import RateLimited, NeedsKey, seat_binding
 from .seats import MANAGER_BY_DEPT, SEAT_BY_ID, SEATS
 
 DONE_HOLD_SECONDS = 14
@@ -366,7 +366,8 @@ class Company:
         """
         pool = [s for s in SEATS if s["kind"] == "agent" and s.get("hired", True)
                 and not s.get("manager")
-                and (s.get("fn") or "specialist") == "specialist"]
+                and (s.get("fn") or "specialist") == "specialist"
+                and self._seat_ready(s)]
         order = [dept, "design", "engineering", "marketing", "media", "qa", "research",
                  "management", "sales", "support", "finance", "product"]
         same = [s for s in pool if s["dept"] == dept]
@@ -384,9 +385,23 @@ class Company:
                 break
         return picked
 
+    def _seat_ready(self, seat: dict) -> bool:
+        """الكرسي جاهز يشتغل؟ الكرسي المربوط بمزود من غير مفتاح بيقف، مش بيسقط الشغل."""
+        if self.cfg.dry_run:
+            return True
+        return seat_binding(self.cfg, seat)["status"] == "ready"
+
     def _candidate(self, run_id: str, seat: dict, task: dict, request: str, variant: int,
                    brief: str | None = None) -> dict | None:
         """مرشح واحد. لو سقفه اليومي خلص بيتخطى وبيتسجل، مش بيوقف المهمة."""
+        binding = seat_binding(self.cfg, seat)
+        if not self.cfg.dry_run and binding["status"] != "ready":
+            cid = "cand-" + uuid.uuid4().hex[:8]
+            self.db.add_candidate(cid, run_id, task["title"], seat["id"], seat["name"],
+                                  seat["role"], "", 0, self.cfg.mode, status="skipped")
+            self.db.score_candidate(cid, 0, False,
+                                    (f"محتاج مفتاح ({binding['provider']}): {binding['reason']}")[:200])
+            return None
         ok, why = self.budget.check(seat["id"])
         if not ok:
             cid = "cand-" + uuid.uuid4().hex[:8]

@@ -59,5 +59,17 @@ def apply(cfg, data: dict | None) -> None:
     cfg.per_day_cap = limits["per_day"]
     cfg.per_agent_cap = limits["per_agent"]
     cfg.candidates = candidates(data)
+    # موديل كل مزود: اللوحة تقدر تغيّره من غير كود (providers.<id>.model)
+    providers = data.get("providers")
+    if isinstance(providers, dict):
+        models = getattr(cfg, "provider_models", None)
+        if not isinstance(models, dict):
+            models = {}
+            cfg.provider_models = models
+        for pid, spec in providers.items():
+            if isinstance(spec, dict):
+                model = str(spec.get("model") or "").strip()
+                if model:
+                    models[str(pid).strip().lower()] = model
     if data.get("dry_run") is True:
         cfg.dry_run = True

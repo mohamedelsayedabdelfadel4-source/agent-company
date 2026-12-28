@@ -17,6 +17,9 @@
     SEAT_ID     رقم الكرسي لو معروف (زي seo) بدل ما يتولّد من الاسم العربي
     PLACED_BY   سطر الدليل اللي بيقول ليه الكرسي في القسم ده
     PLAYBOOK_JSON  دفتر الكرسي الجاهز من الكتالوج (اختياري، JSON)
+    PROVIDER    مزود الموديل اللي الكرسي بيشتغل عليه (اختياري: gemini، openai، anthropic،
+                deepseek، xai، qwen، meta، manus، openrouter، groq). فاضي = جيميناي.
+    MODEL       موديل المزود (اختياري؛ فاضي = الموديل الافتراضي بتاع المزود)
     SEAT        (في الشيل) اسم الكرسي أو رقمه
 
 اللي بيعمله: بيتحقق من المدخلات، بيضيف الكرسي ودفتره في company/seats_extra.json،
@@ -36,6 +39,7 @@ BASE = Path(__file__).resolve().parent
 sys.path.insert(0, str(BASE))
 
 from company.extra import load_extra, save_extra  # noqa: E402
+from company.llm import PROVIDERS  # noqa: E402
 from company.seats import DEPT_BY_ID, SEAT_BY_ID, SEATS  # noqa: E402
 from company.talent import place as talent_place  # noqa: E402
 
@@ -202,6 +206,23 @@ def hire(env: dict) -> int:
     if not role:
         role = duty[:MAX_ROLE]
 
+    # مزود الموديل: لو اتحدد لازم يكون في السجل، وله API عام، وموديله من لستته.
+    provider = clean(env.get("PROVIDER") or from_issue.get("provider")).lower()
+    model = clean(env.get("MODEL") or from_issue.get("model"))
+    if provider:
+        spec = PROVIDERS.get(provider)
+        if not spec:
+            return fail("مزود مش معروف: «" + provider + "». المتاح: "
+                        + "، ".join(sorted(PROVIDERS)) + ".")
+        if not spec.get("works"):
+            return fail("«" + str(spec.get("name_ar") or provider)
+                        + "» مالوش API عام، فمينفعش يبقى موظف حقيقي. اختار مزود تاني.")
+        allowed = list(spec.get("models") or [])
+        if model and allowed and model not in allowed:
+            return fail("الموديل «" + model + "» مش في لستة " + str(spec.get("name_ar") or provider)
+                        + ": " + "، ".join(allowed) + ".")
+        model = model or str(spec.get("default_model") or "")
+
     for seat in SEATS:
         if clean(seat.get("name")) == name:
             print(f"الكرسي «{name}» موجود في الشركة بالفعل ({seat['id']}) — مفيش حاجة اتعملت.")
@@ -227,6 +248,10 @@ def hire(env: dict) -> int:
         "source": source,
         "placed_by": placed_by,
     }
+    if provider:
+        seat["provider"] = provider
+        if model:
+            seat["model"] = model
     if reports_to in SEAT_BY_ID:
         seat["reports_to"] = reports_to
     elif reports_to:
@@ -245,6 +270,10 @@ def hire(env: dict) -> int:
     print(f"  القسم: {dept_name} ({dept})")
     print(f"  الدور: {seat['role']}")
     print(f"  الشغل: {seat['duty']}")
+    if seat.get("provider"):
+        print(f"  الموديل: {seat['provider']} / {seat.get('model') or 'الافتراضي'}"
+              + (" (محتاج مفتاح في الأسرار قبل ما يشتغل)" if not os.environ.get(
+                  (PROVIDERS.get(seat['provider']) or {}).get('key_env', ''), '') else ""))
     print(f"  ليه القسم ده: {placed_by}")
     if seat.get("reports_to"):
         print(f"  تحت: {seat['reports_to']}")
