@@ -214,7 +214,11 @@ def main() -> int:
                 "deliverable": last.get("deliverable") or "",
                 "finished_at": now_iso(),
             })
-            if status != "done":
+            if status == "done":
+                # مهمة نجحت بعد محاولات فاشلة: الخطأ القديم يتمسح من المهمة
+                task.pop("error", None)
+                task.pop("retries", None)
+            else:
                 task["error"] = (last.get("error") or status)[:300]
     write_json(TASKS, tasks)
 
