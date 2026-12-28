@@ -6,10 +6,10 @@
     "mode": "live",
     "model": "gemini-3.5-flash-lite",
     "created_at": "2026-12-28T15:13:45+02:00",
-    "updated_at": "2026-12-28T15:44:04+00:00",
+    "updated_at": "2026-12-28T16:12:17+00:00",
     "usage": {
       "date": "2026-12-28",
-      "runs": 11
+      "runs": 12
     }
   },
   "departments": [
@@ -70,10 +70,10 @@
     }
   ],
   "totals": {
-    "tasks_done": 7,
+    "tasks_done": 8,
     "tasks_failed": 4,
     "running": false,
-    "tokens_today": 20109
+    "tokens_today": 30291
   },
   "seats": [
     {
@@ -127,10 +127,10 @@
       "hired": true,
       "status": "done",
       "task": "خلّص",
-      "tokens": 21996,
-      "last_summary": "قسّم الطلب لـ 2 مهام",
-      "updated_at": "2026-12-28T15:44:03+00:00",
-      "tokens_today": 1582,
+      "tokens": 23709,
+      "last_summary": "قسّم الطلب لـ 3 مهام",
+      "updated_at": "2026-12-28T16:12:17+00:00",
+      "tokens_today": 1713,
       "model": "gemini-3.5-flash-lite",
       "provider": "gemini",
       "provider_status": "ready",
@@ -145,12 +145,12 @@
       "duty": "بيبص على سجل الشركة كل يوم ويطلع منه اقتراح واحد بس للتغيير، بالأرقام. شغال بسقف توكن يومي صريح، وعمره ما بيطبّق حاجة لوحده — محمد اللي بيوافق أو يرفض.",
       "manager": false,
       "hired": true,
-      "status": "idle",
-      "task": "",
-      "tokens": 0,
-      "last_summary": "",
-      "updated_at": "2026-12-28T15:13:45+02:00",
-      "tokens_today": 0,
+      "status": "done",
+      "task": "خلّص",
+      "tokens": 1851,
+      "last_summary": "pick — مرشح 1",
+      "updated_at": "2026-12-28T16:12:17+00:00",
+      "tokens_today": 1851,
       "model": "gemini-3.5-flash-lite",
       "provider": "gemini",
       "provider_status": "ready",
@@ -187,10 +187,10 @@
       "hired": true,
       "status": "done",
       "task": "خلّص",
-      "tokens": 9852,
-      "last_summary": "مصمم واجهات: مراجعة أرقام الزوار والإجمالي 1216 والطلبات 3 لتحديد القالب ",
-      "updated_at": "2026-12-28T14:58:03+00:00",
-      "tokens_today": 0,
+      "tokens": 12007,
+      "last_summary": "مصمم واجهات: تثبيت نسخة Python الأساسية مفتوحة المصدر لمكتبة LangChain حس",
+      "updated_at": "2026-12-28T16:12:17+00:00",
+      "tokens_today": 2155,
       "model": "gemini-3.5-flash-lite",
       "provider": "gemini",
       "provider_status": "ready",
@@ -287,10 +287,10 @@
       "hired": true,
       "status": "done",
       "task": "خلّص",
-      "tokens": 866,
-      "last_summary": "مهندس باك إند: إصلاح وتعديل ملفات التصميم والبرمجة لضبط ترتيب العدّاد RTL و",
-      "updated_at": "2026-12-28T14:12:39+00:00",
-      "tokens_today": 0,
+      "tokens": 2463,
+      "last_summary": "مهندس باك إند: كتابة السكريبت الأساسي لتجربة ربط مكونين في LangChain والتأك",
+      "updated_at": "2026-12-28T16:12:17+00:00",
+      "tokens_today": 1597,
       "model": "gemini-3.5-flash-lite",
       "provider": "gemini",
       "provider_status": "ready",
@@ -307,10 +307,10 @@
       "hired": true,
       "status": "done",
       "task": "خلّص",
-      "tokens": 3634,
-      "last_summary": "مهندس تشغيل: تجهيز نسخة الرجوع (Rollup/Backup) وخطة النشر الخاصة بالتحديث",
-      "updated_at": "2026-12-28T14:45:57+00:00",
-      "tokens_today": 0,
+      "tokens": 5519,
+      "last_summary": "مهندس تشغيل: إعداد خطة النشر ونسخة الرجوع بعد التحقق من توافق المكتبة مع ",
+      "updated_at": "2026-12-28T16:12:17+00:00",
+      "tokens_today": 1885,
       "model": "gemini-3.5-flash-lite",
       "provider": "gemini",
       "provider_status": "ready",
@@ -327,10 +327,10 @@
       "hired": true,
       "status": "done",
       "task": "خلّص",
-      "tokens": 3171,
-      "last_summary": "مهندس أتمتة: إعداد أدوات القياس والتحقق بعد النشر للتأكد من عمل الصوت وتح",
-      "updated_at": "2026-12-28T14:45:57+00:00",
-      "tokens_today": 0,
+      "tokens": 4923,
+      "last_summary": "مهندس أتمتة: أتمتة تشغيل السكريبت واختبار تدفق البيانات بين المكونات.",
+      "updated_at": "2026-12-28T16:12:17+00:00",
+      "tokens_today": 1752,
       "model": "gemini-3.5-flash-lite",
       "provider": "gemini",
       "provider_status": "ready",
@@ -347,10 +347,10 @@
       "hired": true,
       "status": "done",
       "task": "خلّص",
-      "tokens": 36329,
+      "tokens": 41183,
       "last_summary": "pick — مرشح 1",
-      "updated_at": "2026-12-28T15:44:03+00:00",
-      "tokens_today": 4983,
+      "updated_at": "2026-12-28T16:12:17+00:00",
+      "tokens_today": 4854,
       "model": "gemini-3.5-flash-lite",
       "provider": "gemini",
       "provider_status": "ready",
@@ -367,10 +367,10 @@
       "hired": true,
       "status": "done",
       "task": "خلّص",
-      "tokens": 11464,
-      "last_summary": "مختبر موبايل: مراجعة الأفكار الـ ٣ للتأكد من خلوها من أي بيانات عملاء حقيق",
-      "updated_at": "2026-12-28T15:44:03+00:00",
-      "tokens_today": 1572,
+      "tokens": 13290,
+      "last_summary": "وقف: سقف توكن الحكم (174) مش كفاية لمراجعة 3 مرشحين.",
+      "updated_at": "2026-12-28T16:12:17+00:00",
+      "tokens_today": 1826,
       "model": "gemini-3.5-flash-lite",
       "provider": "gemini",
       "provider_status": "ready",
@@ -387,10 +387,10 @@
       "hired": true,
       "status": "done",
       "task": "خلّص",
-      "tokens": 9193,
-      "last_summary": "مدقق عربي واتجاه: مراجعة أفكار الريلز الثلاثة من الناحية اللغوية واتجاه النص R",
-      "updated_at": "2026-12-28T15:44:03+00:00",
-      "tokens_today": 1656,
+      "tokens": 11032,
+      "last_summary": "وقف: سقف توكن الحكم (161) مش كفاية لمراجعة 3 مرشحين.",
+      "updated_at": "2026-12-28T16:12:17+00:00",
+      "tokens_today": 1839,
       "model": "gemini-3.5-flash-lite",
       "provider": "gemini",
       "provider_status": "ready",
@@ -407,10 +407,10 @@
       "hired": true,
       "status": "done",
       "task": "خلّص",
-      "tokens": 6635,
-      "last_summary": "مسؤول أمان: التحقق الأمني من أفكار الريلز للتأكد تمامًا من خلوها من أي ب",
-      "updated_at": "2026-12-28T15:44:03+00:00",
-      "tokens_today": 1540,
+      "tokens": 8362,
+      "last_summary": "وقف: سقف توكن الحكم (273) مش كفاية لمراجعة 3 مرشحين.",
+      "updated_at": "2026-12-28T16:12:17+00:00",
+      "tokens_today": 1727,
       "model": "gemini-3.5-flash-lite",
       "provider": "gemini",
       "provider_status": "ready",
@@ -430,7 +430,7 @@
       "tokens": 5592,
       "last_summary": "كاتب محتوى: اكتب ٣ أفكار محتوى لريلز الأسبوع الجاي، كل فكرة بهوك ولقطات ",
       "updated_at": "2026-12-28T15:44:03+00:00",
-      "tokens_today": 1716,
+      "tokens_today": 0,
       "model": "gemini-3.5-flash-lite",
       "provider": "gemini",
       "provider_status": "ready",
@@ -450,7 +450,7 @@
       "tokens": 2869,
       "last_summary": "مسؤول سوشيال: راجع الأفكار الثلاثة وتأكد من ملائمتها للنشر على منصات السوش",
       "updated_at": "2026-12-28T15:44:03+00:00",
-      "tokens_today": 1602,
+      "tokens_today": 0,
       "model": "gemini-3.5-flash-lite",
       "provider": "gemini",
       "provider_status": "ready",
@@ -490,7 +490,7 @@
       "tokens": 1556,
       "last_summary": "محلل نمو: تحقق من تطابق أي أرقام أو تفاصيل مالية مع البيانات المعتمدة ",
       "updated_at": "2026-12-28T15:44:03+00:00",
-      "tokens_today": 1556,
+      "tokens_today": 0,
       "model": "gemini-3.5-flash-lite",
       "provider": "gemini",
       "provider_status": "ready",
@@ -567,10 +567,10 @@
       "hired": true,
       "status": "done",
       "task": "خلّص",
-      "tokens": 13008,
-      "last_summary": "باحث سوق: اجمع أسعار ٥ منافسين رئيسيين لخدمات دعوات الفرح الإلكترونية ",
-      "updated_at": "2026-12-28T15:32:38+00:00",
-      "tokens_today": 0,
+      "tokens": 14820,
+      "last_summary": "باحث سوق: دراسة متطلبات البنية التحتية لتثبيت مكتبة LangChain وتجهيز خ",
+      "updated_at": "2026-12-28T16:12:17+00:00",
+      "tokens_today": 1812,
       "model": "gemini-3.5-flash-lite",
       "provider": "gemini",
       "provider_status": "ready",
@@ -587,10 +587,10 @@
       "hired": true,
       "status": "done",
       "task": "خلّص",
-      "tokens": 5122,
-      "last_summary": "باحث مصادر: مطلوب مراجعة وتوثيق مصادر البيانات والتأكد من إرفاق المصادر ",
-      "updated_at": "2026-12-28T14:58:03+00:00",
-      "tokens_today": 0,
+      "tokens": 6763,
+      "last_summary": "باحث مصادر: استخراج وتوثيق الروابط الرسمية والمصادر الخاصة بتوثيق مكتبة ",
+      "updated_at": "2026-12-28T16:12:17+00:00",
+      "tokens_today": 1641,
       "model": "gemini-3.5-flash-lite",
       "provider": "gemini",
       "provider_status": "ready",
@@ -607,10 +607,10 @@
       "hired": true,
       "status": "done",
       "task": "خلّص",
-      "tokens": 8338,
+      "tokens": 9310,
       "last_summary": "اقترح 3 حاجات (معتمد للمراجعة)",
-      "updated_at": "2026-12-28T15:44:03+00:00",
-      "tokens_today": 915,
+      "updated_at": "2026-12-28T16:12:17+00:00",
+      "tokens_today": 972,
       "model": "gemini-3.5-flash-lite",
       "provider": "gemini",
       "provider_status": "ready",
@@ -887,10 +887,10 @@
       "hired": true,
       "status": "done",
       "task": "خلّص",
-      "tokens": 3582,
-      "last_summary": "تم توزيع مهمة إصلاح الصوت وتعديل اسم العروسة وخطة النشر على مهندسي الواجهات والتشغيل والأتمتة.",
-      "updated_at": "2026-12-28T14:45:57+00:00",
-      "tokens_today": 0,
+      "tokens": 5135,
+      "last_summary": "توزيع مهام تجربة وطد مكتبة LangChain واختبارها محلياً مع تحضير خطة النشر والرجوع.",
+      "updated_at": "2026-12-28T16:12:17+00:00",
+      "tokens_today": 1553,
       "model": "gemini-3.5-flash-lite",
       "provider": "gemini",
       "provider_status": "ready",
@@ -907,10 +907,10 @@
       "hired": true,
       "status": "done",
       "task": "خلّص",
-      "tokens": 9798,
-      "last_summary": "تم توزيع مهمة مراجعة محتوى وصياغة وأمان أفكار الريلز على موظفي قسم الجودة والأمان لضمان سلامة المحتوى وخلوه من بيانات العملاء ودقة الأرقام.",
-      "updated_at": "2026-12-28T15:44:03+00:00",
-      "tokens_today": 1466,
+      "tokens": 11405,
+      "last_summary": "توزيع مهام الفحص الأمني والتقني واللغوي على موظفي قسم الجودة والأمان مع التأكد من إرفاق خطوات التكرار.",
+      "updated_at": "2026-12-28T16:12:17+00:00",
+      "tokens_today": 1607,
       "model": "gemini-3.5-flash-lite",
       "provider": "gemini",
       "provider_status": "ready",
@@ -930,7 +930,7 @@
       "tokens": 5534,
       "last_summary": "توزيع مهام أفكار الريلز على كاتب المحتوى ومسؤول السوشيال ومحلل النمو مع الالتزام بالبيانات والأسعار المعتمدة.",
       "updated_at": "2026-12-28T15:44:03+00:00",
-      "tokens_today": 1521,
+      "tokens_today": 0,
       "model": "gemini-3.5-flash-lite",
       "provider": "gemini",
       "provider_status": "ready",
@@ -967,10 +967,10 @@
       "hired": true,
       "status": "done",
       "task": "خلّص",
-      "tokens": 10401,
-      "last_summary": "تمت تغطية المهمة عبر باحث السوق مع الالتزام التام بقواعد التحقق من المصادر والأرقام.",
-      "updated_at": "2026-12-28T15:32:38+00:00",
-      "tokens_today": 0,
+      "tokens": 11908,
+      "last_summary": "تم توزيع المهمة على باحث المصادر لتوثيق المستندات الرسمية وعلى باحث السوق لإعداد خطوات السكربت والتوافق مع الالتزام التام بالأرقام والمصادر المعتمدة.",
+      "updated_at": "2026-12-28T16:12:17+00:00",
+      "tokens_today": 1507,
       "model": "gemini-3.5-flash-lite",
       "provider": "gemini",
       "provider_status": "ready",
@@ -1058,6 +1058,36 @@
     }
   ],
   "proposals": [
+    {
+      "id": "prop-77a4598f",
+      "title": "مكتبة DuckDuckGo Search API البديلة عبر LangChain",
+      "why": "تتيح البحث بدون الحاجة لمفاتيح مدفوعة أو مشاركة بيانات حساسة مع منصات تطلب اشتراكات، بحسب التوثيق الرسمي للمكتبة.",
+      "body": "المصدر: التوثيق الرسمي لـ LangChain وموقع DuckDuckGo. خطوات التحقق: اكتب سكربت بسيط لجلب نتائج بحث لعلامة تجارية، وراجع نوع البيانات الراجعة وتوافقها مع سياسة الاستخدام.",
+      "status": "معتمد للمراجعة",
+      "by": "المحدّث",
+      "created_at": "2026-12-28T16:08:57+00:00",
+      "notes": "موافقة: الأدوات والموديلات مدعومة بمصادر رسمية واضحة وخطوات تحقق عملية وقابلة للتنفيذ بدون معلومات عملاء حقيقية أو أرقام متخترعة."
+    },
+    {
+      "id": "prop-e8aac65f",
+      "title": "أداة Ollama",
+      "why": "تسهل تشغيل الموديلات المفتوحة محلياً وتوفر تحكم كامل في البيانات والخصوصية وفقا للوثائق الرسمية للمشروع.",
+      "body": "المصدر: الموقع الرسمي ollama.com. خطوات التحقق: ثبت الأداة على جهاز تجريبي، شغل موديل خفيف، وتأكد من قطع الاتصال بالإنترنت أثناء التشغيل المحلي لاختبار الأمان.",
+      "status": "معتمد للمراجعة",
+      "by": "المحدّث",
+      "created_at": "2026-12-28T16:08:57+00:00",
+      "notes": "موافقة: الأدوات والموديلات مدعومة بمصادر رسمية واضحة وخطوات تحقق عملية وقابلة للتنفيذ بدون معلومات عملاء حقيقية أو أرقام متخترعة."
+    },
+    {
+      "id": "prop-3cf98a43",
+      "title": "موديل Llama 3.1 8B",
+      "why": "مناسب للتشغيل المحلي ومعالجة النصوص بدون إرسال بيانات العملاء لخوادم خارجية حسب شروط الترخيص المعلنة في مستودع ميتا الرسمي.",
+      "body": "المصدر: مستودع ميتا الرسمي على جيثب. خطوات التحقق: حمّل الموديل على بيئة معزولة، واختبر استجابته على عينة نصية صغيرة، وقارن سرعة الاستجابة واستهلاك الموارد.",
+      "status": "معتمد للمراجعة",
+      "by": "المحدّث",
+      "created_at": "2026-12-28T16:08:57+00:00",
+      "notes": "موافقة: الأدوات والموديلات مدعومة بمصادر رسمية واضحة وخطوات تحقق عملية وقابلة للتنفيذ بدون معلومات عملاء حقيقية أو أرقام متخترعة."
+    },
     {
       "id": "prop-d6751a88",
       "title": "مكتبة LangChain الإصدار المفتوح",
@@ -1380,6 +1410,146 @@
   "reviews": [],
   "handoffs": [
     {
+      "id": "ho-bc92abd9e0",
+      "from": "reviewer",
+      "to": "mohamed",
+      "label": "التسليم جاهز",
+      "at": "2026-12-28T16:12:17+00:00"
+    },
+    {
+      "id": "ho-57b80f19fd",
+      "from": "product",
+      "to": "orchestrator",
+      "label": "تم: ٣) مراجعة وفحص التوافق الأمني والتقني",
+      "at": "2026-12-28T16:12:17+00:00"
+    },
+    {
+      "id": "ho-c2ba5ea6dc",
+      "from": "security",
+      "to": "product",
+      "label": "حكم على: ٣) مراجعة وفحص التوافق الأمني والتقني",
+      "at": "2026-12-28T16:12:17+00:00"
+    },
+    {
+      "id": "ho-0f855c7175",
+      "from": "reviewer",
+      "to": "orchestrator",
+      "label": "تم: ٢) كتابة واختبار سكريبت الربط",
+      "at": "2026-12-28T16:10:38+00:00"
+    },
+    {
+      "id": "ho-980147278d",
+      "from": "backend",
+      "to": "reviewer",
+      "label": "حكم على: ٢) كتابة واختبار سكريبت الربط",
+      "at": "2026-12-28T16:10:38+00:00"
+    },
+    {
+      "id": "ho-5f98f67bf1",
+      "from": "reviewer",
+      "to": "orchestrator",
+      "label": "تم: ١) إعداد البيئة وتثبيت LangChain",
+      "at": "2026-12-28T16:10:24+00:00"
+    },
+    {
+      "id": "ho-d3a6c36029",
+      "from": "sources",
+      "to": "reviewer",
+      "label": "حكم على: ١) إعداد البيئة وتثبيت LangChain",
+      "at": "2026-12-28T16:10:24+00:00"
+    },
+    {
+      "id": "ho-d1237533cd",
+      "from": "mgr_research",
+      "to": "ui",
+      "label": "١) إعداد البيئة وتثبيت LangChain",
+      "at": "2026-12-28T16:09:00+00:00"
+    },
+    {
+      "id": "ho-27fb1ae55e",
+      "from": "mgr_research",
+      "to": "market",
+      "label": "١) إعداد البيئة وتثبيت LangChain",
+      "at": "2026-12-28T16:09:00+00:00"
+    },
+    {
+      "id": "ho-d1176303d8",
+      "from": "mgr_research",
+      "to": "sources",
+      "label": "١) إعداد البيئة وتثبيت LangChain",
+      "at": "2026-12-28T16:09:00+00:00"
+    },
+    {
+      "id": "ho-e5e8f4923c",
+      "from": "orchestrator",
+      "to": "mgr_research",
+      "label": "١) إعداد البيئة وتثبيت LangChain",
+      "at": "2026-12-28T16:09:00+00:00"
+    },
+    {
+      "id": "ho-572b997ece",
+      "from": "updater",
+      "to": "reviewer",
+      "label": "مراجعة اقتراحات المحدّث",
+      "at": "2026-12-28T16:08:57+00:00"
+    },
+    {
+      "id": "ho-7ac9d3456a",
+      "from": "mgr_engineering",
+      "to": "devops",
+      "label": "٢) كتابة واختبار سكريبت الربط",
+      "at": "2026-12-28T16:08:50+00:00"
+    },
+    {
+      "id": "ho-922afe099b",
+      "from": "mgr_engineering",
+      "to": "automation",
+      "label": "٢) كتابة واختبار سكريبت الربط",
+      "at": "2026-12-28T16:08:50+00:00"
+    },
+    {
+      "id": "ho-dc68a8f6f2",
+      "from": "mgr_engineering",
+      "to": "backend",
+      "label": "٢) كتابة واختبار سكريبت الربط",
+      "at": "2026-12-28T16:08:50+00:00"
+    },
+    {
+      "id": "ho-6980f83801",
+      "from": "orchestrator",
+      "to": "mgr_engineering",
+      "label": "٢) كتابة واختبار سكريبت الربط",
+      "at": "2026-12-28T16:08:50+00:00"
+    },
+    {
+      "id": "ho-3f400f9c07",
+      "from": "mgr_qa",
+      "to": "qa_arabic",
+      "label": "٣) مراجعة وفحص التوافق الأمني والتقني",
+      "at": "2026-12-28T16:08:45+00:00"
+    },
+    {
+      "id": "ho-82ed9b0792",
+      "from": "mgr_qa",
+      "to": "qa_mobile",
+      "label": "٣) مراجعة وفحص التوافق الأمني والتقني",
+      "at": "2026-12-28T16:08:45+00:00"
+    },
+    {
+      "id": "ho-0ca0119ed5",
+      "from": "mgr_qa",
+      "to": "security",
+      "label": "٣) مراجعة وفحص التوافق الأمني والتقني",
+      "at": "2026-12-28T16:08:45+00:00"
+    },
+    {
+      "id": "ho-2ea44fa594",
+      "from": "orchestrator",
+      "to": "mgr_qa",
+      "label": "٣) مراجعة وفحص التوافق الأمني والتقني",
+      "at": "2026-12-28T16:08:45+00:00"
+    },
+    {
       "id": "ho-270c45e67d",
       "from": "reviewer",
       "to": "mohamed",
@@ -1518,243 +1688,143 @@
       "to": "mgr_marketing",
       "label": "رد على: ١) كتابة أفكار الريلز",
       "at": "2026-12-28T15:35:32+00:00"
-    },
-    {
-      "id": "ho-9c3fb4f7c5",
-      "from": "unit_econ",
-      "to": "mgr_finance",
-      "label": "رد على: حساب التكاليف وهامش الربح",
-      "at": "2026-12-28T15:32:38+00:00"
-    },
-    {
-      "id": "ho-a1f82d5799",
-      "from": "market",
-      "to": "mgr_research",
-      "label": "رد على: تحليل أسعار السوق والمنافسين",
-      "at": "2026-12-28T15:32:25+00:00"
-    },
-    {
-      "id": "ho-0f01a46feb",
-      "from": "copywriter",
-      "to": "mgr_marketing",
-      "label": "رد على: ٢) تجهيز محتوى إعلاني للتريند الجديد",
-      "at": "2026-12-28T15:27:16+00:00"
-    },
-    {
-      "id": "ho-ba400b4ed1",
-      "from": "market",
-      "to": "mgr_research",
-      "label": "رد على: ١) تحديد تريندات وتفضيلات الجمهور الحالية",
-      "at": "2026-12-28T15:26:59+00:00"
-    },
-    {
-      "id": "ho-3d93935265",
-      "from": "priorities",
-      "to": "mgr_product",
-      "label": "رد على: تحديد السعر النهائي وتقديم التوصية",
-      "at": "2026-12-28T15:22:58+00:00"
-    },
-    {
-      "id": "ho-2aa3d73e8c",
-      "from": "unit_econ",
-      "to": "mgr_finance",
-      "label": "رد على: حساب تكلفة التشغيل وهامش الربح",
-      "at": "2026-12-28T15:22:39+00:00"
-    },
-    {
-      "id": "ho-6d179ec1df",
-      "from": "market",
-      "to": "mgr_research",
-      "label": "رد على: مراجعة أسعار السوق والمنافسين",
-      "at": "2026-12-28T15:22:29+00:00"
-    },
-    {
-      "id": "ho-275459cfc3",
-      "from": "unit_econ",
-      "to": "mgr_finance",
-      "label": "رد على: مراجعة تكاليف التشغيل",
-      "at": "2026-12-28T15:21:20+00:00"
-    },
-    {
-      "id": "ho-ad2f1f189f",
-      "from": "market",
-      "to": "mgr_research",
-      "label": "رد على: تحليل أسعار المنافسين",
-      "at": "2026-12-28T15:21:09+00:00"
-    },
-    {
-      "id": "ho-92487827d1",
-      "from": "priorities",
-      "to": "mgr_product",
-      "label": "رد على: ٣) اقتراح باقة الأسعار الجديدة",
-      "at": "2026-12-28T15:19:45+00:00"
-    },
-    {
-      "id": "ho-eeacb7ada6",
-      "from": "unit_econ",
-      "to": "mgr_finance",
-      "label": "رد على: ٢) حساب تكلفة التشغيل لكل دعوة",
-      "at": "2026-12-28T15:19:25+00:00"
-    },
-    {
-      "id": "ho-fbbada55b8",
-      "from": "market",
-      "to": "mgr_research",
-      "label": "رد على: ١) دراسة أسعار المنافسين في السوق",
-      "at": "2026-12-28T15:19:09+00:00"
-    },
-    {
-      "id": "ho-0c923e8c44",
-      "from": "mohamed",
-      "to": "orchestrator",
-      "label": "رد على: تحديد السعر النهائي وعرضه على المالك",
-      "at": "2026-12-28T15:17:42+00:00"
-    },
-    {
-      "id": "ho-b774a17cd4",
-      "from": "unit_econ",
-      "to": "mgr_finance",
-      "label": "رد على: حساب التكلفة وهامش الربح",
-      "at": "2026-12-28T15:17:32+00:00"
-    },
-    {
-      "id": "ho-8588de939a",
-      "from": "market",
-      "to": "mgr_research",
-      "label": "رد على: دراسة أسعار السوق والمنافسين",
-      "at": "2026-12-28T15:17:24+00:00"
-    },
-    {
-      "id": "ho-1a8cf2ee4a",
-      "from": "reviewer",
-      "to": "mohamed",
-      "label": "التسليم جاهز",
-      "at": "2026-12-28T14:58:03+00:00"
-    },
-    {
-      "id": "ho-ea9831bb6c",
-      "from": "qa_mobile",
-      "to": "orchestrator",
-      "label": "تم: ٢) تحديد أول تغيير مقترح للقوالب",
-      "at": "2026-12-28T14:58:03+00:00"
-    },
-    {
-      "id": "ho-a8d463737d",
-      "from": "feedback",
-      "to": "qa_mobile",
-      "label": "حكم على: ٢) تحديد أول تغيير مقترح للقوالب",
-      "at": "2026-12-28T14:58:03+00:00"
-    },
-    {
-      "id": "ho-d73312c1dc",
-      "from": "reviewer",
-      "to": "orchestrator",
-      "label": "تم: ١) تحليل تفاعل وزيارات القوالب",
-      "at": "2026-12-28T14:57:51+00:00"
-    },
-    {
-      "id": "ho-99f8ca9aaa",
-      "from": "market",
-      "to": "reviewer",
-      "label": "حكم على: ١) تحليل تفاعل وزيارات القوالب",
-      "at": "2026-12-28T14:57:51+00:00"
     }
   ],
   "last_run": {
-    "id": "run-20261228-154236-bdff",
-    "request": "جهّز ٣ أفكار محتوى لريلز الأسبوع الجاي، كل فكرة بهوك ولقطات.",
-    "goal": "تجهيز 3 أفكار محتوى لريلز الأسبوع الجاي بهوك ولقطات بناءً على أرقام النظام.",
+    "id": "run-20261228-160831-e026",
+    "request": "نفّذ المقترح المعتمد: مكتبة LangChain (نسخة Python الأساسية مفتوحة المصدر). ليه: تساعد في بناء وتنسيق سير العمل للذكاء الاصطناعي محلياً، حسب التوثيق الرسمي للمكتبة. التفاصيل والتحقق: المصدر: وثائق LangChain الرسمية. التحقق: أنشئ نص برمجي بسيط (Script) لتجربة ربط مكونين ببعضهما والتأكد من توافق المكتبة مع البنية التحتية الحالية للشركة. القسم: البحث. سلّم خطوات قابلة للتنفيذ، وأي رقم معاه مصدره.",
+    "goal": "تثبيت مكتبة LangChain واختبار توافقها مع البنية التحتية عبر سكريبت بسيط.",
     "status": "done",
-    "at": "2026-12-28T15:44:03+00:00",
-    "deliverable": "run-20261228-154236-bdff.md",
-    "tokens": 20109,
+    "at": "2026-12-28T16:12:17+00:00",
+    "deliverable": "run-20261228-160831-e026.md",
+    "tokens": 30291,
     "candidates": 3,
     "plan": [
       {
-        "title": "١) تحديد ٣ أفكار ريلز",
-        "brief": "كتابة ٣ أفكار محتوى لريلز الأسبوع الجاي، كل فكرة تضم هوك ولقطات حقيقية مناسبة لعرض المجاني الساري لحد 2027-01-01.",
-        "dept": "marketing"
+        "title": "١) إعداد البيئة وتثبيت LangChain",
+        "brief": "تثبيت نسخة Python الأساسية مفتوحة المصدر لمكتبة LangChain حسب التوثيق الرسمي.",
+        "dept": "research"
       },
       {
-        "title": "٢) مراجعة محتوى الريلز",
-        "brief": "مراجعة الأفكار الـ ٣ للتأكد من خلوها من أي بيانات عملاء حقيقية وأنها تتوافق مع الأرقام المتاحة مثل إجمالي الزوار ١٢١٦.",
+        "title": "٢) كتابة واختبار سكريبت الربط",
+        "brief": "إنشاء نص برمجي بسيط لتجربة ربط مكونين ببعض للتأكد من توافق المكتبة مع البنية الحالية.",
+        "dept": "engineering"
+      },
+      {
+        "title": "٣) مراجعة وفحص التوافق الأمني والتقني",
+        "brief": "فحص السكريبت الناتج والتأكد من استقرار الأداء وخلوه من الثغرات قبل الاعتماد.",
         "dept": "qa"
       }
     ],
     "tasks": [
       {
-        "title": "١) تحديد ٣ أفكار ريلز",
-        "dept": "marketing",
+        "title": "١) إعداد البيئة وتثبيت LangChain",
+        "dept": "research",
         "verdict": "revise",
-        "score": 3,
+        "score": 6,
         "decision": "pick",
         "winner": 1,
-        "reason": "المرشح الأول ناقص وقصره السقف ولم يلتزم بتفاصيل المقاسات، والمرشح الثالث قدم تحليل نمو بدلاً من أفكار ريلز بهوك ولقطات للطلب. المرشح الثاني قدم خطة ريلز واضحة بها مقاسات ١٠٨٠×١٩٢٠ واستخدم الأرقام المتاحة مثل تاريخ انتهاء العرض 2027-01-01. | بوابات التحقق: مسؤول سوشيال: 1 رقم بلا مصدر، مسؤول سوشيال: 1 ادعاء بلا مصدر، محلل نمو: 1 رقم بلا مصدر | الحكم اتنقل لمرشح نضيف من غير أرقام ولا ادعاءات.",
-        "manager": "mgr_marketing",
-        "unsourced": 2,
+        "reason": "مانع: المرشح الأول هو الوحيد الذي قدم رابط مصدر رسمي ومقروء لمكتبة LangChain، بينما المرشح الثاني والثالث لم يقدما دليلاً كافياً أو تضمنا أرقاماً بلا مصادر مقروءة. | بوابات التحقق: مصمم واجهات: 4 رقم بلا مصدر",
+        "manager": "mgr_research",
+        "unsourced": 4,
         "count": 3,
         "candidates": [
           {
-            "seat_id": "copywriter",
-            "seat_name": "كاتب محتوى",
-            "role": "نصوص وكابشن",
-            "score": 3,
+            "seat_id": "sources",
+            "seat_name": "باحث مصادر",
+            "role": "مصادر وحقوق",
+            "score": 6,
             "chosen": true
           },
           {
-            "seat_id": "social",
-            "seat_name": "مسؤول سوشيال",
-            "role": "بوستات وستوري",
-            "score": 0,
+            "seat_id": "market",
+            "seat_name": "باحث سوق",
+            "role": "منافسين وأسعار",
+            "score": 2,
             "chosen": false
           },
           {
-            "seat_id": "growth",
-            "seat_name": "محلل نمو",
-            "role": "أرقام وتحويل",
+            "seat_id": "ui",
+            "seat_name": "مصمم واجهات",
+            "role": "شكل الشاشات",
             "score": 0,
             "chosen": false
           }
         ]
       },
       {
-        "title": "٢) مراجعة محتوى الريلز",
-        "dept": "qa",
+        "title": "٢) كتابة واختبار سكريبت الربط",
+        "dept": "engineering",
         "verdict": "revise",
-        "score": 3,
+        "score": 1,
         "decision": "pick",
-        "winner": 1,
-        "reason": "مانع: المرشح ١ و٢ و٣ لم يقدموا أفكار ريلز بهوك ولقطات للطلب الأصلي واكتفوا بالمراجعة العامة، وتم خصم الدرجات لعدم وجود أدلة كاملة وأرقام مالية موثقة بلينك مصدر. الدمج ضروري لإنتاج المطلوب بالكامل بناء على الداتابيز: إجمالي الزوار ١٢١٦ وزيارة ١ سنة 2027. | بوابات التحقق: مسؤول أمان: 1 ادعاء بلا مصدر",
-        "manager": "mgr_qa",
-        "unsourced": 0,
+        "winner": 2,
+        "reason": "مانع: المرشح الأول قدم عقد API واقترب من المطلوب ولكن نقص دليل أو رابط مصدر كامل. المرشح الثاني والثالث لم يقدما أي أدلة أو أرقام صحيحة من الداتابيز أو التوثيق الرسمي ومستواهما ضعيف في التطبيق المباشر. الدرجات 3 و 1 و 1 بناءً على نقص الأدلة وذكر أرقام بلا مصدر. | بوابات التحقق: مهندس باك إند: 4 رقم بلا مصدر، مهندس تشغيل: 1 رقم بلا مصدر | الحكم اتنقل لمرشح نضيف من غير أرقام ولا ادعاءات.",
+        "manager": "mgr_engineering",
+        "unsourced": 5,
         "count": 3,
         "candidates": [
           {
-            "seat_id": "qa_arabic",
-            "seat_name": "مدقق عربي واتجاه",
-            "role": "لغة وRTL",
-            "score": 3,
+            "seat_id": "backend",
+            "seat_name": "مهندس باك إند",
+            "role": "خدمات وقواعد بيانات",
+            "score": 0,
+            "chosen": false
+          },
+          {
+            "seat_id": "automation",
+            "seat_name": "مهندس أتمتة",
+            "role": "ربط الأدوات والوكلاء",
+            "score": 1,
             "chosen": true
           },
+          {
+            "seat_id": "devops",
+            "seat_name": "مهندس تشغيل",
+            "role": "نشر ونسخ احتياطي ورجوع",
+            "score": 0,
+            "chosen": false
+          }
+        ]
+      },
+      {
+        "title": "٣) مراجعة وفحص التوافق الأمني والتقني",
+        "dept": "qa",
+        "verdict": "revise",
+        "score": 4,
+        "decision": "pick",
+        "winner": 1,
+        "reason": "مانع: المرشح الثاني والثالث درجاتهم صفر لعدم وجود أي أرقام مصحوبة بلينك مصدر مقروء، و«رقم بلا مصدر». المرشح الأول التزم بعدم وجود مفاتيح أو بيانات وأثبت الفحص المحلي لكنه ناقص للتوثيق الرسمي الكامل، ومع ذلك فهو الأفضل نسبياً لعدم وجود أرقام وهمية. | بوابات التحقق: مختبر موبايل: 1 رقم بلا مصدر",
+        "manager": "mgr_qa",
+        "unsourced": 1,
+        "count": 3,
+        "candidates": [
           {
             "seat_id": "security",
             "seat_name": "مسؤول أمان",
             "role": "مفاتيح وبيانات",
-            "score": 0,
-            "chosen": false
+            "score": 4,
+            "chosen": true
           },
           {
             "seat_id": "qa_mobile",
             "seat_name": "مختبر موبايل",
             "role": "اختبار على الأجهزة",
-            "score": 2,
+            "score": 0,
+            "chosen": false
+          },
+          {
+            "seat_id": "qa_arabic",
+            "seat_name": "مدقق عربي واتجاه",
+            "role": "لغة وRTL",
+            "score": 0,
             "chosen": false
           }
         ]
       }
     ]
   },
-  "server_time": "2026-12-28T15:44:04+00:00",
+  "server_time": "2026-12-28T16:12:17+00:00",
   "settings": {
     "model": "gemini-3.5-flash-lite",
     "candidates": 3,
@@ -1772,7 +1842,14 @@
       "gemini-3.1-flash-lite",
       "gemini-flash-lite-latest"
     ],
-    "providers": {}
+    "providers": {},
+    "autohire": {
+      "enabled": true,
+      "per_run": 1,
+      "max_total": 3,
+      "free_only": true,
+      "min_score": 6
+    }
   },
   "candidates": 3,
   "providers": [
@@ -1783,6 +1860,7 @@
       "kind": "gemini",
       "route": "api",
       "free": "فري تير",
+      "free_tier": true,
       "works": true,
       "status": "ready",
       "model": "gemini-3.5-flash-lite",
@@ -1802,6 +1880,7 @@
       "kind": "openai",
       "route": "api",
       "free": "لا",
+      "free_tier": false,
       "works": true,
       "status": "needs_key",
       "model": "gpt-6-luna",
@@ -1822,6 +1901,7 @@
       "kind": "anthropic",
       "route": "api",
       "free": "لا",
+      "free_tier": false,
       "works": true,
       "status": "needs_key",
       "model": "claude-haiku-5-5",
@@ -1842,6 +1922,7 @@
       "kind": "openai",
       "route": "api",
       "free": "لا",
+      "free_tier": false,
       "works": true,
       "status": "needs_key",
       "model": "deepseek-flash",
@@ -1860,6 +1941,7 @@
       "kind": "openai",
       "route": "api",
       "free": "لا",
+      "free_tier": false,
       "works": true,
       "status": "needs_key",
       "model": "grok-4.3",
@@ -1880,6 +1962,7 @@
       "kind": "openai",
       "route": "api",
       "free": "فري كوتا للمستخدم الجديد",
+      "free_tier": true,
       "works": true,
       "status": "needs_key",
       "model": "qwen3.8-flash",
@@ -1899,6 +1982,7 @@
       "kind": "openai",
       "route": "api",
       "free": "لا",
+      "free_tier": false,
       "works": true,
       "status": "needs_key",
       "model": "muse-ember-1.1",
@@ -1918,6 +2002,7 @@
       "kind": "manus",
       "route": "api_task",
       "free": "كريدت",
+      "free_tier": false,
       "works": true,
       "status": "needs_key",
       "model": "",
@@ -1933,6 +2018,7 @@
       "kind": "openai",
       "route": "aggregator",
       "free": "موديلات مجانية",
+      "free_tier": true,
       "works": true,
       "status": "needs_key",
       "model": "openrouter/free",
@@ -1953,6 +2039,7 @@
       "kind": "openai",
       "route": "api",
       "free": "فري تير",
+      "free_tier": true,
       "works": true,
       "status": "needs_key",
       "model": "llama-3.3-70b-versatile",
@@ -1970,6 +2057,7 @@
       "kind": "browser",
       "route": "browser",
       "free": "—",
+      "free_tier": false,
       "works": false,
       "status": "no_api",
       "model": "",
@@ -1985,6 +2073,7 @@
       "kind": "browser",
       "route": "browser",
       "free": "—",
+      "free_tier": false,
       "works": false,
       "status": "no_api",
       "model": "",
