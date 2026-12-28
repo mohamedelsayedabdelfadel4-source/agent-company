@@ -193,10 +193,12 @@ def main() -> int:
                      "note": (last.get("error") or "الكوتة خلصت")[:200]})
     else:
         err = str(last.get("error") or "")
-        # سقف الدقيقة (429): الموديل مشغول دلوقتي، ودي مش غلطة المهمة.
+        # سقف الدقيقة (429) أو موديل واقع (5xx) أو الشبكة قطعت: مش غلطة المهمة.
         # بترجع مستنية عشان التشغيل الجاي (كل ٥ دقايق) يعيد المحاولة،
         # بدل ما المهمة تتحرق وتتحسب فاشلة وهي محصلش لها حاجة.
-        if status != "done" and ("429" in err or "مشغول" in err):
+        RETRY_MARKERS = ("429", "مشغول", "500", "502", "503", "504",
+                         "واقع", "مفيش اتصال", "وقت أطول")
+        if status != "done" and any(marker in err for marker in RETRY_MARKERS):
             task.update({"status": "pending", "run_id": last.get("id") or "",
                          "error": err[:200]})
         else:
