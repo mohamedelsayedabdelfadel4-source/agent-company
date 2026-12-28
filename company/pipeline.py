@@ -405,7 +405,10 @@ class Company:
 
         candidates: list[dict] = []
         if pool_seats:
-            with ThreadPoolExecutor(max_workers=len(pool_seats)) as pool:
+            # المرشحين ورا بعض مش مع بعض: سقف الطبقة المجانية ١٥ طلب في الدقيقة،
+            # والتزامن هو اللي كان بيخلي الشركة تخبط 429 من أول ثانية.
+            # الفاصل بين النداءات نفسه في company/llm.py (_pace).
+            with ThreadPoolExecutor(max_workers=1) as pool:
                 futures = [pool.submit(self._candidate, run_id, seat, task, request, i + 1, brief)
                            for i, (seat, brief) in enumerate(pool_seats)]
                 for future in futures:
