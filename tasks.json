@@ -12,10 +12,13 @@
   {
     "id": "t-002",
     "request": "راجع صفحة القوالب على ٣٩٠ بكسل: ترتيب العدّاد في RTL، والمسافة بين العنوان والنافبار، والتمرير.",
-    "status": "pending",
+    "status": "failed",
     "added_at": "2026-12-28T14:59:10+02:00",
     "note": "أول عميل: ڤاولي",
-    "run_id": "run-20261228-140113-7df3"
+    "run_id": "run-20261228-140715-3e75",
+    "deliverable": "",
+    "finished_at": "2026-12-28T14:09:07+00:00",
+    "error": "Gemini رجّع خطأ (503). {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
   },
   {
     "id": "t-003",
