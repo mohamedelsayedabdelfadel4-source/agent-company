@@ -306,6 +306,22 @@
       "default_model": "",
       "models": [],
       "notes_ar": "تطبيق وكلاء شخصيين (تليفون ومحفظة وإيميل خاص)، مالوش API عام ولا توثيق مطورين؛ مركز المساعدة مافيهوش قسم للمطورين. مينفعش موظف حقيقي."
+    },
+    {
+      "id": "test",
+      "name": "Test sandbox",
+      "name_ar": "تجريبي — مش بيتشغل",
+      "kind": "sandbox",
+      "route": "none",
+      "free": "—",
+      "free_tier": true,
+      "reasoning": false,
+      "works": false,
+      "key_env": "TEST_API_KEY",
+      "key_url": "",
+      "default_model": "",
+      "models": [],
+      "notes_ar": "مزوّد تجريبي لاختبار حفظ المفاتيح بس. مش بيتشغل في الشركة، ومينفعش كرسي. المفتاح بيتحفظ على TEST_API_KEY ومش بيروح لأي حد."
     }
   ]
 }

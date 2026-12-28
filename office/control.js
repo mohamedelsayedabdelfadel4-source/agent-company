@@ -622,8 +622,9 @@ async function renderCtl() {
         ? '<span class="nowork">مينفعش موظف</span>'
         : '<select class="prov-model" data-provider="' + D.esc(p.id) + '">' +
             models.map((m) => '<option value="' + D.esc(m) + '"' + (m === current ? " selected" : "") + ">" + D.esc(m) + "</option>").join("") +
-          "</select>" +
-          '<button class="key-btn" type="button" data-key="' + D.esc(p.id) + '">' + (saved.key_last4 ? "استبدل" : "حط المفتاح") + "</button>") +
+          "</select>") +
+      /* زرار المفتاح لكل المزوّدين: حتى اللي مينفعش موظف (زي مزوّد test) بتحفظ عليه مفتاح للتجربة */
+      '<button class="key-btn" type="button" data-key="' + D.esc(p.id) + '">' + (saved.key_last4 ? "استبدل" : "حط المفتاح") + "</button>" +
       "</div>";
   });
   html += "</div>";
