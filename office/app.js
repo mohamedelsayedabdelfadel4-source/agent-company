@@ -8,6 +8,7 @@ const NS = "http://www.w3.org/2000/svg";
 
 const REPO = "mohamedelsayedabdelfadel4-source/agent-company";
 const RECRUIT_URL = "https://github.com/" + REPO + "/actions/workflows/recruit.yml";
+const ISSUE_URL = "https://github.com/" + REPO + "/issues/new";
 
 const ORDER = ["design", "engineering", "media", "qa", "marketing", "research",
   "management", "sales", "support", "finance", "product"];
@@ -443,6 +444,27 @@ async function loadCandidates() {
   }
 }
 
+/* وظّف بضغطة: Issue جاهز، والووركفلو بيقرا رقم المرشح ويوظّفه ويقفل الطلب */
+function candidateIssueURL(c) {
+  const payload = { candidate: c.id, name: c.name, dept: c.dept };
+  const marker = "<!-- recruit-request " + JSON.stringify(payload).replace(/--/g, "- -") + " -->";
+  const lines = [
+    "طلب توظيف جاهز من المكتب. راجع اللي تحت، وبعدين دوس Submit new issue وبس.",
+    "",
+    "**الكرسي:** " + c.name + (c.role ? " — " + c.role : ""),
+    "**القسم:** " + (c.dept_name || c.dept),
+    c.fills && c.fills.length ? "**بيسد:** " + c.fills.join("، ") : null,
+    c.duty ? "**هيعمل إيه:** " + c.duty : null,
+    c.reason ? "**ليه المكان ده:** " + c.reason : null,
+    c.reports_to_name ? "**تحت مين:** " + c.reports_to_name : null,
+    "",
+    "---",
+    marker,
+  ].filter((line) => line !== null);
+  return ISSUE_URL + "?title=" + encodeURIComponent("توظيف: " + c.name) +
+    "&body=" + encodeURIComponent(lines.join("\n"));
+}
+
 function renderCandidates(generatedAt) {
   const box = document.getElementById("cands");
   const sub = document.getElementById("cands-sub");
@@ -456,8 +478,10 @@ function renderCandidates(generatedAt) {
   sub.textContent = CANDS.length + " مرشح" + (generatedAt ? " · " + D.relTime(generatedAt) : "") +
     " · كل واحد في القسم اللي بيسدّ فجوته.";
   box.innerHTML =
-    '<div class="hint-box">دوس «وظّف»، وبعدها <b>Run workflow</b>، والصق رقم المرشح في خانة <b>candidate</b>. ' +
-      "الكرسي بيظهر هنا لوحده بعد دقيقة.</div>" +
+    '<div class="hint-box">دوس «وظّف» ← راجع اللي هيتوظّف ← <b>Submit new issue</b>. ' +
+      "الووركفلو بيوظّف الكرسي ويرد على الطلب ويقفله لوحده.</div>" +
+    '<div class="hint-box alt">طريق تاني: <b>Run workflow</b> واكتب رقم المرشح في خانة ' +
+      "<b>candidate</b>.</div>" +
     CANDS.map((c) => {
       const dept = DATA.byId.get(c.dept);
       const color = dept ? dept.color : "#79838f";
@@ -469,9 +493,10 @@ function renderCandidates(generatedAt) {
         '<p class="c-why">' + D.esc(c.reason || "") + "</p>" +
         (c.duty ? '<p class="c-duty">' + D.esc(c.duty) + "</p>" : "") +
         '<div class="c-foot">' +
+          '<a class="hire" href="' + candidateIssueURL(c) + '" target="_blank" rel="noopener">وظّف</a>' +
           '<button class="id-chip" type="button" data-copy="' + D.esc(c.id) + '">' +
             D.esc(c.id) + "<span>انسخ</span></button>" +
-          '<a class="hire" href="' + RECRUIT_URL + '" target="_blank" rel="noopener">وظّف</a>' +
+          '<a class="alt" href="' + RECRUIT_URL + '" target="_blank" rel="noopener">أو من recruit.yml</a>' +
         "</div></div>";
     }).join("");
   box.querySelectorAll("[data-copy]").forEach((btn) => {

@@ -2,15 +2,17 @@ name: recruit — البحث عن موظفين
 
 # مسؤول التوظيف بيشتغل هنا: بيدوّر على وكلاء جداد في قاعدة المواهب
 # (company/talent.py)، وبيحدد لكل واحد المكان اللي يبدع فيه من فجوات كراسي
-# الشركة نفسها، وبينشر الترشيحات على جيت هب كـIssue.
+# الشركة نفسها، وبينشر الترشيحات على جيت هب.
 #
-# الطريقتين:
+# تلات طرق:
 #   1) تلقائي كل يوم: بيحسب الترشيحات من جديد وبيحدّث نفس الـIssue.
-#   2) يدوي من تبويب Actions: تشغيل من غير رقم = ترشيحات جديدة،
-#      أو اكتب رقم المرشح في خانة candidate = توظيف في المكان اللي يبدع فيه.
+#   2) من المكتب، ضغطة واحدة: زرار «وظّف» في تبويب الترشيحات بيفتح Issue جاهز،
+#      وأول ما محمد يدوس Submit new issue الووركفلو ده بيقرا رقم المرشح،
+#      بيوظّفه في نفس مسار hire.py، بيرد على الـIssue ويقفلها.
+#   3) يدوي من تبويب Actions: تشغيل من غير رقم = ترشيحات جديدة،
+#      أو اكتب رقم المرشح في خانة candidate = توظيف.
 #
-# مفيش أي سر في الووركفلو ده: حساب وملفات وكوميت بس. التوظيف بيمر على نفس
-# hire.py اللي المكتب بيستخدمه، فمفيش مسارين مختلفين للتوظيف.
+# مفيش أي سر في الووركفلو ده: حساب وملفات وكوميت بس.
 
 on:
   schedule:
@@ -21,6 +23,8 @@ on:
         description: "رقم المرشح من الترشيحات (زي seo). سيبها فاضية لو عايز ترشيحات جديدة."
         type: string
         default: ""
+  issues:
+    types: [opened]
 
 permissions:
   contents: write
@@ -32,6 +36,10 @@ concurrency:
 
 jobs:
   recruit:
+    if: >-
+      github.event_name != 'issues' ||
+      (github.event.issue.user.login == github.repository_owner &&
+      contains(github.event.issue.body, 'recruit-request'))
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -41,18 +49,29 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: توظيف المرشح اللي محمد اختاره
+      - name: توظيف المرشح اللي محمد طلبه من المكتب
+        if: github.event_name == 'issues'
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          HIRE_NOTE: /tmp/hire-note.md
+        run: python3 recruit.py
+
+      - name: توظيف المرشح اللي محمد اختاره من Actions
         if: github.event_name == 'workflow_dispatch' && inputs.candidate != ''
         env:
+          HIRE_NOTE: /tmp/hire-note.md
           CANDIDATE: ${{ inputs.candidate }}
         run: python3 recruit.py --hire "$CANDIDATE"
 
       - name: بحث جديد عن مرشحين
-        if: github.event_name != 'workflow_dispatch' || inputs.candidate == ''
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.candidate == '')
         run: python3 recruit.py --issue-file /tmp/recruit-issue.md
 
       - name: كوميت بس لما يحصل تغيير فعلي
         id: commit
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          CANDIDATE: ${{ inputs.candidate }}
         run: |
           set -euo pipefail
           git config user.name "agent-company"
@@ -62,13 +81,14 @@ jobs:
             echo "pushed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          if [ -n "${{ inputs.candidate }}" ]; then
-            MSG="recruit: seat hired — ${{ inputs.candidate }} [skip ci]"
+          if [ "${{ github.event_name }}" = "issues" ]; then
+            MSG="recruit: seat hired from office issue [skip ci]"
+          elif [ -n "$CANDIDATE" ]; then
+            MSG="recruit: seat hired — $CANDIDATE [skip ci]"
           else
             MSG="recruit: ترشيحات $(date -u +%Y-%m-%d) [skip ci]"
           fi
-          # نفس منطق hire.yml: ممكن الشركة تكتب state.json في نفس اللحظة،
-          # فبنعيد الشغل على آخر main لو الدفع اترفض.
+          # الشركة ممكن تكتب state.json في نفس اللحظة، فبنعيد الشغل على آخر main لو الدفع اترفض.
           for attempt in 1 2 3 4; do
             if [ -n "$(git status --porcelain)" ]; then
               git add -A
@@ -82,8 +102,10 @@ jobs:
             echo "الدفع اترفض — بنجيب آخر main ونعيد (محاولة $attempt)."
             git fetch origin main
             git reset --hard origin/main
-            if [ -n "${{ inputs.candidate }}" ]; then
-              python3 recruit.py --hire "${{ inputs.candidate }}"
+            if [ "${{ github.event_name }}" = "issues" ]; then
+              python3 recruit.py
+            elif [ -n "$CANDIDATE" ]; then
+              python3 recruit.py --hire "$CANDIDATE"
             else
               python3 recruit.py --issue-file /tmp/recruit-issue.md
             fi
@@ -91,8 +113,23 @@ jobs:
           echo "مش قادر أدفع بعد ٤ محاولات."
           exit 1
 
+      - name: الرد على طلب التوظيف وقفله
+        if: github.event_name == 'issues'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE: ${{ github.event.issue.number }}
+        run: |
+          set -euo pipefail
+          if [ -f /tmp/hire-note.md ]; then
+            gh issue comment "$ISSUE" --repo "$GITHUB_REPOSITORY" --body-file /tmp/hire-note.md
+          else
+            gh issue comment "$ISSUE" --repo "$GITHUB_REPOSITORY" \
+              --body "اتوظف. الكرسي اتحفظ والكوميت اتعمل، والمكتب هيعرضه بعد دقيقة."
+          fi
+          gh issue close "$ISSUE" --repo "$GITHUB_REPOSITORY"
+
       - name: نشر الترشيحات كـIssue على جيت هب
-        if: github.event_name != 'workflow_dispatch' || inputs.candidate == ''
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.candidate == '')
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

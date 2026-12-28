@@ -23,6 +23,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -58,6 +59,30 @@ def write_candidates(data: dict) -> Path:
     CANDIDATES_PATH.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n",
                                encoding="utf-8")
     return CANDIDATES_PATH
+
+
+REQUEST_MARK = "recruit-request"
+
+
+def request_payload(issue_body: str) -> dict:
+    """بيقرا علامة recruit-request اللي صفحة المكتب بتحطها في نص الـIssue."""
+    match = re.search(r"<!--\s*recruit-request\s*(\{.*?\})\s*-->", issue_body or "", re.S)
+    if not match:
+        return {}
+    try:
+        data = json.loads(match.group(1))
+    except ValueError:
+        return {}
+    return data if isinstance(data, dict) else {}
+
+
+def write_note(path: str, text: str) -> None:
+    if not path:
+        return
+    try:
+        Path(path).write_text(text.rstrip() + "\n", encoding="utf-8")
+    except OSError as exc:
+        print(f"تنبيه: مش قادر أكتب رد الـIssue: {exc}")
 
 
 def _gap_lines(data: dict) -> list[str]:
@@ -115,7 +140,7 @@ def issue_body(data: dict) -> str:
     return "\n".join(lines) + "\n"
 
 
-def hire(candidate_id: str) -> int:
+def hire(candidate_id: str, note_path: str = "") -> int:
     """توظيف مرشح من الكتالوج في المكان اللي يبدع فيه."""
     candidate = talent.CATALOG_BY_ID.get(candidate_id)
     if not candidate:
@@ -126,6 +151,9 @@ def hire(candidate_id: str) -> int:
     if existing:
         print(f"المرشح «{candidate['name']}» متوظف بالفعل في كرسي "
               f"«{existing.get('name')}» ({existing.get('id')}) — مفيش حاجة اتعملت.")
+        write_note(note_path,
+                   f"المرشح «{candidate['name']}» متوظف بالفعل في كرسي "
+                   f"«{existing.get('name')}» — مفيش حاجة اتعملت.")
         return 0
 
     # نفس تقييم الترشيحات بالظبط: بنلاقي المكان اللي المرشح ده يبدع فيه
@@ -154,6 +182,14 @@ def hire(candidate_id: str) -> int:
     print(f"ليه: {reason}")
     code = hire_seat(env)
     if code == 0:
+        dept_name = DEPT_BY_ID.get(dept, {}).get("name", dept)
+        write_note(note_path,
+                   "اتوظف ✓\n\n"
+                   f"**{candidate['name']}** — {candidate['role']}\n\n"
+                   f"- القسم: **{dept_name}**\n"
+                   f"- بيسد: {'، '.join(candidate.get('fills') or []) or '—'}\n"
+                   f"- ليه المكان ده: {reason}\n\n"
+                   "الكرسي اتحفظ في الشركة، والمكتب هيعرضه بعد دقيقة.")
         # بنشيل المرشح من قائمة الترشيحات المفتوحة عشان مايتعرضش تاني
         try:
             data = json.loads(CANDIDATES_PATH.read_text(encoding="utf-8"))
@@ -174,8 +210,14 @@ def main() -> int:
     parser.add_argument("--json", action="store_true", help="اطبع النتيجة JSON")
     args = parser.parse_args()
 
+    note_path = os.environ.get("HIRE_NOTE", "")
     if args.hire:
-        return hire(args.hire.strip())
+        return hire(args.hire.strip(), note_path)
+
+    request = request_payload(os.environ.get("ISSUE_BODY", ""))
+    if request.get("candidate"):
+        print(f"طلب توظيف من Issue: {request.get('candidate')}")
+        return hire(str(request["candidate"]).strip(), note_path)
 
     data = build(limit=args.limit)
     path = write_candidates(data)
