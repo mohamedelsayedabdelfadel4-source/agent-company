@@ -52,6 +52,26 @@ class Config:
         self.model_ladder = ladder or list(dict.fromkeys([self.model, cheap]))
         self.groq_api_key = os.environ.get("GROQ_API_KEY", "").strip()
         self.groq_model = os.environ.get("GROQ_MODEL", "").strip() or "llama-3.3-70b-versatile"
+        # مزوّدو الموديلات (سجل المزوّدين في llm.py): المفاتيح من الأسرار بس.
+        # القيمة الفاضية معناها «محتاج مفتاح»، مش عطل.
+        self.provider_keys: dict[str, str] = {}
+        # موديل كل مزود: من البيئة، ولوحة التحكم تقدر تغيّره من settings.json
+        self.provider_models: dict[str, str] = {
+            "gemini": self.model,
+            "groq": self.groq_model,
+            "openai": os.environ.get("OPENAI_MODEL", "").strip(),
+            "anthropic": os.environ.get("ANTHROPIC_MODEL", "").strip(),
+            "deepseek": os.environ.get("DEEPSEEK_MODEL", "").strip(),
+            "xai": os.environ.get("XAI_MODEL", "").strip(),
+            "qwen": os.environ.get("QWEN_MODEL", "").strip(),
+            "meta": os.environ.get("META_MODEL", "").strip(),
+            "manus": os.environ.get("MANUS_MODEL", "").strip(),
+            "openrouter": os.environ.get("OPENROUTER_MODEL", "").strip(),
+        }
+        # عنوان المزوّد لو مش ثابت (Qwen بيروح على workspace بتاعك)
+        self.provider_bases: dict[str, str] = {
+            "qwen": os.environ.get("QWEN_BASE_URL", "").strip(),
+        }
         # من غير مفتاح = وضع تجربة دايمًا، حتى لو DRY_RUN=0
         self.dry_run = (not self.api_key) or _flag("DRY_RUN")
         self.host = os.environ.get("HOST", "0.0.0.0").strip() or "0.0.0.0"

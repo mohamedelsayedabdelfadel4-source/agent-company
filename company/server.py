@@ -135,6 +135,7 @@ def make_handler(app: App):
                     "seat": dict(seat, tokens_today=app.db.tokens_today(seat_id),
                                  model=app.cfg.model_for(seat_id) if seat.get("kind") == "agent" else ""),
                     "steps": steps,
+                    "chats": (app.store.data.get("seat_chats") or {}).get(seat_id, []),
                     "remaining": remaining,
                     "run": {"id": last.get("id"), "request": last.get("request"),
                             "status": last.get("status"), "at": last.get("at")},
@@ -144,6 +145,14 @@ def make_handler(app: App):
                 qs = parse_qs(parsed.query)
                 name, text = app.deliverable_text(qs.get("run_id", ["last"])[0])
                 return self._json({"name": name, "text": text})
+            if path == "/api/asks":
+                qs = parse_qs(parsed.query)
+                try:
+                    limit = max(1, min(50, int(qs.get("limit", ["20"])[0])))
+                except ValueError:
+                    limit = 20
+                return self._json({"asks": (app.store.data.get("asks") or [])[:limit],
+                                   "last_ask": app.store.data.get("last_ask")})
             if path == "/api/reviews":
                 return self._json({"reviews": app.db.reviews(10)})
             if path == "/api/health":
@@ -179,6 +188,23 @@ def make_handler(app: App):
                                              str(data.get("note") or ""))
                 code = 200 if result.get("status") in ("approved", "rejected") else 400
                 return self._json(result, code)
+            if path == "/api/ask":
+                data = self._body()
+                try:
+                    run_id = app.company.start_ask({
+                        "route": str(data.get("route") or "manager"),
+                        "question": str(data.get("question") or ""),
+                        "seat": str(data.get("seat") or ""),
+                        "dept": str(data.get("dept") or ""),
+                        "count": data.get("count"),
+                    })
+                    return self._json({"ask_id": run_id, "status": "running"}, 202)
+                except ValueError as exc:
+                    return self._json({"error": str(exc)}, 400)
+                except RuntimeError as exc:
+                    return self._json({"error": str(exc)}, 409)
+                except Exception as exc:  # noqa: BLE001
+                    return self._json({"error": f"حصل خطأ: {exc}"}, 500)
             if path not in ("/api/run", "/api/scan"):
                 return self._json({"error": "مش موجود"}, 404)
             data = self._body()

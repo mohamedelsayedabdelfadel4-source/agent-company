@@ -828,6 +828,7 @@ def specialist(llm, seat: dict, brief: str, request: str, variant: int = 1,
             "notes": f"مرشح {variant} — {seat.get('name', '')}",
         }, ensure_ascii=False),
         temperature=min(0.95, 0.45 + 0.2 * (variant - 1)), schema=SPECIALIST_SCHEMA,
+        seat=seat,
     )
     data = out.get("json") or {}
     text = (data.get("body") or out["text"]).strip()

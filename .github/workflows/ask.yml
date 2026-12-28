@@ -1,0 +1,102 @@
+name: ask — سؤال من المكتب
+
+# محمد بيسأل من صفحة المكتب، والسؤال بيتبعت هنا عن طريق الوركر (repository_dispatch).
+# السؤال بيروح لمدير المشاريع اللي يوزّعه على الأقسام، أو لمدير قسم، أو لكرسي واحد،
+# والرد بيتكتب في asks.json و state.json و log.json و outputs/ — والصفحة بتقراه من هناك.
+#
+# مفيش أي مشغّل من برّه الريبو: repository_dispatch و workflow_dispatch بس،
+# لأن الشغل بيمسك GEMINI_API_KEY من السيكرتس.
+
+on:
+  repository_dispatch:
+    types: [ask]
+  workflow_dispatch:
+    inputs:
+      id:
+        description: "معرّف السؤال في asks.json (سيبه فاضي لو السؤال جديد)"
+        type: string
+      route:
+        description: "manager = المدير يوزّع · dept = قسم واحد · seat = كرسي واحد"
+        type: choice
+        options:
+          - manager
+          - dept
+          - seat
+        default: manager
+      question:
+        description: "السؤال"
+        type: string
+        required: true
+      seat:
+        description: "معرّف الكرسي (لمسار seat، زي: offer)"
+        type: string
+      dept:
+        description: "معرّف القسم (لمسار dept، زي: sales)"
+        type: string
+      count:
+        description: "كام موظف يردوا في الجزء الواحد (١ أو ٢)"
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: company-run
+  cancel-in-progress: false
+
+jobs:
+  ask:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: فحص مسار السؤال
+        run: python3 tests/check_ask.py
+
+      - name: رد الشركة على السؤال
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          # قراءة إجماليات داتابيز الموقع (قراءة فقط)
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_D1_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: 'f1df10033ad3065d1e9828ad2687c335'
+          VOWLY_D1_DATABASE_ID: '07265d61-c614-4575-8e61-2a4f6840a30b'
+          MODEL_LADDER: 'gemini-3.5-flash-lite,gemini-3.1-flash-lite,gemini-flash-lite-latest'
+          ASK_ID: ${{ github.event.client_payload.id || inputs.id }}
+          ASK_ROUTE: ${{ github.event.client_payload.route || inputs.route || 'manager' }}
+          ASK_QUESTION: ${{ github.event.client_payload.question || inputs.question }}
+          ASK_SEAT: ${{ github.event.client_payload.seat || inputs.seat }}
+          ASK_DEPT: ${{ github.event.client_payload.dept || inputs.dept }}
+          ASK_COUNT: ${{ github.event.client_payload.count || inputs.count }}
+          ASK_BY: ${{ github.event.client_payload.by || 'محمد' }}
+          ASK_SOURCE: ${{ github.event_name }}
+        run: python3 ask.py
+
+      - name: كوميت الرد
+        run: |
+          set -euo pipefail
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "مفيش تغيير، مفيش كوميت."
+            exit 0
+          fi
+          git config user.name "agent-company"
+          git config user.email "agent-company@users.noreply.github.com"
+          git add -A
+          git commit -m "ask: رد على سؤال من المكتب [skip ci]"
+          # ممكن تشغيل الساعة يكتب state.json في نفس اللحظة: بنرفع فوق أحدث main
+          for attempt in 1 2 3 4; do
+            if git push; then
+              echo "اتدفع (محاولة $attempt)."
+              exit 0
+            fi
+            echo "الدفع اترفض — بنجيب آخر main ونعيد فوقه (محاولة $attempt)."
+            git fetch origin main
+            git rebase -X ours origin/main || git rebase --abort
+          done
+          echo "مش قادر أدفع بعد ٤ محاولات."
+          exit 1
