@@ -22,7 +22,8 @@ from .filegate import FileGate, GateSkipped
 from .lessons import Lessons
 from .claims import audit_claims, note as claims_note
 from .numbers import audit
-from .llm import RateLimited, NeedsKey, seat_binding, plan_providers
+from .llm import (RateLimited, NeedsKey, seat_binding, plan_providers,
+                  provider_failing)
 from .seats import MANAGER_BY_DEPT, SEAT_BY_ID, SEATS
 
 DONE_HOLD_SECONDS = 14
@@ -1006,26 +1007,58 @@ class Company:
                         item = None
                         esc = hr_system.make_escalation(
                             "route", seat, str(exc), SEATS, MANAGER_BY_DEPT)
-                        specialist = SEAT_BY_ID.get(esc["escalated_to"]) or {}
+                        # قاعدة محمد: اللي رصيده خلصان يدخل موظف مكانه.
+                        # البديل: المختص المتصعّد له الأول، وبعده أي موظف
+                        # مؤهل من نفس القسم/أقرب قسم، على مزود شغال مش
+                        # مزود المهمة الواقع — والمهمة ما تستناش لبكرة.
                         tried = {s["id"] for s, _ in pool_seats}
-                        if (specialist.get("kind") == "agent"
-                                and not specialist.get("manager")
-                                and specialist["id"] not in tried
-                                and self.budget.check(specialist["id"])[0]):
+                        substitutes = []
+                        specialist = SEAT_BY_ID.get(esc["escalated_to"]) or {}
+                        if specialist:
+                            substitutes.append(specialist)
+                        substitutes += self._candidate_seats(dept, len(SEATS),
+                                                             seed=run_id)
+                        for sub in substitutes:
+                            if item is not None:
+                                break
+                            if (sub.get("kind") != "agent" or sub.get("manager")
+                                    or sub["id"] in tried
+                                    or not self.budget.check(sub["id"])[0]):
+                                continue
+                            tried.add(sub["id"])
+                            pid = (self._provider_plan or {}).get(sub["id"]) or ""
+                            if not pid or pid == tpid or provider_failing(pid):
+                                pid = next((c for c in ("inferway", "gemini",
+                                                        "freemodel", "groq")
+                                            if c != tpid
+                                            and not provider_failing(c)), "")
                             try:
                                 item = self._candidate(
-                                    run_id, self._on(specialist, tpid),
-                                    task, request, len(candidates) + 1, brief)
-                            except Exception:  # noqa: BLE001 - اتصعّد خلاص
+                                    run_id, self._on(sub, pid), task, request,
+                                    len(candidates) + 1, brief)
+                            except Exception:  # noqa: BLE001 - جرّب البديل اللي بعده
                                 item = None
+                                continue
+                            if item is not None:
+                                self.store.add_handoff(
+                                    seat["id"], sub["id"],
+                                    f"بديل مكان {seat.get('name', seat['id'])} "
+                                    f"في «{title}» — قاعدة: اللي رصيده خلصان "
+                                    "يدخل موظف مكانه")
+                                self._escalate(
+                                    sub["id"],
+                                    f"دخل بديل مكان {seat.get('name', seat['id'])} "
+                                    f"في «{title}» بعد ما مزوده وقف، والمهمة "
+                                    "كمّلت من غير ما تستنى.",
+                                    run_id=run_id, task=title)
                     if item:
                         candidates.append(item)
         if not candidates:
             self._escalate(dept_mgr,
                            f"مهمة موقوفة: مفيش موظف فاضي يشتغل على «{title}»",
                            run_id=run_id, task=title)
-            raise BudgetHold(f"مفيش موظف فاضي في ميزانية اليوم يشتغل على «{title}». "
-                             "المهمة استنت لبكرة.")
+            raise BudgetHold(f"كل المرشحين وبدلائهم وقعوا في «{title}» "
+                             "(مزود/رصيد أو ميزانية) — اتصعّدت بدل ما تستنى في صمت.")
 
         if len(candidates) == 1:
             # مرشح واحد: مفيش حكم بين مرشحين. بوابات الأرقام/الادعاءات تحت

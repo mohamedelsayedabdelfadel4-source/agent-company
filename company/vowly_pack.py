@@ -67,7 +67,8 @@ def permissions_for(seat: dict) -> list:
     perms |= _DEPT_PERMISSIONS.get(seat.get("dept") or "", set())
     if seat.get("manager") or seat.get("id") in ("orchestrator", "hr",
                                                  "instinct", "wabi"):
-        perms |= {"assign_tasks", "propose_hire_fire", "competitor_info"}
+        perms |= {"assign_tasks", "propose_hire_fire", "competitor_info",
+                  "review_deliverable"}
     if seat.get("id") == "reviewer":
         perms.add("review_deliverable")
     return sorted(perms - MOHAMED_ONLY)
@@ -144,7 +145,7 @@ def vowly_state() -> dict:
             "mohamed": "المالك — سعر ونشر وفلوس ورفع رسمي",
             "muse": "قائد المعمل — قوالب وكود وتجريبي وأنظمة الشركة",
             "instinct": "مدير تنفيذي — وركفلو ووركر ومفاتيح مكتب وتشغيل يومي",
-            "wabi": "جسر MCP — مهام وتقارير من برّه",
+            "wabi": "مدير تنفيذي مشارك عبر MCP — توزيع واقتراح ومراجعة وبديل/تصعيد",
         },
     }
 

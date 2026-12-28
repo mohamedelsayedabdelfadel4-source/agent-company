@@ -1062,6 +1062,15 @@ def _raise_for_status(code: int, detail: str, provider: str = "",
         scope = "day" if (_is_daily_cap(detail) or (retry_after or 0) > 3600) else "minute"
         raise RateLimited(f"{name} مشغول أو سقفه خلص دلوقتي (429). {detail[:160]}",
                           scope=scope, retry_after=retry_after)
+    if code == 400 and any(w in detail.lower() for w in
+                           ("credit balance", "insufficient", "balance is too low",
+                            "billing", "purchase credits")):
+        # Anthropic بيرجع 400 لما الرصيد يخلص، مش 402. ده مزود واقف
+        # بالرصيد مش غلطة طلب: السلّم يعدّيه والبديل يدخل مكان الموظف.
+        raise ProviderUnavailable(
+            f"رصيد {name} خلص (400 credit balance). السلّم هيكمّل على اللي بعده "
+            f"ويدخل بديل مكان الموظف. {detail[:160]}",
+            provider=provider, status=code)
     if code == 402:
         raise ProviderUnavailable(
             f"رصيد {name} المجاني خلص (402). السلّم هيكمّل على اللي بعده. {detail[:160]}",
