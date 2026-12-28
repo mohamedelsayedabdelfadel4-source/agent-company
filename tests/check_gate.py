@@ -3,9 +3,12 @@
 
     python3 tests/check_gate.py
 """
+import contextlib
+import io
 import json
 import sys
 import tempfile
+import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -140,6 +143,80 @@ def check_deferred_is_not_silent_pass() -> None:
     assert "مؤجل" in review, review[:400]
 
 
+def check_blocked_task_status() -> None:
+    """التسليم اللي البوابة منعته ما يتقفلش done، وسببه معاه."""
+    import publish  # noqa: E402 - سكربت التشغيل، بيتقرا هنا عشان قرار حالة المهمة
+
+    blocked = {"id": "run-1", "deliverable": "run-1.md", "status": "blocked",
+               "blocked_reason": "ملفين موقوفين على البوابة: مفتاح مكشوف",
+               "project": {"gate": "block", "security": "block", "integration": "pass",
+                           "files_block": 2, "files_revise": 0, "deferred": 0}}
+    outcome, fields = publish.task_outcome(blocked)
+    assert outcome == "blocked", (outcome, fields)
+    assert fields["blocked_reason"].startswith("ملفين موقوفين"), fields
+    assert fields["gate"]["security"] == "block", fields
+    assert fields["deliverable"] == "run-1.md", fields
+
+    # تسليم عدّى البوابة: مفيش تغيير في سلوك التشغيل
+    assert publish.task_outcome({"status": "done", "project": {"gate": "pass"}}) == ("", {})
+    # بوابة وقعت: كمان ما يتقفلش done
+    outcome, fields = publish.task_outcome({"status": "done", "project": {"gate": "error"}})
+    assert outcome == "blocked" and fields["blocked_reason"], fields
+
+
+def check_blocked_run_is_not_done() -> None:
+    """تشغيل كامل والبوابة بتمنعه: الحالة blocked، والسبب في التسليم والمكتب."""
+    from company.config import Config
+    from company.db import DB
+    from company.pipeline import Company
+    from company.state import StateStore
+
+    class BlockingGate:
+        def run(self, project, request, goal="", step_fn=None, run_id=""):
+            return {
+                "status": "block", "files_total": 1, "files_pass": 0, "files_revise": 0,
+                "files_block": 1, "deferred": 0, "structure": [],
+                "files": [{"part": "01-جزء", "path": "01-جزء/01-ملف.md", "name": "01-ملف.md",
+                           "abs": "", "title": "ملف", "lines": 3, "numbers": 0, "claims": 0,
+                           "removed": [], "rewritten": False, "security": "block",
+                           "findings": [{"title": "مفتاح مكشوف"}], "lenses": {},
+                           "verdict": "block", "deferred": False}],
+                "integration": {"verdict": "deferred", "score": 0, "gaps": [], "notes": ""},
+                "security": {"verdict": "block", "counts": {"block": 1},
+                             "decision": {"verdict": "block",
+                                          "note": "مسؤول الأمان رفض: مفتاح مكشوف في ملف"}},
+            }
+
+    import os
+    os.environ.setdefault("DRY_STEP_DELAY", "0")
+    tmp = Path(tempfile.mkdtemp())
+    cfg = Config()
+    store = StateStore(tmp / "state.json", cfg.mode, cfg.model)
+    db = DB(tmp / "company.db")
+    company = Company(cfg, store, db, FakeLLM(), tmp / "outputs")
+    company.gate = BlockingGate()
+    quiet = io.StringIO()
+    with contextlib.redirect_stdout(quiet):
+        run_id = company.start("طلب صغير", candidates=1)
+        deadline = time.time() + 60
+        while company.busy() and time.time() < deadline:
+            time.sleep(0.2)
+    last = store.data.get("last_run") or {}
+    assert last.get("id") == run_id, last
+    assert last.get("status") == "blocked", last.get("status")
+    assert "مفتاح مكشوف" in str(last.get("blocked_reason")), last
+    assert (last.get("gate") or {}).get("gate") == "block", last.get("gate")
+    totals = store.data.get("totals") or {}
+    assert int(totals.get("tasks_done") or 0) == 0, totals
+    assert int(totals.get("tasks_blocked") or 0) == 1, totals
+    deliverable = tmp / "outputs" / str(last.get("deliverable") or "")
+    text = deliverable.read_text(encoding="utf-8")
+    assert "🛑" in text and "مفتاح مكشوف" in text, text[:400]
+    # سطر الحركة اللي المكتب بيوريه فيه سبب المنع
+    handoffs = store.data.get("handoffs") or []
+    assert any("تسليم موقوف" in str(h.get("label")) for h in handoffs), handoffs[:2]
+
+
 def check_wiring() -> None:
     """البوابة متوصلة بالتشغيل فعلًا، مش مكتوبة ومتسابة."""
     source = (ROOT / "company" / "pipeline.py").read_text(encoding="utf-8")
@@ -149,6 +226,7 @@ def check_wiring() -> None:
     assert "مراجعة الملفات — ملف ملف" in source
     assert "التقرير الأمني — مسؤول الأمان" in source
     assert "self.gate = FileGate(cfg, db, llm)" in source
+    assert "_gate_reason" in source and "blocked_kind" in source
     # الأمن والمراجعة لكل ملف موصولين بالـregistry وبالكرسي
     for key in ("file_review", "integration_review", "security_officer"):
         assert key in agents.REGISTRY, key
@@ -161,6 +239,8 @@ def main() -> int:
     check_secret_blocks_the_file()
     check_numbers_gate_rewrites_the_file()
     check_deferred_is_not_silent_pass()
+    check_blocked_task_status()
+    check_blocked_run_is_not_done()
     check_wiring()
     print("بوابة الملفات تمام: قرار لكل ملف، أمن على كل ملف، مراجعة تكاملية بعد الربط، "
           "والمؤجل بيبان مش بيعدّي صامت.")

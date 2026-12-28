@@ -334,14 +334,24 @@ class Company:
                                                hr_block, facts, project, gate)
         total_tokens = sum(int(s["tokens"] or 0) for s in self.db.run_steps(run_id))
 
+        # التسليم اللي البوابة منعته ما بيتقفلش «خلّص»: حالته blocked، وسبب المنع
+        # بيتكتب في التسليم وفي tasks.json وفي سطر الحركة اللي المكتب بيوريه.
+        gate_status = str((gate or {}).get("status") or "")
+        blocked = gate_status in ("block", "error")
+        run_status = "blocked" if blocked else "done"
+        block_reason = self._gate_reason(gate)
+
         def done(state: dict) -> None:
             state.setdefault("totals", {})
             state["company"].pop("blocked_until", None)
             state["company"].pop("blocked_reason", None)
             state["totals"]["running"] = False
-            state["totals"]["tasks_done"] = int(state["totals"].get("tasks_done", 0)) + 1
+            if blocked:
+                state["totals"]["tasks_blocked"] = int(state["totals"].get("tasks_blocked", 0)) + 1
+            else:
+                state["totals"]["tasks_done"] = int(state["totals"].get("tasks_done", 0)) + 1
             state["last_run"] = {
-                "id": run_id, "request": request, "goal": goal, "status": "done",
+                "id": run_id, "request": request, "goal": goal, "status": run_status,
                 "at": now_iso(), "deliverable": deliverable_path.name, "tokens": total_tokens,
                 "candidates": int(self._run_candidates),
                 "plan": tasks,
@@ -357,9 +367,18 @@ class Company:
                                            "chosen": c["chosen"]} for c in r["candidates"]]}
                           for r in results],
             }
-        self.store.add_handoff("reviewer", "mohamed", "التسليم جاهز")
+            if blocked:
+                state["last_run"]["blocked_kind"] = "gate"
+                state["last_run"]["blocked_reason"] = block_reason
+                state["last_run"]["gate"] = state["last_run"]["project"]
+        if blocked:
+            who = "security" if ((gate or {}).get("security") or {}).get("verdict") == "block" \
+                else "reviewer"
+            self.store.add_handoff(who, "mohamed", f"تسليم موقوف: {block_reason}"[:90])
+        else:
+            self.store.add_handoff("reviewer", "mohamed", "التسليم جاهز")
         self.store.update(done)
-        self.db.finish_run(run_id, "done", total_tokens)
+        self.db.finish_run(run_id, run_status, total_tokens)
         self._finish_seats()
 
     def _fail(self, run_id: str, request: str, message: str) -> None:
@@ -410,6 +429,23 @@ class Company:
                              "decision": {"verdict": "unknown",
                                           "note": f"مسؤول الأمان ما فحصش: {exc}"}},
             }
+
+    @staticmethod
+    def _gate_reason(gate: dict | None) -> str:
+        """سبب منع التسليم في سطر: للمهمة وللتسليم وللمكتب."""
+        gate = gate or {}
+        if gate.get("message"):
+            return f"بوابة الملفات ما اشتغلتش: {gate['message']}"[:300]
+        if gate.get("status") not in ("block", "error"):
+            return ""
+        decision = str(((gate.get("security") or {}).get("decision") or {}).get("note") or "")
+        files_block = int(gate.get("files_block") or 0)
+        if files_block:
+            return f"{files_block} ملف موقوف على البوابة. {decision}".strip()[:300]
+        structure = (gate.get("structure") or [])
+        if structure:
+            return f"مخالفة في الشجرة: {structure[0]}"[:300]
+        return (decision or "التسليم موقوف على البوابة")[:300]
 
     @staticmethod
     def _project_summary(project: dict | None, gate: dict) -> dict:
@@ -856,8 +892,10 @@ class Company:
                  ""]
         status = (gate or {}).get("status")
         if status == "block":
-            lines += ["> 🛑 بوابة الملفات: التسليم فيه ملف موقوف (أمنيًا أو مخالف للشجرة). "
-                      "متبعتش لصاحب الطلب قبل ما يتصلح — التفاصيل تحت.", ""]
+            reason = self._gate_reason(gate)
+            lines += ["> 🛑 بوابة الملفات: التسليم موقوف"
+                      + (f" — {reason}" if reason else "") +
+                      ". متبعتش لصاحب الطلب قبل ما يتصلح — التفاصيل تحت.", ""]
         elif status == "error":
             lines += ["> ⚠️ بوابة الملفات ما اشتغلتش على التسليم ده. مفيش مراجعة ملفات "
                       "ولا فحص أمني — راجعه باليد قبل أي استخدام.", ""]

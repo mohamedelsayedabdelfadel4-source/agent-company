@@ -12,6 +12,7 @@
 from __future__ import annotations
 
 import os
+import shutil
 import sys
 import tempfile
 import time
@@ -40,6 +41,11 @@ def main() -> int:
     store = StateStore(scratch / "state.json", cfg.mode, cfg.model)
     db = DB(scratch / "company.db")
     outputs = BASE / "outputs" / "demo"
+    # تشغيلة عرض واحدة بس في الريبو: القديمة بتتشال قبل الجديدة
+    for old_run in (outputs / "projects").glob("run-*"):
+        shutil.rmtree(old_run, ignore_errors=True)
+    for old_file in outputs.glob("run-*.md"):
+        old_file.unlink(missing_ok=True)
     cfg.lessons_path = str(scratch / "lessons.json")   # دروس العرض ما تختلطش بدروس الشركة
     company = Company(cfg, store, db, LLM(cfg), outputs)
 

@@ -433,8 +433,11 @@ def officer_verdict(report: dict) -> dict:
 def render_markdown(report: dict, title: str = "تقرير مسؤول الأمان") -> str:
     """التقرير اللي بيتحفظ في فولدر المشروع (مفيش فيه سر: العيّنات مقصوصة)."""
     counts = report.get("counts") or {}
+    root = str(report.get("root") or "")
+    if "outputs/" in root:            # مسار نسبي، مش مسار جهاز
+        root = "outputs/" + root.split("outputs/", 1)[1]
     lines = [f"# {title}", "",
-             f"**الجذر:** `{report.get('root', '')}`",
+             f"**الجذر:** `{root}`",
              f"**الوقت:** {report.get('scanned_at', now_iso())}",
              f"**القواعد:** {report.get('rules', len(RULES))} قاعدة",
              f"**الملفات المفحوصة:** {counts.get('files', 0)} · "
