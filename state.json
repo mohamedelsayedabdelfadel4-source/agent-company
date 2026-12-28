@@ -908,6 +908,21 @@
       "updated_at": "2026-12-28T14:58:03+00:00",
       "tokens_today": 1501,
       "model": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "custom",
+      "name": "منسّق متابعة بعد التسليم",
+      "role": "يتابع التسليمات ويرجع بالأرقام",
+      "dept": "support",
+      "kind": "agent",
+      "duty": "يتابع كل تسليم بعد ما يطلع، يسأل العميل وصل ولا لأ، ويرجع بتقرير أسبوعي بالحالات اللي اتحلت واللي واقفة.",
+      "manager": false,
+      "hired": true,
+      "status": "idle",
+      "task": "",
+      "tokens": 0,
+      "last_summary": "",
+      "updated_at": "2026-12-28T15:11:02+00:00"
     }
   ],
   "proposals": [
