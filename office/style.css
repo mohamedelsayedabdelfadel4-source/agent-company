@@ -383,6 +383,7 @@ button{font-family:inherit;color:inherit}
 .c-foot .alt:hover{color:#c9cdd4}
 
 /* سطر الحالة: آخر خطأ بشكل ظاهر فوق الصفحة */
+.statusbar[hidden]{display:none}
 .statusbar{display:flex;align-items:center;gap:8px;margin:0 12px 6px;padding:8px 10px;border-radius:10px;
   background:rgba(200,80,70,.16);border:1px solid rgba(230,110,100,.38);color:#ffd9d4;
   font-size:11px;line-height:1.6}
