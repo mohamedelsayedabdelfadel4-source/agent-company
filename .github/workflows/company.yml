@@ -40,6 +40,8 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           MODE: ${{ inputs.mode || 'run' }}
+          # سلّم الموديلات المجانية: لو 3.5 مشغول أو واقع، الكود بيجرب اللي بعده
+          MODEL_LADDER: 'gemini-3.5-flash-lite,gemini-3.1-flash-lite,gemini-flash-lite-latest'
           RUNS_PER_DAY: '48'
           RUN_TIMEOUT: '240'
         run: python3 publish.py
