@@ -37,6 +37,17 @@ function toast(msg, kind) {
 }
 
 /* ---------- النداء ---------- */
+/* ملفات الريبو بتتقرا من الوركر الأول (كاش جيت هب بيأخر التحديث) */
+async function fetchRepo(name, fallbackPath) {
+  try {
+    const res = await fetch(WORKER + "/?file=" + encodeURIComponent(name) + "&t=" + Date.now(), { cache: "no-store" });
+    if (res.ok) return await res.json();
+  } catch (e) { /* نرجع للملف */ }
+  const res = await fetch(fallbackPath + "?t=" + Date.now(), { cache: "no-store" });
+  if (!res.ok) throw new Error(String(res.status));
+  return res.json();
+}
+
 async function workerCall(action, payload) {
   const body = Object.assign({ action }, payload || {});
   const res = await fetch(WORKER + "/", {
@@ -196,9 +207,8 @@ let EXTRA_IDS = new Set();
 
 async function loadExtra() {
   try {
-    const res = await fetch("../company/seats_extra.json?t=" + Date.now(), { cache: "no-store" });
-    if (!res.ok) return;
-    const data = await res.json();
+    const data = await fetchRepo("seats_extra", "../company/seats_extra.json");
+    if (!data) return;
     EXTRA_IDS = new Set(((data && data.seats) || []).map((s) => s.id));
     if (typeof renderTeam === "function") renderTeam();
   } catch (e) { /* اللي في الحالة يكفي */ }
@@ -307,8 +317,7 @@ function getPath(obj, path) {
 
 async function loadSettings() {
   try {
-    const res = await fetch("../settings.json?t=" + Date.now(), { cache: "no-store" });
-    if (res.ok) return await res.json();
+    return await fetchRepo("settings", "../settings.json");
   } catch (e) { /* نحاول من الحالة */ }
   return (DATA.raw && DATA.raw.settings) || {};
 }
@@ -498,11 +507,8 @@ const CHAT = { asks: [], busy: false, open: false, seat: "" };
 
 async function loadAsks() {
   try {
-    const res = await fetch("../asks.json?t=" + Date.now(), { cache: "no-store" });
-    if (res.ok) {
-      const data = await res.json();
-      CHAT.asks = Array.isArray(data) ? data : [];
-    }
+    const data = await fetchRepo("asks", "../asks.json");
+    CHAT.asks = Array.isArray(data) ? data : [];
   } catch (e) { /* لسه */ }
 }
 
@@ -677,8 +683,7 @@ function initControl() {
   if (!document.getElementById("pane-ctl").hidden) renderCtl();
   loadExtra();
   wireChat();
-  fetch("../company/providers.json?t=" + Date.now(), { cache: "no-store" })
-    .then((r) => (r.ok ? r.json() : null))
+  fetchRepo("providers", "../company/providers.json")
     .then((data) => { CTL.catalog = data; })
     .catch(() => { /* الكتالوج مش حرج */ });
 }

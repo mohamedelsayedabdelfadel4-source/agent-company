@@ -53,19 +53,29 @@
     }[c]));
   }
 
+  const WORKER = "https://agent-company-hire.mohamedelsayedabdelfadel4.workers.dev";
+
   async function getJSON(url) {
     const res = await fetch(url, { cache: "no-store" });
     if (!res.ok) throw new Error(String(res.status));
     return res.json();
   }
 
+  /* الملفات بتتقرا من الوركر الأول: كاش جيت هب بيدّي نسخة قديمة دقايق بعد أي كوميت */
+  async function getFile(name) {
+    try {
+      const res = await fetch(WORKER + "/?file=" + encodeURIComponent(name) + "&t=" + Date.now(), { cache: "no-store" });
+      if (res.ok) return await res.json();
+    } catch (e) { /* نرجع للملف المحلي */ }
+    return getJSON("../" + name + "?t=" + Date.now());
+  }
+
   async function load() {
     let state = null;
     let log = null;
     /* ?t= عشان كاش جيت هب بيدّي نسخة قديمة دقيقة أو أكتر بعد أي كوميت */
-    const bust = "?t=" + Date.now();
-    try { state = await getJSON("../state.json" + bust); } catch (e) { state = null; }
-    try { log = await getJSON("../log.json" + bust); } catch (e) { log = null; }
+    try { state = await getFile("state.json"); } catch (e) { state = null; }
+    try { log = await getFile("log.json"); } catch (e) { log = null; }
     if (!state) state = (window.__SNAPSHOT__ || {}).state || null;
     if (!log) log = (window.__SNAPSHOT__ || {}).log || {};
     if (!state) throw new Error("مفيش بيانات");
