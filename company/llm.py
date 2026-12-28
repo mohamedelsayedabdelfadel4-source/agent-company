@@ -347,15 +347,42 @@ def seat_binding(cfg, seat: dict | None) -> dict:
     return {"provider": pid, "model": model, "status": "ready", "reason": ""}
 
 
+def provider_health() -> dict:
+    """نتيجة آخر نداء حقيقي لكل مزوّد (company/provider_health.json).
+
+    المفاتيح بتتحسب من غير ما نشوفها: اللي فشل في نداء حقيقي بيخرج من التوزيع
+    لحد ما ينجح تاني. الملف بيحدثه ووركفلو providers (provider=all).
+    """
+    path = os.path.join(os.path.dirname(__file__), "provider_health.json")
+    try:
+        with open(path, encoding="utf-8") as fh:
+            data = json.load(fh)
+    except (OSError, ValueError):
+        return {}
+    out = {}
+    for pid, row in (data.get("providers") or {}).items():
+        if isinstance(row, dict):
+            out[pid] = row
+    return out
+
+
 def ready_providers(cfg) -> list[str]:
-    """المزوّدين الجاهزين فعلًا: مفتاح موجود + عنوان سليم، و«test» مستثنى دايمًا."""
+    """المزوّدين الجاهزين فعلًا: مفتاح موجود + عنوان سليم + نجح في نداء حقيقي.
+
+    «test» مستثنى دايمًا. مزوّد فشل في آخر فحص حقيقي بيخرج من التوزيع،
+    عشان الخطة ما توزّعش شغل على مزوّد واقف ويرجع الشغل كله جيميناي من غير ما نعرف.
+    """
     keys = provider_keys(cfg)
+    health = provider_health()
     out: list[str] = []
     for pid, spec in PROVIDERS.items():
         if pid == "test" or not spec.get("works"):
             continue
         base = provider_base(cfg, pid)
         if not base or "{" in base or not keys.get(pid):
+            continue
+        row = health.get(pid)
+        if row is not None and not row.get("ok", True):
             continue
         out.append(pid)
     return out

@@ -1,0 +1,37 @@
+{
+  "checked_at": "2026-12-28T18:05:00+00:00",
+  "run_id": "52353933424",
+  "note": "نداء حقيقي صغير لكل مزوّد من ووركفلو providers (provider=all). اللي فشل بيخرج من التوزيع.",
+  "providers": {
+    "gemini": {
+      "ok": true,
+      "ms": 12000,
+      "model": "gemini-3.5-flash-lite",
+      "tokens": "23/13"
+    },
+    "inferway": {
+      "ok": true,
+      "ms": 6000,
+      "model": "qwen/qwen4-35b-a3b-uncensored",
+      "tokens": "50/130"
+    },
+    "freemodel": {
+      "ok": false,
+      "ms": 12000,
+      "model": "claude-haiku-5.5",
+      "reason": "النداء وقع والرد رجع من inferway (fallback) — المزوّد نفسه مانفّذش"
+    },
+    "malibu": {
+      "ok": false,
+      "ms": 2000,
+      "model": "glm-5.3-flash-free",
+      "reason": "401 invalid_api_key — مفتاح ماليبو مش مقبول"
+    },
+    "inferaft": {
+      "ok": false,
+      "ms": 18000,
+      "model": "deepseek-v4.1-flash",
+      "reason": "429 Free requests are at capacity right now"
+    }
+  }
+}
