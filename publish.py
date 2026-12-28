@@ -204,10 +204,17 @@ def task_outcome(last: dict) -> tuple[str, dict]:
                    "revise": "بوابة الملفات قالت التسليم محتاج شغل",
                    "deferred": "مراجعة الجودة مؤجلة (كراسي الجودة على السقف)"}[gate]
                   + (f" (الأمن: {security_})" if security_ else ""))
-    return "blocked", {
+    # جولات التعديل خلصت والبوابة لسه رافضة: needs_human بسببه، مش blocked ساكت.
+    kind = str((last or {}).get("blocked_kind") or "")
+    rounds = int((last or {}).get("revise_rounds") or 0)
+    outcome = "needs_human" if kind == "needs_human" else "blocked"
+    if rounds:
+        reason = (reason + f" — بعد {rounds} جولة تعديل")[:300]
+    return outcome, {
         "run_id": (last or {}).get("id") or "",
         "deliverable": (last or {}).get("deliverable") or "",
         "blocked_reason": reason[:300],
+        "revise_rounds": rounds,
         "gate": {"status": gate, "security": project.get("security"),
                  "integration": project.get("integration"),
                  "files_block": project.get("files_block"),
@@ -232,10 +239,11 @@ def apply_outcome(task: dict, last: dict) -> str:
     """بيقفل مهمة واحدة على نتيجة تشغيلها ويرجع حالتها."""
     status = last.get("status") or "unknown"
     outcome, fields = task_outcome(last)
-    if outcome == "blocked":
+    if outcome in ("blocked", "needs_human"):
         # التسليم اللي البوابة منعته ما بيتقفلش done، ولا بيرجع للطابور لوحده:
-        # بيتقفل blocked بسببه، ومحمد بيشوفه في الطابور وفي سطر الحركة.
-        task.update({"status": "blocked", "finished_at": now_iso(), **fields})
+        # بيتقفل blocked — أو needs_human لو جولات التعديل خلصت — بسببه،
+        # ومحمد بيشوفه في الطابور وفي سطر الحركة.
+        task.update({"status": outcome, "finished_at": now_iso(), **fields})
         task.pop("retries", None)
         print(f"تسليم موقوف: {fields['blocked_reason']}")
     elif status == "running":

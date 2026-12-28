@@ -32,6 +32,9 @@ PASS_SCORE = 6
 # الحكم بياخد أكبر نداء (٣ مرشحين في برومبت واحد)، فبينوب عنه حد من الجودة
 # لو سقفه اليومي خلص — عشان الشركة متقفش عشان كرسي واحد.
 JUDGE_POOL = ("reviewer", "qa_mobile", "qa_arabic", "security", "product")
+# جولات التعديل المسموحة بعد رفض بوابة الملفات. بعدها التسليم يتقفل needs_human
+# بسبب مكتوب، مش blocked ساكت.
+REVISE_ROUNDS = 3
 PLAN_POOL = ("orchestrator", "product")
 
 
@@ -610,7 +613,12 @@ class Company:
         # فالمراجعة ما اشتغلتش. الاتنين مش «خلّص» — بيتقفلوا blocked بسببهم.
         blocked = gate_status in ("block", "error", "revise", "deferred") or \
             any(r.get("verdict") == "revise" for r in results)
-        run_status = "blocked" if blocked else "done"
+        revise_rounds = int((gate or {}).get("revise_rounds") or 0)
+        still_revise = str(gate_status) == "revise"
+        # جولات التعديل خلصت والبوابة لسه رافضة: مش blocked ساكت — needs_human
+        # بسبب مكتوب، والتسليم فيه التفاصيل.
+        run_status = ("needs_human" if (blocked and still_revise and revise_rounds >= REVISE_ROUNDS)
+                      else "blocked" if blocked else "done")
         block_reason = self._gate_reason(gate)
 
         def done(state: dict) -> None:
@@ -640,7 +648,9 @@ class Company:
                           for r in results],
             }
             if blocked:
-                state["last_run"]["blocked_kind"] = "gate"
+                state["last_run"]["blocked_kind"] = ("needs_human"
+                                                     if run_status == "needs_human" else "gate")
+                state["last_run"]["revise_rounds"] = revise_rounds
                 state["last_run"]["blocked_reason"] = block_reason
                 state["last_run"]["gate"] = state["last_run"]["project"]
         if blocked:
@@ -692,6 +702,9 @@ class Company:
             gate = self.gate.run(project, request, goal, self._gate_step(run_id), run_id=run_id)
             print(f"[بوابة] {gate['status']}: {gate['files_total']} ملف، أمن "
                   f"{gate['security']['verdict']}، تكامل {(gate.get('integration') or {}).get('verdict')}")
+            # لو البوابة رفضت: الفريق يعدّل الملفات المرفوضة بس ويعيد المراجعة،
+            # لحد REVISE_ROUNDS جولات. مفيش تعديل للتسليم كله من الأول.
+            project, gate = self._revise_loop(run_id, request, goal, project, gate)
             return project, gate
         except Exception as exc:  # noqa: BLE001 - البوابة ما تسقطش التسليم، بس بتقول إنها وقعت
             print(f"[بوابة] ما اشتغلتش: {exc}")
@@ -705,6 +718,122 @@ class Company:
                              "decision": {"verdict": "unknown",
                                           "note": f"مسؤول الأمان ما فحصش: {exc}"}},
             }
+
+    # ------------------------------------------------------------------ حلقة التعديل
+    def _revise_loop(self, run_id: str, request: str, goal: str,
+                     project: dict | None, gate: dict) -> tuple[dict | None, dict]:
+        """تعديل المرفوض وإعادة المراجعة، لحد REVISE_ROUNDS جولات.
+
+        كل جولة بتعدّل الملفات اللي البوابة رفضتها بس (مش التسليم كله)، وبتسجل
+        مين اتعدل وليه. بعد آخر جولة لو لسه revise، السبب بيتكتب بالتفصيل في
+        البوابة والتسليم، والحالة تبقى needs_human.
+        """
+        rounds = 0
+        log: list[dict] = []
+        if not project:
+            return project, gate
+        while str((gate or {}).get("status") or "") == "revise" and rounds < REVISE_ROUNDS:
+            rejected = [f for f in (gate.get("files") or [])
+                        if str(f.get("verdict") or "") == "revise"]
+            if not rejected:
+                break
+            rounds += 1
+            fixed, notes = self._rewrite_files(run_id, project, rejected, request, rounds)
+            log.append({"round": rounds,
+                        "rejected": [str(f.get("path") or "") for f in rejected],
+                        "rewritten": fixed, "notes": notes})
+            print(f"[بوابة] جولة تعديل {rounds}: {len(rejected)} ملف مرفوض — اتعدل {fixed}")
+            if not fixed:
+                break
+            parts.refresh(project)
+            gate = self.gate.run(project, request, goal, self._gate_step(run_id), run_id=run_id)
+            print(f"[بوابة] بعد الجولة {rounds}: {gate['status']} — pass {gate['files_pass']}"
+                  f" · revise {gate['files_revise']} · block {gate['files_block']}")
+        gate["revise_rounds"] = rounds
+        gate["revise_log"] = log
+        return project, gate
+
+    def _rewrite_files(self, run_id: str, project: dict, rejected: list[dict],
+                       request: str, round_no: int) -> tuple[int, list[str]]:
+        """بيكتب من جديد الملفات المرفوضة بس، بنفس قسم الجزء لو فيه كرسي فاضي."""
+        fixed = 0
+        notes: list[str] = []
+        by_path = {}
+        for part in project.get("parts") or []:
+            for item in part.get("files") or []:
+                by_path[str(item.get("path") or "")] = (part, item)
+        for row in rejected:
+            path = str(row.get("path") or "")
+            hit = by_path.get(path)
+            if not hit:
+                notes.append(f"{path}: الملف مش في الشجرة")
+                continue
+            part, item = hit
+            try:
+                body = Path(item["abs"]).read_text(encoding="utf-8")
+            except OSError as exc:
+                notes.append(f"{path}: مش قادر أقرا الملف ({exc})")
+                continue
+            dept = str(part.get("dept") or "")
+            pool = [s["id"] for s in SEATS if s["kind"] == "agent"
+                    and s.get("hired", True) and (not dept or s.get("dept") == dept)]
+            if not pool:
+                pool = [s["id"] for s in SEATS if s["kind"] == "agent" and s.get("hired", True)]
+            seat_id, _why = self._pick_seat(pool) if pool else (None, "")
+            if not seat_id:
+                notes.append(f"{path}: مفيش كرسي فاضي يعدّل")
+                break
+            seat = self.store.seat(seat_id)
+            why = self._file_notes(row)
+            brief = (
+                "عدّل الملف ده بس، مش التسليم كله. مسموح تغيّر اللي البوابة رفضته بس، "
+                "وسيب أي حاجة عدّت زي ما هي.\n"
+                f"مسار الملف: {path}\n"
+                f"سبب الرفض من البوابة: {why}\n"
+                f"الطلب الأصلي: {request[:600]}\n"
+                f"نص الملف الحالي:\n{body[:4000]}\n\n"
+                "رجّع نص الملف كامل بعد التعديل بس، من غير أي كلام قبله أو بعده، "
+                "ومن غير علامات كود.")
+            try:
+                res = self._step(run_id, seat_id,
+                                 f"تعديل ملف (جولة {round_no}): {item.get('name') or path}",
+                                 lambda: agents.specialist(self.llm, seat, brief, request, 1),
+                                 str(part.get("id") or ""))
+            except BudgetHold:
+                notes.append(f"{path}: سقف التوكن وقف التعديل")
+                break
+            except Exception as exc:  # noqa: BLE001 - تعديل ملف ما يسقطش المشروع
+                notes.append(f"{path}: {exc}")
+                continue
+            text = str((res.get("data") or {}).get("text") or res.get("raw") or "").strip()
+            if text.startswith("```"):
+                text = text.split("\n", 1)[-1]
+            if text.endswith("```"):
+                text = text.rsplit("```", 1)[0]
+            text = text.strip()
+            if len(text) < 20:
+                notes.append(f"{path}: التعديل رجع فاضي")
+                continue
+            Path(item["abs"]).write_text(text + "\n", encoding="utf-8")
+            item["lines"] = len(text.splitlines())
+            fixed += 1
+        return fixed, notes
+
+    @staticmethod
+    def _file_notes(row: dict) -> str:
+        """سبب رفض الملف في سطر واحد مقروء: أرقام، ادعاءات، وعيون المراجعة."""
+        bits: list[str] = []
+        for key, label in (("numbers", "أرقام بلا مصدر"), ("claims", "ادعاءات بلا مصدر")):
+            val = row.get(key)
+            if val:
+                bits.append(f"{label}: {val if isinstance(val, str) else ', '.join(map(str, val))[:200]}")
+        lens = row.get("lenses") or {}
+        for key in ("reality", "evidence"):
+            part = lens.get(key) or {}
+            if str(part.get("verdict") or "") == "revise":
+                notes = part.get("notes") or part.get("items") or part.get("gaps") or ""
+                bits.append(f"{key}: {str(notes)[:200]}")
+        return " | ".join(bits) or "المراجعة طلبت تعديل"
 
     @staticmethod
     def _gate_reason(gate: dict | None) -> str:
@@ -1296,8 +1425,12 @@ class Company:
             lines += ["> ⚠️ بوابة الملفات ما اشتغلتش على التسليم ده. مفيش مراجعة ملفات "
                       "ولا فحص أمني — راجعه باليد قبل أي استخدام.", ""]
         elif status in ("revise", "deferred"):
-            lines += [f"> ⚠️ بوابة الملفات: {_mark_ar(status)} — شوف قسم "
-                      "«مراجعة الملفات» تحت قبل ما تعتمد التسليم.", ""]
+            rounds = int((gate or {}).get("revise_rounds") or 0)
+            reason = self._gate_reason(gate)
+            lines += [f"> ⚠️ بوابة الملفات: {_mark_ar(status)}"
+                      + (f" — عدّينا {rounds} جولة تعديل" if rounds else "")
+                      + (f" والسبب: {reason}" if reason else "")
+                      + ". شوف قسم «مراجعة الملفات» تحت قبل ما تعتمد التسليم.", ""]
         body_text = "\n".join([str(r.get("text") or "") for r in results] + [request, goal])
         if _looks_private(body_text):
             lines.append("> ⚠️ تنبيه خصوصية: التسليم فيه حاجة شكلها بيانات عميل "
