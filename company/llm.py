@@ -77,8 +77,46 @@ def _is_daily_cap(body: str) -> bool:
     return False
 
 
+def _parse_json_reply(text: str, finish: str = "") -> dict:
+    """يقرا رد المفروض يكون JSON، وبيتحمل الشكلين اللي الموديلات بتغلط فيهم:
+    الرد جوّه ```json ... ```، أو كلام قبله/بعده. لو مش JSON خالص بيرفع
+    InvalidJSON بسبب واضح (اتقطع؟ مش JSON؟) عشان اللي بينده يتصرف."""
+    raw = (text or "").strip()
+    attempts = [raw]
+    fence = re.sub(r"^```[a-zA-Z0-9_-]*\s*", "", raw)
+    fence = re.sub(r"\s*```$", "", fence).strip()
+    if fence != raw:
+        attempts.append(fence)
+    start, end = raw.find("{"), raw.rfind("}")
+    if 0 <= start < end:
+        attempts.append(raw[start:end + 1])
+    for candidate in attempts:
+        try:
+            value = json.loads(candidate)
+        except ValueError:
+            continue
+        if isinstance(value, dict):
+            return value
+    snippet = raw[:120].replace("\n", " ")
+    if finish == "MAX_TOKENS":
+        raise InvalidJSON(
+            "رد الموديل اتقطع قبل ما الـJSON يكتمل (MAX_TOKENS). زوّد max_output_tokens "
+            f"أو قصّر المطلوب. بداية الرد: {snippet}", raw=raw, finish=finish)
+    raise InvalidJSON(
+        f"رد الموديل مش JSON صالح. بداية الرد: {snippet}", raw=raw, finish=finish)
+
+
 class TransientError(LLMError):
     """الموديل واقع دلوقتي (5xx) — مش غلطة الطلب، بيتجرب موديل تاني أو بعد شوية."""
+
+
+class InvalidJSON(LLMError):
+    """الرد المفروض يكون JSON وطلع مش JSON (أو اتقطع في النص). فيه الرد الخام للتحقيق."""
+
+    def __init__(self, message: str, raw: str = "", finish: str = "") -> None:
+        super().__init__(message)
+        self.raw = raw
+        self.finish = finish
 
 
 class LLM:
@@ -243,10 +281,7 @@ class LLM:
             raise LLMError(f"الموديل رجّع نص فاضي (السبب: {finish or 'مش معروف'}).")
         parsed = None
         if schema:
-            try:
-                parsed = json.loads(text)
-            except ValueError as exc:
-                raise LLMError("الموديل رجّع JSON غير صالح. جرّب تاني.") from exc
+            parsed = _parse_json_reply(text, candidates[0].get("finishReason", ""))
         usage = data.get("usageMetadata") or {}
         return {
             "text": text,
