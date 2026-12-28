@@ -56,7 +56,11 @@
       "key_updated": "2026-12-28T18:54:51+00:00"
     },
     "manus": {},
-    "test": {}
+    "test": {},
+    "freemodel": {
+      "key_last4": "5a40",
+      "key_updated": "2026-12-28T19:48:41+00:00"
+    }
   },
   "autohire": {
     "enabled": true,
