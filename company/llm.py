@@ -464,7 +464,9 @@ def providers_state(cfg) -> list[dict]:
         ready = works and bool(keys.get(pid)) and bool(base) and "{" not in base
         hrow = health.get(pid) or {}
         failing = bool(hrow) and not hrow.get("ok", True)
-        if ready and failing:
+        if ready and failing and (hrow.get("kind") == "busy"):
+            status = "busy"         # المفتاح سليم والمزوّد مزحوم (429) — مش واقف
+        elif ready and failing:
             status = "failing"      # المفتاح موجود بس النداء الحقيقي فشل
         else:
             status = "ready" if ready else ("needs_key" if works else "no_api")

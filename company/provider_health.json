@@ -19,19 +19,22 @@
       "ok": false,
       "ms": 12000,
       "model": "claude-haiku-5.5",
-      "reason": "النداء وقع والرد رجع من inferway (fallback) — المزوّد نفسه مانفّذش"
+      "reason": "النداء وقع والرد رجع من inferway (fallback) — المزوّد نفسه مانفّذش",
+      "kind": "unknown"
     },
     "malibu": {
       "ok": false,
       "ms": 2000,
       "model": "glm-5.3-flash-free",
-      "reason": "401 invalid_api_key — مفتاح ماليبو مش مقبول"
+      "reason": "401 invalid_api_key — مفتاح ماليبو مش مقبول",
+      "kind": "bad_key"
     },
     "inferaft": {
       "ok": false,
       "ms": 18000,
       "model": "deepseek-v4.1-flash",
-      "reason": "429 Free requests are at capacity right now"
+      "reason": "429 Free requests are at capacity right now",
+      "kind": "busy"
     }
   }
 }
