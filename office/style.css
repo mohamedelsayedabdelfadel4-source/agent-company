@@ -326,6 +326,8 @@ button{font-family:inherit;color:inherit}
 @media (max-width:400px){
   .tab{font-size:11px;padding:12px 2px}
   .brand-txt i{display:none}
+  /* رقم النسخة لازم يبان على الموبايل — هو اللي بنتأكد بيه إن الصفحة اتحدثت */
+  .brand-txt i.build{display:block;font-size:9.5px;color:#8b949f;letter-spacing:.01em}
   .m b{font-size:17px}
 }
 

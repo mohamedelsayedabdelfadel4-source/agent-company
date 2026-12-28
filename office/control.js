@@ -864,6 +864,30 @@ function initControl() {
   const sbx = document.getElementById("sb-x");
   if (sbx) sbx.addEventListener("click", () => { document.getElementById("statusbar").hidden = true; });
 
+  /* كسر الكاش: جيت هب بيدّي max-age=600، فممكن الصفحة تفضل على نسخة قديمة ١٠ دقايق.
+     بنقرا رقم البناء من الوركر (no-store): لو المنشور أحدث، ريفريش واحد بالنسخة الجديدة. */
+  (async () => {
+    try {
+      const mine = (document.querySelector('meta[name="build"]') || {}).content || "";
+      const res = await fetch(WORKER + "/?file=build.json&t=" + Date.now(), { cache: "no-store" });
+      if (!res.ok) return;
+      const data = await res.json();
+      const line = document.getElementById("build-line");
+      if (line) {
+        line.textContent = "نسخة " + (data.build || mine) +
+          (data.at ? " · آخر تحديث " + D.clock(data.at) : "");
+      }
+      const same = data.build && mine && data.build === mine;
+      if (same) { try { sessionStorage.removeItem("office.build.reload"); } catch (e) { /* مش مهم */ } }
+      if (data.build && mine && data.build !== mine && !sessionStorage.getItem("office.build.reload")) {
+        sessionStorage.setItem("office.build.reload", "1");
+        const url = new URL(location.href);
+        url.searchParams.set("v", data.build);
+        location.replace(url.toString());
+      }
+    } catch (e) { /* مش مهم */ }
+  })();
+
   /* التبويب */
   document.querySelectorAll(".tab").forEach((node) => {
     if (node.getAttribute("data-tab") === "ctl") {
