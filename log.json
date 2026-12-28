@@ -197,32 +197,18 @@
       "ended_at": "2026-12-28T16:25:47+00:00"
     },
     {
-      "id": "step-28aa8ff720",
+      "id": "step-ddeff7d7e6",
       "run_id": "run-20261228-162457-6aad",
-      "seat_id": "updater",
-      "seat_name": "المحدّث",
-      "role": "يدوّر على الجديد",
-      "task": "بيدوّر على موديلات وأدوات مجانية",
-      "tokens": 971,
+      "seat_id": "mgr_research",
+      "seat_name": "مدير قسم البحث",
+      "role": "يوزّع البحث",
+      "task": "يوزّع شغل القسم: ٢) حصر حركة الزوار والتهاني — قسم البحث — القبول: تقرير زوار اليوم (٥ موقع + ٠ د",
+      "tokens": 1537,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2026-12-28T16:25:02+00:00",
-      "ended_at": "2026-12-28T16:25:22+00:00"
-    },
-    {
-      "id": "step-d37b168efc",
-      "run_id": "run-20261228-162457-6aad",
-      "seat_id": "mgr_finance",
-      "seat_name": "مدير قسم المالية",
-      "role": "يوزّع شغل المالية",
-      "task": "يوزّع شغل القسم: ١) تحليل حالة الإيرادات والطلبات — قسم المالية — القبول: تقرير يوضح إيراد مؤكد ٠",
-      "tokens": 1525,
-      "mode": "live",
-      "model": "gemini-3.5-flash-lite",
-      "status": "done",
-      "started_at": "2026-12-28T16:25:02+00:00",
-      "ended_at": "2026-12-28T16:25:35+00:00"
+      "ended_at": "2026-12-28T16:25:05+00:00"
     },
     {
       "id": "step-ef7055979d",
@@ -239,18 +225,32 @@
       "ended_at": "2026-12-28T16:25:14+00:00"
     },
     {
-      "id": "step-ddeff7d7e6",
+      "id": "step-d37b168efc",
       "run_id": "run-20261228-162457-6aad",
-      "seat_id": "mgr_research",
-      "seat_name": "مدير قسم البحث",
-      "role": "يوزّع البحث",
-      "task": "يوزّع شغل القسم: ٢) حصر حركة الزوار والتهاني — قسم البحث — القبول: تقرير زوار اليوم (٥ موقع + ٠ د",
-      "tokens": 1537,
+      "seat_id": "mgr_finance",
+      "seat_name": "مدير قسم المالية",
+      "role": "يوزّع شغل المالية",
+      "task": "يوزّع شغل القسم: ١) تحليل حالة الإيرادات والطلبات — قسم المالية — القبول: تقرير يوضح إيراد مؤكد ٠",
+      "tokens": 1525,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2026-12-28T16:25:02+00:00",
-      "ended_at": "2026-12-28T16:25:05+00:00"
+      "ended_at": "2026-12-28T16:25:35+00:00"
+    },
+    {
+      "id": "step-28aa8ff720",
+      "run_id": "run-20261228-162457-6aad",
+      "seat_id": "updater",
+      "seat_name": "المحدّث",
+      "role": "يدوّر على الجديد",
+      "task": "بيدوّر على موديلات وأدوات مجانية",
+      "tokens": 971,
+      "mode": "live",
+      "model": "gemini-3.5-flash-lite",
+      "status": "done",
+      "started_at": "2026-12-28T16:25:02+00:00",
+      "ended_at": "2026-12-28T16:25:22+00:00"
     },
     {
       "id": "step-2148d110cb",
@@ -267,25 +267,11 @@
       "ended_at": "2026-12-28T16:25:02+00:00"
     },
     {
-      "id": "step-e3b4b05821",
+      "id": "step-0a59a4c4fc",
       "run_id": "run-20261228-160831-e026",
-      "seat_id": "product",
-      "seat_name": "مدير المنتج",
-      "role": "المراجعة اليومية",
-      "task": "يحكم على مرشحي: ٣) مراجعة وفحص التوافق الأمني والتقني",
-      "tokens": 1851,
-      "mode": "live",
-      "model": "gemini-3.5-flash-lite",
-      "status": "done",
-      "started_at": "2026-12-28T16:12:08+00:00",
-      "ended_at": "2026-12-28T16:12:17+00:00"
-    },
-    {
-      "id": "step-9364c23890",
-      "run_id": "run-20261228-160831-e026",
-      "seat_id": "security",
-      "seat_name": "مسؤول أمان",
-      "role": "مفاتيح وبيانات",
+      "seat_id": "qa_mobile",
+      "seat_name": "مختبر موبايل",
+      "role": "اختبار على الأجهزة",
       "task": "يحكم على مرشحي: ٣) مراجعة وفحص التوافق الأمني والتقني",
       "tokens": 0,
       "mode": "live",
@@ -309,11 +295,11 @@
       "ended_at": "2026-12-28T16:12:08+00:00"
     },
     {
-      "id": "step-0a59a4c4fc",
+      "id": "step-9364c23890",
       "run_id": "run-20261228-160831-e026",
-      "seat_id": "qa_mobile",
-      "seat_name": "مختبر موبايل",
-      "role": "اختبار على الأجهزة",
+      "seat_id": "security",
+      "seat_name": "مسؤول أمان",
+      "role": "مفاتيح وبيانات",
       "task": "يحكم على مرشحي: ٣) مراجعة وفحص التوافق الأمني والتقني",
       "tokens": 0,
       "mode": "live",
@@ -321,6 +307,20 @@
       "status": "failed",
       "started_at": "2026-12-28T16:12:08+00:00",
       "ended_at": "2026-12-28T16:12:08+00:00"
+    },
+    {
+      "id": "step-e3b4b05821",
+      "run_id": "run-20261228-160831-e026",
+      "seat_id": "product",
+      "seat_name": "مدير المنتج",
+      "role": "المراجعة اليومية",
+      "task": "يحكم على مرشحي: ٣) مراجعة وفحص التوافق الأمني والتقني",
+      "tokens": 1851,
+      "mode": "live",
+      "model": "gemini-3.5-flash-lite",
+      "status": "done",
+      "started_at": "2026-12-28T16:12:08+00:00",
+      "ended_at": "2026-12-28T16:12:17+00:00"
     },
     {
       "id": "step-daf1f15b2d",
@@ -337,20 +337,6 @@
       "ended_at": "2026-12-28T16:10:24+00:00"
     },
     {
-      "id": "step-f1d60b095e",
-      "run_id": "run-20261228-160831-e026",
-      "seat_id": "reviewer",
-      "seat_name": "بوابة الجودة",
-      "role": "تراجع كل تسليم",
-      "task": "يحكم على مرشحي: ٢) كتابة واختبار سكريبت الربط",
-      "tokens": 1859,
-      "mode": "live",
-      "model": "gemini-3.5-flash-lite",
-      "status": "done",
-      "started_at": "2026-12-28T16:10:01+00:00",
-      "ended_at": "2026-12-28T16:10:38+00:00"
-    },
-    {
       "id": "step-de902f36c8",
       "run_id": "run-20261228-160831-e026",
       "seat_id": "ui",
@@ -363,6 +349,20 @@
       "status": "done",
       "started_at": "2026-12-28T16:10:01+00:00",
       "ended_at": "2026-12-28T16:10:10+00:00"
+    },
+    {
+      "id": "step-f1d60b095e",
+      "run_id": "run-20261228-160831-e026",
+      "seat_id": "reviewer",
+      "seat_name": "بوابة الجودة",
+      "role": "تراجع كل تسليم",
+      "task": "يحكم على مرشحي: ٢) كتابة واختبار سكريبت الربط",
+      "tokens": 1859,
+      "mode": "live",
+      "model": "gemini-3.5-flash-lite",
+      "status": "done",
+      "started_at": "2026-12-28T16:10:01+00:00",
+      "ended_at": "2026-12-28T16:10:38+00:00"
     },
     {
       "id": "step-048d3f93af",
@@ -491,32 +491,18 @@
       "ended_at": "2026-12-28T16:09:04+00:00"
     },
     {
-      "id": "step-c0cc3698a2",
+      "id": "step-9b987c007e",
       "run_id": "run-20261228-160831-e026",
-      "seat_id": "updater",
-      "seat_name": "المحدّث",
-      "role": "يدوّر على الجديد",
-      "task": "بيدوّر على موديلات وأدوات مجانية",
-      "tokens": 972,
+      "seat_id": "mgr_research",
+      "seat_name": "مدير قسم البحث",
+      "role": "يوزّع البحث",
+      "task": "يوزّع شغل القسم: ١) إعداد البيئة وتثبيت LangChain",
+      "tokens": 1507,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2026-12-28T16:08:38+00:00",
-      "ended_at": "2026-12-28T16:08:57+00:00"
-    },
-    {
-      "id": "step-cccefce2ab",
-      "run_id": "run-20261228-160831-e026",
-      "seat_id": "mgr_engineering",
-      "seat_name": "مدير قسم الهندسة",
-      "role": "يوزّع شغل الهندسة",
-      "task": "يوزّع شغل القسم: ٢) كتابة واختبار سكريبت الربط",
-      "tokens": 1553,
-      "mode": "live",
-      "model": "gemini-3.5-flash-lite",
-      "status": "done",
-      "started_at": "2026-12-28T16:08:38+00:00",
-      "ended_at": "2026-12-28T16:08:50+00:00"
+      "ended_at": "2026-12-28T16:09:00+00:00"
     },
     {
       "id": "step-a7cf54d751",
@@ -533,18 +519,32 @@
       "ended_at": "2026-12-28T16:08:45+00:00"
     },
     {
-      "id": "step-9b987c007e",
+      "id": "step-cccefce2ab",
       "run_id": "run-20261228-160831-e026",
-      "seat_id": "mgr_research",
-      "seat_name": "مدير قسم البحث",
-      "role": "يوزّع البحث",
-      "task": "يوزّع شغل القسم: ١) إعداد البيئة وتثبيت LangChain",
-      "tokens": 1507,
+      "seat_id": "mgr_engineering",
+      "seat_name": "مدير قسم الهندسة",
+      "role": "يوزّع شغل الهندسة",
+      "task": "يوزّع شغل القسم: ٢) كتابة واختبار سكريبت الربط",
+      "tokens": 1553,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2026-12-28T16:08:38+00:00",
-      "ended_at": "2026-12-28T16:09:00+00:00"
+      "ended_at": "2026-12-28T16:08:50+00:00"
+    },
+    {
+      "id": "step-c0cc3698a2",
+      "run_id": "run-20261228-160831-e026",
+      "seat_id": "updater",
+      "seat_name": "المحدّث",
+      "role": "يدوّر على الجديد",
+      "task": "بيدوّر على موديلات وأدوات مجانية",
+      "tokens": 972,
+      "mode": "live",
+      "model": "gemini-3.5-flash-lite",
+      "status": "done",
+      "started_at": "2026-12-28T16:08:38+00:00",
+      "ended_at": "2026-12-28T16:08:57+00:00"
     },
     {
       "id": "step-ffdabd1fb2",
@@ -687,18 +687,18 @@
       "ended_at": "2026-12-28T15:43:08+00:00"
     },
     {
-      "id": "step-4b6555d27d",
+      "id": "step-d5fafc0920",
       "run_id": "run-20261228-154236-bdff",
-      "seat_id": "updater",
-      "seat_name": "المحدّث",
-      "role": "يدوّر على الجديد",
-      "task": "بيدوّر على موديلات وأدوات مجانية",
-      "tokens": 915,
+      "seat_id": "mgr_marketing",
+      "seat_name": "مدير قسم التسويق",
+      "role": "يوزّع شغل التسويق",
+      "task": "يوزّع شغل القسم: ١) تحديد ٣ أفكار ريلز",
+      "tokens": 1521,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2026-12-28T15:42:50+00:00",
-      "ended_at": "2026-12-28T15:43:05+00:00"
+      "ended_at": "2026-12-28T15:42:52+00:00"
     },
     {
       "id": "step-dc14594e7e",
@@ -715,18 +715,18 @@
       "ended_at": "2026-12-28T15:43:01+00:00"
     },
     {
-      "id": "step-d5fafc0920",
+      "id": "step-4b6555d27d",
       "run_id": "run-20261228-154236-bdff",
-      "seat_id": "mgr_marketing",
-      "seat_name": "مدير قسم التسويق",
-      "role": "يوزّع شغل التسويق",
-      "task": "يوزّع شغل القسم: ١) تحديد ٣ أفكار ريلز",
-      "tokens": 1521,
+      "seat_id": "updater",
+      "seat_name": "المحدّث",
+      "role": "يدوّر على الجديد",
+      "task": "بيدوّر على موديلات وأدوات مجانية",
+      "tokens": 915,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2026-12-28T15:42:50+00:00",
-      "ended_at": "2026-12-28T15:42:52+00:00"
+      "ended_at": "2026-12-28T15:43:05+00:00"
     },
     {
       "id": "step-b48d75373d",
@@ -1527,18 +1527,18 @@
       "ended_at": "2026-12-28T14:57:18+00:00"
     },
     {
-      "id": "step-b65256fb18",
+      "id": "step-86a4799e58",
       "run_id": "run-20261228-145648-9e05",
-      "seat_id": "updater",
-      "seat_name": "المحدّث",
-      "role": "يدوّر على الجديد",
-      "task": "بيدوّر على موديلات وأدوات مجانية",
-      "tokens": 957,
+      "seat_id": "mgr_research",
+      "seat_name": "مدير قسم البحث",
+      "role": "يوزّع البحث",
+      "task": "يوزّع شغل القسم: ١) تحليل تفاعل وزيارات القوالب",
+      "tokens": 1434,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2026-12-28T14:56:52+00:00",
-      "ended_at": "2026-12-28T14:57:26+00:00"
+      "ended_at": "2026-12-28T14:56:56+00:00"
     },
     {
       "id": "step-3edbf9e30d",
@@ -1555,18 +1555,18 @@
       "ended_at": "2026-12-28T14:57:01+00:00"
     },
     {
-      "id": "step-86a4799e58",
+      "id": "step-b65256fb18",
       "run_id": "run-20261228-145648-9e05",
-      "seat_id": "mgr_research",
-      "seat_name": "مدير قسم البحث",
-      "role": "يوزّع البحث",
-      "task": "يوزّع شغل القسم: ١) تحليل تفاعل وزيارات القوالب",
-      "tokens": 1434,
+      "seat_id": "updater",
+      "seat_name": "المحدّث",
+      "role": "يدوّر على الجديد",
+      "task": "بيدوّر على موديلات وأدوات مجانية",
+      "tokens": 957,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2026-12-28T14:56:52+00:00",
-      "ended_at": "2026-12-28T14:56:56+00:00"
+      "ended_at": "2026-12-28T14:57:26+00:00"
     },
     {
       "id": "step-f8e7c616ab",
@@ -1765,32 +1765,18 @@
       "ended_at": "2026-12-28T14:48:30+00:00"
     },
     {
-      "id": "step-1be1720f04",
+      "id": "step-29fedc6991",
       "run_id": "run-20261228-144750-7695",
-      "seat_id": "updater",
-      "seat_name": "المحدّث",
-      "role": "يدوّر على الجديد",
-      "task": "بيدوّر على موديلات وأدوات مجانية",
-      "tokens": 846,
+      "seat_id": "mgr_finance",
+      "seat_name": "مدير قسم المالية",
+      "role": "يوزّع شغل المالية",
+      "task": "يوزّع شغل القسم: استخراج بيانات الإعلانات والمصاريف",
+      "tokens": 1094,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2026-12-28T14:48:06+00:00",
-      "ended_at": "2026-12-28T14:48:23+00:00"
-    },
-    {
-      "id": "step-13a8d7791c",
-      "run_id": "run-20261228-144750-7695",
-      "seat_id": "mgr_sales",
-      "seat_name": "مدير قسم المبيعات",
-      "role": "يوزّع شغل المبيعات",
-      "task": "يوزّع شغل القسم: حساب عدد الطلبات الفعلية",
-      "tokens": 1064,
-      "mode": "live",
-      "model": "gemini-3.5-flash-lite",
-      "status": "done",
-      "started_at": "2026-12-28T14:48:06+00:00",
-      "ended_at": "2026-12-28T14:48:17+00:00"
+      "ended_at": "2026-12-28T14:48:09+00:00"
     },
     {
       "id": "step-a2fced226b",
@@ -1807,18 +1793,32 @@
       "ended_at": "2026-12-28T14:48:40+00:00"
     },
     {
-      "id": "step-29fedc6991",
+      "id": "step-13a8d7791c",
       "run_id": "run-20261228-144750-7695",
-      "seat_id": "mgr_finance",
-      "seat_name": "مدير قسم المالية",
-      "role": "يوزّع شغل المالية",
-      "task": "يوزّع شغل القسم: استخراج بيانات الإعلانات والمصاريف",
-      "tokens": 1094,
+      "seat_id": "mgr_sales",
+      "seat_name": "مدير قسم المبيعات",
+      "role": "يوزّع شغل المبيعات",
+      "task": "يوزّع شغل القسم: حساب عدد الطلبات الفعلية",
+      "tokens": 1064,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2026-12-28T14:48:06+00:00",
-      "ended_at": "2026-12-28T14:48:09+00:00"
+      "ended_at": "2026-12-28T14:48:17+00:00"
+    },
+    {
+      "id": "step-1be1720f04",
+      "run_id": "run-20261228-144750-7695",
+      "seat_id": "updater",
+      "seat_name": "المحدّث",
+      "role": "يدوّر على الجديد",
+      "task": "بيدوّر على موديلات وأدوات مجانية",
+      "tokens": 846,
+      "mode": "live",
+      "model": "gemini-3.5-flash-lite",
+      "status": "done",
+      "started_at": "2026-12-28T14:48:06+00:00",
+      "ended_at": "2026-12-28T14:48:23+00:00"
     },
     {
       "id": "step-02f6edbcbd",
@@ -2017,32 +2017,18 @@
       "ended_at": "2026-12-28T14:44:55+00:00"
     },
     {
-      "id": "step-b07b7a68b4",
+      "id": "step-b0a1ebd1e1",
       "run_id": "run-20261228-144411-2a69",
-      "seat_id": "updater",
-      "seat_name": "المحدّث",
-      "role": "يدوّر على الجديد",
-      "task": "بيدوّر على موديلات وأدوات مجانية",
-      "tokens": 960,
+      "seat_id": "mgr_product",
+      "seat_name": "مدير قسم المنتج",
+      "role": "يوزّع شغل المنتج",
+      "task": "يوزّع شغل القسم: ٢) تعديل اسم العروسة في بيانات الدعوة",
+      "tokens": 1050,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2026-12-28T14:44:29+00:00",
-      "ended_at": "2026-12-28T14:44:49+00:00"
-    },
-    {
-      "id": "step-11b4a7068b",
-      "run_id": "run-20261228-144411-2a69",
-      "seat_id": "mgr_qa",
-      "seat_name": "مدير قسم الجودة",
-      "role": "يوزّع الفحص والمراجعة",
-      "task": "يوزّع شغل القسم: ٣) اختبار الجودة والرد على العميل",
-      "tokens": 1080,
-      "mode": "live",
-      "model": "gemini-3.5-flash-lite",
-      "status": "done",
-      "started_at": "2026-12-28T14:44:29+00:00",
-      "ended_at": "2026-12-28T14:44:43+00:00"
+      "ended_at": "2026-12-28T14:44:35+00:00"
     },
     {
       "id": "step-cef9afcef6",
@@ -2059,18 +2045,32 @@
       "ended_at": "2026-12-28T14:44:37+00:00"
     },
     {
-      "id": "step-b0a1ebd1e1",
+      "id": "step-11b4a7068b",
       "run_id": "run-20261228-144411-2a69",
-      "seat_id": "mgr_product",
-      "seat_name": "مدير قسم المنتج",
-      "role": "يوزّع شغل المنتج",
-      "task": "يوزّع شغل القسم: ٢) تعديل اسم العروسة في بيانات الدعوة",
-      "tokens": 1050,
+      "seat_id": "mgr_qa",
+      "seat_name": "مدير قسم الجودة",
+      "role": "يوزّع الفحص والمراجعة",
+      "task": "يوزّع شغل القسم: ٣) اختبار الجودة والرد على العميل",
+      "tokens": 1080,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2026-12-28T14:44:29+00:00",
-      "ended_at": "2026-12-28T14:44:35+00:00"
+      "ended_at": "2026-12-28T14:44:43+00:00"
+    },
+    {
+      "id": "step-b07b7a68b4",
+      "run_id": "run-20261228-144411-2a69",
+      "seat_id": "updater",
+      "seat_name": "المحدّث",
+      "role": "يدوّر على الجديد",
+      "task": "بيدوّر على موديلات وأدوات مجانية",
+      "tokens": 960,
+      "mode": "live",
+      "model": "gemini-3.5-flash-lite",
+      "status": "done",
+      "started_at": "2026-12-28T14:44:29+00:00",
+      "ended_at": "2026-12-28T14:44:49+00:00"
     },
     {
       "id": "step-305ca2ed14",
@@ -2213,18 +2213,18 @@
       "ended_at": "2026-12-28T14:39:40+00:00"
     },
     {
-      "id": "step-9b86592c57",
+      "id": "step-b62ab30978",
       "run_id": "run-20261228-143903-5134",
-      "seat_id": "updater",
-      "seat_name": "المحدّث",
-      "role": "يدوّر على الجديد",
-      "task": "بيدوّر على موديلات وأدوات مجانية",
-      "tokens": 958,
+      "seat_id": "mgr_research",
+      "seat_name": "مدير قسم البحث",
+      "role": "يوزّع البحث",
+      "task": "يوزّع شغل القسم: بحث المنافسين",
+      "tokens": 1015,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2026-12-28T14:39:04+00:00",
-      "ended_at": "2026-12-28T14:39:21+00:00"
+      "ended_at": "2026-12-28T14:39:12+00:00"
     },
     {
       "id": "step-96f73eb572",
@@ -2241,18 +2241,18 @@
       "ended_at": "2026-12-28T14:39:31+00:00"
     },
     {
-      "id": "step-b62ab30978",
+      "id": "step-9b86592c57",
       "run_id": "run-20261228-143903-5134",
-      "seat_id": "mgr_research",
-      "seat_name": "مدير قسم البحث",
-      "role": "يوزّع البحث",
-      "task": "يوزّع شغل القسم: بحث المنافسين",
-      "tokens": 1015,
+      "seat_id": "updater",
+      "seat_name": "المحدّث",
+      "role": "يدوّر على الجديد",
+      "task": "بيدوّر على موديلات وأدوات مجانية",
+      "tokens": 958,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2026-12-28T14:39:04+00:00",
-      "ended_at": "2026-12-28T14:39:12+00:00"
+      "ended_at": "2026-12-28T14:39:21+00:00"
     },
     {
       "id": "step-1619a0b35a",
@@ -2451,32 +2451,18 @@
       "ended_at": "2026-12-28T14:30:47+00:00"
     },
     {
-      "id": "step-fb965bdd67",
+      "id": "step-637e9ae843",
       "run_id": "run-20261228-143014-a8b1",
-      "seat_id": "mgr_qa",
-      "seat_name": "مدير قسم الجودة",
-      "role": "يوزّع الفحص والمراجعة",
-      "task": "يوزّع شغل القسم: ٣) مراجعة تقرير المقارنة",
-      "tokens": 1108,
+      "seat_id": "mgr_product",
+      "seat_name": "مدير قسم المنتج",
+      "role": "يوزّع شغل المنتج",
+      "task": "يوزّع شغل القسم: ٢) تحليل ومقارنة العروض",
+      "tokens": 1050,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2026-12-28T14:30:16+00:00",
-      "ended_at": "2026-12-28T14:30:36+00:00"
-    },
-    {
-      "id": "step-f70fe430af",
-      "run_id": "run-20261228-143014-a8b1",
-      "seat_id": "updater",
-      "seat_name": "المحدّث",
-      "role": "يدوّر على الجديد",
-      "task": "بيدوّر على موديلات وأدوات مجانية",
-      "tokens": 856,
-      "mode": "live",
-      "model": "gemini-3.5-flash-lite",
-      "status": "done",
-      "started_at": "2026-12-28T14:30:16+00:00",
-      "ended_at": "2026-12-28T14:30:51+00:00"
+      "ended_at": "2026-12-28T14:30:29+00:00"
     },
     {
       "id": "step-f572a46262",
@@ -2493,18 +2479,32 @@
       "ended_at": "2026-12-28T14:30:28+00:00"
     },
     {
-      "id": "step-637e9ae843",
+      "id": "step-f70fe430af",
       "run_id": "run-20261228-143014-a8b1",
-      "seat_id": "mgr_product",
-      "seat_name": "مدير قسم المنتج",
-      "role": "يوزّع شغل المنتج",
-      "task": "يوزّع شغل القسم: ٢) تحليل ومقارنة العروض",
-      "tokens": 1050,
+      "seat_id": "updater",
+      "seat_name": "المحدّث",
+      "role": "يدوّر على الجديد",
+      "task": "بيدوّر على موديلات وأدوات مجانية",
+      "tokens": 856,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2026-12-28T14:30:16+00:00",
-      "ended_at": "2026-12-28T14:30:29+00:00"
+      "ended_at": "2026-12-28T14:30:51+00:00"
+    },
+    {
+      "id": "step-fb965bdd67",
+      "run_id": "run-20261228-143014-a8b1",
+      "seat_id": "mgr_qa",
+      "seat_name": "مدير قسم الجودة",
+      "role": "يوزّع الفحص والمراجعة",
+      "task": "يوزّع شغل القسم: ٣) مراجعة تقرير المقارنة",
+      "tokens": 1108,
+      "mode": "live",
+      "model": "gemini-3.5-flash-lite",
+      "status": "done",
+      "started_at": "2026-12-28T14:30:16+00:00",
+      "ended_at": "2026-12-28T14:30:36+00:00"
     },
     {
       "id": "step-10db498d80",
@@ -2703,32 +2703,18 @@
       "ended_at": "2026-12-28T14:28:02+00:00"
     },
     {
-      "id": "step-8c0462b640",
+      "id": "step-2a07df6823",
       "run_id": "run-20261228-142713-7db0",
-      "seat_id": "updater",
-      "seat_name": "المحدّث",
-      "role": "يدوّر على الجديد",
-      "task": "بيدوّر على موديلات وأدوات مجانية",
-      "tokens": 929,
+      "seat_id": "mgr_research",
+      "seat_name": "مدير قسم البحث",
+      "role": "يوزّع البحث",
+      "task": "يوزّع شغل القسم: حصر المنافسين",
+      "tokens": 1006,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2026-12-28T14:27:17+00:00",
-      "ended_at": "2026-12-28T14:27:35+00:00"
-    },
-    {
-      "id": "step-f4d631af8f",
-      "run_id": "run-20261228-142713-7db0",
-      "seat_id": "mgr_finance",
-      "seat_name": "مدير قسم المالية",
-      "role": "يوزّع شغل المالية",
-      "task": "يوزّع شغل القسم: تحليل الأسعار والمحتوى",
-      "tokens": 1115,
-      "mode": "live",
-      "model": "gemini-3.5-flash-lite",
-      "status": "done",
-      "started_at": "2026-12-28T14:27:17+00:00",
-      "ended_at": "2026-12-28T14:27:32+00:00"
+      "ended_at": "2026-12-28T14:27:24+00:00"
     },
     {
       "id": "step-6c4a8ba0fd",
@@ -2745,18 +2731,32 @@
       "ended_at": "2026-12-28T14:27:44+00:00"
     },
     {
-      "id": "step-2a07df6823",
+      "id": "step-f4d631af8f",
       "run_id": "run-20261228-142713-7db0",
-      "seat_id": "mgr_research",
-      "seat_name": "مدير قسم البحث",
-      "role": "يوزّع البحث",
-      "task": "يوزّع شغل القسم: حصر المنافسين",
-      "tokens": 1006,
+      "seat_id": "mgr_finance",
+      "seat_name": "مدير قسم المالية",
+      "role": "يوزّع شغل المالية",
+      "task": "يوزّع شغل القسم: تحليل الأسعار والمحتوى",
+      "tokens": 1115,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2026-12-28T14:27:17+00:00",
-      "ended_at": "2026-12-28T14:27:24+00:00"
+      "ended_at": "2026-12-28T14:27:32+00:00"
+    },
+    {
+      "id": "step-8c0462b640",
+      "run_id": "run-20261228-142713-7db0",
+      "seat_id": "updater",
+      "seat_name": "المحدّث",
+      "role": "يدوّر على الجديد",
+      "task": "بيدوّر على موديلات وأدوات مجانية",
+      "tokens": 929,
+      "mode": "live",
+      "model": "gemini-3.5-flash-lite",
+      "status": "done",
+      "started_at": "2026-12-28T14:27:17+00:00",
+      "ended_at": "2026-12-28T14:27:35+00:00"
     },
     {
       "id": "step-666597cf2c",
