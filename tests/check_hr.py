@@ -98,4 +98,54 @@ assert "نظام الشركة" in captured["system"]
 assert "إجازة الزواج" in captured["system"]
 assert "درجتك 94" in captured["system"] and "12000" in captured["system"]
 assert len(hr_system.SYSTEM_SUMMARY) < 600  # قصير عشان التوكن
+assert "للمسؤول أو المختص" in hr_system.SYSTEM_SUMMARY
+assert "مزاجك" in hr_system.SYSTEM_SUMMARY
+
+# التصعيد: كل مشكلة ترجع للمسؤول أو المختص
+esc_seats = [
+    {"id": "copywriter", "name": "كاتب", "dept": "marketing", "kind": "agent", "hired": True},
+    {"id": "backend", "name": "باك إند", "dept": "engineering", "kind": "agent", "hired": True},
+    {"id": "mgr_marketing", "name": "مدير تسويق", "dept": "marketing", "kind": "agent", "hired": True, "manager": True},
+    {"id": "hr", "name": "موارد بشرية", "dept": "management", "kind": "agent", "hired": True},
+    {"id": "orchestrator", "name": "مدير مشاريع", "dept": "management", "kind": "agent", "hired": True, "manager": True},
+    {"id": "mohamed", "name": "محمد", "dept": "management", "kind": "human", "hired": True},
+]
+mgrs = {"marketing": "mgr_marketing"}
+writer = esc_seats[0]
+assert hr_system.classify_problem("401 api_key revoked") == "provider"
+assert hr_system.classify_problem("مشكلة في المرتب والخصومات") == "hr"
+assert hr_system.classify_problem("قرار محمد في الميزانية") == "owner"
+assert hr_system.classify_problem("تسليم موقوف على البوابة") == "blocked"
+assert hr_system.classify_problem("الكود بيقع") == "technical"
+assert hr_system.escalation_target(writer, "technical", esc_seats, mgrs) == "backend"
+assert hr_system.escalation_target(writer, "provider", esc_seats, mgrs) == "mgr_marketing"
+assert hr_system.escalation_target(writer, "hr", esc_seats, mgrs) == "hr"
+assert hr_system.escalation_target(writer, "blocked", esc_seats, mgrs) == "mgr_marketing"
+assert hr_system.escalation_target(writer, "owner", esc_seats, mgrs) == "mohamed"
+# محدش بيصعّد لنفسه: المدير الموقوف يروح لمدير المشاريع
+assert hr_system.escalation_target(esc_seats[2], "blocked", esc_seats, mgrs) == "orchestrator"
+esc = hr_system.make_escalation("esc-1", writer, "المفتاح مرفوض 401",
+                                esc_seats, mgrs, at="t", task="مهمة")
+assert esc["status"] == "open" and esc["escalated_to"] == "mgr_marketing"
+assert hr_system.open_escalations([esc, {**esc, "status": "resolved"}]) == [esc]
+
+# نظام المشاعر: من الأحداث الحقيقية، وبيهدى مع الأيام
+happy = hr_system.mood_score(
+    {"chosen": 4, "rejected": 0, "steps_failed": 0, "tier": "star"},
+    {"partner": "سارة"}, {"deductions_pct": 0, "absence_days": 0})
+assert happy["mood_label"] in ("سعيد", "متحمس") and happy["mood_priority"] == 1, happy
+sad = hr_system.mood_score(
+    {"chosen": 0, "rejected": 5, "steps_failed": 3, "tier": "probation",
+     "probation": True}, {}, {"deductions_pct": 22, "absence_days": 2})
+assert sad["mood_label"] == "محبط" and sad["needs_support"], sad
+assert sad["mood_priority"] == -2
+assert hr_system.mood_score({}, {})["mood_label"] == "عادي"
+assert hr_system.decay_mood(90, 4) == 70
+assert hr_system.decay_mood(10, 10) == 50
+dist = hr_system.mood_distribution(
+    [{"mood_label": "سعيد"}, {"mood_label": "محبط"}, {"mood_label": "سعيد"}])
+assert dist["سعيد"] == 2 and dist["محبط"] == 1
+line = hr_system.seat_status_line(
+    {"mood": happy["mood"], "mood_label": happy["mood_label"]}, {}, {}, "")
+assert "مزاجك" in line
 print("check_hr: ok")

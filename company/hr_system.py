@@ -37,6 +37,172 @@ MARRIAGE_GENDER_ANNOUNCEMENT = (
     "والموظفين نصهم ذكور ونصهم إناث، والتوظيف الجديد بيملا الناحية الأصغر."
 )
 
+ESCALATION_ANNOUNCEMENT = (
+    "قاعدة جديدة في لائحة الشركة: أي موظف عنده عطل أو مشكلة يرجع "
+    "للمسؤول أو المختص — العطل التقني للهندسة والجودة، عطل المفتاح "
+    "أو المزوّد للمدير المسؤول، مشكلة المرتب أو الإجازة للموارد "
+    "البشرية، المهمة الموقوفة لمدير القسم ثم مدير المشاريع، وأي قرار "
+    "محمد بس اللي ياخده بيتصعّد لمحمد وممنوع التخمين. التصعيد بيتسجل "
+    "وبيبان في المكتب لحد ما يتحل."
+)
+
+# كلمات تصنيف المشكلة — حتمي، من غير نداء موديل.
+_PROVIDER_WORDS = ("مفتاح", "مزود", "مزوّد", "api_key", "api key", "401",
+                   "402", "429", "رصيد", "سقف", "كوتة", "needs_key",
+                   "provider", "rate limit", "insufficient_balance")
+_HR_WORDS = ("مرتب", "خصم", "خصومات", "إجازة", "اجازة", "حضور", "بصمة",
+             "غياب", "زواج", "موارد بشرية", "مزاج", "salary", "payroll",
+             "leave")
+_OWNER_WORDS = ("قرار محمد", "موافقة محمد", "ميزانية", "نشر", "سعر",
+                "تسعير", "إعلان مدفوع", "owner decision")
+_BLOCKED_WORDS = ("موقوف", "بوابة", "blocked", "gate", "revise",
+                  "محتاج شغل", "deferred")
+
+
+def classify_problem(message: str) -> str:
+    """نوع المشكلة: provider / hr / owner / blocked / technical."""
+    text = str(message or "").lower()
+    if any(w in text for w in _OWNER_WORDS):
+        return "owner"
+    if any(w in text for w in _PROVIDER_WORDS):
+        return "provider"
+    if any(w in text for w in _HR_WORDS):
+        return "hr"
+    if any(w in text for w in _BLOCKED_WORDS):
+        return "blocked"
+    return "technical"
+
+
+def escalation_target(seat: dict, problem_type: str, seats: list[dict],
+                      manager_by_dept: dict | None = None) -> str:
+    """مين المسؤول أو المختص اللي المشكلة ترجع له؟
+
+    تقني → مختص هندسة/جودة، مفتاح/مزود → المدير المسؤول، مرتب/إجازة →
+    الموارد البشرية، مهمة موقوفة → مدير القسم (ولو هو نفسه → مدير
+    المشاريع)، قرار محمد → محمد. محدش بيصعّد لنفسه.
+    """
+    by_id = {s["id"]: s for s in seats}
+    manager_by_dept = manager_by_dept or {}
+    seat_id = seat.get("id", "")
+
+    def usable(sid: str) -> bool:
+        row = by_id.get(sid) or {}
+        return bool(row) and sid != seat_id and row.get("hired", True)
+
+    if problem_type == "owner":
+        return "mohamed"
+    if problem_type == "hr" and usable("hr"):
+        return "hr"
+    if problem_type == "technical":
+        for sid in ("backend", "devops", "automation", "frontend",
+                    "reviewer", "security"):
+            if usable(sid) and by_id[sid].get("kind") == "agent":
+                return sid
+    # provider / blocked / hr من غير كرسي موارد: المدير المسؤول
+    mgr = manager_by_dept.get(seat.get("dept", ""), "")
+    if usable(mgr) and (by_id.get(mgr) or {}).get("kind") == "agent":
+        return mgr
+    if usable("orchestrator"):
+        return "orchestrator"
+    return "mohamed"
+
+
+def make_escalation(esc_id: str, seat: dict, problem: str, seats: list[dict],
+                    manager_by_dept: dict | None = None, at: str = "",
+                    run_id: str = "", task: str = "") -> dict:
+    """سجل تصعيد واحد: مين، المشكلة، راحت لمين، وحالتها."""
+    ptype = classify_problem(problem)
+    target = escalation_target(seat, ptype, seats, manager_by_dept)
+    by_id = {s["id"]: s for s in seats}
+    return {
+        "id": esc_id, "at": at, "run_id": run_id, "task": task,
+        "seat_id": seat.get("id", ""), "seat_name": seat.get("name", ""),
+        "dept": seat.get("dept", ""), "problem": str(problem)[:300],
+        "problem_type": ptype, "escalated_to": target,
+        "escalated_to_name": (by_id.get(target) or {}).get("name", target),
+        "status": "open",
+    }
+
+
+def open_escalations(escalations: list[dict]) -> list[dict]:
+    return [e for e in escalations or [] if e.get("status") == "open"]
+
+
+EMOTIONS_ANNOUNCEMENT = (
+    "نظام المشاعر اتفعّل في الشركة: مزاج كل موظف بيتحسب من أحداثه "
+    "الحقيقية — التسليم المختار والنجمة والجواز والإجازة بيرفعوه، "
+    "والرفض والفشل والخصومات والغياب بينزّلوه، وبيهدى ناحية العادي "
+    "مع الأيام. المزاج الحلو أولوية بسيطة ونبرة أخف، والمحبط بيتصعّد "
+    "للمدير والموارد البشرية للدعم وتخفيف الحمل، مش للعقاب."
+)
+
+MOOD_LABELS = ((80, "متحمس"), (65, "سعيد"), (40, "عادي"),
+               (25, "متضايق"), (0, "محبط"))
+
+
+def mood_label(value: float) -> str:
+    for floor, label in MOOD_LABELS:
+        if value >= floor:
+            return label
+    return "محبط"
+
+
+def decay_mood(value: float, days: int) -> float:
+    """المزاج بيهدى ناحية العادي (٥٠) خمس نقط في اليوم."""
+    value = float(value)
+    step = 5 * max(0, int(days))
+    if value > 50:
+        return max(50.0, value - step)
+    return min(50.0, value + step)
+
+
+def mood_score(metrics: dict, seat_row: dict | None = None,
+               payroll_row: dict | None = None,
+               previous: float | None = None,
+               days_since: int = 0) -> dict:
+    """مزاج الموظف من أحداثه الحقيقية، ٠-١٠٠ والعادي ٥٠. حتمي.
+
+    إيجابي: تسليم مختار، نجمة/كويس، شريك/زواج، إجازة.
+    سلبي: رفض، فشل، مراقبة، خصومات، غياب.
+    المزاج القديم بيهدى ناحية العادي مع الأيام وبيتخلط بالحالي.
+    """
+    m = metrics or {}
+    row = seat_row or {}
+    pay = payroll_row or {}
+    value = 50.0
+    value += min(24, int(m.get("chosen", 0)) * 8)
+    if m.get("tier") == "star":
+        value += 15
+    elif m.get("tier") == "good":
+        value += 8
+    if str(row.get("partner") or "").strip():
+        value += 15
+    if on_leave(row):
+        value += 10
+    value -= min(24, int(m.get("rejected", 0)) * 6)
+    value -= min(30, int(m.get("steps_failed", 0)) * 10)
+    if m.get("probation"):
+        value -= 20
+    value -= min(15, float(pay.get("deductions_pct", 0)) * 0.5)
+    value -= min(15, int(pay.get("absence_days", 0)) * 3)
+    value = max(0.0, min(100.0, value))
+    if previous is not None and days_since > 0:
+        value = (value + decay_mood(previous, days_since)) / 2
+    value = round(max(0.0, min(100.0, value)))
+    # أثر محدود على التوزيع: الحلو أولوية بسيطة، والمحبط حمل أخف.
+    priority = 1 if value >= 65 else -2 if value < 25 else -1 if value < 40 else 0
+    return {"mood": value, "mood_label": mood_label(value),
+            "mood_priority": priority, "needs_support": value < 25}
+
+
+def mood_distribution(rows: list[dict]) -> dict:
+    out = {label: 0 for _, label in MOOD_LABELS}
+    for row in rows or []:
+        label = row.get("mood_label")
+        if label in out:
+            out[label] += 1
+    return out
+
 
 def assign_genders(seats: list[dict]) -> dict[str, str]:
     """نص الموظفين ذكور ونصهم إناث، بأقرب توازن ممكن.
@@ -283,7 +449,10 @@ SYSTEM_SUMMARY = (
     f"كل {LEAVE_AFTER_CHOSEN} تسليمات مختارة بيوم إجازة مدفوعة، وإجازة "
     f"الزواج {MARRIAGE_LEAVE_DAYS} أيام مدفوعة. الأكل والشرب والحيوانات "
     f"الأليفة مسموحة، ويوم {GET_TO_KNOW_DAY} تعارف، والعلاقات والجواز "
-    "مسموحين — بس الشغل يخلص الأول."
+    "مسموحين، ومزاجك بيتحسب من أحداثك وبيبان في حالتك. أي عطل ارجع للمسؤول أو "
+    "المختص: تقني للهندسة/الجودة، مفتاح/مزود لمديرك، مرتب/إجازة "
+    "للموارد البشرية، مهمة موقوفة لمدير القسم ثم مدير المشاريع، وقرار "
+    "محمد يتصعّد لمحمد وممنوع التخمين."
 )
 
 
@@ -303,4 +472,7 @@ def seat_status_line(seat: dict, metrics: dict | None = None,
         bits.append(f"إجازتك لحد {seat['on_leave_until']}")
     if attendance_today:
         bits.append(f"حضورك النهارده: {attendance_today}")
+    if seat.get("mood_label"):
+        bits.append(f"مزاجك {seat['mood_label']} ({seat.get('mood', '')})"
+                    " — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل")
     return ("حالتك انت: " + "، ".join(bits) + ".") if bits else ""

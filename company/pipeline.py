@@ -310,6 +310,8 @@ class Company:
             del items[20:]
         self.store.update(mutate)
         self.store.reset_statuses()
+        self._escalate("orchestrator", message, run_id=run_id,
+                       task=str(ask.get("question") or "")[:80])
         self.db.finish_run(run_id, "failed", 0, message)
         print(f"[سؤال] فشل: {message}")
 
@@ -342,6 +344,8 @@ class Company:
                                  "error": message, "at": now_iso(), "deliverable": ""}
         self.store.update(mutate)
         self.store.reset_statuses()
+        self._escalate("orchestrator", message, run_id=run_id,
+                       task=request[:80])
         self.db.finish_run(run_id, "blocked", 0, message)
         print(f"[سقف] {message}")
 
@@ -396,13 +400,43 @@ class Company:
                     row["leaves_taken"] = int(row.get("leaves_taken", 0)) + 1
                     row["on_leave_until"] = hr_system.leave_until()
                     row["status"] = "on_leave"
+            open_esc = hr_system.open_escalations(state.get("escalations", []))
             state["hr"] = {**summ, "gender_counts": hr_system.gender_counts(SEATS),
+                           "escalations_open": open_esc[:20],
+                           "escalations_open_count": len(open_esc),
                            "updated_at": now_iso()}
             pay = hr_system.payroll(SEATS, metrics, state.get("attendance") or {})
             state["payroll"] = pay
             pay_by_id = {r["seat_id"]: r for r in pay["rows"]}
             today_rec = (state.get("attendance") or {}).get(now_iso()[:10]) or {}
             self._hr_status = {}
+            self._mood_priority = {}
+            low_mood = []
+            for row in state.get("seats", []):
+                sid = row.get("id") or ""
+                # نظام المشاعر: مزاج من الأحداث الحقيقية، بيهدى مع الأيام.
+                if (SEAT_BY_ID.get(sid) or {}).get("kind") == "agent":
+                    prev_at = str(row.get("mood_at") or "")[:10]
+                    days = 0
+                    if prev_at:
+                        try:
+                            from datetime import date as _date
+                            days = max(0, (_date.today()
+                                           - _date.fromisoformat(prev_at)).days)
+                        except ValueError:
+                            days = 0
+                    mood = hr_system.mood_score(
+                        metrics.get(sid) or {}, row, pay_by_id.get(sid),
+                        previous=row.get("mood"), days_since=days)
+                    row.update(mood)
+                    row["mood_at"] = now_iso()
+                    self._mood_priority[sid] = mood["mood_priority"]
+                    if mood["needs_support"]:
+                        low_mood.append(sid)
+            state["hr"]["mood_distribution"] = hr_system.mood_distribution(
+                state.get("seats", []))
+            state["hr"]["low_mood"] = low_mood
+            self._low_mood = low_mood
             for row in state.get("seats", []):
                 sid = row.get("id") or ""
                 att = ("حاضر" if sid in (today_rec.get("present") or [])
@@ -423,15 +457,74 @@ class Company:
             if not any(n.get("id") == "hr-marriage-gender" for n in notices):
                 notices.append({"id": "hr-marriage-gender", "at": now_iso(),
                                 "text": hr_system.MARRIAGE_GENDER_ANNOUNCEMENT})
+            if not any(n.get("id") == "hr-escalation" for n in notices):
+                notices.append({"id": "hr-escalation", "at": now_iso(),
+                                "text": hr_system.ESCALATION_ANNOUNCEMENT})
+            if not any(n.get("id") == "hr-emotions" for n in notices):
+                notices.append({"id": "hr-emotions", "at": now_iso(),
+                                "text": hr_system.EMOTIONS_ANNOUNCEMENT})
         self.store.update(mutate)
+        # المحبط بيتصعّد للدعم وتخفيف الحمل، مش للعقاب.
+        for sid in getattr(self, "_low_mood", []):
+            self._escalate(sid, "مزاج محبط — محتاج دعم وتخفيف حمل "
+                                "(مشكلة موارد بشرية)")
         return summ
 
     def _hr_priority(self, seat_id: str) -> int:
-        return int(getattr(self, "_hr_metrics", {}).get(seat_id, {}).get("priority", 0))
+        base = int(getattr(self, "_hr_metrics", {}).get(seat_id, {}).get("priority", 0))
+        return base + int(getattr(self, "_mood_priority", {}).get(seat_id, 0))
 
     def _seat_on_leave(self, seat_id: str) -> bool:
         row = self.store.seat(seat_id) or {}
         return hr_system.on_leave(row)
+
+    def _escalate(self, seat_id: str, problem: str, run_id: str = "",
+                  task: str = "") -> dict:
+        """أي عطل أو مشكلة ترجع للمسؤول أو المختص وبتتسجل، مش إعادة صامتة.
+
+        التصعيد بيبان في state["escalations"] وفي الإعلانات لحد ما يتحل،
+        وبيتعمل تسليم (handoff) من الموظف للمسؤول عنه.
+        """
+        seat = SEAT_BY_ID.get(seat_id) or {"id": seat_id, "name": seat_id}
+        esc = hr_system.make_escalation(
+            "esc-" + uuid.uuid4().hex[:8], seat, problem, SEATS,
+            MANAGER_BY_DEPT, at=now_iso(), run_id=run_id, task=task)
+
+        def mutate(state: dict) -> None:
+            items = state.setdefault("escalations", [])
+            # نفس الموظف ونفس المشكلة وهي لسه مفتوحة = تصعيد واحد بس.
+            if any(e.get("status") == "open" and e.get("seat_id") == seat_id
+                   and e.get("problem") == esc["problem"] for e in items):
+                return
+            items.insert(0, esc)
+            del items[100:]
+            notices = state.setdefault("notices", [])
+            notices.append({
+                "id": esc["id"], "at": esc["at"],
+                "text": (f"تصعيد: {esc['seat_name']} عنده مشكلة "
+                         f"({esc['problem_type']}) راحت لـ"
+                         f"{esc['escalated_to_name']}: {esc['problem'][:120]}")})
+            del notices[:-50]
+        try:
+            self.store.update(mutate)
+            self.store.add_handoff(seat_id, esc["escalated_to"],
+                                   f"تصعيد: {esc['problem'][:60]}")
+        except Exception:  # noqa: BLE001 - تسجيل التصعيد مش يسقط الشغل
+            pass
+        print(f"[تصعيد] {seat_id} → {esc['escalated_to']}: {esc['problem'][:80]}")
+        return esc
+
+    def _resolve_escalations(self, seat_id: str) -> None:
+        """الموظف نجح بعد عطل = تصعيداته المفتوحة اتحلت."""
+        def mutate(state: dict) -> None:
+            for esc in state.get("escalations", []):
+                if esc.get("status") == "open" and esc.get("seat_id") == seat_id:
+                    esc["status"] = "resolved"
+                    esc["resolved_at"] = now_iso()
+        try:
+            self.store.update(mutate)
+        except Exception:  # noqa: BLE001
+            pass
 
     def _run(self, run_id: str, request: str) -> None:
         self.store.set_totals(running=True)
@@ -540,6 +633,8 @@ class Company:
             who = "security" if ((gate or {}).get("security") or {}).get("verdict") == "block" \
                 else "reviewer"
             self.store.add_handoff(who, "mohamed", f"تسليم موقوف: {block_reason}"[:90])
+            self._escalate(who, f"تسليم موقوف على البوابة: {block_reason}",
+                           run_id=run_id, task=request[:80])
         else:
             self.store.add_handoff("reviewer", "mohamed", "التسليم جاهز")
         self.store.update(done)
@@ -555,6 +650,8 @@ class Company:
                                  "error": message, "at": now_iso(), "deliverable": ""}
         self.store.update(mutate)
         self.store.reset_statuses()
+        self._escalate("orchestrator", message, run_id=run_id,
+                       task=request[:80])
         self.db.finish_run(run_id, "failed", 0, message)
         print(f"[فشل] {message}")
 
@@ -671,6 +768,11 @@ class Company:
             except BudgetHold as exc:
                 why = str(exc)
                 continue
+            except Exception as exc:  # noqa: BLE001
+                # عطل كرسي إشراف: اتصعّد للمسؤول في _step، والمحاولة الجاية
+                # تروح للكرسي المسؤول اللي بعده في القائمة بدل ما تقف.
+                why = str(exc)
+                continue
         raise BudgetHold(why or "مفيش كرسي فاضي في ميزانية اليوم.")
 
     def _step(self, run_id: str, seat_id: str, label: str, fn, task_key: str = "",
@@ -699,7 +801,10 @@ class Company:
         except Exception as exc:  # noqa: BLE001
             self.db.finish_step(step_id, f"خطأ: {exc}", 0, 0, self.cfg.mode, status="failed")
             self.store.set_seat(seat_id, status="idle", task="", last_summary=f"وقف: {exc}"[:120])
+            # العطل يرجع للمسؤول أو المختص وبيتسجل — مش إعادة صامتة.
+            self._escalate(seat_id, str(exc), run_id=run_id, task=label)
             raise
+        self._resolve_escalations(seat_id)
         usage = result.get("usage") or {}
         self.db.finish_step(step_id, result.get("raw", ""), usage.get("in", 0), usage.get("out", 0),
                             usage.get("mode", self.cfg.mode), model=usage.get("model", ""))
@@ -760,6 +865,9 @@ class Company:
                                   seat["role"], "", 0, self.cfg.mode, status="skipped")
             self.db.score_candidate(cid, 0, False,
                                     (f"محتاج مفتاح ({binding['provider']}): {binding['reason']}")[:200])
+            self._escalate(seat["id"],
+                           f"محتاج مفتاح ({binding['provider']}): {binding['reason']}",
+                           run_id=run_id, task=task["title"])
             return None
         ok, why = self.budget.check(seat["id"])
         if not ok:
@@ -767,6 +875,7 @@ class Company:
             self.db.add_candidate(cid, run_id, task["title"], seat["id"], seat["name"],
                                   seat["role"], "", 0, self.cfg.mode, status="skipped")
             self.db.score_candidate(cid, 0, False, why[:200])
+            self._escalate(seat["id"], why, run_id=run_id, task=task["title"])
             return None
         result = self._step(
             run_id, seat["id"], f"مرشح {variant}: {task['title']}",
@@ -872,13 +981,36 @@ class Company:
             # والتزامن هو اللي كان بيخلي الشركة تخبط 429 من أول ثانية.
             # الفاصل بين النداءات نفسه في company/llm.py (_pace).
             with ThreadPoolExecutor(max_workers=1) as pool:
-                futures = [pool.submit(self._candidate, run_id, seat, task, request, i + 1, brief)
-                           for i, (seat, brief) in enumerate(pool_seats)]
-                for future in futures:
-                    item = future.result()
+                futures = [(seat, brief, pool.submit(
+                    self._candidate, run_id, seat, task, request, i + 1, brief))
+                    for i, (seat, brief) in enumerate(pool_seats)]
+                for seat, brief, future in futures:
+                    try:
+                        item = future.result()
+                    except Exception as exc:  # noqa: BLE001
+                        # عطل الموظف اتصعّد للمسؤول/المختص في _step؛
+                        # المحاولة الجاية تروح للمختص نفسه بدل إعادة صامتة.
+                        item = None
+                        esc = hr_system.make_escalation(
+                            "route", seat, str(exc), SEATS, MANAGER_BY_DEPT)
+                        specialist = SEAT_BY_ID.get(esc["escalated_to"]) or {}
+                        tried = {s["id"] for s, _ in pool_seats}
+                        if (specialist.get("kind") == "agent"
+                                and not specialist.get("manager")
+                                and specialist["id"] not in tried
+                                and self.budget.check(specialist["id"])[0]):
+                            try:
+                                item = self._candidate(
+                                    run_id, self._on(specialist, tpid),
+                                    task, request, len(candidates) + 1, brief)
+                            except Exception:  # noqa: BLE001 - اتصعّد خلاص
+                                item = None
                     if item:
                         candidates.append(item)
         if not candidates:
+            self._escalate(dept_mgr,
+                           f"مهمة موقوفة: مفيش موظف فاضي يشتغل على «{title}»",
+                           run_id=run_id, task=title)
             raise BudgetHold(f"مفيش موظف فاضي في ميزانية اليوم يشتغل على «{title}». "
                              "المهمة استنت لبكرة.")
 
