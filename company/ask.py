@@ -15,6 +15,8 @@ import uuid
 from datetime import datetime
 
 from . import agents
+from .claims import audit_claims
+from .numbers import audit
 from .pipeline import BudgetHold
 from .seats import DEPT_BY_ID, DEPARTMENTS, MANAGER_BY_DEPT, SEAT_BY_ID, SEATS
 
@@ -52,12 +54,21 @@ def _dept_name(dept: str) -> str:
 def _specialists(dept: str) -> list[dict]:
     """موظفين القسم اللي بيعملوا شغل فعلًا (مش المدير، ومتوظفين)."""
     return [s for s in SEATS if s.get("hired", True) and s["dept"] == dept
-            and not s.get("manager") and (s.get("fn") or "specialist") == "specialist"]
+            and s.get("kind") == "agent" and not s.get("manager")
+            and (s.get("fn") or "specialist") == "specialist"]
 
 
 def _any_specialist() -> list[dict]:
-    return [s for s in SEATS if s.get("hired", True) and not s.get("manager")
-            and (s.get("fn") or "specialist") == "specialist"]
+    return [s for s in SEATS if s.get("hired", True) and s.get("kind") == "agent"
+            and not s.get("manager") and (s.get("fn") or "specialist") == "specialist"]
+
+
+def _gate(text: str, allowed: list[str]) -> dict:
+    """بوابة الأرقام والادعاءات: أي رقم أو ادعاء بلا مصدر مقروء بيتشال من الرد."""
+    checked = audit(text or "", allowed)
+    claims = audit_claims(checked["text"], allowed)
+    return {"text": claims["text"], "unsourced": int(checked["count"]),
+            "claims": int(claims["count"])}
 
 
 def _count(value, default: int) -> int:
@@ -176,10 +187,12 @@ class AskDesk:
             return {"tasks": [], "failed": True, "goal": "", "plan_seat": "",
                     "gaps": [{"title": label, "reason": _reason(exc)}]}
         usage = out.get("usage") or {}
+        gated = _gate(out["data"]["text"], [question, label])
         row = {"title": label, "brief": question, "dept": seat["dept"],
+               "unsourced": gated["unsourced"], "claims": gated["claims"],
                "dept_name": _dept_name(seat["dept"]), "manager": "", "manager_name": "",
                "seat_id": seat_id, "seat_name": seat["name"], "role": seat.get("role", ""),
-               "answer": out["data"]["text"],
+               "answer": gated["text"],
                "tokens": int(usage.get("in", 0)) + int(usage.get("out", 0)),
                "direct": True, "gap": ""}
         return {"tasks": [row], "gaps": [], "goal": "", "plan_seat": "", "failed": False}
@@ -231,13 +244,14 @@ class AskDesk:
                 row["gap"] = str(exc)
                 return row
             usage = out.get("usage") or {}
+            gated = _gate(out["data"]["text"], [question, title, brief])
             row.update({"manager": seat["id"], "manager_name": seat["name"],
                         "seat_id": seat["id"], "seat_name": seat["name"],
-                        "role": seat.get("role", ""), "answer": out["data"]["text"],
+                        "role": seat.get("role", ""), "answer": gated["text"],
+                        "unsourced": gated["unsourced"], "claims": gated["claims"],
                         "tokens": int(usage.get("in", 0)) + int(usage.get("out", 0)),
                         "answers": [{"seat_id": seat["id"], "seat_name": seat["name"],
-                                     "role": seat.get("role", ""),
-                                     "text": out["data"]["text"]}],
+                                     "role": seat.get("role", ""), "text": gated["text"]}],
                         "note": f"قسم {_dept_name(dept)} ملهوش موظفين متخصصين — "
                                 f"{seat['name']} رد بنفسه."})
             if plan_seat:
@@ -282,8 +296,10 @@ class AskDesk:
                 row["gap"] = f"{seat['name']} وقف: {exc}"[:200]
                 continue
             usage = out.get("usage") or {}
+            gated = _gate(out["data"]["text"], [question, title, brief])
             answers.append({"seat_id": seat["id"], "seat_name": seat["name"],
-                            "role": seat.get("role", ""), "text": out["data"]["text"],
+                            "role": seat.get("role", ""), "text": gated["text"],
+                            "unsourced": gated["unsourced"], "claims": gated["claims"],
                             "tokens": int(usage.get("in", 0)) + int(usage.get("out", 0))})
             self.store.add_handoff(seat["id"], mgr_seat, f"رد على: {title}")
         if not answers:
@@ -295,6 +311,8 @@ class AskDesk:
         row["seat_name"] = "، ".join(a["seat_name"] for a in answers)
         row["role"] = "، ".join(a["role"] for a in answers if a["role"])
         row["tokens"] = sum(int(a.get("tokens") or 0) for a in answers)
+        row["unsourced"] = sum(int(a.get("unsourced") or 0) for a in answers)
+        row["claims"] = sum(int(a.get("claims") or 0) for a in answers)
         return row
 
     # ------------------------------------------------------------------ التسجيل
@@ -326,6 +344,10 @@ class AskDesk:
                          + f" · {who}*")
             if task.get("note"):
                 lines.append(f"> {task['note']}")
+            removed = int(task.get("unsourced") or 0) + int(task.get("claims") or 0)
+            if removed:
+                lines.append(f"> ⚠️ بوابة الأرقام: {removed} رقم/ادعاء اتشال من الرد "
+                             "لعدم وجود مصدر مقروء معاه.")
             lines.append("")
             lines.append(task["answer"].strip())
             lines.append("")
@@ -360,6 +382,8 @@ class AskDesk:
                               "manager_name": t.get("manager_name", ""),
                               "seat_id": t.get("seat_id", ""), "seat_name": t.get("seat_name", ""),
                               "role": t.get("role", ""), "gap": t.get("gap", ""),
+                              "unsourced": int(t.get("unsourced") or 0),
+                              "claims": int(t.get("claims") or 0),
                               "answers": [{"seat_id": a["seat_id"], "seat_name": a["seat_name"],
                                            "role": a.get("role", "")}
                                           for a in t.get("answers") or []],
