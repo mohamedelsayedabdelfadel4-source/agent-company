@@ -908,21 +908,6 @@
       "updated_at": "2026-12-28T14:30:29+00:00",
       "tokens_today": 1050,
       "model": "gemini-3.5-flash-lite"
-    },
-    {
-      "id": "seo",
-      "name": "مسؤول سيو",
-      "role": "ظهور في بحث جوجل",
-      "dept": "marketing",
-      "kind": "agent",
-      "duty": "يبني صفحات ومواضيع بتتجاب في بحث جوجل على سؤال حقيقي بيسأله العميل، ويقيس الترتيب والزيارات الجاية من البحث.",
-      "manager": false,
-      "hired": true,
-      "status": "idle",
-      "task": "",
-      "tokens": 0,
-      "last_summary": "",
-      "updated_at": "2026-12-28T14:36:49+00:00"
     }
   ],
   "proposals": [
