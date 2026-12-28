@@ -38,7 +38,9 @@
       "model": "muse-ember-1.1"
     },
     "openrouter": {
-      "model": "openrouter/free"
+      "model": "openrouter/free",
+      "key_last4": "2333",
+      "key_updated": "2026-12-28T17:16:41+00:00"
     },
     "groq": {
       "model": "llama-3.3-70b-versatile"
