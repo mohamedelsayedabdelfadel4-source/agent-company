@@ -41,6 +41,7 @@ jobs:
           python3 tests/check_numbers.py
           python3 tests/check_claims.py
           python3 tests/check_realdata.py
+          python3 tests/check_proposals.py
           python3 tests/check_providers.py
 
       - name: تشغيل دورة واحدة

@@ -3,10 +3,10 @@
     "name": "شركة محمد",
     "owner": "محمد",
     "version": "1.0.0",
-    "mode": "live",
-    "model": "gemini-3.5-flash-lite",
+    "mode": "dry",
+    "model": "m",
     "created_at": "2026-12-28T15:13:45+02:00",
-    "updated_at": "2026-12-28T15:38:04+00:00",
+    "updated_at": "2026-12-28T17:41:54+02:00",
     "usage": {
       "date": "2026-12-28",
       "runs": 10
@@ -922,7 +922,11 @@
       "notes": "موافقة: ذكر المصادر الرسمية (Google AI, GitHub, وثائق LangChain) وخطوات تحقق عملية واضحة (بيئة معزولة، جهاز تجريبي، نص برمجي بسيط) بدون أرقام متخترعة أو بيانات عميل.",
       "owner_decision": "approved",
       "decided_at": "2026-12-28T17:34:35+02:00",
-      "decided_by": "محمد"
+      "decided_by": "محمد",
+      "outcome": "task",
+      "executed": true,
+      "task_id": "t-009",
+      "executed_at": "2026-12-28T17:41:54+02:00"
     },
     {
       "id": "prop-a947a2f8",

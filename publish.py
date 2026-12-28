@@ -28,6 +28,7 @@ from company.pipeline import Company  # noqa: E402
 from company.review import DailyReview  # noqa: E402
 from company.state import StateStore  # noqa: E402
 from company import settings as settings_mod  # noqa: E402
+from company import proposals as proposals_mod  # noqa: E402
 
 STATE = BASE / "state.json"
 LOG = BASE / "log.json"
@@ -187,6 +188,15 @@ def main() -> int:
         print(f"مراجعة: {result.get('status')} — {result.get('message', '')}")
         return 0
 
+    # المقترحات اللي محمد وافق عليها من المكتب بتتحول مهام فعلية قبل اختيار المهمة،
+    # واللي رفضه بيتقفل ومش بيتنفذ. كل مقترح بيتعالج مرة واحدة بس.
+    store = StateStore(STATE, cfg.mode, cfg.model)
+    drained = proposals_mod.drain(store, TASKS)
+    for item in drained["tasks"]:
+        print(f"مقترح معتمد {item['proposal']} → مهمة {item['task']} في قسم {item['dept']}: {item['title']}")
+    for pid in drained["rejected"]:
+        print(f"مقترح مرفوض {pid}: مقفول ومش هيتنفذ.")
+
     tasks = load_json(TASKS, [])
     if not isinstance(tasks, list):
         print("tasks.json مش قايمة. مش هعمل حاجة.")
@@ -197,8 +207,6 @@ def main() -> int:
         print("مفيش مهام مستنية في tasks.json.")
         return 0
     task = pending[0]
-
-    store = StateStore(STATE, cfg.mode, cfg.model)
     company_state = store.data.setdefault("company", {})
     usage = company_state.get("usage") or {}
     if usage.get("date") != today():
