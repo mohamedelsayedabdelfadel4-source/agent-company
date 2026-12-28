@@ -186,7 +186,8 @@ def main() -> int:
         time.sleep(1)
 
     result = store.snapshot().get("last_ask") or {}
-    if result.get("id") != run_id:
+    # last_ask بيتسجل بمعرّف السؤال اللي في asks.json، والتشغيل ليه معرّف تاني
+    if result.get("id") not in (run_id, request.get("id")) or result.get("status") == "running":
         request.update({"status": "failed", "run_id": run_id,
                         "error": "السؤال مكمّلش في الوقت المسموح.",
                         "finished_at": now_iso()})
