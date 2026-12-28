@@ -41,6 +41,14 @@ on:
       reports_to:
         description: "تحت مين؟ (اختياري — سيبها فاضية يبقى تحت مدير القسم)"
         type: string
+      provider:
+        description: "مزود الموديل (اختياري: gemini، openai، anthropic…)"
+        type: string
+        default: ""
+      model:
+        description: "الموديل (اختياري — لازم يكون في لستة المزود)"
+        type: string
+        default: ""
   issues:
     types: [opened]
 
@@ -75,6 +83,8 @@ jobs:
           DEPT: ${{ inputs.department }}
           DUTY: ${{ inputs.duty }}
           REPORTS_TO: ${{ inputs.reports_to }}
+          PROVIDER: ${{ inputs.provider }}
+          MODEL: ${{ inputs.model }}
           ISSUE_BODY: ${{ github.event.issue.body }}
         run: python3 hire.py
 

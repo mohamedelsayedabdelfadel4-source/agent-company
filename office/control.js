@@ -5,7 +5,7 @@
 
 const WORKER = "https://agent-company-hire.mohamedelsayedabdelfadel4.workers.dev";
 const KEY_STORE = "office.hire.key";
-const CTL = { settings: null, status: null, last: null, busy: false };
+const CTL = { settings: null, status: null, last: null, busy: false, catalog: null };
 
 function keyGet() { try { return localStorage.getItem(KEY_STORE) || ""; } catch (e) { return ""; } }
 function keySet(v) { try { localStorage.setItem(KEY_STORE, v); } catch (e) { /* مش مهم */ } }
@@ -104,11 +104,17 @@ async function api(action, payload) {
 function openHire() {
   const opts = DATA.depts.map((d) =>
     '<option value="' + d.id + '">' + D.esc(d.name) + "</option>").join("");
+  const providers = (CTL.catalog && CTL.catalog.providers) || [];
+  const provOpts = '<option value="">بدون تحديد</option>' + providers
+    .filter((p) => p.works !== false)
+    .map((p) => '<option value="' + D.esc(p.id) + '">' + D.esc(p.name_ar || p.name) + "</option>").join("");
   const body = openModal("ضيف موظف",
     '<p class="m-sub">الكرسي بينزل في قسمه على طول، من غير ما تفتح جيت هب.</p>' +
     '<label class="fld"><span>الاسم</span><input id="h-name" maxlength="60" placeholder="مثال: منسّق متابعة بعد التسليم"></label>' +
     '<label class="fld"><span>الدور في سطر</span><input id="h-role" maxlength="90" placeholder="مثال: يتابع التسليمات ويرجع بالأرقام"></label>' +
     '<label class="fld"><span>القسم</span><select id="h-dept">' + opts + "</select></label>" +
+    '<label class="fld"><span>المزود (اختياري)</span><select id="h-prov">' + provOpts + "</select></label>" +
+    '<label class="fld"><span>الموديل</span><select id="h-model"><option value="">الافتراضي</option></select></label>' +
     '<label class="fld"><span>المهمة بالتفصيل</span><textarea id="h-duty" rows="3" maxlength="800" ' +
       'placeholder="بيعمل إيه، وبيسلّم إيه، وإزاي نعرف إنه نجح"></textarea></label>' +
     '<div class="m-actions"><button class="go" id="h-go" type="button">وظّف الكرسي</button>' +
@@ -116,6 +122,17 @@ function openHire() {
     '<div class="m-note" id="h-note"></div>');
 
   const note = body.querySelector("#h-note");
+  const provNode = body.querySelector("#h-prov");
+  const modelNode = body.querySelector("#h-model");
+  const fillModels = () => {
+    const spec = providers.find((p) => p.id === provNode.value);
+    const list = (spec && spec.models) || [];
+    modelNode.innerHTML = '<option value="">الافتراضي</option>' + list
+      .map((m) => '<option value="' + D.esc(m) + '">' + D.esc(m) + "</option>").join("");
+    modelNode.disabled = !spec;
+  };
+  provNode.addEventListener("change", fillModels);
+  fillModels();
   body.querySelector("#h-cancel").addEventListener("click", closeModal);
   const btn = body.querySelector("#h-go");
   btn.addEventListener("click", async () => {
@@ -128,7 +145,9 @@ function openHire() {
     btn.disabled = true;
     btn.textContent = "بنوظّف…";
     note.textContent = "";
-    const out = await api("hire", { name, role, department, duty });
+    const provider = provNode.value;
+    const model = modelNode.value;
+    const out = await api("hire", { name, role, department, duty, provider, model });
     if (!out.ok) {
       btn.disabled = false;
       btn.textContent = "وظّف الكرسي";
@@ -238,6 +257,38 @@ async function hireCandidate(card, cand) {
   waitForSeat(cand.name);
 }
 
+/* ---------- مفتاح المزود ---------- */
+function openKey(providerId) {
+  const spec = ((CTL.catalog && CTL.catalog.providers) || []).find((p) => p.id === providerId) || {};
+  const body = openModal("مفتاح " + (spec.name_ar || providerId),
+    '<p class="m-sub">المفتاح بيتشفر في الوركر وينزل على أسرار جيت هب. مش بيترجع للصفحة تاني، ' +
+      "وبتشوف آخر ٤ حروف بس.</p>" +
+    '<label class="fld"><span>المفتاح</span>' +
+      '<input id="mk-in" type="password" autocomplete="off" spellcheck="false" placeholder="sk-…"></label>' +
+    '<div class="m-actions"><button class="go" id="mk-save" type="button">احفظ المفتاح</button>' +
+      '<button class="ghost" id="mk-cancel" type="button">إلغاء</button></div>' +
+    '<div class="m-note" id="mk-note">' +
+      (spec.key_url ? 'هات المفتاح من <a class="linkish" href="' + D.esc(spec.key_url) + '" target="_blank" rel="noopener">' + D.esc(spec.name_ar || providerId) + "</a>." : "") +
+    "</div>");
+  const note = body.querySelector("#mk-note");
+  body.querySelector("#mk-cancel").addEventListener("click", closeModal);
+  const btn = body.querySelector("#mk-save");
+  btn.addEventListener("click", async () => {
+    const value = body.querySelector("#mk-in").value.trim();
+    if (value.length < 8) { note.textContent = "المفتاح قصير."; return; }
+    btn.disabled = true;
+    btn.textContent = "بنحفظ…";
+    const out = await api("secret", { provider: providerId, key: value });
+    btn.disabled = false;
+    btn.textContent = "احفظ المفتاح";
+    if (!out.ok) { note.textContent = out.msg; return; }
+    closeModal();
+    toast(out.msg, "ok");
+    renderCtl();
+  });
+  setTimeout(() => body.querySelector("#mk-in").focus(), 80);
+}
+
 /* ---------- تبويب التحكم ---------- */
 const SETTING_ROWS = [
   { key: "model", label: "الموديل الأساسي", hint: "الموديل اللي الشركة بتكتب وتراجع بيه.", type: "text" },
@@ -327,6 +378,34 @@ async function renderCtl() {
   }
   html += "</div>";
 
+  html += '<div class="ctl-sec"><div class="eyebrow sub">المزودين</div>';
+  const providers = (DATA.raw && DATA.raw.providers) || [];
+  if (!providers.length) {
+    html += '<div class="ctl-note">مفيش كتالوج مزودين في الحالة لسه.</div>';
+  }
+  providers.forEach((p) => {
+    const spec = ((CTL.catalog && CTL.catalog.providers) || []).find((x) => x.id === p.id) || {};
+    const models = p.models || spec.models || [];
+    const saved = (settings.providers && settings.providers[p.id]) || {};
+    const current = saved.model || p.model || spec.default_model || "";
+    const status = p.status === "ready" ? "جاهز" : p.status === "needs_key" ? "محتاج مفتاح" : "مش متاح";
+    const last4 = saved.key_last4 ? "آخر ٤: " + saved.key_last4 : "";
+    html += '<div class="ctl-prov"><div class="ctl-l"><b>' + D.esc(p.name_ar || p.name) +
+      ' <span class="pstat ' + D.esc(p.status || "") + '">' + D.esc(status) + "</span></b>" +
+      "<small>" + D.esc(p.notes_ar || "") + "</small>" +
+      (last4 ? '<small class="mask">' + D.esc(last4) + "</small>" : "") +
+      '<small><a class="linkish" href="' + D.esc(p.key_url || "#") + '" target="_blank" rel="noopener">هات المفتاح من هنا</a></small>' +
+      "</div>" +
+      (p.works === false
+        ? '<span class="nowork">مينفعش موظف</span>'
+        : '<select class="prov-model" data-provider="' + D.esc(p.id) + '">' +
+            models.map((m) => '<option value="' + D.esc(m) + '"' + (m === current ? " selected" : "") + ">" + D.esc(m) + "</option>").join("") +
+          "</select>" +
+          '<button class="key-btn" type="button" data-key="' + D.esc(p.id) + '">' + (saved.key_last4 ? "استبدل" : "حط المفتاح") + "</button>") +
+      "</div>";
+  });
+  html += "</div>";
+
   html += '<div class="ctl-sec"><div class="eyebrow sub">آخر نتيجة</div>' +
     '<div class="last-line" id="last-line">' +
     (CTL.last ? (CTL.last.ok ? "✓ " : "× ") + D.esc(CTL.last.msg) : "لسه مفيش أكشن من الجهاز ده.") +
@@ -364,6 +443,9 @@ async function renderCtl() {
       btn.querySelector("span").textContent = on ? "شغال" : "واقف";
     });
   });
+  box.querySelectorAll("[data-key]").forEach((btn) => {
+    btn.addEventListener("click", () => openKey(btn.getAttribute("data-key")));
+  });
   box.querySelector("#save-set").addEventListener("click", async (ev) => {
     const btn = ev.currentTarget;
     const payload = { action: "settings", caps: {} };
@@ -380,6 +462,11 @@ async function renderCtl() {
     box.querySelectorAll("[data-bool]").forEach((node) => {
       payload[node.getAttribute("data-bool")] = node.getAttribute("aria-pressed") === "true";
     });
+    const provPayload = {};
+    box.querySelectorAll("[data-provider]").forEach((node) => {
+      provPayload[node.getAttribute("data-provider")] = { model: node.value };
+    });
+    if (Object.keys(provPayload).length) payload.providers = provPayload;
     btn.disabled = true;
     btn.textContent = "بنحفظ…";
     const out = await api("settings", payload);
@@ -429,6 +516,10 @@ function initControl() {
   });
   if (!document.getElementById("pane-ctl").hidden) renderCtl();
   loadExtra();
+  fetch("../company/providers.json?t=" + Date.now(), { cache: "no-store" })
+    .then((r) => (r.ok ? r.json() : null))
+    .then((data) => { CTL.catalog = data; })
+    .catch(() => { /* الكتالوج مش حرج */ });
 }
 
 (function waitForBoot() {
