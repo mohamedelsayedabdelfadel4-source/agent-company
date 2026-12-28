@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-28T21:16:00+02:00",
+  "checked_at": "2026-12-28T21:43:00+02:00",
   "run_id": "52353933424",
   "note": "نداء حقيقي صغير لكل مزوّد من ووركفلو providers (provider=all). اللي فشل بيخرج من التوزيع. (ميوز اتضاف بفحص مفتاح حقيقي من المكتب.)",
   "providers": {
@@ -65,11 +65,14 @@
       "reason": "GET https://api.openai.com/v1/models رجع 200 — المفتاح شغال واتحفظ في OPENAI_API_KEY (بعد ما محمد بعت القيمة الصح)"
     },
     "anthropic": {
-      "ok": true,
-      "kind": "ok",
+      "ok": false,
+      "ms": 0,
       "model": "claude-haiku-5-5",
-      "checked_at": "2026-12-28T19:09:00+00:00",
-      "reason": "GET https://api.anthropic.com/v1/models بهيدر x-api-key + anthropic-version رجع 200 — المفتاح شغال واتحفظ في ANTHROPIC_API_KEY"
+      "tokens": "",
+      "reason": "رصيد حساب Anthropic صفر — 400 invalid_request_error: «Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits from $5»",
+      "kind": "no_credit",
+      "check": "نداء شات حقيقي من ووركفلو providers (run 52371144118)",
+      "checked_at": "2026-12-28T21:43:00+02:00"
     },
     "meta": {
       "ok": true,

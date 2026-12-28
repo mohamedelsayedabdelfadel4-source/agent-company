@@ -18,7 +18,8 @@ BASE = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(BASE))
 
 from company.config import Config  # noqa: E402
-from company.llm import LLM, PROVIDERS, LLMError, NeedsKey, seat_binding  # noqa: E402
+from company.llm import (LLM, PROVIDERS, LLMError, NeedsKey, provider_model,  # noqa: E402
+                         seat_binding)
 
 PROMPT = "اكتب سطر واحد بالعربي المصري يقول إن شركة الوكلاء شغالة."
 
@@ -42,6 +43,19 @@ def main() -> int:
         return 0
 
     llm = LLM(cfg)
+
+    # نداء مباشر للمزوّد، بيتخطى بوابة «المزوّد واقع» في السجل. من غير كده أي
+    # مزوّد متعلّم عليه إنه واقع من نداء قديم بيرجع السبب القديم من غير ما
+    # يتبعتله طلب أصلًا، والتشخيص يبقى دائري. الاختبار لازم يطبع رد المزوّد نفسه.
+    direct_binding = {"provider": pid, "model": provider_model(cfg, pid), "status": "ready"}
+    try:
+        direct = llm._via_provider(direct_binding, "انت كاتب قصير.", PROMPT, None, 0.2, 1024)
+        print(f"نداء مباشر: ok — {direct.get('model')} "
+              f"توكنز {direct.get('in')}/{direct.get('out')}")
+        print(f"رد المزوّد: {(direct.get('text') or '')[:200]}")
+    except Exception as exc:  # noqa: BLE001 - بنطبع الخطأ الحرفي عمدًا
+        print(f"نداء مباشر: فشل — {type(exc).__name__}: {str(exc)[:700]}")
+
     try:
         # ١٠٢٤ على الأقل: موديلات التفكير بتصرف التوكنز في التفكير الأول،
         # وسقف صغير زي ١٢٠ كان بيرجع رد فاضي ويبان كأن المزود واقع.
