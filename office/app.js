@@ -69,7 +69,7 @@ function isPhone() { return window.innerWidth <= 900; }
 function layout() {
   const phone = isPhone();
   if (phone) {
-    const W = 360, PAD = 10, ZW = W - PAD * 2, ZH = 108, GAP = 10;
+    const W = 360, PAD = 10, ZW = W - PAD * 2, ZH = 118, GAP = 10;
     const zones = ORDER.map((id, i) => ({
       id, x: PAD, y: PAD + i * (ZH + GAP), w: ZW, h: ZH, phone: true,
     }));
@@ -225,7 +225,13 @@ function renderPlan() {
       class: "zone-plate", fill: dept.color, "fill-opacity": 0.055,
       stroke: dept.color, "stroke-opacity": 0.22,
     }));
-    const head = zone.phone ? 32 : 44;
+    const head = zone.phone ? 34 : 44;
+    /* صف اللافتة: شريط بارتفاع ثابت فوق الكروت، عشان اسم القسم ما ينزلش على أول مكتب
+       مهما كان عدد الموظفين في الصف */
+    g.appendChild(el("rect", {
+      x: zone.x, y: zone.y, width: zone.w, height: head, rx: 8,
+      class: "zone-head", fill: dept.color, "fill-opacity": 0.13,
+    }));
     g.appendChild(el("line", {
       x1: zone.x + 10, x2: zone.x + zone.w - 10, y1: zone.y + head, y2: zone.y + head,
       stroke: dept.color, "stroke-opacity": 0.18, class: "zone-rule",
@@ -248,7 +254,7 @@ function renderPlan() {
       const dw = Math.min(58, (inner - gap * (n - 1)) / n);
       const total = n * dw + (n - 1) * gap;
       let x = zone.x + (zone.w - total) / 2 + dw / 2;
-      const cy = zone.y + 76;
+      const cy = zone.y + head + 30 + 19; /* ٣٤ شريط + ٣٠ مسافة + نص ارتفاع المكتب */
       seats.forEach((seat) => {
         const node = deskGroup(seat, x, cy, dw, 38);
         g.appendChild(node);
