@@ -81,15 +81,27 @@ jobs:
       - name: كوميت بس لما يحصل تغيير فعلي
         run: |
           set -euo pipefail
-          if [ -z "$(git status --porcelain)" ]; then
-            echo "مفيش تغيير، مفيش كوميت."
-            exit 0
-          fi
           git config user.name "agent-company"
           git config user.email "agent-company@users.noreply.github.com"
-          git add -A
-          git commit -m "hire: seat added from office [skip ci]"
-          git push || (git pull --rebase --autostash && git push)
+          # الشركة بتشتغل كل ٥ دقايق وبتكتب state.json، وممكن يكون فيه تشغيل تاني
+          # في نفس اللحظة. لو الدفع اترفض، بناخد آخر نسخة من main وبنعيد الشغل
+          # عليها — السكربت نفسه آمن لو اتعاد (بيتشيك على الاسم قبل ما يضيف).
+          for attempt in 1 2 3 4; do
+            if [ -n "$(git status --porcelain)" ]; then
+              git add -A
+              git commit -m "hire: seat added from office [skip ci]" || true
+            fi
+            if git push; then
+              echo "اتدفع على main (محاولة $attempt)."
+              exit 0
+            fi
+            echo "الدفع اترفض — بنجيب آخر main ونعيد الشغل (محاولة $attempt)."
+            git fetch origin main
+            git reset --hard origin/main
+            python3 hire.py
+          done
+          echo "مش قادر أدفع بعد ٤ محاولات."
+          exit 1
 
       - name: اقفل طلب التوظيف
         if: github.event_name == 'issues'
