@@ -6,13 +6,13 @@
     "mode": "live",
     "model": "gemini-3.5-flash-lite",
     "created_at": "2026-12-28T15:13:45+02:00",
-    "updated_at": "2026-12-28T17:11:57+00:00",
+    "updated_at": "2026-12-28T17:44:59+00:00",
     "usage": {
       "date": "2026-12-28",
-      "runs": 12
+      "runs": 13
     },
     "blocked_until": "غدًا",
-    "blocked_reason": "الحد اليومي للتوكن (100000) قرب يخلص — اتصرّف 260548. المهمة استنت لبكرة بدل ما نتعدى الحد."
+    "blocked_reason": "سقف الموظف اليومي (2000 توكن) خلص للكرسي mgr_media."
   },
   "departments": [
     {
@@ -73,9 +73,9 @@
   ],
   "totals": {
     "tasks_done": 9,
-    "tasks_failed": 8,
+    "tasks_failed": 9,
     "running": false,
-    "tokens_today": 260548
+    "tokens_today": 268965
   },
   "seats": [
     {
@@ -149,10 +149,10 @@
       "hired": true,
       "status": "idle",
       "task": "",
-      "tokens": 1851,
-      "last_summary": "pick — مرشح 1",
-      "updated_at": "2026-12-28T16:12:17+00:00",
-      "tokens_today": 1851,
+      "tokens": 10268,
+      "last_summary": "قسّم الطلب لـ 2 مهام",
+      "updated_at": "2026-12-28T17:44:58+00:00",
+      "tokens_today": 10268,
       "model": "gemini-3.5-flash-lite",
       "provider": "gemini",
       "provider_status": "ready",
@@ -611,7 +611,7 @@
       "task": "",
       "tokens": 10281,
       "last_summary": "اقترح 3 حاجات (معتمد للمراجعة)",
-      "updated_at": "2026-12-28T16:27:10+00:00",
+      "updated_at": "2026-12-28T17:44:58+00:00",
       "tokens_today": 8364,
       "model": "gemini-3.5-flash-lite",
       "provider": "gemini",
@@ -1251,7 +1251,12 @@
       "task": "",
       "tokens": 0,
       "last_summary": "",
-      "updated_at": "2026-12-28T17:42:26+00:00"
+      "updated_at": "2026-12-28T17:42:26+00:00",
+      "tokens_today": 0,
+      "provider": "gemini",
+      "provider_status": "ready",
+      "provider_reason": "",
+      "model": "gemini-3.5-flash-lite"
     }
   ],
   "proposals": [
@@ -1266,7 +1271,11 @@
       "notes": "موافقة: أدلة المصادر وخطوات التحقق المحلية مذكورة لكل عنصر — الدليل كافي.",
       "owner_decision": "approved",
       "decided_at": "2026-12-28T19:42:32+02:00",
-      "decided_by": "محمد"
+      "decided_by": "محمد",
+      "outcome": "task",
+      "executed": true,
+      "task_id": "t-016",
+      "executed_at": "2026-12-28T17:43:09+00:00"
     },
     {
       "id": "prop-3ed4eeb8",
@@ -1279,7 +1288,11 @@
       "notes": "موافقة: أدلة المصادر وخطوات التحقق المحلية مذكورة لكل عنصر — الدليل كافي.",
       "owner_decision": "approved",
       "decided_at": "2026-12-28T19:42:38+02:00",
-      "decided_by": "محمد"
+      "decided_by": "محمد",
+      "outcome": "task",
+      "executed": true,
+      "task_id": "t-017",
+      "executed_at": "2026-12-28T17:43:09+00:00"
     },
     {
       "id": "prop-4c5bb52f",
@@ -1292,7 +1305,11 @@
       "notes": "موافقة: أدلة المصادر وخطوات التحقق المحلية مذكورة لكل عنصر — الدليل كافي.",
       "owner_decision": "approved",
       "decided_at": "2026-12-28T19:42:43+02:00",
-      "decided_by": "محمد"
+      "decided_by": "محمد",
+      "outcome": "task",
+      "executed": true,
+      "task_id": "t-018",
+      "executed_at": "2026-12-28T17:43:09+00:00"
     },
     {
       "id": "prop-77a4598f",
@@ -1963,26 +1980,26 @@
     }
   ],
   "last_run": {
-    "id": "run-20261228-171156-5dcf",
-    "request": "راجع حالة الشركة النهاردة من state.json: أهم حاجة ناقصة، وأول خطوة عملية تعملها الأسبوع ده. سلّم خطوات قابلة للتنفيذ، وأي رقم معاه مصدره.",
+    "id": "run-20261228-174309-c250",
+    "request": "اكتب سكريبت ريلز ١٥ ثانية لقالب بدر: إشعارات واتساب بتسأل الفرح امتى وفين، العريس يبعت اللينك، القالب الحقيقي يشتغل بملء الشاشة. النص اللي يظهر هو اللي يتقال، وآخره: مجانًا لحد 1/1/2027 وبعدها الحجز بتمن 3 أكواب قهوة. ممنوع ذكر تأكيد حضور RSVP.",
     "status": "blocked",
-    "error": "الحد اليومي للتوكن (100000) قرب يخلص — اتصرّف 260548. المهمة استنت لبكرة بدل ما نتعدى الحد.",
-    "at": "2026-12-28T17:11:57+00:00",
+    "error": "سقف الموظف اليومي (2000 توكن) خلص للكرسي mgr_media.",
+    "at": "2026-12-28T17:44:58+00:00",
     "deliverable": ""
   },
-  "server_time": "2026-12-28T17:11:57+00:00",
+  "server_time": "2026-12-28T17:44:59+00:00",
   "settings": {
     "model": "gemini-3.5-flash-lite",
     "candidates": 2,
     "caps": {
       "per_request": 800,
-      "per_day": 100000,
+      "per_day": 500000,
       "per_agent": 2000
     },
     "daily_review": true,
     "dry_run": false,
     "updated_at": "2026-12-28T16:19:07+00:00",
-    "updated_by": "محمد — من صفحة المكتب (٢٨‏/١٢‏/٢٠٢٦، ٦:١٩:٠٧ م)",
+    "updated_by": "محمد — رفع حد التوكن اليومي لـ٥٠٠ ألف (طلب منه ٢٨/١٢/٢٠٢٦)",
     "model_ladder": [
       "gemini-3.5-flash-lite",
       "gemini-3.1-flash-lite",
@@ -2015,7 +2032,9 @@
       },
       "groq": {
         "model": "llama-3.3-70b-versatile"
-      }
+      },
+      "manus": {},
+      "test": {}
     },
     "autohire": {
       "enabled": true,
@@ -2058,7 +2077,7 @@
       "free_tier": true,
       "reasoning": true,
       "works": true,
-      "status": "needs_key",
+      "status": "ready",
       "model": "qwen/qwen4-35b-a3b-uncensored",
       "models": [
         "qwen/qwen4-35b-a3b-uncensored"
@@ -2077,7 +2096,7 @@
       "free_tier": true,
       "reasoning": true,
       "works": true,
-      "status": "needs_key",
+      "status": "ready",
       "model": "claude-haiku-5.5",
       "models": [
         "claude-haiku-5.5",
@@ -2101,7 +2120,7 @@
       "free_tier": true,
       "reasoning": true,
       "works": true,
-      "status": "needs_key",
+      "status": "ready",
       "model": "glm-5.3-flash-free",
       "models": [
         "glm-5.3-flash-free"
@@ -2120,7 +2139,7 @@
       "free_tier": true,
       "reasoning": true,
       "works": true,
-      "status": "needs_key",
+      "status": "ready",
       "model": "deepseek-v4.1-flash",
       "models": [
         "deepseek-v4.1-flash"
@@ -2348,6 +2367,23 @@
       "key_env": "",
       "key_url": "",
       "notes_ar": "تطبيق وكلاء شخصيين (تليفون ومحفظة وإيميل خاص)، مالوش API عام ولا توثيق مطورين؛ مركز المساعدة مافيهوش قسم للمطورين. مينفعش موظف حقيقي."
+    },
+    {
+      "id": "test",
+      "name": "Test sandbox",
+      "name_ar": "تجريبي — مش بيتشغل",
+      "kind": "browser",
+      "route": "browser",
+      "free": "—",
+      "free_tier": true,
+      "reasoning": false,
+      "works": false,
+      "status": "no_api",
+      "model": "",
+      "models": [],
+      "key_env": "TEST_API_KEY",
+      "key_url": "",
+      "notes_ar": "مزوّد تجريبي لاختبار حفظ المفاتيح بس. مش بيتشغل في الشركة، ومينفعش كرسي. المفتاح بيتحفظ على TEST_API_KEY ومش بيروح لأي حد."
     }
   ],
   "last_ask": {
