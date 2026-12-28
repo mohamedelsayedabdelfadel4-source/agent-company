@@ -263,7 +263,8 @@ def main() -> int:
     if not isinstance(tasks, list):
         print("tasks.json مش قايمة. مش هعمل حاجة.")
         return 0
-    pending = [t for t in tasks if isinstance(t, dict) and t.get("status") == "pending"]
+    # المهام اللي بتتحط من المكتب/ميوز بتتكتب «queued» ساعات، والطابور لازم يشتغل عليها
+    pending = [t for t in tasks if isinstance(t, dict) and t.get("status") in ("pending", "queued")]
     if not pending:
         if not demo:
             run_autohire(cfg, settings)
