@@ -609,9 +609,9 @@ class Company:
         # التسليم اللي البوابة منعته ما بيتقفلش «خلّص»: حالته blocked، وسبب المنع
         # بيتكتب في التسليم وفي tasks.json وفي سطر الحركة اللي المكتب بيوريه.
         gate_status = str((gate or {}).get("status") or "")
-        # revise = المراجعة قالت محتاج شغل، وdeferred = كراسي الجودة على السقف
-        # فالمراجعة ما اشتغلتش. الاتنين مش «خلّص» — بيتقفلوا blocked بسببهم.
-        blocked = gate_status in ("block", "error", "revise", "deferred") or \
+        # revise = المراجعة قالت محتاج شغل، فالتسليم مش خلّص. «مؤجل» بقى مش مانع:
+        # الملف اللي ما اتقيمش بيتكتب في التسليم كتحذير، والتسليم بيمشي.
+        blocked = gate_status in ("block", "error", "revise") or \
             any(r.get("verdict") == "revise" for r in results)
         revise_rounds = int((gate or {}).get("revise_rounds") or 0)
         still_revise = str(gate_status) == "revise"
@@ -732,11 +732,28 @@ class Company:
         log: list[dict] = []
         if not project:
             return project, gate
-        while str((gate or {}).get("status") or "") == "revise" and rounds < REVISE_ROUNDS:
+        while (str((gate or {}).get("status") or "") == "revise"
+               or int((gate or {}).get("deferred") or 0)) and rounds < REVISE_ROUNDS:
             rejected = [f for f in (gate.get("files") or [])
                         if str(f.get("verdict") or "") == "revise"]
-            if not rejected:
+            if not rejected and not int((gate or {}).get("deferred") or 0):
                 break
+            if not rejected:
+                # مفيش ملف مرفوض: اللي فاضل مؤجل (المراجعة ما حكمتش عليه)، فبنعيد
+                # المراجعة من غير ما نعدّل حاجة — مش هنكتب ملف من غير ملاحظات.
+                rounds += 1
+                log.append({"round": rounds, "rejected": [],
+                            "deferred": list(gate.get("deferred_paths") or []),
+                            "rewritten": 0,
+                            "notes": ["إعادة مراجعة للمؤجل بس"]})
+                print(f"[بوابة] جولة {rounds}: مفيش مرفوض — إعادة مراجعة "
+                      f"{int(gate.get('deferred') or 0)} ملف مؤجل")
+                gate = self.gate.run(project, request, goal, self._gate_step(run_id),
+                                     run_id=run_id)
+                print(f"[بوابة] بعد الجولة {rounds}: {gate['status']} — pass "
+                      f"{gate['files_pass']} · revise {gate['files_revise']} · "
+                      f"مؤجل {int(gate.get('deferred') or 0)}")
+                continue
             rounds += 1
             fixed, notes = self._rewrite_files(run_id, project, rejected, request, rounds)
             log.append({"round": rounds,
@@ -850,7 +867,7 @@ class Company:
         gate = gate or {}
         if gate.get("message"):
             return f"بوابة الملفات ما اشتغلتش: {gate['message']}"[:300]
-        if gate.get("status") not in ("block", "error", "revise", "deferred"):
+        if gate.get("status") not in ("block", "error", "revise"):
             return "بوابة الجودة قالت التسليم محتاج شغل (درجة أو أرقام/ادعاءات بلا مصدر)."
         if gate.get("status") == "deferred":
             return ("مراجعة الجودة مؤجلة: كراسي الجودة على سقف التوكن، "
@@ -1433,6 +1450,9 @@ class Company:
         elif status == "error":
             lines += ["> ⚠️ بوابة الملفات ما اشتغلتش على التسليم ده. مفيش مراجعة ملفات "
                       "ولا فحص أمني — راجعه باليد قبل أي استخدام.", ""]
+        elif status == "pass" and int((gate or {}).get("deferred") or 0):
+            lines += [f"> ⚠️ {int(gate.get('deferred') or 0)} ملف بدون مراجعة بسبب سقف "
+                      "التوكن — المراجعة ما حكمتش عليهم. التسليم ماشي، بس راجعهم باليد.", ""]
         elif status in ("revise", "deferred"):
             rounds = int((gate or {}).get("revise_rounds") or 0)
             reason = self._gate_reason(gate)

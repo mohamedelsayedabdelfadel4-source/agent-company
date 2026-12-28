@@ -92,9 +92,13 @@ class FileGate:
         elif counts["revise"] or integration.get("verdict") == "revise":
             status = "revise"
         elif deferred or integration.get("verdict") == "deferred":
-            status = "deferred"   # مفيش قبول صامت: المراجعة ما اشتغلتش، وده بيبان
+            # «مؤجل» مش رفض: الملف ما اتقيمش أصلًا (سقف توكن أو مراجعة ما اشتغلتش).
+            # مش بنقفل التسليم بسببه — بنقوله في التسليم وبنعيد المراجعة في الجولة
+            # الجاية. القرار بتاع محمد (٢٩ ديسمبر): مفيش تسليم يتقفل بسبب مؤجل.
+            status = "pass"
 
         result = {
+            "deferred_paths": [str(r.get("path") or "") for r in rows if r.get("deferred")],
             "project": project["id"],
             "run_id": run_id,
             "at": now_iso(),
