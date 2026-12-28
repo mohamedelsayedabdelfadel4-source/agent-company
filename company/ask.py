@@ -17,7 +17,8 @@ from datetime import datetime
 
 from . import agents, realdata
 from .claims import audit_claims
-from .numbers import UNKNOWN, audit
+from . import numbers
+from .numbers import UNKNOWN
 from .pipeline import BudgetHold
 from .seats import DEPT_BY_ID, DEPARTMENTS, MANAGER_BY_DEPT, SEAT_BY_ID, SEATS
 
@@ -64,20 +65,98 @@ def _any_specialist() -> list[dict]:
             and not s.get("manager") and (s.get("fn") or "specialist") == "specialist"]
 
 
-def _gate(text: str, allowed: list[str]) -> dict:
-    """بوابة الأرقام والادعاءات: أي رقم أو ادعاء بلا مصدر مقروء بيتشال من الرد.
+HTTP = re.compile(r"https?://[^\s،؛»)\]]+")
+DATE = re.compile(r"[0-9٠-٩]{4}[-/][0-9٠-٩]{1,2}[-/][0-9٠-٩]{1,2}"
+                  r"|[0-9٠-٩]{1,2}[-/][0-9٠-٩]{1,2}[-/][0-9٠-٩]{2,4}"
+                  r"|\b(?:19|20)[0-9٠-٩]{2}\b")
 
-    اللي بيتشال بيتشال بجملته: رد مليان «غير معروف جنيه» مش رد، وقراية محمد
-    ليه أسوأ من إنه يقول «الجزء ده مفيش فيه رد موثّق». فالسطور اللي فيها رقم
-    اتشال بتخرج من الرد، والسبب بيتكتب تحته.
+
+LABEL = re.compile(r"(?:^|[\s(])(?:مرشح|المرشح|خطوة|نسخة|بند|جولة|صفحة|سطر|نقطة|رقم|"
+                    r"مهمة|المهمة|طور|الطور|إصدار)\s+$")
+
+
+def _label_before(line: str, start: int) -> bool:
+    """«مرشح 1» و«خطوة 2» ترقيم، لكن «التصميم الرقمي بـ ٥٠٠» مش ترقيم (رقمي ≠ رقم)."""
+    return bool(LABEL.search(line[max(0, start - 16):start]))
+
+
+def _number_kept(line: str, start: int, end: int, raw: str, marker_end: int,
+                 allowed: set[str], url_same_line: list[tuple[int, int]],
+                 url_next_line: bool) -> bool:
+    """القاعدة المشددة: الرقم يفضل بس لو مصدره مقروء أو مش رقم تسويقي أصلًا."""
+    if end <= marker_end:                       # ترقيم قائمة (1. 2.)
+        return True
+    if numbers.norm(raw) in allowed:            # رقم محمد قاله أو من بلوك بيانات الموقع
+        return True
+    if url_next_line:                           # لينك في السطر اللي بعده مباشرة
+        return True
+    for u_start, u_end in url_same_line:        # لينك جنبه في نفس السطر
+        if abs(u_start - end) <= 120 or abs(start - u_end) <= 120:
+            return True
+    if numbers._is_date_context(line, start, end):
+        return True
+    if DATE.search(line) and any(m.start() <= start and end <= m.end()
+                                 for m in DATE.finditer(line)):
+        return True
+    if numbers._is_dimension(line, start, end):   # ٣٦٠×٧٤٠
+        return True
+    if numbers._is_score(line, start, end):       # 10/10
+        return True
+    if _label_before(line, start):                # مرشح 1
+        return True
+    if numbers._safe_neighbor(line, end):         # 84.2% · 1200 توكن
+        return True
+    return False
+
+
+def _strict_numbers(text: str, allowed_texts) -> dict:
+    """كل رقم لازم جنبه لينك http في نفس السطر أو اللي بعده. «المصدر:» نصي مش مصدر."""
+    allowed: set[str] = set()
+    for item in allowed_texts or ():
+        allowed |= numbers.tokens(item)
+    lines = (text or "").splitlines()
+    removed: list[str] = []
+    out: list[str] = []
+    for index, line in enumerate(lines):
+        if not numbers.NUM.search(line):
+            out.append(line)
+            continue
+        marker = numbers.LIST_MARKER.match(line)
+        marker_end = marker.end() if marker else 0
+        same = [(m.start(), m.end()) for m in HTTP.finditer(line)]
+        nxt = lines[index + 1] if index + 1 < len(lines) else ""
+        next_has_url = bool(HTTP.search(nxt))
+        pieces: list[str] = []
+        last = 0
+        for match in numbers.NUM.finditer(line):
+            start, end, raw = match.start(), match.end(), match.group(0)
+            if _number_kept(line, start, end, raw, marker_end, allowed, same, next_has_url):
+                continue
+            prefix = ""
+            head = line[max(0, start - 2):start]
+            if head.endswith(("لـ", "بـ", "الـ")):
+                prefix = head[-2:]
+                start -= 2
+            pieces.append(line[last:start])
+            pieces.append(UNKNOWN)
+            last = end
+            removed.append(raw)
+        out.append("".join(pieces) + line[last:] if pieces else line)
+    return {"text": "\n".join(out), "count": len(removed), "removed": removed}
+
+
+def _gate(text: str, allowed: list[str]) -> dict:
+    """بوابة الأرقام والادعاءات: أي رقم بلا لينك مصدر بيتشال مع جملته.
+
+    اللي بيتشال بيتشال بجملته: رد مليان «غير معروف جنيه» مش رد.
     """
-    checked = audit(text or "", allowed)
-    claims = audit_claims(checked["text"], allowed)
+    strict = _strict_numbers(text or "", allowed)
+    claims = audit_claims(strict["text"], allowed)
     gated = claims["text"]
-    removed = int(checked["count"]) + int(claims["count"])
+    removed = int(strict["count"]) + int(claims["count"])
     if removed:
         gated = _drop_unknown(gated)
-    return {"text": gated, "unsourced": int(checked["count"]),
+    return {"text": gated, "unsourced": int(strict["count"]),
             "claims": int(claims["count"]), "removed": removed}
 
 

@@ -17,7 +17,7 @@ BASE = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(BASE))
 
 from company import agents  # noqa: E402
-from company.ask import AskDesk  # noqa: E402
+from company.ask import AskDesk, _strict_numbers  # noqa: E402
 from company.config import Config  # noqa: E402
 from company.db import DB  # noqa: E402
 from company.pipeline import Company  # noqa: E402
@@ -96,8 +96,34 @@ def run(company, route, **extra):
     return run_id, (company.store.snapshot().get("last_ask") or {})
 
 
+def check_strict_gate(problems: list[str]) -> None:
+    """القاعدة المشددة: رقم بلا لينك http في نفس السطر أو اللي بعده بيتشال."""
+    allowed = ["السعر اللي محمد قاله ٣٠٠ جنيه"]
+    dirty = "منافس ج: التصميم الرقمي بـ ٥٠٠ جنيه (المصدر: إعلان انستجرام، ١ فبراير ٢٠٢٧)."
+    out = _strict_numbers(dirty, allowed)
+    if "٥٠٠" in out["text"]:
+        problems.append("البوابة المشددة: رقم بمصدر نصي من غير لينك عدّى")
+    keep = [
+        ("لينك نفس السطر", "السعر ٥٠٠ جنيه https://example.com/a", "٥٠٠"),
+        ("لينك السطر اللي بعده", "السعر ٥٠٠ جنيه\nhttps://example.com/b", "٥٠٠"),
+        ("رقم محمد", "السعر ٣٠٠ جنيه للدعوة", "٣٠٠"),
+        ("مقاس", "اختبر على ٣٦٠×٧٤٠ بكسل", "٣٦٠"),
+        ("درجة", "التقييم 10/10", "10"),
+        ("ترقيم", "1. أول خطوة", "1"),
+        ("تاريخ", "آخر تحديث 2026-12-28", "2026"),
+    ]
+    for name, text, number in keep:
+        res = _strict_numbers(text, allowed)
+        if number not in res["text"]:
+            problems.append(f"البوابة المشددة شالت حاجة المفروض تفضل ({name}): {text!r}")
+    res = _strict_numbers("الهامش 84.2% من السعر", allowed)
+    if "84.2" not in res["text"]:
+        problems.append("البوابة المشددة شالت نسبة مئوية")
+
+
 def main() -> int:
     problems: list[str] = []
+    check_strict_gate(problems)
     with tempfile.TemporaryDirectory() as folder:
         tmp = Path(folder)
 
