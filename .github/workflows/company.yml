@@ -17,6 +17,10 @@ on:
           - run
           - review
         default: run
+      src:
+        description: "مصدر التشغيل: manual بإيد حد، cron من وركر كلاودفلير"
+        type: string
+        default: manual
 
 permissions:
   contents: write
@@ -79,7 +83,10 @@ jobs:
           MODEL_LADDER: 'gemini-3.5-flash-lite,gemini-3.1-flash-lite,gemini-flash-lite-latest'
           RUNS_PER_DAY: '48'
           RUN_TIMEOUT: '240'
-        run: python3 publish.py
+          SRC: ${{ inputs.src || 'manual' }}
+        run: |
+          echo "مصدر التشغيل: $SRC"
+          python3 publish.py
 
       - name: كوميت بس لما يحصل تغيير فعلي
         run: |
