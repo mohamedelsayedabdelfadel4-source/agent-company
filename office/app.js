@@ -403,9 +403,33 @@ function renderLog() {
 }
 
 /* ---------- المقترحات ---------- */
+function propKey(title) {
+  return String(title || "").replace(/[^\p{L}\p{N}]+/gu, "").toLowerCase();
+}
+
+/* نفس الاقتراح ما يظهرش مرتين، وأي حاجة موجودة أصلًا في الشركة بتتشال */
+function cleanProposals(list) {
+  const seats = (DATA.seats || []).map((s) => String(s.name || "").trim()).filter((n) => n.length >= 4);
+  const model = String(((DATA.raw.settings || {}).model) || "").trim();
+  const known = seats.concat(model ? [model] : []).map((x) => x.toLowerCase());
+  const seen = new Set();
+  const out = [];
+  list.forEach((p) => {
+    const key = propKey(p.title);
+    if (!key || seen.has(key)) return;
+    const title = String(p.title || "").toLowerCase();
+    if (known.some((k) => k && title.indexOf(k) >= 0)) return;
+    seen.add(key);
+    out.push(p);
+  });
+  return out;
+}
+
 function renderProps() {
   const box = document.getElementById("props");
-  const props = DATA.raw.proposals || [];
+  const allProps = DATA.raw.proposals || [];
+  const props = cleanProposals(allProps);
+  const dropped = allProps.length - props.length;
   const reviews = DATA.raw.reviews || [];
   let html = "";
   if (reviews.length) {
@@ -415,7 +439,8 @@ function renderProps() {
         '<span class="chip">' + D.esc(r.status || "") + "</span></div>" +
         (r.why ? '<p class="c-why">' + D.esc(r.why) + "</p>" : "") + "</div>").join("");
   }
-  html += '<div class="eyebrow sub">اقتراحات المحدّث</div>';
+  html += '<div class="eyebrow sub">اقتراحات المحدّث · ' + D.num(props.length) + " اقتراح" +
+    (dropped > 0 ? " (بعد شيل " + D.num(dropped) + " مكرر أو موجود)" : "") + "</div>";
   if (!props.length) {
     html += '<div class="empty">مفيش اقتراحات لسه. المحدّث بيدوّر مع كل طلب.</div>';
   } else {
@@ -443,7 +468,7 @@ function renderProps() {
   box.querySelectorAll("[data-decide]").forEach((btn) => {
     btn.addEventListener("click", () => {
       if (typeof window.decideProposal === "function") {
-        window.decideProposal(btn.getAttribute("data-id"), btn.getAttribute("data-decide"));
+        window.decideProposal(btn.getAttribute("data-id"), btn.getAttribute("data-decide"), btn);
       }
     });
   });
