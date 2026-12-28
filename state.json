@@ -119,6 +119,26 @@
       "provider_reason": ""
     },
     {
+      "id": "wabi",
+      "name": "Wabi",
+      "role": "مشرف خارجي موصول",
+      "dept": "management",
+      "kind": "human",
+      "duty": "مساعد محمد الخارجي الموصول بالشركة عبر جسر MCP محمي: بيبعت للشركة أسئلة ومهام من برّه وبيستلم تقاريرها هنا. كرسي ظاهر في المكتب بس مش موظف محلي: ما بيشتغلش بمزود من مزودين الشركة وما بيصرفش من توكنز الشركة، وشغل التخصص بينفّذه من مساحاته هو.",
+      "manager": false,
+      "hired": true,
+      "status": "idle",
+      "task": "",
+      "tokens": 0,
+      "last_summary": "",
+      "updated_at": "2026-12-28T17:55:52+00:00",
+      "tokens_today": 0,
+      "model": "",
+      "provider": "",
+      "provider_status": "",
+      "provider_reason": ""
+    },
+    {
       "id": "orchestrator",
       "name": "مدير المشاريع",
       "role": "يستلم الطلب ويقسّمه",
