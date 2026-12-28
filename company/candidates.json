@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T15:03:55+00:00",
+  "generated_at": "2026-12-28T16:38:23+00:00",
   "seats_total": 49,
   "gaps": {
     "engineering": [
@@ -98,24 +98,6 @@
       "reports_to_name": "مدير قسم الهندسة",
       "agency": [
         "Performance Benchmarker"
-      ]
-    },
-    {
-      "id": "pricing",
-      "name": "محلل تسعير",
-      "role": "سعر السوق والهامش",
-      "duty": "يقارن سعرنا بسعر السوق، ويحسب الهامش بعد التكلفة، ويقول السعر اللي ينفع واللي بيخسّر.",
-      "dept": "finance",
-      "dept_name": "المالية",
-      "score": 16,
-      "fills": [
-        "تسعير"
-      ],
-      "reason": "قسم المالية: بيسد «تسعير» — القدرات دي مطلوبة في القسم ومفيش كرسي مسؤول عنها دلوقتي (4 وكيل في القسم).",
-      "reports_to": "mgr_finance",
-      "reports_to_name": "مدير قسم المالية",
-      "agency": [
-        "Pricing Analyst"
       ]
     },
     {
