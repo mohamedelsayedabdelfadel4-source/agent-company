@@ -596,6 +596,7 @@ function switchTab(tab) {
   Object.keys(PANES).forEach((k) => {
     document.getElementById(PANES[k]).hidden = k !== tab;
   });
+  if (tab === "ctl" && typeof window.renderCtl === "function") window.renderCtl();
 }
 
 /* ---------- التحديد ---------- */
