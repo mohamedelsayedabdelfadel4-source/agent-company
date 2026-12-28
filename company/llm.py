@@ -201,6 +201,8 @@ PROVIDERS: dict[str, dict] = {
         "base_url": "https://openrouter.ai/api/v1",
         "key_env": "OPENROUTER_API_KEY", "key_url": "https://openrouter.ai/keys",
         "model_env": "OPENROUTER_MODEL", "default_model": "openrouter/free",
+        "key_check": {"method": "GET", "path": "/auth/key",
+                      "note_ar": "التحقق من المفتاح بطلب auth بس، مش نداء شات على موديل مجاني ممكن يرجع 429 سقف ويبان كأن المفتاح بايظ."},
         "models": ["openrouter/free", "google/gemma-4-31b-it:free",
                    "deepseek/deepseek-v4.1-flash-1214", "openai/gpt-6-luna"],
         "free": "موديلات مجانية",
@@ -520,6 +522,7 @@ def catalog() -> dict:
                 "default_model": spec.get("default_model", ""),
                 "models": list(spec.get("models") or []),
                 "notes_ar": spec.get("notes_ar", ""),
+                "key_check": spec.get("key_check"),
             }
             for pid, spec in PROVIDERS.items()
         ],
