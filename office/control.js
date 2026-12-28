@@ -48,10 +48,11 @@ async function fetchRepo(name, fallbackPath) {
   return res.json();
 }
 
-async function workerCall(action, payload) {
+async function workerCall(action, payload, ms) {
   const body = Object.assign({ action }, payload || {});
   const ctrl = typeof AbortController === "function" ? new AbortController() : null;
-  const timer = ctrl ? setTimeout(() => ctrl.abort(), 12000) : null;
+  const limit = ms || 12000;
+  const timer = ctrl ? setTimeout(() => ctrl.abort(), limit) : null;
   let res;
   try {
     res = await fetch(WORKER + "/", {
@@ -62,7 +63,7 @@ async function workerCall(action, payload) {
     });
   } catch (err) {
     if (timer) clearTimeout(timer);
-    return { status: 0, data: { ok: false, msg: "السيرفر ما ردّش في ١٢ ثانية — جرّب تاني." } };
+    return { status: 0, data: { ok: false, timeout: true, msg: "السيرفر مش بيرد (استنيت " + Math.round(limit / 1000) + " ثانية) — جرّب تاني." } };
   }
   if (timer) clearTimeout(timer);
   let data = null;
@@ -102,17 +103,17 @@ function askKey(message) {
   });
 }
 
-async function api(action, payload) {
+async function api(action, payload, ms) {
   if (!keyGet()) {
     const ok = await askKey();
     if (!ok) return { ok: false, msg: "محتاج المفتاح الأول." };
   }
-  let out = await workerCall(action, payload);
+  let out = await workerCall(action, payload, ms);
   if (out.status === 401) {
     keyClear();
     const ok = await askKey("المفتاح اللي محفوظ مش مقبول. اكتبه تاني.");
     if (!ok) return { ok: false, msg: "المفتاح غلط." };
-    out = await workerCall(action, payload);
+    out = await workerCall(action, payload, ms);
   }
   const data = out.data || {};
   const ok = out.status >= 200 && out.status < 300 && data.ok !== false;
@@ -293,18 +294,45 @@ function openKey(providerId) {
   const note = body.querySelector("#mk-note");
   body.querySelector("#mk-cancel").addEventListener("click", closeModal);
   const btn = body.querySelector("#mk-save");
-  btn.addEventListener("click", async () => {
-    const value = body.querySelector("#mk-in").value.trim();
-    if (value.length < 8) { note.textContent = "المفتاح قصير."; return; }
-    btn.disabled = true;
-    btn.textContent = "بنحفظ…";
-    const out = await api("secret", { provider: providerId, key: value });
+  const state = document.createElement("div");
+  state.className = "m-note mk-state";
+  note.parentNode.insertBefore(state, note);
+  const setState = (kind, text) => {
+    state.className = "m-note mk-state " + kind;
+    state.textContent = text;
+  };
+  const idle = () => {
     btn.disabled = false;
     btn.textContent = "احفظ المفتاح";
-    if (!out.ok) { note.textContent = out.msg; return; }
-    closeModal();
-    toast(out.msg, "ok");
-    renderCtl();
+  };
+  btn.addEventListener("click", async () => {
+    const input = body.querySelector("#mk-in");
+    const value = input.value.trim();
+    if (value.length < 8) { setState("bad", "المفتاح قصير — أقل من ٨ حروف."); return; }
+    btn.disabled = true;
+    btn.textContent = "بيتحفظ…";
+    setState("", "بنبعت المفتاح للسيرفر…");
+    const started = Date.now();
+    let out;
+    try {
+      out = await api("secret", { provider: providerId, key: value }, 10000);
+    } catch (err) {
+      out = { ok: false, msg: "مش قادر أوصل للسيرفر — جرّب تاني." };
+    }
+    if (!out || !out.ok) {
+      /* الفشل: النافذة تفضل مفتوحة والمفتاح ما يتمسحش من الخانة */
+      idle();
+      setState("bad", (out && out.msg) || "الحفظ فشل — جرّب تاني.");
+      return;
+    }
+    const secs = ((Date.now() - started) / 1000).toFixed(1);
+    setState("ok", "اتحفظ ✓" + (out.masked ? " · آخر ٤: " + out.masked : "") + " (" + secs + " ثانية)");
+    btn.textContent = "اتحفظ";
+    setTimeout(() => {
+      closeModal();
+      toast(out.msg + " (" + secs + " ثانية)", "ok");
+      renderCtl();
+    }, 900);
   });
   setTimeout(() => body.querySelector("#mk-in").focus(), 80);
 }
@@ -443,10 +471,13 @@ async function renderCtl() {
     const models = p.models || spec.models || [];
     const saved = (settings.providers && settings.providers[p.id]) || {};
     const current = saved.model || p.model || spec.default_model || "";
-    const status = p.status === "ready" ? "جاهز" : p.status === "needs_key" ? "محتاج مفتاح" : "مش متاح";
-    const last4 = saved.key_last4 ? "آخر ٤: " + saved.key_last4 : "";
+    const hasKey = !!saved.key_last4;
+    const status = hasKey ? "متصل" : p.status === "ready" ? "جاهز" : p.status === "needs_key" ? "محتاج مفتاح" : "مش متاح";
+    const last4 = hasKey
+      ? "آخر ٤: " + saved.key_last4 + (saved.key_updated ? " · اتحفظ " + D.relTime(saved.key_updated) : "")
+      : "";
     html += '<div class="ctl-prov"><div class="ctl-l"><b>' + D.esc(p.name_ar || p.name) +
-      ' <span class="pstat ' + D.esc(p.status || "") + '">' + D.esc(status) + "</span></b>" +
+      ' <span class="pstat ' + D.esc(hasKey ? "ready" : (p.status || "")) + '">' + D.esc(status) + "</span></b>" +
       "<small>" + D.esc(p.notes_ar || "") + "</small>" +
       (last4 ? '<small class="mask">' + D.esc(last4) + "</small>" : "") +
       '<small><a class="linkish" href="' + D.esc(p.key_url || "#") + '" target="_blank" rel="noopener">هات المفتاح من هنا</a></small>' +
