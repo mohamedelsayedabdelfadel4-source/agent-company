@@ -175,3 +175,13 @@ body.chat-open .composer{display:none}
 }
 
 .gap{margin-top:8px;font-size:10.5px;color:#e0c38a;border:1px solid rgba(216,168,71,.35);background:rgba(216,168,71,.08);border-radius:9px;padding:7px 10px}
+
+.decide{border-radius:9px;padding:9px 18px;font-family:inherit;font-size:11.5px;cursor:pointer;min-height:38px}
+.decide.ok{border:1px solid rgba(79,191,143,.45);background:rgba(79,191,143,.12);color:#bfe9d3}
+.decide.no{border:1px solid rgba(216,90,90,.4);background:rgba(216,90,90,.08);color:#f0bcbc}
+.task-row{display:flex;align-items:flex-start;gap:8px;padding:9px 0;border-bottom:1px solid var(--line);font-size:11px;color:#c2c7cf}
+.task-row .ttext{flex:1;min-width:0;line-height:1.7}
+.task-row .tid{color:var(--dim);font-size:10px;white-space:nowrap}
+.tstat{font-size:9.5px;padding:2px 8px;border-radius:999px;border:1px solid var(--line-2);color:var(--dim);white-space:nowrap}
+.tstat.done{border-color:rgba(79,191,143,.4);color:#9fe0bf}
+.tstat.pending{border-color:rgba(216,168,71,.45);color:#e0c38a}

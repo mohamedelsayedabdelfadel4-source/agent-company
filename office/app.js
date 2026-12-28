@@ -426,12 +426,27 @@ function renderProps() {
         '<p class="c-why">' + D.esc(prop.why || "") + "</p>" +
         (prop.body ? '<p class="c-duty">' + D.esc(prop.body) + "</p>" : "") +
         '<div class="c-foot"><span>' + D.esc(prop.by || "") + "</span><span>" +
-          D.relTime(prop.created_at) + "</span></div></div>";
+          D.relTime(prop.created_at) + "</span></div>" +
+        (prop.owner_decision
+          ? '<div class="c-foot"><span class="chip ' + (prop.owner_decision === "approved" ? "ok" : "bad") + '">' +
+              (prop.owner_decision === "approved" ? "وافقت عليه" : "رفضته") + "</span><span>" +
+              D.relTime(prop.decided_at) + "</span></div>"
+          : '<div class="c-foot"><button class="decide ok" type="button" data-decide="approve" data-id="' +
+              D.esc(prop.id) + '">وافق</button><button class="decide no" type="button" data-decide="reject" data-id="' +
+              D.esc(prop.id) + '">ارفض</button></div>') +
+        "</div>";
     }).join("");
   }
   html += '<div class="empty" style="text-align:start">المحدّث بيقترح من معرفة الموديل، مش من بحث حي على النت. ' +
     "أي اقتراح بيتوقف لحد ما محمد يوافق، والكود اللي يقترحه بيتراجع قبل ما يدخل الشركة.</div>";
   box.innerHTML = html;
+  box.querySelectorAll("[data-decide]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      if (typeof window.decideProposal === "function") {
+        window.decideProposal(btn.getAttribute("data-id"), btn.getAttribute("data-decide"));
+      }
+    });
+  });
 }
 
 /* ---------- الترشيحات ---------- */

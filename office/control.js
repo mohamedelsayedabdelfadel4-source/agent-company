@@ -299,6 +299,17 @@ function openKey(providerId) {
   setTimeout(() => body.querySelector("#mk-in").focus(), 80);
 }
 
+/* ---------- قرار على اقتراح ---------- */
+async function decideProposal(id, decision) {
+  const out = await api("decide", { id, decision });
+  toast(out.msg, out.ok ? "ok" : "bad");
+  if (!out.ok) return;
+  try {
+    DATA = await D.load();
+    renderProps();
+  } catch (e) { /* المشهد بيفضل زي ما هو */ }
+}
+
 /* ---------- تبويب التحكم ---------- */
 const SETTING_ROWS = [
   { key: "model", label: "الموديل الأساسي", hint: "الموديل اللي الشركة بتكتب وتراجع بيه.", type: "text" },
@@ -415,6 +426,24 @@ async function renderCtl() {
   });
   html += "</div>";
 
+  html += '<div class="ctl-sec"><div class="eyebrow sub">الطلبات في الطابور</div>';
+  let tasks = [];
+  try { tasks = await fetchRepo("tasks", "../tasks.json"); } catch (e) { tasks = []; }
+  if (!Array.isArray(tasks) || !tasks.length) {
+    html += '<div class="ctl-note">الطابور فاضي.</div>';
+  } else {
+    const open = tasks.filter((t) => t.status === "pending");
+    html += '<div class="ctl-note">' + D.num(open.length) + " مستنية · " +
+      D.num(tasks.length - open.length) + " خلصت. اكتب مهمة من صندوق «اسأل الشركة» واختار «مهمة للطابور».</div>";
+    html += tasks.slice(-5).reverse().map((t) => {
+      const st = t.status === "done" ? "خلصت" : t.status === "pending" ? "مستنية" : t.status;
+      return '<div class="task-row"><span class="tstat ' + D.esc(t.status) + '">' + D.esc(st) + "</span>" +
+        '<span class="ttext">' + D.esc(t.request || "") + "</span>" +
+        '<span class="tid">' + D.esc(t.id || "") + "</span></div>";
+    }).join("");
+  }
+  html += "</div>";
+
   html += '<div class="ctl-sec"><div class="eyebrow sub">آخر نتيجة</div>' +
     '<div class="last-line" id="last-line">' +
     (CTL.last ? (CTL.last.ok ? "✓ " : "× ") + D.esc(CTL.last.msg) : "لسه مفيش أكشن من الجهاز ده.") +
@@ -528,7 +557,12 @@ function chatOpen(open, seat) {
   if (seat !== undefined) CHAT.seat = seat || "";
   document.getElementById("chat").hidden = !open;
   document.body.classList.toggle("chat-open", open);
-  if (open) renderChat();
+  if (open) {
+    /* واحد بس مفتوح: المحادثة تقفل شيت المكتب */
+    document.getElementById("rail").classList.remove("open");
+    document.body.classList.remove("sheet-open");
+    renderChat();
+  }
 }
 
 function askMeta(a) {
@@ -633,6 +667,14 @@ function wireChat() {
     const input = document.getElementById("req");
     const question = input.value.trim();
     if (!question) { input.focus(); return; }
+    if (route === "task") {
+      input.value = "";
+      api("task", { request: question }).then((out) => {
+        toast(out.msg, out.ok ? "ok" : "bad");
+        if (out.ok) renderCtl();
+      });
+      return;
+    }
     const seat = route === "seat" ? selected : "";
     if (route === "seat" && !seat) { toast("دوس على كرسي في المخطط الأول.", "bad"); return; }
     input.value = "";
