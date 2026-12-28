@@ -230,6 +230,18 @@ def main() -> int:
         run_autohire(cfg, settings)
         refresh_providers(cfg)
         print("مفيش مهام مستنية في tasks.json.")
+        # زرار «شغّل الشركة» لازم يعمل شغل بجد: لو الطابور فاضي، دورة المراجعة
+        # هي الشغل الحقيقي (بتراجع النهاردة وتطلع مقترحات). التشغيل المجدول
+        # بيفضل خفيف زي ما هو عشان ما يستهلكش توكن كل ساعة على الفاضي.
+        if os.environ.get("GITHUB_EVENT_NAME", "") == "workflow_dispatch":
+            print("التشغيل ده من المكتب — الشركة بتعمل مراجعة النهاردة بدل ما تقعد.")
+            rev_db = DB(DB_PATH)
+            reviewer = DailyReview(cfg, store, rev_db, LLM(cfg), BASE / "data")
+            result = reviewer.run(manual=True)
+            print(f"مراجعة: {result.get('status')} — {result.get('message', '')}")
+            state = payload(cfg, store, rev_db)
+            write_json(STATE, state)
+            write_json(LOG, merged_log(state, rev_db))
         return 0
     task = pending[0]
     company_state = store.data.setdefault("company", {})
