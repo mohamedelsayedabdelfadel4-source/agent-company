@@ -41,6 +41,11 @@ RUN_TIMEOUT = int(os.environ.get("RUN_TIMEOUT", "240") or "240")
 LOG_KEEP = 200
 SETTINGS = BASE / "settings.json"
 
+# الشغل الافتراضي لما محمد يدوس «شغّل الشركة» والطابور فاضي ومفيش مراجعة مستحقة:
+# خطوة تحسين واحدة بيسلّمها الشركة زي أي مهمة، بدل ما التشغيل يرجع من غير أي أثر.
+OFFICE_TASK = ("راجع حالة الشركة النهاردة من state.json: أهم حاجة ناقصة، وأول خطوة عملية "
+               "تعملها الأسبوع ده. سلّم خطوات قابلة للتنفيذ، وأي رقم معاه مصدره.")
+
 def load_settings() -> dict:
     """الإعدادات اللي لوحة التحكم بتكتبها. أي قيمة ناقصة بترجع للافتراضي."""
     return settings_mod.load(SETTINGS)
@@ -266,6 +271,12 @@ def main() -> int:
             reviewer = DailyReview(cfg, store, rev_db, LLM(cfg), BASE / "data")
             result = reviewer.run(manual=True)
             print(f"مراجعة: {result.get('status')} — {result.get('message', '')}")
+            if result.get("status") != "done":
+                # حتى المراجعة مالقيتش يوم يستاهل. الشركة بتشتغل على خطوة حقيقية
+                # عشان الزرار ما يرجعش «نجاح» والصفحة زي ما هي.
+                print("مفيش مراجعة مستحقة — الشركة بتشتغل على خطوة تحسين فعلية.")
+                last = run_one(cfg, store, rev_db, OFFICE_TASK)
+                print(f"شغل المكتب: {last.get('status')} — {(last.get('goal') or last.get('request') or '')[:90]}")
             state = payload(cfg, store, rev_db)
             write_json(STATE, state)
             write_json(LOG, merged_log(state, rev_db))
