@@ -56,7 +56,7 @@ def load_json(path: Path, default):
 
 
 def write_json(path: Path, data) -> None:
-    tmp = path.with_suffix(path.suffix + ".tmp")
+    tmp = path.with_suffix(path.suffix + f".{os.getpid()}.tmp")
     tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     tmp.replace(path)
 
@@ -147,7 +147,10 @@ def main() -> int:
         print("مفيش GEMINI_API_KEY، فمفيش رد حقيقي. السؤال بيفضل مستني.")
         return 0
 
-    items = load_json(ASKS, [])
+    items = load_json(ASKS, None)
+    if items is None and ASKS.exists():
+        print("asks.json بايظ — مش هكتب فوقه وأمسح تاريخ الأسئلة. صلّحه الأول.")
+        return 1
     if not isinstance(items, list):
         items = []
     request = pick_request(items)
@@ -168,6 +171,7 @@ def main() -> int:
 
     store = StateStore(STATE, cfg.mode, cfg.model)
     db = DB(DB_PATH)
+    db.seed_from_log(load_json(LOG, {}) or {}, store.snapshot().get("reviews"))
     company = Company(cfg, store, db, LLM(cfg), OUTPUTS)
 
     # السؤال بيتعلّم «شغال» قبل ما نبدأ، عشان لو الووركفلو وقع يبان إنه اتبدأ
@@ -192,6 +196,13 @@ def main() -> int:
                         "error": "السؤال مكمّلش في الوقت المسموح.",
                         "finished_at": now_iso()})
         save_ask(items, request)
+        def _unstick(state: dict) -> None:
+            state.setdefault("totals", {})["running"] = False
+            if (state.get("last_ask") or {}).get("status") == "running":
+                state["last_ask"] = {**state["last_ask"], "status": "failed",
+                                     "error": "السؤال مكمّلش في الوقت المسموح."}
+        store.update(_unstick)
+        store.reset_statuses()
         print("السؤال مكمّلش في الوقت المسموح.")
         return 0
 

@@ -33,10 +33,14 @@ def load(path: Path | None = None) -> dict:
 
 def caps(data: dict | None) -> dict:
     raw = (data or {}).get("caps")
+    if not isinstance(raw, dict):
+        # مفيش قسم حدود أصلًا: الافتراضي المحافظ، مش «مفتوح». قبل كده
+        # DEFAULT_CAPS كان معرّف ومش بيستخدم، وغياب القسم كان معناه بلا سقف.
+        return dict(DEFAULT_CAPS)
     out: dict[str, int] = {}
     for key in ("per_request", "per_day", "per_agent"):
         try:
-            value = int((raw or {}).get(key) or 0)
+            value = int(raw.get(key) or 0)
         except (TypeError, ValueError):
             value = 0
         out[key] = value if value > 0 else 0
@@ -83,6 +87,16 @@ def apply(cfg, data: dict | None) -> None:
         cfg.model = model
         for key in list(cfg.models):
             cfg.models[key] = model
+        models_map = getattr(cfg, "provider_models", None)
+        if isinstance(models_map, dict):
+            models_map["gemini"] = model
+    # سلّم موديلات جيميناي من اللوحة: قبل كده settings.json كان فيه
+    # model_ladder ومحدش بيطبقه غير publish.py، فالتشغيل المحلي كان بيجاهله.
+    ladder = data.get("model_ladder")
+    if isinstance(ladder, list):
+        clean = list(dict.fromkeys(str(m).strip() for m in ladder if str(m).strip()))
+        if clean:
+            cfg.model_ladder = clean
     limits = caps(data)
     if limits["per_request"]:
         cfg.max_output_tokens = min(cfg.max_output_tokens, limits["per_request"])

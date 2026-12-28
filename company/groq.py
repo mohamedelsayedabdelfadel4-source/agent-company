@@ -13,7 +13,11 @@ ENDPOINT = "https://api.groq.com/openai/v1/chat/completions"
 
 
 class GroqError(Exception):
-    pass
+    """خطأ Groq ومعاه كود HTTP لو موجود، عشان llm.py يصنفه زي باقي المزوّدين."""
+
+    def __init__(self, message: str, status: int = 0) -> None:
+        super().__init__(message)
+        self.status = status
 
 
 class GroqAdapter:
@@ -45,7 +49,7 @@ class GroqAdapter:
             method="POST",
         )
         try:
-            with urllib.request.urlopen(request, timeout=60) as response:
+            with urllib.request.urlopen(request, timeout=90) as response:
                 data = json.loads(response.read().decode("utf-8"))
         except urllib.error.HTTPError as exc:
             detail = ""
@@ -53,18 +57,33 @@ class GroqAdapter:
                 detail = exc.read().decode("utf-8", "replace")[:300]
             except Exception:  # noqa: BLE001
                 pass
-            raise GroqError(f"Groq رجّع خطأ ({exc.code}). {detail}") from exc
+            raise GroqError(f"Groq رجّع خطأ ({exc.code}). {detail}", status=exc.code) from exc
         except urllib.error.URLError as exc:
             raise GroqError(f"مفيش اتصال بـ Groq. {exc.reason}") from exc
 
-        text = ((data.get("choices") or [{}])[0].get("message") or {}).get("content", "").strip()
+        message = ((data.get("choices") or [{}])[0].get("message") or {})
+        content = message.get("content")
+        text = content.strip() if isinstance(content, str) else ""
+        if not text:
+            # رد فاضي مش نجاح: لو رجعناه كده الخطوة اللي بعدها هتشتغل على هوا.
+            finish = (data.get("choices") or [{}])[0].get("finish_reason") or "مش معروف"
+            raise GroqError(f"Groq رجّع نص فاضي (السبب: {finish}).")
         usage = data.get("usage") or {}
         parsed = None
         if schema:
-            try:
-                parsed = json.loads(text)
-            except ValueError:
-                parsed = None
+            # نفس تسامح المسار الرئيسي: JSON جوّه ``` أو كلام حواليه.
+            candidates = [text]
+            start, end = text.find("{"), text.rfind("}")
+            if 0 <= start < end:
+                candidates.append(text[start:end + 1])
+            for candidate in candidates:
+                try:
+                    value = json.loads(candidate)
+                except ValueError:
+                    continue
+                if isinstance(value, dict):
+                    parsed = value
+                    break
         return {
             "text": text,
             "json": parsed,

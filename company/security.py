@@ -35,7 +35,7 @@ from pathlib import Path
 
 NOSEC = re.compile(r"nosec(?::\s*([a-z0-9_\-.\s,]+))?", re.I)
 PLACEHOLDERS = ("os.environ", "getenv", "process.env", "environ", "${{", "${", "env(",
-                "secrets.", "<", ">", "...", "xxx", "your_", "your-", "changeme",
+                "secrets.", "...", "xxx", "your_", "your-", "changeme",
                 "example", "placeholder", "***", "{{", "}}", "%s", "f\"", "f'", "none",
                 "null", "true", "false", "todo", "tbd")
 ENV_KEY = re.compile(
@@ -80,6 +80,16 @@ RULES: list[dict] = [
      "why": "التوكن بيدي تحكم كامل في البوت وقنواته.",
      "fix": "شيله، واعمل /revoke من BotFather، وحطه في الڤولت.",
      "pattern": re.compile(r"\b\d{8,10}:AA[A-Za-z0-9_\-]{30,}")},
+    {"id": "secret.groq_key", "severity": "block", "redact": True,
+     "title": "مفتاح Groq",
+     "why": "مفتاح شغّال في ملف عام بيتحرق أو يتسرق.",
+     "fix": "شيله، حوّله لسرّ، واعمل تدوير.",
+     "pattern": re.compile(r"\bgsk_[A-Za-z0-9_\-]{20,}")},
+    {"id": "secret.bearer", "severity": "block", "redact": True,
+     "title": "توكن Bearer مكتوب في ملف",
+     "why": "توكن الوصول في ملف عام = دخول مفتوح لأي حد يقراه.",
+     "fix": "شيله واعمل تدوير، واقراه من متغير بيئة/سرّ.",
+     "pattern": re.compile(r"(?i)\bBearer\s+[A-Za-z0-9_\-\.]{20,}")},
     {"id": "secret.jwt", "severity": "block", "redact": True,
      "title": "JWT شغّال",
      "why": "JWT من غير ما تنتهي صلاحيته = جلسة مفتوحة لأي حد يلاقيه.",
@@ -94,7 +104,8 @@ RULES: list[dict] = [
      "title": "كلمة سر ثابتة",
      "why": "كلمة سر في الكود مش سرّ، وأي حد بيقرا الملف بيدخل بيها.",
      "fix": "شيل الكلمة، وخلّي الدخول بمتغير بيئة أو ڤولت.",
-     "pattern": re.compile(r"(?i)\b(?:password|passwd|pwd)\s*[:=]\s*[\"']([^\"']{6,})[\"']")},
+     "pattern": re.compile(r"(?i)(?:\b(?:password|passwd|pwd)|كلمة\s+السر|كلمه\s+السر)"
+                           r"\s*[:=]\s*[\"']?([^\s\"']{6,})[\"']?")},
 
     # ---------- صلاحيات واسعة
     {"id": "perm.tls_verify_off", "severity": "block",
@@ -166,13 +177,14 @@ RULES: list[dict] = [
      "title": "رقم موبايل في ملف",
      "why": "الريبو والتسليمات عامة، ورقم عميل حقيقي فيها تسريب بيانات.",
      "fix": "استبدله برقم وهمي واضح إنه مش حقيقي، أو احذفه.",
-     "pattern": re.compile(r"\b01[0125]\d{8}\b")},
+     "pattern": re.compile(r"(?<!\d)(?:\+20[\s\-]?|0020[\s\-]?|0)1[0125](?:[\s\-]?\d){8}(?!\d)"
+                           r"|٠١[٠١٢٥][٠-٩]{8}")},
     {"id": "leak.national_id", "severity": "block", "redact": True,
      "title": "رقم قومي في ملف",
      "why": "بيانات هوية كاملة، وممنوعة في ملف عام.",
      "fix": "احذفه، ولو محتاج مثال استخدم رقم وهمي.",
      "pattern": re.compile(r"\b[23]\d{13}\b")},
-    {"id": "leak.email", "severity": "warn", "redact": True,
+    {"id": "leak.email", "severity": "block", "redact": True,
      "title": "إيميل في ملف",
      "why": "إيميل حقيقي في ملف عام تسريب، والإيميل الوهمي أحسن.",
      "fix": "اتأكد إنه إيميل مثال (example.com) أو احذفه.",
@@ -268,17 +280,20 @@ def _placeholder(value: str, min_len: int = 12, unquoted: bool = False) -> bool:
     return any(mark in low for mark in PLACEHOLDERS)
 
 
-def scan_text(text: str) -> list[dict]:
-    """كل مخالفة في نص: القاعدة، الخطورة، السطر، والسبب والعلاج."""
+def scan_text(text: str, honor_nosec: bool = True) -> list[dict]:
+    """كل مخالفة في نص: القاعدة، الخطورة، السطر، والسبب والعلاج.
+
+    honor_nosec=False لتسليمات الموديل: اللي كتب الملف ما يعفيش نفسه بـ`# nosec`.
+    """
     findings: list[dict] = []
     for number, line in enumerate((text or "").splitlines(), 1):
-        if _suppressed(line):
+        if honor_nosec and _suppressed(line):
             continue
         for rule in RULES:
             match = rule["pattern"].search(line)
             if not match:
                 continue
-            if _suppressed(line, rule["id"]):
+            if honor_nosec and _suppressed(line, rule["id"]):
                 continue
             if rule["id"] == "secret.assignment":
                 value = next((g for g in match.groups()[1:] if g), "")
@@ -290,8 +305,16 @@ def scan_text(text: str) -> list[dict]:
             elif rule["id"] == "secret.hardcoded_password":
                 if _placeholder(match.group(1) or "", min_len=6):
                     continue
+            elif rule["id"] == "leak.email":
+                domain = match.group(0).rsplit("@", 1)[-1].lower()
+                if domain.startswith(("example.", "test.", "localhost")) or \
+                        domain in ("example.com", "example.org", "example.net"):
+                    continue   # إيميل مثال واضح، مش بيانات عميل
+            severity = rule["severity"]
+            if rule["id"] == "leak.email" and honor_nosec:
+                severity = "warn"   # كود الشركة: إيميل بوت/تواصل معروف، مش تسليم عميل
             findings.append({
-                "rule": rule["id"], "severity": rule["severity"], "title": rule["title"],
+                "rule": rule["id"], "severity": severity, "title": rule["title"],
                 "why": rule["why"], "fix": rule["fix"], "line": number,
                 "sample": _sample(match, rule),
             })
@@ -306,7 +329,7 @@ def verdict_of(findings: list[dict]) -> str:
     return "pass"
 
 
-def scan_file(path: str | Path) -> dict:
+def scan_file(path: str | Path, honor_nosec: bool = True) -> dict:
     path = Path(path)
     name = path.name
     findings: list[dict] = []
@@ -340,12 +363,13 @@ def scan_file(path: str | Path) -> dict:
     except UnicodeDecodeError:
         return {"path": str(path), "name": name, "lines": 0,
                 "verdict": verdict_of(findings), "findings": findings}
-    findings.extend(scan_text(text))
+    findings.extend(scan_text(text, honor_nosec=honor_nosec))
     return {"path": str(path), "name": name, "lines": len(text.splitlines()),
             "verdict": verdict_of(findings), "findings": findings}
 
 
-def scan_paths(root: str | Path, skip_dirs=None, skip_files=None) -> dict:
+def scan_paths(root: str | Path, skip_dirs=None, skip_files=None,
+               honor_nosec: bool = True) -> dict:
     """فحص شجرة كاملة. بيرجع تقرير جاهز للعرض والحفظ."""
     root = Path(root)
     skip_dirs = set(SKIP_DIRS if skip_dirs is None else skip_dirs)
@@ -361,7 +385,7 @@ def scan_paths(root: str | Path, skip_dirs=None, skip_files=None) -> dict:
         if path.name in skip_files or path.suffix.lower() in SKIP_SUFFIX:
             skipped.append(rel)
             continue
-        item = scan_file(path)
+        item = scan_file(path, honor_nosec=honor_nosec)
         item["path"] = rel
         files.append(item)
     blocks = sum(1 for f in files for x in f["findings"] if x["severity"] == "block")

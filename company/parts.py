@@ -189,7 +189,10 @@ def part_files(text: str) -> list[dict]:
                 continue
             files.append({"name": rel, "title": _title_of(body) or Path(rel).stem,
                           "content": body + "\n"})
-        return files[:MAX_FILES_PER_PART]
+        if len(files) > MAX_FILES_PER_PART:
+            files = files[:MAX_FILES_PER_PART]
+            files[0]["overflow"] = True   # الباقي اتشال — البوابة لازم تشوفه وتوقف
+        return files
 
     files: list[dict] = []
     counter = 0
@@ -230,6 +233,8 @@ def build_project(root: Path, run_id: str, request: str, goal: str,
     كل عنصر في `parts` فيه: title, text, واختياري dept/owner.
     """
     root = Path(root)
+    if not run_id or "/" in run_id or "\\" in run_id or run_id in (".", ".."):
+        raise ValueError(f"معرّف تشغيل مش صالح كاسم فولدر: {run_id!r}")
     proj_dir = root / run_id
     if proj_dir.exists():
         shutil.rmtree(proj_dir)
@@ -285,6 +290,7 @@ def build_project(root: Path, run_id: str, request: str, goal: str,
         })
 
     project = {
+        "dropped_parts": max(0, len(parts) - MAX_PARTS),
         "id": run_id,
         "dir": str(proj_dir),
         "parts": out_parts,
@@ -413,6 +419,9 @@ def check_tree(project: dict) -> list[str]:
     problems: list[str] = []
     if not project["parts"]:
         problems.append("المشروع من غير أي جزء.")
+    if project.get("dropped_parts"):
+        problems.append(f"فيه {project['dropped_parts']} جزء اتشال عشان سقف الأجزاء "
+                        f"({MAX_PARTS}) — المشروع محتاج يتقسم.")
     seen: dict[str, str] = {}
     for part in project["parts"]:
         if not part["files"]:

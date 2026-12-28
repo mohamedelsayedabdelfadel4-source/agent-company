@@ -3,8 +3,11 @@ from __future__ import annotations
 
 import sqlite3
 import threading
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from zoneinfo import ZoneInfo
+
+CAIRO = ZoneInfo("Africa/Cairo")
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS runs (
@@ -91,8 +94,16 @@ def now_iso() -> str:
 
 
 def today_start_iso() -> str:
-    start = datetime.now().astimezone().replace(hour=0, minute=0, second=0, microsecond=0)
+    start = datetime.now(CAIRO).replace(hour=0, minute=0, second=0, microsecond=0)
     return start.isoformat()
+
+
+def _parse_iso(value) -> datetime | None:
+    try:
+        parsed = datetime.fromisoformat(str(value or ""))
+    except ValueError:
+        return None
+    return parsed if parsed.tzinfo else parsed.replace(tzinfo=timezone.utc)
 
 
 class DB:
@@ -181,33 +192,83 @@ class DB:
         ).fetchall()
         return [dict(r) for r in rows]
 
-    def tokens_today(self, seat_id: str | None = None) -> int:
-        """التوكن اللي بيتحسب على السقوف.
-
-        خطوات وضع التجربة مش بتتحسب: مفيش موديل اشتغل ولا توكن حقيقي اتصرف،
-        فمينفعش تشيل من كوتة اليوم. بتفضل متسجلة في السجل برقمها التقديري.
-        """
-        start = today_start_iso()
+    def _tokens_since(self, start: datetime, seat_id: str | None = None) -> int:
+        # بنقرا صفوف آخر يومين تقريبًا وبنقارن كتواريخ حقيقية، لأن مقارنة
+        # النصوص بين +00:00 و+02:00 بتغلط حوالين نص الليل.
+        floor = (start - timedelta(days=2)).astimezone(timezone.utc).isoformat()
         if seat_id:
             rows = self._exec(
-                "SELECT COALESCE(SUM(tokens),0) AS t FROM steps "
-                "WHERE started_at>=? AND seat_id=? AND COALESCE(mode,'')<>'dry'",
-                (start, seat_id),
-            ).fetchall()
+                "SELECT started_at, tokens FROM steps WHERE started_at>=? AND seat_id=? "
+                "AND COALESCE(mode,'')<>'dry'", (floor, seat_id)).fetchall()
         else:
             rows = self._exec(
-                "SELECT COALESCE(SUM(tokens),0) AS t FROM steps "
-                "WHERE started_at>=? AND COALESCE(mode,'')<>'dry'", (start,)
-            ).fetchall()
-        return int(rows[0]["t"] or 0)
+                "SELECT started_at, tokens FROM steps WHERE started_at>=? "
+                "AND COALESCE(mode,'')<>'dry'", (floor,)).fetchall()
+        total = 0
+        for row in rows:
+            at = _parse_iso(row["started_at"])
+            if at is not None and at >= start:
+                total += int(row["tokens"] or 0)
+        return total
+
+    def tokens_today(self, seat_id: str | None = None) -> int:
+        """التوكن اللي بيتحسب على السقوف، من نص ليل القاهرة.
+
+        خطوات وضع التجربة مش بتتحسب: مفيش موديل اشتغل ولا توكن حقيقي اتصرف.
+        """
+        start = datetime.now(CAIRO).replace(hour=0, minute=0, second=0, microsecond=0)
+        return self._tokens_since(start, seat_id)
 
     def tokens_by_seat_today(self) -> dict[str, int]:
+        start = datetime.now(CAIRO).replace(hour=0, minute=0, second=0, microsecond=0)
+        floor = (start - timedelta(days=2)).astimezone(timezone.utc).isoformat()
         rows = self._exec(
-            "SELECT seat_id, COALESCE(SUM(tokens),0) AS t FROM steps "
-            "WHERE started_at>=? AND COALESCE(mode,'')<>'dry' GROUP BY seat_id",
-            (today_start_iso(),),
-        ).fetchall()
-        return {r["seat_id"]: int(r["t"] or 0) for r in rows}
+            "SELECT seat_id, started_at, tokens FROM steps WHERE started_at>=? "
+            "AND COALESCE(mode,'')<>'dry'", (floor,)).fetchall()
+        out: dict[str, int] = {}
+        for row in rows:
+            at = _parse_iso(row["started_at"])
+            if at is not None and at >= start and row["seat_id"]:
+                out[row["seat_id"]] = out.get(row["seat_id"], 0) + int(row["tokens"] or 0)
+        return out
+
+    def seed_from_log(self, log: dict, reviews: list[dict] | None = None) -> int:
+        """بيزرع خطوات log.json في قاعدة فاضية.
+
+        على GitHub Actions قاعدة البيانات بتتولد من الصفر كل تشغيل (data/
+        مش في الريبو)، فمن غير البذرة دي سقوف اليوم والكرسي بتتصفر كل
+        ٥ دقايق ومش بتتنفذ أصلًا. log.json هو السجل المرفوع، فبنرجّع منه.
+        """
+        inserted = 0
+        with self.lock:
+            for step in (log or {}).get("steps") or []:
+                if not isinstance(step, dict) or not step.get("id"):
+                    continue
+                cur = self.conn.execute(
+                    "INSERT OR IGNORE INTO steps (id, run_id, seat_id, seat_name, role,"
+                    " task, output, tokens_in, tokens_out, tokens, mode, model, status,"
+                    " started_at, ended_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                    (step["id"], step.get("run_id") or "", step.get("seat_id") or "",
+                     step.get("seat_name") or "", step.get("role") or "",
+                     step.get("task") or "", "", int(step.get("tokens") or 0), 0,
+                     int(step.get("tokens") or 0), step.get("mode") or "",
+                     step.get("model") or "", step.get("status") or "done",
+                     step.get("started_at") or "", step.get("ended_at") or ""))
+                inserted += cur.rowcount
+            for review in reviews or []:
+                if not isinstance(review, dict) or not review.get("id"):
+                    continue
+                self.conn.execute(
+                    "INSERT OR IGNORE INTO reviews (id, review_date, created_at, digest,"
+                    " title, body, why, kind, target, status, tokens, mode, repeat_of)"
+                    " VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                    (review["id"], review.get("date") or "", review.get("created_at") or "",
+                     "", review.get("title") or "", review.get("body") or "",
+                     review.get("why") or "", review.get("kind") or "",
+                     review.get("target") or "", review.get("status") or "pending",
+                     int(review.get("tokens") or 0), "", review.get("repeat_of") or ""))
+            self.conn.commit()
+        return inserted
 
     # --- المرشحين (٣ لكل مهمة)
     def add_candidate(self, candidate_id: str, run_id: str, task_key: str, seat_id: str,

@@ -82,7 +82,7 @@ def load_json(path: Path, default):
 
 
 def write_json(path: Path, data) -> None:
-    tmp = path.with_suffix(path.suffix + ".tmp")
+    tmp = path.with_suffix(path.suffix + f".{os.getpid()}.tmp")
     tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     tmp.replace(path)
 
@@ -190,13 +190,16 @@ def task_outcome(last: dict) -> tuple[str, dict]:
     """
     project = (last or {}).get("project") or {}
     gate = str(project.get("gate") or "")
-    if gate not in ("block", "error"):
+    if gate not in ("block", "error", "revise", "deferred"):
         return "", {}
     reason = str((last or {}).get("blocked_reason") or "").strip()
     if not reason:
         security_ = project.get("security")
-        reason = ("التسليم موقوف على بوابة الملفات" if gate == "block"
-                  else "بوابة الملفات ما اشتغلتش") + (f" (الأمن: {security_})" if security_ else "")
+        reason = ({"block": "التسليم موقوف على بوابة الملفات",
+                   "error": "بوابة الملفات ما اشتغلتش",
+                   "revise": "بوابة الملفات قالت التسليم محتاج شغل",
+                   "deferred": "مراجعة الجودة مؤجلة (كراسي الجودة على السقف)"}[gate]
+                  + (f" (الأمن: {security_})" if security_ else ""))
     return "blocked", {
         "run_id": (last or {}).get("id") or "",
         "deliverable": (last or {}).get("deliverable") or "",
@@ -212,10 +215,12 @@ def task_outcome(last: dict) -> tuple[str, dict]:
 def run_one(cfg: Config, store: StateStore, db: DB, request: str,
             candidates: int | None = None) -> dict:
     company = Company(cfg, store, db, LLM(cfg), OUTPUTS)
-    company.start(request, candidates)
+    run_id = company.start(request, candidates)
     deadline = time.time() + RUN_TIMEOUT
     while company.busy() and time.time() < deadline:
         time.sleep(1)
+    if company.busy():
+        return {"id": run_id, "status": "running", "deliverable": ""}
     return store.data.get("last_run") or {}
 
 
@@ -236,6 +241,7 @@ def main() -> int:
         # زرار «راجع النهاردة» في اللوحة بيوصل هنا: مراجعة بدري بدل تشغيل مهمة.
         store = StateStore(STATE, cfg.mode, cfg.model)
         db = DB(DB_PATH)
+        db.seed_from_log(load_json(LOG, {}) or {}, store.snapshot().get("reviews"))
         reviewer = DailyReview(cfg, store, db, LLM(cfg), BASE / "data")
         result = reviewer.run(manual=True)
         state = payload(cfg, store, db)
@@ -259,7 +265,8 @@ def main() -> int:
         return 0
     pending = [t for t in tasks if isinstance(t, dict) and t.get("status") == "pending"]
     if not pending:
-        run_autohire(cfg, settings)
+        if not demo:
+            run_autohire(cfg, settings)
         refresh_providers(cfg)
         print("مفيش مهام مستنية في tasks.json.")
         # زرار «شغّل الشركة» لازم يعمل شغل بجد: لو الطابور فاضي، دورة المراجعة
@@ -268,6 +275,7 @@ def main() -> int:
         if os.environ.get("GITHUB_EVENT_NAME", "") == "workflow_dispatch":
             print("التشغيل ده من المكتب — الشركة بتعمل مراجعة النهاردة بدل ما تقعد.")
             rev_db = DB(DB_PATH)
+            rev_db.seed_from_log(load_json(LOG, {}) or {}, store.snapshot().get("reviews"))
             reviewer = DailyReview(cfg, store, rev_db, LLM(cfg), BASE / "data")
             result = reviewer.run(manual=True)
             print(f"مراجعة: {result.get('status')} — {result.get('message', '')}")
@@ -291,6 +299,7 @@ def main() -> int:
         return 0
 
     db = DB(DB_PATH)
+    db.seed_from_log(load_json(LOG, {}) or {}, store.snapshot().get("reviews"))
     day_cap = settings_caps(settings)["per_day"]
     if day_cap and db.tokens_today() >= day_cap:
         print(f"حد التوكن اليومي خلص ({db.tokens_today()}/{day_cap}). الشركة ترجع بكرة.")
@@ -348,7 +357,8 @@ def main() -> int:
     write_json(TASKS, tasks)
 
     # بعد الشغل: الشركة بتكبر لوحدها لو فيه فجوة حقيقية ومزود مجاني جاهز
-    hired = run_autohire(cfg, settings)
+    # (مش في وضع التجربة: التجربة ما تلمسش فريق الشركة الحقيقي)
+    hired = {} if demo else run_autohire(cfg, settings)
     if hired.get("hired"):
         # الكرسي الجديد اتكتب في state.json على القرص؛ نعيد تحميله عشان
         # الكتابة الجاية متشيلهوش (الـstore في الذاكرة اتعمل قبل التوظيف).

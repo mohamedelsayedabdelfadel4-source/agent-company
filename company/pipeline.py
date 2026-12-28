@@ -103,7 +103,12 @@ class Budget:
     def __init__(self, cfg, db) -> None:
         self.cfg = cfg
         self.db = db
-        self.lock = threading.Lock()
+        self.lock = threading.RLock()
+        # حجز تقديري للخطوات اللي شغالة دلوقتي: من غيره ٣ مهام متوازية كلها
+        # تعدّي فحص السقف في نفس اللحظة وبعدين تصرف فوقه (حصل: reviewer
+        # صرف ٦١٨٢ وسقفه ٢٠٠٠). الحجز بيتحرر بعد ما الخطوة تتسجل في db.
+        self._reserved_day = 0
+        self._reserved_seat: dict[str, int] = {}
 
     def estimate(self, out_tokens: int | None = None) -> int:
         return int(out_tokens or self.cfg.max_output_tokens) + 400
@@ -115,8 +120,9 @@ class Budget:
         day_cap = int(getattr(self.cfg, "per_day_cap", 0) or 0)
         agent_cap = int(getattr(self.cfg, "per_agent_cap", 0) or 0)
         with self.lock:
-            spent = self.db.tokens_today()
-            mine = self.db.tokens_today(seat_id) if agent_cap else 0
+            spent = self.db.tokens_today() + self._reserved_day
+            mine = (self.db.tokens_today(seat_id)
+                    + self._reserved_seat.get(seat_id, 0)) if agent_cap else 0
         if day_cap and spent + est > day_cap:
             return False, (f"الحد اليومي للتوكن ({day_cap}) قرب يخلص — اتصرّف {spent}. "
                            "المهمة استنت لبكرة بدل ما نتعدى الحد.")
@@ -126,6 +132,27 @@ class Budget:
             if not strict and mine >= agent_cap:
                 return False, f"سقف الموظف اليومي ({agent_cap} توكن) خلص للكرسي {seat_id}."
         return True, ""
+
+    def reserve(self, seat_id: str, strict: bool = True) -> tuple[bool, str]:
+        """يفحص ويحجز في نفس القفل، فمفيش خطوتين يعدّوا على نفس المساحة."""
+        est = self.estimate()
+        with self.lock:   # الفحص والحجز في قفل واحد
+            ok, why = self.check(seat_id, strict=strict)
+            if not ok:
+                return False, why
+            self._reserved_day += est
+            self._reserved_seat[seat_id] = self._reserved_seat.get(seat_id, 0) + est
+        return True, ""
+
+    def release(self, seat_id: str) -> None:
+        est = self.estimate()
+        with self.lock:
+            self._reserved_day = max(0, self._reserved_day - est)
+            left = self._reserved_seat.get(seat_id, 0) - est
+            if left > 0:
+                self._reserved_seat[seat_id] = left
+            else:
+                self._reserved_seat.pop(seat_id, None)
 
 
 class Company:
@@ -165,16 +192,24 @@ class Company:
             wanted = int(self.cfg.candidates or 3)
         self._run_candidates = max(1, min(MAX_CANDIDATES, wanted))
         run_id = "run-" + datetime.now().strftime("%Y%m%d-%H%M%S") + "-" + uuid.uuid4().hex[:4]
-        self.db.start_run(run_id, request, self.cfg.mode, self.cfg.model)
-        threading.Thread(target=self._guarded, args=(run_id, request), daemon=True).start()
+        try:
+            self.db.start_run(run_id, request, self.cfg.mode, self.cfg.model)
+            threading.Thread(target=self._guarded, args=(run_id, request), daemon=True).start()
+        except Exception:
+            self._run_lock.release()   # القفل ما يفضلش مقفول للأبد
+            raise
         return run_id
 
     def start_scan(self) -> str:
         if not self._run_lock.acquire(blocking=False):
             raise RuntimeError("الشركة شغالة على مهمة دلوقتي. استنى تخلص.")
         run_id = "scan-" + datetime.now().strftime("%Y%m%d-%H%M%S") + "-" + uuid.uuid4().hex[:4]
-        self.db.start_run(run_id, "مسح المحدّث", self.cfg.mode, self.cfg.model)
-        threading.Thread(target=self._guarded_scan, args=(run_id,), daemon=True).start()
+        try:
+            self.db.start_run(run_id, "مسح المحدّث", self.cfg.mode, self.cfg.model)
+            threading.Thread(target=self._guarded_scan, args=(run_id,), daemon=True).start()
+        except Exception:
+            self._run_lock.release()
+            raise
         return run_id
 
     def start_ask(self, ask: dict) -> str:
@@ -191,8 +226,12 @@ class Company:
         run_id = "ask-" + datetime.now().strftime("%Y%m%d-%H%M%S") + "-" + uuid.uuid4().hex[:4]
         payload = dict(ask or {})
         payload["question"] = question
-        self.db.start_run(run_id, question, self.cfg.mode, self.cfg.model)
-        threading.Thread(target=self._guarded_ask, args=(run_id, payload), daemon=True).start()
+        try:
+            self.db.start_run(run_id, question, self.cfg.mode, self.cfg.model)
+            threading.Thread(target=self._guarded_ask, args=(run_id, payload), daemon=True).start()
+        except Exception:
+            self._run_lock.release()
+            raise
         return run_id
 
     def _guarded_ask(self, run_id: str, ask: dict) -> None:
@@ -337,7 +376,10 @@ class Company:
         # التسليم اللي البوابة منعته ما بيتقفلش «خلّص»: حالته blocked، وسبب المنع
         # بيتكتب في التسليم وفي tasks.json وفي سطر الحركة اللي المكتب بيوريه.
         gate_status = str((gate or {}).get("status") or "")
-        blocked = gate_status in ("block", "error")
+        # revise = المراجعة قالت محتاج شغل، وdeferred = كراسي الجودة على السقف
+        # فالمراجعة ما اشتغلتش. الاتنين مش «خلّص» — بيتقفلوا blocked بسببهم.
+        blocked = gate_status in ("block", "error", "revise", "deferred") or \
+            any(r.get("verdict") == "revise" for r in results)
         run_status = "blocked" if blocked else "done"
         block_reason = self._gate_reason(gate)
 
@@ -436,8 +478,14 @@ class Company:
         gate = gate or {}
         if gate.get("message"):
             return f"بوابة الملفات ما اشتغلتش: {gate['message']}"[:300]
-        if gate.get("status") not in ("block", "error"):
-            return ""
+        if gate.get("status") not in ("block", "error", "revise", "deferred"):
+            return "بوابة الجودة قالت التسليم محتاج شغل (درجة أو أرقام/ادعاءات بلا مصدر)."
+        if gate.get("status") == "deferred":
+            return ("مراجعة الجودة مؤجلة: كراسي الجودة على سقف التوكن، "
+                    "فالتسليم ما اتراجعش ومش هيتقفل خلّص.")
+        if gate.get("status") == "revise":
+            return (f"بوابة الملفات قالت محتاج شغل: {int(gate.get('files_revise') or 0)} ملف "
+                    "محتاج تعديل أو التكامل محتاج شغل.")
         decision = str(((gate.get("security") or {}).get("decision") or {}).get("note") or "")
         files_block = int(gate.get("files_block") or 0)
         if files_block:
@@ -466,18 +514,6 @@ class Company:
             "security": security_.get("verdict", ""),
             "integration": integration.get("verdict", ""),
         }
-
-    def _fail(self, run_id: str, request: str, message: str) -> None:
-        def mutate(state: dict) -> None:
-            totals = state.setdefault("totals", {})
-            totals["running"] = False
-            totals["tasks_failed"] = int(totals.get("tasks_failed", 0)) + 1
-            state["last_run"] = {"id": run_id, "request": request, "status": "failed",
-                                 "error": message, "at": now_iso(), "deliverable": ""}
-        self.store.update(mutate)
-        self.store.reset_statuses()
-        self.db.finish_run(run_id, "failed", 0, message)
-        print(f"[فشل] {message}")
 
     # ------------------------------------------------------------------ خطوات
     def _pick_seat(self, pool) -> tuple[str | None, str]:
@@ -517,9 +553,18 @@ class Company:
     def _step(self, run_id: str, seat_id: str, label: str, fn, task_key: str = "",
               allow_hold: bool = False, strict_budget: bool = True):
         seat = self.store.seat(seat_id)
-        ok, why = self.budget.check(seat_id, strict=strict_budget)
+        ok, why = self.budget.reserve(seat_id, strict=strict_budget)
         if not ok and not allow_hold:
             raise BudgetHold(why)
+        reserved = ok
+        try:
+            return self._step_inner(run_id, seat_id, seat, label, fn, task_key)
+        finally:
+            if reserved:
+                self.budget.release(seat_id)
+
+    def _step_inner(self, run_id: str, seat_id: str, seat: dict, label: str, fn,
+                    task_key: str = ""):
         self._touched.add(seat_id)
         if not self.cfg.dry_run:
             self.rate.wait()   # ١٥ طلب/دقيقة بحد أقصى
@@ -629,12 +674,17 @@ class Company:
         dept_mgr = MANAGER_BY_DEPT.get(dept) or "orchestrator"
         if dept_mgr == "instinct" or SEAT_BY_ID.get(dept_mgr, {}).get("kind") != "agent":
             dept_mgr = "orchestrator"   # الإدارة مديرها بشري: الشغل بيمرّ من مدير المشاريع
-        employees = [s for s in SEATS if s["dept"] == dept and s.get("hired", True)
-                     and not s.get("manager")
+        employees = [s for s in SEATS if s["dept"] == dept and s.get("kind") == "agent"
+                     and s.get("hired", True) and not s.get("manager")
                      and (s.get("fn") or "specialist") == "specialist"]
         if not employees:
-            employees = [s for s in SEATS if s.get("hired", True) and not s.get("manager")
-                         and (s.get("fn") or "specialist") == "specialist"]
+            # قسم من غير متخصصين (الإدارة): مدير القسم الوكيل بيشتغل بنفسه،
+            # مش بنوزّع على قسم تاني في صمت ولا على كرسي بشري.
+            mgr_row = SEAT_BY_ID.get(dept_mgr) or {}
+            employees = [mgr_row] if mgr_row.get("kind") == "agent" else [
+                s for s in SEATS if s.get("kind") == "agent"
+                and s.get("hired", True) and not s.get("manager")
+                and (s.get("fn") or "specialist") == "specialist"]
         mgr_seat, dist = self._step_pool(
             run_id, (dept_mgr,), f"يوزّع شغل القسم: {title}",
             lambda seat_id: (lambda: agents.dept_manager(
@@ -696,7 +746,7 @@ class Company:
 
         # بوابة الأرقام: رقم من غير لينك مصدر (أو مش من كلام المالك) بيتشال،
         # والمرشح اللي فيه أرقام كده بيرجع صفر مهما كان شكل التسليم حلو.
-        allowed = [request, title, str(task.get("brief") or "")]
+        allowed = [request]   # البريف والعنوان كلام موديل، مش مصدر أرقام
         dirty: list[str] = []
         for cand in candidates:
             res = audit(cand.get("text") or "", allowed)
@@ -757,8 +807,14 @@ class Company:
 
         best_score = max([c["score"] for c in candidates] or [0])
         verdict = "pass" if best_score >= PASS_SCORE else "revise"
-        missing = sum(int(c.get("unsourced") or 0) for c in candidates) + merged_missing
-        claims_total = sum(int(c.get("claims") or 0) for c in candidates) + merged_claims_count
+        # اللي اتشال من مرشح مرفوض مش بيبوّظ تسليم نضيف، والعكس: اللي في التسليم
+        # نفسه هو اللي بيتحسب. النص المرفوض بيظهر منظّف تحت، مش خام.
+        if decision == "merge":
+            missing, claims_total = merged_missing, merged_claims_count
+        else:
+            chosen = candidates[chosen_index]
+            missing = int(chosen.get("unsourced") or 0)
+            claims_total = int(chosen.get("claims") or 0)
         if missing:
             verdict = "revise"
             final_text += ("\n\n> ⚠️ بوابة الأرقام: " + str(missing) +
@@ -928,7 +984,7 @@ class Company:
                              f"{cand['score']}/10 — {mark}")
                 lines.append("")
                 if not cand["chosen"]:
-                    lines.append(cand["text"])
+                    lines.append(cand.get("clean_text") or cand["text"])
                     lines.append("")
         lines += self._gate_lines(run_id, project, gate)
         if updater_block and updater_block.get("proposals"):

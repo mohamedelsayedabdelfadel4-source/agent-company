@@ -25,17 +25,22 @@ def now_iso() -> str:
     return datetime.now().astimezone().replace(microsecond=0).isoformat()
 
 
-def _load_tasks(path: Path) -> list[dict]:
-    try:
-        data = json.loads(Path(path).read_text(encoding="utf-8"))
-    except (OSError, ValueError):
+def _load_tasks(path: Path) -> list[dict] | None:
+    """None = الملف موجود بس بايظ: ما نكتبش فوقه ونمسح الطابور كله."""
+    path = Path(path)
+    if not path.exists():
         return []
-    return data if isinstance(data, list) else []
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    return data if isinstance(data, list) else None
 
 
 def _write_tasks(path: Path, tasks: list[dict]) -> None:
     path = Path(path)
-    tmp = path.with_suffix(path.suffix + ".tmp")
+    import os
+    tmp = path.with_suffix(path.suffix + f".{os.getpid()}.tmp")
     tmp.write_text(json.dumps(tasks, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     tmp.replace(path)
 
@@ -79,6 +84,9 @@ def drain(store, tasks_path: Path, limit: int = MAX_PER_RUN) -> dict:
     state = store.snapshot()
     proposals = state.get("proposals") or []
     tasks = _load_tasks(tasks_path)
+    if tasks is None:
+        print("[مقترحات] tasks.json بايظ — المقترحات ما اتنفذتش عشان الطابور ما يتمسحش.")
+        return {"queued": [], "tasks": [], "rejected": [], "marks": 0}
     queued: list[dict] = []
     rejected: list[str] = []
     marks: dict[str, dict] = {}

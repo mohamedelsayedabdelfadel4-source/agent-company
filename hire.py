@@ -140,7 +140,7 @@ def read_state() -> dict:
 
 
 def write_state(data: dict) -> None:
-    tmp = STATE.with_suffix(".json.tmp")
+    tmp = STATE.with_suffix(f".json.{os.getpid()}.tmp")
     tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     tmp.replace(STATE)
 
@@ -194,7 +194,19 @@ def mark_proposal_hired(proposal_id: str, seat_id: str) -> None:
 
 # ------------------------------------------------------------------ التوظيف
 
+def _extra_corrupt() -> bool:
+    path = BASE / "company" / "seats_extra.json"
+    if not path.exists():
+        return False
+    try:
+        return not isinstance(json.loads(path.read_text(encoding="utf-8")), dict)
+    except (OSError, ValueError):
+        return True
+
+
 def hire(env: dict) -> int:
+    if _extra_corrupt():
+        return fail("company/seats_extra.json بايظ — مش هوظّف فوقه وأمسح الكراسي الإضافية.")
     from_issue = proposal_payload(env.get("ISSUE_BODY", ""))
 
     name = clean(env.get("NAME"))[:MAX_NAME] or clean(from_issue.get("name"))[:MAX_NAME]
@@ -290,6 +302,8 @@ def hire(env: dict) -> int:
 # ------------------------------------------------------------------ الشيل
 
 def fire(env: dict) -> int:
+    if _extra_corrupt():
+        return fail("company/seats_extra.json بايظ — مش هشيل كرسي فوقه وأمسح الباقي.")
     target = clean(env.get("SEAT"))
     if not target:
         return fail("اكتب اسم الكرسي أو رقمه اللي عايز تشيله.")

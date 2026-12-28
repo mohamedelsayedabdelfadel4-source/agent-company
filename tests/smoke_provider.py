@@ -18,7 +18,7 @@ BASE = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(BASE))
 
 from company.config import Config  # noqa: E402
-from company.llm import LLM, PROVIDERS, NeedsKey, seat_binding  # noqa: E402
+from company.llm import LLM, PROVIDERS, LLMError, NeedsKey, seat_binding  # noqa: E402
 
 PROMPT = "اكتب سطر واحد بالعربي المصري يقول إن شركة الوكلاء شغالة."
 
@@ -43,11 +43,21 @@ def main() -> int:
 
     llm = LLM(cfg)
     try:
+        # ١٠٢٤ على الأقل: موديلات التفكير بتصرف التوكنز في التفكير الأول،
+        # وسقف صغير زي ١٢٠ كان بيرجع رد فاضي ويبان كأن المزود واقع.
         out = llm.complete("writer", "انت كاتب قصير.", PROMPT, temperature=0.2,
-                           max_output_tokens=120, seat=seat)
+                           max_output_tokens=1024, seat=seat)
     except NeedsKey as exc:
         print(f"نتيجة: needs_key — {exc}")
         return 0
+    except LLMError as exc:
+        print(f"نتيجة: فشل — {exc}")
+        return 1
+    if out.get("fallback_from"):
+        # السلّم كمّل بمزود تاني: ده نجاح للشركة، بس فشل لاختبار المزود ده.
+        print(f"نتيجة: فشل — {pid} وقع ({out.get('fallback_reason', '')}) "
+              f"والرد جه من {out.get('provider') or out.get('model')}.")
+        return 1
     text = (out.get("text") or "").strip().replace("\n", " ")
     print(f"الموديل اللي رد: {out.get('model')}")
     print(f"توكنز: {out.get('in')} داخل / {out.get('out')} خارج")
@@ -66,6 +76,11 @@ def main() -> int:
                                  "اختبار مسار الكرسي المربوط بمزود", 1)
     except Exception as exc:  # noqa: BLE001
         print(f"مسار الكرسي: فشل — {exc}")
+        return 1
+    usage = made.get("usage") or {}
+    if usage.get("fallback_from"):
+        print(f"مسار الكرسي: {pid} وقع والرد جه من {usage.get('provider') or usage.get('model')}.")
+        print("نتيجة: فشل — الكرسي مانفّذش على مزوّده.")
         return 1
     body = ((made.get("data") or {}).get("text") or "").strip().replace("\n", " ")
     print(f"مسار الكرسي: {made.get('summary', '')}")

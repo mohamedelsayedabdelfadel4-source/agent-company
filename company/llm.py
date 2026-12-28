@@ -5,6 +5,11 @@
 - 429 بيتفرّق بين "استنى ثواني" و"السقف اليومي خلص": التاني بيوقف الشغل لليوم،
   ومش بيعيد المحاولة في لوب (الطلب الفاشل بياخد من الكوتة برضه).
 - Groq موجود كدلو تاني بس مش شغال غير لما يبقى فيه مفتاح.
+- المزوّدين المجانيين الأربعة (Inferway، FreeModel، Malibu، Inferaft) هم
+  السلّم الافتراضي قبل جيميناي: أي واحد يقع (402 رصيد خلص، 401/403 مفتاح
+  مرفوض، 429 زحمة/سقف، رد فاضي) اللي بعده بيكمّل، وجيميناي وGroq آخر احتياط.
+- موديلات التفكير (reasoning) بتصرف توكنز في التفكير قبل الرد، فليها حد أدنى
+  لعدد التوكنز، ولو الرد رجع فاضي والتفكير موجود بنعيد مرة واحدة بسقف أكبر.
 """
 from __future__ import annotations
 
@@ -18,7 +23,7 @@ import urllib.parse
 import urllib.request
 from datetime import date
 
-from .groq import GroqAdapter
+from .groq import GroqAdapter, GroqError
 
 # ---------------------------------------------------------------- سجل المزوّدين
 #
@@ -48,6 +53,58 @@ PROVIDERS: dict[str, dict] = {
         "notes_ar": "الفري تير شغال فعلًا: موديلات زي gemini-helium وgemini-4-hydrogen مجانية بالكامل "
                     "(صفحة أسعار جوجل)، والحدود لكل مشروع وبتتشوف في AI Studio. ده المزود الوحيد "
                     "اللي الشركة بتشتغل عليه دلوقتي.",
+    },
+    "inferway": {
+        "id": "inferway", "name": "Inferway", "name_ar": "إنفرواي",
+        "kind": "openai", "route": "api",
+        "base_url": "https://api.inferway.ai/v1",
+        "key_env": "INFERWAY_API_KEY", "key_url": "https://inferway.ai/console",
+        "model_env": "INFERWAY_MODEL", "default_model": "qwen/qwen4-35b-a3b-uncensored",
+        "models": ["qwen/qwen4-35b-a3b-uncensored"],
+        "free": "مجاني (متحقق منه)",
+        "free_tier": True, "works": True, "reasoning": True,
+        "notes_ar": "مجاني ومتحقق إنه شغال بمفتاح محمد (٢٨ ديسمبر ٢٠٢٦). أول واحد في سلّم "
+                    "المجانيين. الموديل بيفكّر قبل ما يرد، فعدد التوكنز ليه حد أدنى ١٠٢٤ "
+                    "وإلا الرد بيرجع فاضي.",
+    },
+    "freemodel": {
+        "id": "freemodel", "name": "FreeModel", "name_ar": "فري موديل",
+        "kind": "openai", "route": "api",
+        "base_url": "https://freemodel.in/v1",
+        "key_env": "FREEMODEL_API_KEY", "key_url": "https://freemodel.in/dashboard/api-keys",
+        "model_env": "FREEMODEL_MODEL", "default_model": "claude-haiku-5.5",
+        "models": ["claude-haiku-5.5", "gpt-6-luna", "gpt-6.2-astra", "grok-4.7",
+                   "glm-5.3-flash", "deepseek-v4.1-flash-1017"],
+        "free": "مليون توكن / ٣٠ يوم",
+        "free_tier": True, "works": True, "reasoning": True,
+        "notes_ar": "رصيد مجاني مليون توكن كل ٣٠ يوم، وclaude-haiku-5.5 متحقق إنه شغال. "
+                    "لما الرصيد يخلص بيرجع 402، وساعتها السلّم بيكمّل على اللي بعده لوحده.",
+    },
+    "malibu": {
+        "id": "malibu", "name": "Malibu", "name_ar": "ماليبو",
+        "kind": "openai", "route": "api",
+        "base_url": "https://api.malibu.tech/v1",
+        "key_env": "MALIBU_API_KEY", "key_url": "https://malibu.tech/console/?view=keys",
+        "model_env": "MALIBU_MODEL", "default_model": "glm-5.3-flash-free",
+        "models": ["glm-5.3-flash-free"],
+        "free": "موديل مجاني واحد",
+        "free_tier": True, "works": True, "reasoning": True,
+        "notes_ar": "المجاني الوحيد هو glm-5.3-flash-free ومتحقق إنه شغال. الموديل الـ"
+                    "uncensored عندهم بيرجع 402 على الخطة المجانية، فمش محطوط في القايمة "
+                    "أصلًا عشان محدش يختاره بالغلط. السعة المجانية ممكن ترجع 429 وقت الزحمة.",
+    },
+    "inferaft": {
+        "id": "inferaft", "name": "Inferaft", "name_ar": "إنفرافت",
+        "kind": "openai", "route": "api",
+        "base_url": "https://inferaft.com/v1",
+        "key_env": "INFERAFT_API_KEY", "key_url": "https://inferaft.com/dashboard/keys",
+        "model_env": "INFERAFT_MODEL", "default_model": "deepseek-v4.1-flash",
+        "models": ["deepseek-v4.1-flash"],
+        "free": "مجاني بسقف شبكة يومي",
+        "free_tier": True, "works": True, "reasoning": True,
+        "notes_ar": "المفتاح سليم، بس المجاني مربوط بسقف يومي لكل شبكة: العناوين المشتركة "
+                    "(زي عناوين GitHub Actions) ممكن تلاقي السقف خلصان من ناس تانية وترجع "
+                    "رفض. عشان كده هو آخر واحد في سلّم المجانيين، ولو وقع السلّم بيكمّل.",
     },
     "openai": {
         "id": "openai", "name": "ChatGPT (OpenAI)", "name_ar": "شات جي بي تي",
@@ -103,6 +160,7 @@ PROVIDERS: dict[str, dict] = {
         "kind": "openai", "route": "api",
         "base_url": "https://{workspace}.ap-southeast-1.maas.aliyuncs.com/compatible-mode/v1",
         "key_env": "DASHSCOPE_API_KEY", "key_url": "https://modelstudio.console.alibabacloud.com/",
+        "base_env": "QWEN_BASE_URL",
         "model_env": "QWEN_MODEL", "default_model": "qwen3.8-flash",
         "models": ["qwen3.8-flash", "qwen3.7-plus", "qwen4-max"],
         "free": "فري كوتا للمستخدم الجديد",
@@ -190,12 +248,28 @@ PROVIDERS: dict[str, dict] = {
 }
 
 
+# سلّم المزوّدين المجانيين بالترتيب: ده المسار الافتراضي لأي نداء مش مربوط
+# بكرسي له مزود صريح. اللي مفتاحه مش موجود بيعدّي، واللي يقع اللي بعده بيكمّل،
+# وبعدهم جيميناي بسلّم موديلاته ثم Groq.
+FREE_LADDER: tuple[str, ...] = ("inferway", "freemodel", "malibu", "inferaft")
+
+# موديلات التفكير بتصرف التوكنز في التفكير الأول: أقل من كده الرد بيرجع فاضي.
+REASONING_MIN_TOKENS = 1024
+
+
 def provider_keys(cfg) -> dict[str, str]:
     """مفاتيح المزوّدين من البيئة (أسرار جيت هب). مفيش مفتاح بيتكتب في ملف."""
     keys = dict(getattr(cfg, "provider_keys", {}) or {})
     for pid, spec in PROVIDERS.items():
         if spec.get("key_env") and not keys.get(pid):
             keys[pid] = (os.environ.get(spec["key_env"], "") or "").strip()
+    # جيميناي وGroq مفاتيحهم عايشة في الإعدادات من قبل السجل: لو اتحطت هناك
+    # برمجيًا (مش من البيئة) لازم السجل يشوفها، وإلا الكرسي يبان «محتاج مفتاح»
+    # وهو شغال فعلًا في المسار القديم.
+    if not keys.get("gemini"):
+        keys["gemini"] = str(getattr(cfg, "api_key", "") or "").strip()
+    if not keys.get("groq"):
+        keys["groq"] = str(getattr(cfg, "groq_api_key", "") or "").strip()
     return keys
 
 
@@ -228,7 +302,18 @@ def seat_binding(cfg, seat: dict | None) -> dict:
       unknown    — اسم مزود مش في السجل
     """
     seat = seat or {}
-    pid = str(seat.get("provider") or "gemini").strip().lower()
+    explicit = str(seat.get("provider") or "").strip().lower()
+    pid = explicit or "gemini"
+    if not explicit and not seat.get("model"):
+        # كرسي من غير مزود صريح: جيميناي لو مفتاحه موجود، وإلا أول مزود مجاني
+        # جاهز في السلّم. كده الشركة تشتغل بالمفاتيح المجانية لوحدها من غير
+        # ما الكراسي الافتراضية تتعلم «محتاجة مفتاح» وهي تقدر تشتغل.
+        keys = provider_keys(cfg)
+        if not keys.get("gemini"):
+            for candidate in FREE_LADDER:
+                if keys.get(candidate):
+                    pid = candidate
+                    break
     spec = PROVIDERS.get(pid)
     if not spec:
         return {"provider": pid, "model": "", "status": "unknown",
@@ -253,7 +338,9 @@ def providers_state(cfg) -> list[dict]:
     out: list[dict] = []
     for pid, spec in PROVIDERS.items():
         works = bool(spec.get("works"))
-        status = "ready" if (works and keys.get(pid)) else ("needs_key" if works else "no_api")
+        base = provider_base(cfg, pid)
+        ready = works and bool(keys.get(pid)) and bool(base) and "{" not in base
+        status = "ready" if ready else ("needs_key" if works else "no_api")
         out.append({
             "id": pid,
             "name": spec.get("name", pid),
@@ -262,6 +349,7 @@ def providers_state(cfg) -> list[dict]:
             "route": spec.get("route", ""),
             "free": spec.get("free", ""),
             "free_tier": bool(spec.get("free_tier")),
+            "reasoning": bool(spec.get("reasoning")),
             "works": works,
             "status": status,
             "model": provider_model(cfg, pid) if works else "",
@@ -286,6 +374,7 @@ def catalog() -> dict:
                 "route": spec.get("route", ""),
                 "free": spec.get("free", ""),
                 "free_tier": bool(spec.get("free_tier")),
+                "reasoning": bool(spec.get("reasoning")),
                 "works": bool(spec.get("works")),
                 "key_env": spec.get("key_env", ""),
                 "key_url": spec.get("key_url", ""),
@@ -303,18 +392,27 @@ ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/models/{model}:gene
 # سقف الطبقة المجانية ١٥ طلب في الدقيقة للموديل الواحد. لو الشركة بعتت
 # كذا نداء في نفس اللحظة (٣ مهام × ٣ مرشحين) بتخبط 429 على طول، فالنداءات
 # بتتباعد هنا: مسافة ثابتة بين بداية كل طلب وبداية اللي بعده، لكل الـthreads.
-MIN_INTERVAL = float(os.environ.get("GEMINI_MIN_INTERVAL", "5") or "5")
 _pace_lock = threading.Lock()
 _next_slot = [0.0]
 
 
+def _min_interval() -> float:
+    # بيتقرا كل مرة مش وقت الاستيراد: ملف .env بيتحمّل بعد ما الموديول ده
+    # بيستورد، فالقيمة اللي في .env كانت بتضيع لو اتقرت مرة واحدة فوق.
+    try:
+        return float(os.environ.get("GEMINI_MIN_INTERVAL", "5") or "5")
+    except ValueError:
+        return 5.0
+
+
 def _pace() -> None:
-    """يخلي بدايات النداءات متباعدة بـMIN_INTERVAL ثانية، مهما كان عدد الـthreads."""
-    if MIN_INTERVAL <= 0:
+    """يخلي بدايات النداءات متباعدة بمسافة ثابتة، مهما كان عدد الـthreads."""
+    interval = _min_interval()
+    if interval <= 0:
         return
     with _pace_lock:
         slot = max(time.monotonic(), _next_slot[0])
-        _next_slot[0] = slot + MIN_INTERVAL
+        _next_slot[0] = slot + interval
     delay = slot - time.monotonic()
     if delay > 0:
         time.sleep(delay)
@@ -357,12 +455,9 @@ def _retry_after_seconds(body: str) -> float | None:
 
 
 def _is_daily_cap(body: str) -> bool:
-    body = body or ""
-    if "PerDay" in body or "per day" in body.lower():
-        return True
-    if "quotaValue" in body and "PerDay" in body:
-        return True
-    return False
+    low = (body or "").lower()
+    return any(mark in low for mark in
+               ("perday", "per day", "daily", "per-day", "day limit", "سقف يومي"))
 
 
 def _parse_json_reply(text: str, finish: str = "") -> dict:
@@ -398,6 +493,17 @@ class TransientError(LLMError):
     """الموديل واقع دلوقتي (5xx) — مش غلطة الطلب، بيتجرب موديل تاني أو بعد شوية."""
 
 
+class ProviderUnavailable(LLMError):
+    """المزود ده مش هيشتغل بالمفتاح/الرصيد الحالي: 402 رصيد خلص، 401/403 مفتاح
+    مرفوض، 404 موديل مش موجود. مش غلطة الطلب، فالسلّم بيعدّيه للي بعده وبيقفله
+    لباقي التشغيل بدل ما يخبط فيه في كل نداء."""
+
+    def __init__(self, message: str, provider: str = "", status: int = 0) -> None:
+        super().__init__(message)
+        self.provider = provider
+        self.status = status
+
+
 class InvalidJSON(LLMError):
     """الرد المفروض يكون JSON وطلع مش JSON (أو اتقطع في النص). فيه الرد الخام للتحقيق."""
 
@@ -410,9 +516,12 @@ class InvalidJSON(LLMError):
 class LLM:
     def __init__(self, cfg) -> None:
         self.cfg = cfg
-        self.blocked: dict[str, str] = {}   # موديل -> اليوم اللي اتقفل فيه
-        self.groq = GroqAdapter(getattr(cfg, "groq_api_key", ""),
-                                getattr(cfg, "groq_model", "llama-3.3-70b-versatile"))
+        self.blocked: dict[str, str] = {}   # موديل جيميناي -> اليوم اللي اتقفل فيه
+        # مزود -> لحظة فك القفل (monotonic). 402/401/سقف يومي بيقفلوا لباقي
+        # التشغيل، و429 الزحمة بيقفل دقيقة (أو قد Retry-After) بس.
+        self.provider_blocked: dict[str, float] = {}
+        self.groq = GroqAdapter(provider_keys(cfg).get("groq", ""),
+                                getattr(cfg, "groq_model", "") or "llama-3.3-70b-versatile")
 
     @property
     def mode(self) -> str:
@@ -426,8 +535,26 @@ class LLM:
                 return model
         return ""   # كل الموديلات مقفولة النهاردة
 
+    def _provider_open(self, pid: str) -> bool:
+        return self.provider_blocked.get(pid, 0.0) <= time.monotonic()
+
+    def _block_provider(self, pid: str, exc: LLMError) -> None:
+        if isinstance(exc, ProviderUnavailable):
+            self.provider_blocked[pid] = float("inf")
+        elif isinstance(exc, RateLimited):
+            if exc.scope == "day":
+                self.provider_blocked[pid] = float("inf")
+            else:
+                wait = min(max(exc.retry_after or 60.0, 5.0), 300.0)
+                self.provider_blocked[pid] = time.monotonic() + wait
+
     def blocked_today(self) -> bool:
-        return not self.model_for("writer") and not self.groq.available()
+        if self.model_for("writer") and provider_keys(self.cfg).get("gemini"):
+            return False
+        if self.groq.available():
+            return False
+        keys = provider_keys(self.cfg)
+        return not any(keys.get(pid) and self._provider_open(pid) for pid in FREE_LADDER)
 
     # ------------------------------------------------------------------ النداء
     def complete(self, agent_key: str, system: str, prompt: str, dry_fn=None,
@@ -454,24 +581,107 @@ class LLM:
         binding = seat_binding(self.cfg, seat) if seat is not None else None
         if binding and binding["status"] in ("needs_key", "no_api", "unknown"):
             raise NeedsKey(binding["provider"], binding["reason"])
-        if binding and binding["status"] == "ready" and binding["provider"] != "gemini":
+        explicit = bool(seat and str(seat.get("provider") or "").strip())
+        recoverable = (RateLimited, TransientError, ProviderUnavailable, InvalidJSON)
+
+        if binding and binding["status"] == "ready" and binding["provider"] != "gemini" \
+                and explicit:
+            # كرسي مربوط بمزود صريح: بيبدأ بيه، ولو وقع (402/401/429/رد فاضي)
+            # بيكمل على باقي السلّم المجاني ثم جيميناي/Groq، والنتيجة بتقول
+            # إنها جاية من مزود تاني وليه.
             try:
                 return self._via_provider(binding, system, prompt, schema, temperature,
                                           max_output_tokens)
             except NeedsKey:
                 raise
-            except (RateLimited, TransientError) as exc:
-                # مزود الكرسي وقع أو زحم: بنكمل على سلّم جيميناي بدل ما المهمة تقع،
-                # والنتيجة بتقول إنها جاية من مزود تاني.
-                result = self._gemini_or_groq(agent_key, system, prompt, dry_fn, temperature,
-                                              max_output_tokens, schema, None)
+            except recoverable as exc:
+                self._block_provider(binding["provider"], exc)
+                result = self._fallback_chain(agent_key, system, prompt, dry_fn, temperature,
+                                              max_output_tokens, schema,
+                                              exclude={binding["provider"]})
                 result["fallback_from"] = binding["provider"]
                 result["fallback_reason"] = str(exc)[:160]
                 return result
 
-        model_hint = binding["model"] if (binding and binding["provider"] == "gemini") else None
+        if explicit:
+            # كرسي مربوط بجيميناي صراحة: جيميناي الأول زي ما صاحبه اختار،
+            # والمجانيين احتياط لو سلّم جيميناي كله وقع.
+            model_hint = binding["model"] if binding else None
+            try:
+                return self._gemini_or_groq(agent_key, system, prompt, dry_fn, temperature,
+                                            max_output_tokens, schema, model_hint)
+            except recoverable as exc:
+                result = self._via_free_ladder(system, prompt, schema, temperature,
+                                               max_output_tokens)
+                if result is None:
+                    raise exc
+                result["fallback_from"] = "gemini"
+                result["fallback_reason"] = str(exc)[:160]
+                return result
+
+        # المسار الافتراضي: سلّم المجانيين الأول (Inferway ثم FreeModel ثم
+        # Malibu ثم Inferaft)، وبعده جيميناي ثم Groq. من غير مفاتيح مجانية
+        # السلوك زي ما كان بالظبط.
+        tried: list[str] = []
+        try:
+            result = self._via_free_ladder(system, prompt, schema, temperature,
+                                           max_output_tokens, tried=tried)
+        except recoverable as exc:
+            result = self._gemini_or_groq(agent_key, system, prompt, dry_fn, temperature,
+                                          max_output_tokens, schema, None)
+            result["fallback_from"] = tried[0] if tried else FREE_LADDER[0]
+            result["fallback_reason"] = str(exc)[:160]
+            return result
+        if result is not None:
+            if tried and result.get("provider") != tried[0]:
+                result["fallback_from"] = tried[0]
+            return result
         return self._gemini_or_groq(agent_key, system, prompt, dry_fn, temperature,
-                                    max_output_tokens, schema, model_hint)
+                                    max_output_tokens, schema, None)
+
+    def _via_free_ladder(self, system: str, prompt: str, schema: dict | None,
+                         temperature: float, max_output_tokens: int | None,
+                         exclude: set[str] | None = None,
+                         tried: list[str] | None = None) -> dict | None:
+        """بيجرب المجانيين بالترتيب. بيرجع None لو مفيش ولا واحد جاهز أصلًا،
+        وبيرفع آخر خطأ لو جرب وكلهم وقعوا (عشان اللي بينده يقرر الاحتياط)."""
+        keys = provider_keys(self.cfg)
+        last: LLMError | None = None
+        for pid in FREE_LADDER:
+            if exclude and pid in exclude:
+                continue
+            if not keys.get(pid) or not self._provider_open(pid):
+                continue
+            if tried is not None:
+                tried.append(pid)
+            binding = {"provider": pid, "model": provider_model(self.cfg, pid),
+                       "status": "ready", "reason": ""}
+            try:
+                return self._via_provider(binding, system, prompt, schema, temperature,
+                                          max_output_tokens)
+            except NeedsKey:
+                continue
+            except (RateLimited, TransientError, ProviderUnavailable, InvalidJSON) as exc:
+                self._block_provider(pid, exc)
+                last = exc
+                continue
+        if last is not None:
+            raise last
+        return None
+
+    def _fallback_chain(self, agent_key: str, system: str, prompt: str, dry_fn,
+                        temperature: float, max_output_tokens: int | None,
+                        schema: dict | None, exclude: set[str]) -> dict:
+        """بعد ما مزود الكرسي يقع: باقي المجانيين، وبعدهم جيميناي/Groq."""
+        try:
+            result = self._via_free_ladder(system, prompt, schema, temperature,
+                                           max_output_tokens, exclude=exclude)
+        except (RateLimited, TransientError, ProviderUnavailable, InvalidJSON):
+            result = None
+        if result is not None:
+            return result
+        return self._gemini_or_groq(agent_key, system, prompt, dry_fn, temperature,
+                                    max_output_tokens, schema, None)
 
     def _gemini_or_groq(self, agent_key: str, system: str, prompt: str, dry_fn,
                         temperature: float, max_output_tokens: int | None,
@@ -480,6 +690,12 @@ class LLM:
         model = self.model_for(agent_key)
         if model_hint and self.blocked.get(model_hint) != date.today().isoformat():
             model = model_hint
+        if not provider_keys(self.cfg).get("gemini"):
+            # مفيش مفتاح جيميناي: مابنبعتش طلب بمفتاح فاضي يرجع 401 ويضيع وقت.
+            if self.groq.available():
+                return self._via_groq(system, prompt, schema, temperature, max_output_tokens)
+            raise NeedsKey("gemini", "محتاج مفتاح GEMINI_API_KEY أو أي مفتاح مزود مجاني "
+                                     "في أسرار الريبو.")
         if not model:
             if self.groq.available():
                 return self._via_groq(system, prompt, schema, temperature, max_output_tokens)
@@ -534,7 +750,8 @@ class LLM:
             _pace()
             request = urllib.request.Request(
                 url, data=body,
-                headers={"Content-Type": "application/json", "x-goog-api-key": self.cfg.api_key},
+                headers={"Content-Type": "application/json",
+                         "x-goog-api-key": provider_keys(self.cfg).get("gemini", "")},
                 method="POST",
             )
             try:
@@ -562,6 +779,10 @@ class LLM:
                     raise RateLimited(
                         f"{model} مشغول دلوقتي (429). استنى {int(wait or 20)} ثانية وجرّب تاني.",
                         scope="minute", retry_after=wait, model=model) from exc
+                if exc.code == 404:
+                    # موديل مش موجود لحسابك: السلّم بيجرب اللي بعده بدل ما يقف.
+                    raise TransientError(
+                        f"الموديل {model} مش متاح (404). {detail[:160]}") from exc
                 if exc.code in (400, 401, 403):
                     if "API key" in detail or "API_KEY" in detail:
                         raise LLMError(
@@ -597,8 +818,8 @@ class LLM:
         if not text:
             finish = candidates[0].get("finishReason", "")
             if finish == "MAX_TOKENS":
-                raise LLMError("الرد اتقطع لأنه طويل. قلل المهمة أو زوّد MAX_OUTPUT_TOKENS.")
-            raise LLMError(f"الموديل رجّع نص فاضي (السبب: {finish or 'مش معروف'}).")
+                raise TransientError("الرد اتقطع لأنه طويل. قلل المهمة أو زوّد MAX_OUTPUT_TOKENS.")
+            raise TransientError(f"الموديل رجّع نص فاضي (السبب: {finish or 'مش معروف'}).")
         parsed = None
         if schema:
             parsed = _parse_json_reply(text, candidates[0].get("finishReason", ""))
@@ -610,6 +831,7 @@ class LLM:
             "out": int(usage.get("candidatesTokenCount") or estimate_tokens(text)),
             "mode": "live",
             "model": model,
+            "provider": "gemini",
         }
 
     def _via_provider(self, binding: dict, system: str, prompt: str, schema: dict | None,
@@ -628,18 +850,32 @@ class LLM:
         tokens = max_output_tokens or self.cfg.max_output_tokens
         kind = spec["kind"]
         if kind == "anthropic":
-            return _anthropic_call(base, key, model, system, prompt, schema, temperature, tokens)
+            return _anthropic_call(base, key, model, system, prompt, schema, temperature,
+                                   tokens, provider=pid)
         if kind == "manus":
-            return _manus_call(base, key, system, prompt, tokens)
+            return _manus_call(base, key, system, prompt, tokens, schema=schema)
         return _openai_call(base, key, model, system, prompt, schema, temperature, tokens,
-                            spec.get("headers"))
+                            spec.get("headers"), provider=pid,
+                            reasoning=bool(spec.get("reasoning")))
 
     # ------------------------------------------------------------------ Groq (احتياطي)
     def _via_groq(self, system: str, prompt: str, schema: dict | None, temperature: float,
                   max_output_tokens: int | None) -> dict:
-        result = self.groq.complete(system, prompt, schema=schema, temperature=temperature,
-                                    max_tokens=max_output_tokens or self.cfg.max_output_tokens)
+        try:
+            result = self.groq.complete(
+                system, prompt, schema=schema, temperature=temperature,
+                max_tokens=max_output_tokens or self.cfg.max_output_tokens)
+        except GroqError as exc:
+            # خطأ Groq لازم يبقى من عيلة LLMError عشان البايبلاين يتعامل معاه
+            # زي أي مزود تاني، مش استثناء غريب يسقط التشغيل.
+            if exc.status == 429:
+                raise RateLimited(str(exc), scope="minute") from exc
+            if exc.status in (401, 402, 403, 404):
+                raise ProviderUnavailable(str(exc), provider="groq",
+                                          status=exc.status) from exc
+            raise TransientError(str(exc)) from exc
         result["mode"] = "live"
+        result["provider"] = "groq"
         return result
 
 
@@ -654,78 +890,149 @@ class LLM:
 # كلهم بيرجّعوا نفس شكل رد LLM.complete، فالصفحة والتسليم مش بيفرقوا.
 
 
+def _raise_for_status(code: int, detail: str, provider: str = "",
+                      retry_after: float | None = None) -> None:
+    """بيحوّل كود HTTP لاستثناء السلّم بيفهمه. دايمًا بيرفع."""
+    name = (PROVIDERS.get(provider) or {}).get("name_ar", provider or "المزوّد")
+    if code == 429:
+        scope = "day" if (_is_daily_cap(detail) or (retry_after or 0) > 3600) else "minute"
+        raise RateLimited(f"{name} مشغول أو سقفه خلص دلوقتي (429). {detail[:160]}",
+                          scope=scope, retry_after=retry_after)
+    if code == 402:
+        raise ProviderUnavailable(
+            f"رصيد {name} المجاني خلص (402). السلّم هيكمّل على اللي بعده. {detail[:160]}",
+            provider=provider, status=code)
+    if code in (401, 403):
+        raise ProviderUnavailable(
+            f"مفتاح {name} مش مقبول أو الشبكة محظورة على المجاني ({code}). {detail[:200]}",
+            provider=provider, status=code)
+    if code == 404:
+        raise ProviderUnavailable(
+            f"الموديل مش موجود عند {name} (404). {detail[:160]}",
+            provider=provider, status=code)
+    if code in (500, 502, 503, 504):
+        raise TransientError(f"{name} واقع دلوقتي ({code}). {detail[:160]}")
+    raise LLMError(f"{name} رجّع خطأ ({code}). {detail[:240]}")
+
+
 def _http_json(url: str, payload: dict | None, headers: dict, method: str = "POST",
-               timeout: int = 90) -> dict:
+               timeout: int = 90, provider: str = "") -> dict:
     """نداء HTTP واحد: بيرفع أخطاء عربية مفهومة بدل traceback."""
     body = json.dumps(payload, ensure_ascii=False).encode("utf-8") if payload is not None else None
     request = urllib.request.Request(url, data=body, headers=headers, method=method)
     try:
         with urllib.request.urlopen(request, timeout=timeout) as response:
             raw = response.read().decode("utf-8", "replace")
-        return json.loads(raw) if raw.strip() else {}
     except urllib.error.HTTPError as exc:
         detail = ""
         try:
             detail = exc.read().decode("utf-8", "replace")[:400]
         except Exception:  # noqa: BLE001
             pass
-        if exc.code == 429:
-            raise RateLimited(f"المزوّد مشغول دلوقتي (429). {detail[:160]}",
-                              scope="minute") from exc
-        if exc.code in (401, 403):
-            raise LLMError(f"المفتاح مش مقبول ({exc.code}). {detail[:200]}") from exc
-        if exc.code in (500, 502, 503, 504):
-            raise TransientError(f"المزوّد واقع دلوقتي ({exc.code}). {detail[:160]}") from exc
-        raise LLMError(f"المزوّد رجّع خطأ ({exc.code}). {detail[:240]}") from exc
+        retry_after = None
+        header = (exc.headers or {}).get("Retry-After") if exc.headers else None
+        if header:
+            try:
+                retry_after = float(header)
+            except (TypeError, ValueError):
+                retry_after = None
+        _raise_for_status(exc.code, detail, provider, retry_after)
     except urllib.error.URLError as exc:
-        raise LLMError(f"مفيش اتصال بالمزوّد. {exc.reason}") from exc
+        raise TransientError(f"مفيش اتصال بالمزوّد. {exc.reason}") from exc
     except TimeoutError as exc:
-        raise LLMError("المزوّد خد وقت أطول من المسموح. جرّب تاني.") from exc
+        raise TransientError("المزوّد خد وقت أطول من المسموح. جرّب تاني.") from exc
+    if not raw.strip():
+        return {}
+    try:
+        data = json.loads(raw)
+    except ValueError as exc:
+        raise TransientError(f"المزوّد رجّع رد مش JSON. بداية الرد: {raw[:120]}") from exc
+    return data if isinstance(data, dict) else {}
+
+
+def _error_in_body(data: dict, provider: str) -> None:
+    """فيه مزوّدين بيرجعوا 200 وجوّه الرد error (زي OpenRouter وقت الزحمة).
+    ده خطأ حقيقي مش رد فاضي، فلازم يتصنف زيه زي كود HTTP."""
+    error = data.get("error")
+    if not error:
+        return
+    if isinstance(error, dict):
+        code = error.get("code") or error.get("status") or 0
+        message = str(error.get("message") or error)[:240]
+        try:
+            code = int(code)
+        except (TypeError, ValueError):
+            code = 0
+    else:
+        code, message = 0, str(error)[:240]
+    if code:
+        _raise_for_status(code, message, provider)
+    raise TransientError(f"المزوّد رجّع خطأ في الرد: {message}")
 
 
 def _openai_call(base: str, key: str, model: str, system: str, prompt: str,
                  schema: dict | None, temperature: float, max_tokens: int,
-                 extra_headers: dict | None = None) -> dict:
+                 extra_headers: dict | None = None, provider: str = "",
+                 reasoning: bool = False) -> dict:
     url = base.rstrip("/") + "/chat/completions"
-    payload = {
-        "model": model,
-        "messages": [{"role": "system", "content": system},
-                     {"role": "user", "content": prompt}],
-        "temperature": temperature,
-        "max_tokens": max_tokens,
-    }
-    if schema:
-        payload["response_format"] = {"type": "json_object"}
+    # موديلات التفكير بتصرف التوكنز في التفكير قبل أول حرف من الرد: سقف صغير
+    # (زي ١٢٠ في اختبار الدخان أو ٣٢٠ في خطوات داخلية) بيرجع content فاضي.
+    tokens = max(int(max_tokens or 0), REASONING_MIN_TOKENS) if reasoning else int(max_tokens or 0)
     headers = {"Content-Type": "application/json", "Authorization": "Bearer " + key}
     headers.update(extra_headers or {})
-    data = _http_json(url, payload, headers)
-    choices = data.get("choices") or []
-    if not choices:
-        raise LLMError(f"{model} مارجّعش أي نتيجة.")
-    message = choices[0].get("message") or {}
-    content = message.get("content")
-    if isinstance(content, list):
-        text = "".join(str(part.get("text", "")) for part in content if isinstance(part, dict))
-    else:
-        text = str(content or "")
-    text = text.strip()
-    finish = str(choices[0].get("finish_reason") or "")
-    if not text:
-        raise LLMError(f"{model} رجّع نص فاضي (السبب: {finish or 'مش معروف'}).")
-    parsed = _parse_json_reply(text, finish) if schema else None
-    usage = data.get("usage") or {}
-    return {
-        "text": text,
-        "json": parsed,
-        "in": int(usage.get("prompt_tokens") or estimate_tokens(system + prompt)),
-        "out": int(usage.get("completion_tokens") or estimate_tokens(text)),
-        "mode": "live",
-        "model": model,
-    }
+    for attempt in range(2):
+        payload = {
+            "model": model,
+            "messages": [{"role": "system", "content": system},
+                         {"role": "user", "content": prompt}],
+            "temperature": temperature,
+            "max_tokens": tokens,
+        }
+        if schema:
+            payload["response_format"] = {"type": "json_object"}
+        data = _http_json(url, payload, headers, provider=provider)
+        _error_in_body(data, provider)
+        choices = data.get("choices") or []
+        if not choices:
+            raise TransientError(f"{model} مارجّعش أي نتيجة.")
+        message = choices[0].get("message") or {}
+        content = message.get("content")
+        if isinstance(content, list):
+            text = "".join(str(part.get("text", "")) for part in content
+                           if isinstance(part, dict))
+        else:
+            text = str(content or "")
+        text = text.strip()
+        # التفكير بييجي في reasoning_content (أو reasoning عند بعضهم). هو مش
+        # الرد نفسه، فمابنعرضوش كإجابة: وجوده مع content فاضي معناه السقف
+        # خلص في التفكير، فنعيد مرة واحدة بسقف أكبر قبل ما نستسلم للسلّم.
+        thinking = str(message.get("reasoning_content") or message.get("reasoning") or "")
+        finish = str(choices[0].get("finish_reason") or "")
+        if text:
+            parsed = _parse_json_reply(text, finish) if schema else None
+            usage = data.get("usage") or {}
+            return {
+                "text": text,
+                "json": parsed,
+                "in": int(usage.get("prompt_tokens") or estimate_tokens(system + prompt)),
+                "out": int(usage.get("completion_tokens")
+                           or estimate_tokens(text + thinking)),
+                "mode": "live",
+                "model": model,
+                "provider": provider,
+            }
+        if attempt == 0 and (thinking or finish in ("length", "MAX_TOKENS")):
+            tokens = min(max(tokens * 2, 2048), 4096)
+            continue
+        raise TransientError(
+            f"{model} رجّع نص فاضي (السبب: {finish or 'مش معروف'}"
+            f"{'، والتفكير أكل السقف' if thinking else ''}).")
+    raise TransientError(f"{model} رجّع نص فاضي.")  # مش المفروض نوصل هنا
 
 
 def _anthropic_call(base: str, key: str, model: str, system: str, prompt: str,
-                    schema: dict | None, temperature: float, max_tokens: int) -> dict:
+                    schema: dict | None, temperature: float, max_tokens: int,
+                    provider: str = "anthropic") -> dict:
     url = base.rstrip("/") + "/messages"
     if schema:
         system = system + "\n\nردّك JSON صالح لوحده، من غير أي كلام خارجه."
@@ -738,11 +1045,13 @@ def _anthropic_call(base: str, key: str, model: str, system: str, prompt: str,
     }
     headers = {"Content-Type": "application/json", "x-api-key": key,
                "anthropic-version": "2023-06-01"}
-    data = _http_json(url, payload, headers)
+    data = _http_json(url, payload, headers, provider=provider)
+    _error_in_body(data, provider)
     blocks = data.get("content") or []
     text = "".join(str(block.get("text") or "") for block in blocks if isinstance(block, dict)).strip()
     if not text:
-        raise LLMError(f"{model} رجّع نص فاضي (السبب: {data.get('stop_reason') or 'مش معروف'}).")
+        raise TransientError(
+            f"{model} رجّع نص فاضي (السبب: {data.get('stop_reason') or 'مش معروف'}).")
     parsed = _parse_json_reply(text, str(data.get("stop_reason") or "")) if schema else None
     usage = data.get("usage") or {}
     return {
@@ -752,6 +1061,7 @@ def _anthropic_call(base: str, key: str, model: str, system: str, prompt: str,
         "out": int(usage.get("output_tokens") or estimate_tokens(text)),
         "mode": "live",
         "model": model,
+        "provider": provider,
     }
 
 
@@ -776,18 +1086,20 @@ def _manus_text(data) -> str:
 
 
 def _manus_call(base: str, key: str, system: str, prompt: str, max_tokens: int,
-                timeout_s: int = 180) -> dict:
+                timeout_s: int = 180, schema: dict | None = None) -> dict:
     """مهمة Manus كاملة: إنشاء ثم انتظار ثم قراءة الرسائل.
 
     ملاحظة صريحة: ده مسار مهام مش موديل محادثة، فبطيء (دقايق) وبيستهلك كريدت.
     """
     root = base.rstrip("/")
     headers = {"Content-Type": "application/json", "x-manus-api-key": key}
+    if schema:
+        system = system + "\n\nردّك JSON صالح لوحده، من غير أي كلام خارجه."
     created = _http_json(root + "/v2/task.create", {
         "message": {"content": [{"type": "text",
                                  "text": system + "\n\n" + prompt,
                                  "visibility": "visible"}]},
-    }, headers)
+    }, headers, provider="manus")
     task = created.get("task") or {}
     task_id = str(task.get("id") or created.get("task_id") or "").strip()
     if not task_id:
@@ -799,22 +1111,23 @@ def _manus_call(base: str, key: str, system: str, prompt: str, max_tokens: int,
             break
         time.sleep(5)
         detail = _http_json(root + "/v2/task.detail?task_id=" + urllib.parse.quote(task_id),
-                            None, headers, method="GET")
+                            None, headers, method="GET", provider="manus")
         status = str((detail.get("task") or {}).get("status") or status)
     if status not in ("completed", "stopped", "failed", "error"):
-        raise LLMError(f"مهمة Manus لسه شغالة بعد {timeout_s} ثانية (الحالة: {status}).")
+        raise TransientError(f"مهمة Manus لسه شغالة بعد {timeout_s} ثانية (الحالة: {status}).")
     if status in ("failed", "error"):
         raise LLMError("مهمة Manus فشلت.")
     messages = _http_json(root + "/v2/task.listMessages?task_id=" + urllib.parse.quote(task_id),
-                          None, headers, method="GET")
+                          None, headers, method="GET", provider="manus")
     text = _manus_text(messages)
     if not text:
         raise LLMError("مهمة Manus خلصت بس مفيش نص في ردها.")
     return {
         "text": text,
-        "json": None,
+        "json": _parse_json_reply(text) if schema else None,
         "in": estimate_tokens(system + prompt),
         "out": min(estimate_tokens(text), max_tokens),
         "mode": "live",
         "model": "manus-task:" + task_id,
+        "provider": "manus",
     }

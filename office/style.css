@@ -18,7 +18,7 @@ body{
   -webkit-font-smoothing:antialiased;
 }
 button{font-family:inherit;color:inherit}
-.shell{height:100vh;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.shell{height:100vh;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto}
 
 /* ---------- top ---------- */
 .top{
@@ -188,7 +188,7 @@ button{font-family:inherit;color:inherit}
 
 /* ---------- mobile ---------- */
 @media (max-width:900px){
-  .shell{height:auto;min-height:100dvh;display:block;padding-bottom:86px}
+  .shell{height:auto;min-height:100dvh;display:block;padding-bottom:150px}
   .top{grid-template-columns:1fr auto;gap:10px 12px;height:auto;padding:12px 14px 10px;align-items:center}
   .brand{grid-area:1 / 1}
   .meta{grid-area:1 / 2}
@@ -371,7 +371,7 @@ button{font-family:inherit;color:inherit}
 /* زر اللوحة على الموبايل: عايم فوق الكومبوزر عشان يبقى في الإيد */
 @media (max-width:900px){
   .panel-btn{
-    position:fixed;bottom:78px;inset-inline-end:12px;z-index:22;margin:0;
+    position:fixed;bottom:142px;inset-inline-end:12px;z-index:22;margin:0;
     padding:11px 18px;min-height:44px;border-radius:999px;font-size:12.5px;
     background:rgba(12,14,18,.92);border:1px solid rgba(201,169,106,.42);
     color:#e3cfa6;box-shadow:0 10px 26px rgba(0,0,0,.55);backdrop-filter:blur(8px);

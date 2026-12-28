@@ -23,6 +23,7 @@
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 
 EXTRA_PATH = Path(__file__).with_name("seats_extra.json")
@@ -56,4 +57,6 @@ def save_extra(data: dict, path: Path | None = None) -> None:
     target = Path(path) if path else EXTRA_PATH
     clean = {"seats": list(data.get("seats") or []),
              "playbooks": dict(data.get("playbooks") or {})}
-    target.write_text(json.dumps(clean, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    tmp = target.with_suffix(f".json.{os.getpid()}.tmp")
+    tmp.write_text(json.dumps(clean, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    tmp.replace(target)

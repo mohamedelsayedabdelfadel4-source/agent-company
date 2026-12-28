@@ -69,7 +69,7 @@ class DailyReview:
                 return {"status": "skip", "message": "مفيش يوم محتاج مراجعة دلوقتي."}
             if self.db.review_for_date(day):
                 return {"status": "skip", "message": f"يوم {day} اتراجع خلاص."}
-            spent = self.db.tokens_for_seat_between(REVIEW_SEAT, *_day_bounds(day))
+            spent = self.db.tokens_today(REVIEW_SEAT)
             if spent >= self.cap and not manual:
                 return {"status": "skip", "message": f"سقف المراجعة اليومي ({self.cap} توكن) خلص."}
             digest = self.build_digest(day)
@@ -77,9 +77,21 @@ class DailyReview:
                 return {"status": "skip", "message": "مفيش شغل في اليوم ده يتراجع."}
 
             self.store.set_seat(REVIEW_SEAT, status="working", task=f"بيراجع يوم {day}")
-            result = agents.daily_review(self.llm, digest, self._past_rejections())
+            step_id = "step-" + uuid.uuid4().hex[:10]
+            seat_row = self.store.seat(REVIEW_SEAT)
+            self.db.add_step(step_id, "review-" + day, REVIEW_SEAT, seat_row["name"],
+                             seat_row["role"], f"مراجعة يوم {day}", "daily_review")
+            try:
+                result = agents.daily_review(self.llm, digest, self._past_rejections())
+            except Exception as exc:
+                self.db.finish_step(step_id, f"خطأ: {exc}", 0, 0, self.cfg.mode,
+                                    status="failed")
+                raise
             usage = result.get("usage") or {}
             tokens = int(usage.get("in", 0)) + int(usage.get("out", 0))
+            self.db.finish_step(step_id, result.get("raw", ""), usage.get("in", 0),
+                                usage.get("out", 0), usage.get("mode", self.cfg.mode),
+                                model=usage.get("model", ""))
             self.store.add_tokens(REVIEW_SEAT, tokens)
 
             data = result["data"]
@@ -108,7 +120,10 @@ class DailyReview:
             self.store.update(add_to_state)
             self.store.set_seat(REVIEW_SEAT, status="done", task="",
                                 last_summary=f"مراجعة {day}: {data.get('title', '')[:60]}")
-            threading.Timer(12, lambda: self.store.set_seat(REVIEW_SEAT, status="idle", task="")).start()
+            def _idle() -> None:
+                if self.store.seat(REVIEW_SEAT).get("status") == "done":
+                    self.store.set_seat(REVIEW_SEAT, status="idle", task="")
+            threading.Timer(12, _idle).start()
             return {"status": "done", "review": self.db.review_for_date(day)}
         except Exception as exc:  # noqa: BLE001
             self.store.set_seat(REVIEW_SEAT, status="idle", task="", last_summary=f"وقف: {exc}"[:120])

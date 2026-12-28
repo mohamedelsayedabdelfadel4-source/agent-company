@@ -139,6 +139,10 @@ DAILY_SCHEMA = {
 }
 
 
+def _live(llm) -> bool:
+    return getattr(llm, "mode", "dry") != "dry"
+
+
 def _safe_json(text: str, fallback):
     try:
         return _json_block(text)
@@ -466,7 +470,9 @@ def reviewer(llm, request: str, task_title: str, text: str, round_no: int = 0) -
         temperature=0.2, max_output_tokens=400, schema=REVIEW_SCHEMA,
     )
     data = out.get("json") or _safe_json(
-        out["text"], lambda: _dry_review(request, text, round_no, task_title))
+        out["text"], lambda: ({"verdict": "revise", "score": 0,
+                               "notes": "رد بوابة الجودة مش JSON صالح — التسليم محتاج مراجعة تانية."}
+                              if _live(llm) else _dry_review(request, text, round_no, task_title)))
     verdict = str(data.get("verdict", "")).strip().lower()
     if verdict not in ("pass", "revise"):
         verdict = "pass" if data.get("score", 0) >= 7 else "revise"
@@ -583,7 +589,9 @@ def file_review(llm, request: str, files: list[dict], part_title: str = "",
         dry_fn=lambda: json.dumps(_dry_file_review(files), ensure_ascii=False),
         temperature=0.2, max_output_tokens=700, schema=FILE_REVIEW_SCHEMA,
     )
-    data = out.get("json") or _safe_json(out["text"], lambda: _dry_file_review(files))
+    data = out.get("json") or _safe_json(
+        out["text"], lambda: ({"files": [], "part_notes": "رد مراجعة الملفات مش JSON صالح."}
+                              if _live(llm) else _dry_file_review(files)))
     rows = data.get("files") if isinstance(data.get("files"), list) else []
     by_name = {str(r.get("name") or ""): r for r in rows if isinstance(r, dict)}
     result = []
@@ -670,7 +678,10 @@ def integration_review(llm, request: str, goal: str, index_text: str, links: dic
         dry_fn=lambda: json.dumps(_dry_integration(rows, links), ensure_ascii=False),
         temperature=0.2, max_output_tokens=500, schema=INTEGRATION_SCHEMA,
     )
-    data = out.get("json") or _safe_json(out["text"], lambda: _dry_integration(rows, links))
+    data = out.get("json") or _safe_json(
+        out["text"], lambda: ({"verdict": "revise", "score": 0, "gaps": [],
+                               "notes": "رد المراجعة التكاملية مش JSON صالح."}
+                              if _live(llm) else _dry_integration(rows, links)))
     verdict = str(data.get("verdict") or "").lower()
     if verdict not in ("pass", "revise"):
         verdict = "revise"
@@ -1184,7 +1195,11 @@ def judge(llm, request: str, task_title: str, candidates: list[dict], dept: str 
                 "خطوة الحكم مرحّجتش JSON صالح مرتين (الرد مش JSON أو اتقطع في النص). "
                 f"آخر سبب: {again}") from again
     data = out.get("json") or _safe_json(
-        out["text"], lambda: _dry_judge(request, task_title, candidates, dept))
+        out["text"], lambda: ({"decision": "pick", "winner": 1,
+                               "scores": [0] * max(1, len(candidates)),
+                               "reason": "رد الحكم مش JSON صالح — مفيش مرشح اتقيّم بجد.",
+                               "merged_title": "", "merged_body": ""}
+                              if _live(llm) else _dry_judge(request, task_title, candidates, dept)))
     count = max(1, len(candidates))
     scores: list[int] = []
     for index in range(count):

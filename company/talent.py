@@ -536,8 +536,9 @@ def already_hired(candidate: dict, seats: list[dict] | None = None) -> dict | No
     """بيرجّع الكرسي الموجود لو المرشح ده متوظف خلاص (بالاسم أو بنفس القدرات الأساسية)."""
     seats = SEATS if seats is None else seats
     name = str(candidate.get("name") or "")
+    cand_id = str(candidate.get("id") or "")
     for seat in seats:
-        if str(seat.get("name") or "") == name:
+        if str(seat.get("name") or "") == name or (cand_id and seat.get("id") == cand_id):
             return seat
     return None
 
