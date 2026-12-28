@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T17:09:55+00:00",
+  "generated_at": "2026-12-28T17:42:26+00:00",
   "seats_total": 55,
   "gaps": {
     "qa": [
@@ -50,24 +50,6 @@
       "reports_to_name": "مدير قسم الجودة",
       "agency": [
         "API Tester"
-      ]
-    },
-    {
-      "id": "legal",
-      "name": "مراجع تراخيص",
-      "role": "حقوق واستخدام",
-      "duty": "يراجع ترخيص كل أداة وصورة وموديل قبل ما يدخل الشغل، ويكتب الشروط اللي بتخصنا.",
-      "dept": "research",
-      "dept_name": "البحث",
-      "score": 16,
-      "fills": [
-        "تحقق"
-      ],
-      "reason": "قسم البحث: بيسد «تحقق» — القدرات دي مطلوبة في القسم ومفيش كرسي مسؤول عنها دلوقتي (4 وكيل في القسم).",
-      "reports_to": "mgr_research",
-      "reports_to_name": "مدير قسم البحث",
-      "agency": [
-        "Legal Compliance Checker"
       ]
     }
   ]

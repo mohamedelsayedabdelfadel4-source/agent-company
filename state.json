@@ -1237,6 +1237,21 @@
       "provider_status": "ready",
       "provider_reason": "",
       "model": "gemini-3.5-flash-lite"
+    },
+    {
+      "id": "legal",
+      "name": "مراجع تراخيص",
+      "role": "حقوق واستخدام",
+      "dept": "research",
+      "kind": "agent",
+      "duty": "يراجع ترخيص كل أداة وصورة وموديل قبل ما يدخل الشغل، ويكتب الشروط اللي بتخصنا.",
+      "manager": false,
+      "hired": true,
+      "status": "idle",
+      "task": "",
+      "tokens": 0,
+      "last_summary": "",
+      "updated_at": "2026-12-28T17:42:26+00:00"
     }
   ],
   "proposals": [
