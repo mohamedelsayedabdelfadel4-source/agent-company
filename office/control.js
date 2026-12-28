@@ -103,24 +103,84 @@ function askKey(message) {
   });
 }
 
+/* سطر الحالة: آخر خطأ بيبان فوق الصفحة بالوقت والفعل والحالة ونص الرد */
+function setStatus(kind, action, res) {
+  const bar = document.getElementById("statusbar");
+  const txt = document.getElementById("sb-txt");
+  if (!bar || !txt) return;
+  const stamp = new Date().toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+  const status = res && res.status ? res.status : 0;
+  txt.textContent = stamp + " · " + action + " · HTTP " + (status || "—") + " · " +
+    ((res && res.msg) || "الطلب فشل");
+  bar.className = "statusbar " + (kind || "");
+  bar.hidden = false;
+}
+
+/* كل نداء بيمر من هنا: مهلة موحّدة، وكل فشل بيتسجل في سطر الحالة */
 async function api(action, payload, ms) {
   if (!keyGet()) {
     const ok = await askKey();
-    if (!ok) return { ok: false, msg: "محتاج المفتاح الأول." };
+    if (!ok) {
+      const res = { ok: false, msg: "محتاج المفتاح الأول.", status: 0, action: action };
+      setStatus("bad", action, res);
+      return res;
+    }
   }
   let out = await workerCall(action, payload, ms);
   if (out.status === 401) {
     keyClear();
     const ok = await askKey("المفتاح اللي محفوظ مش مقبول. اكتبه تاني.");
-    if (!ok) return { ok: false, msg: "المفتاح غلط." };
+    if (!ok) {
+      const res = { ok: false, msg: "المفتاح مش مقبول — اكتبه تاني.", status: 401, action: action };
+      setStatus("bad", action, res);
+      return res;
+    }
     out = await workerCall(action, payload, ms);
   }
   const data = out.data || {};
   const ok = out.status >= 200 && out.status < 300 && data.ok !== false;
   const msg = data.msg || (ok ? "تم." : "فشل (HTTP " + out.status + ").");
   setLast(ok, msg);
-  return Object.assign({ ok, msg }, data);
+  const res = Object.assign({ ok, msg, status: out.status, action: action }, data);
+  if (!ok) setStatus("bad", action, res);
+  return res;
 }
+
+/* المكوّن الواحد لكل أزرار الكتابة: idle → بيتنفذ → نجاح أو فشل، ومهلة ١٠ ثواني،
+   والزرار بيرجع حالته في كل الحالات (حتى لو النداء رمى استثناء) */
+async function writeAction(btn, opts) {
+  const o = Object.assign({ busy: "بيتنفذ…", timeout: 10000, action: "", payload: {} }, opts || {});
+  if (btn && btn.dataset && btn.dataset.busy === "1") return null;
+  const label = btn ? btn.textContent : "";
+  if (btn) {
+    btn.dataset.busy = "1";
+    btn.disabled = true;
+    btn.classList.add("busy");
+    btn.textContent = o.busy;
+  }
+  const started = Date.now();
+  let out;
+  try {
+    out = await api(o.action, o.payload, o.timeout);
+  } catch (err) {
+    out = { ok: false, msg: "مش قادر أوصل للسيرفر — جرّب تاني.", status: 0, action: o.action };
+    setStatus("bad", o.action, out);
+  }
+  const secs = ((Date.now() - started) / 1000).toFixed(1);
+  if (btn) {
+    btn.dataset.busy = "";
+    btn.disabled = false;
+    btn.classList.remove("busy");
+    btn.textContent = label;
+  }
+  if (out && out.ok) {
+    if (o.onOk) o.onOk(out, secs);
+  } else if (o.onFail) {
+    o.onFail(out, secs);
+  }
+  return out;
+}
+window.writeAction = writeAction;
 
 /* ---------- ضيف موظف ---------- */
 function openHire() {
@@ -164,21 +224,20 @@ function openHire() {
     const duty = body.querySelector("#h-duty").value.trim();
     if (!name) { note.textContent = "اكتب الاسم."; return; }
     if (!duty) { note.textContent = "اكتب الموظف بيعمل إيه."; return; }
-    btn.disabled = true;
-    btn.textContent = "بنوظّف…";
     note.textContent = "";
     const provider = provNode.value;
     const model = modelNode.value;
-    const out = await api("hire", { name, role, department, duty, provider, model });
-    if (!out.ok) {
-      btn.disabled = false;
-      btn.textContent = "وظّف الكرسي";
-      note.textContent = out.msg;
-      return;
-    }
-    closeModal();
-    toast(out.msg, "ok");
-    waitForSeat(name);
+    await writeAction(btn, {
+      busy: "بنوظّف…",
+      action: "hire",
+      payload: { name, role, department, duty, provider, model },
+      onOk: (o, secs) => {
+        closeModal();
+        toast(o.msg + " (" + secs + " ثانية)", "ok");
+        waitForSeat(name);
+      },
+      onFail: (o) => { note.textContent = (o && o.msg) || "التوظيف فشل — جرّب تاني."; },
+    });
   });
   setTimeout(() => body.querySelector("#h-name").focus(), 80);
 }
@@ -235,8 +294,12 @@ async function fireSeat(seat) {
   if (!seat) return;
   const ok = window.confirm("نشيل «" + seat.name + "» من الشركة؟ الكراسي الأساسية مش بتتشال.");
   if (!ok) return;
-  const out = await api("fire", { seat: seat.id });
-  toast(out.msg, out.ok ? "ok" : "bad");
+  const out = await writeAction(null, {
+    action: "fire", payload: { seat: seat.id },
+    onOk: (o) => toast(o.msg, "ok"),
+    onFail: (o) => toast(o.msg, "bad"),
+  });
+  if (!out) return;
   if (out.ok) {
     const started = Date.now();
     const tick = async () => {
@@ -259,23 +322,37 @@ async function fireSeat(seat) {
 }
 
 /* ---------- الترشيحات: وظّف بضغطة ---------- */
+function cardNote(card, kind, text) {
+  if (!card) return;
+  let node = card.querySelector(".card-note");
+  if (!node) {
+    node = document.createElement("div");
+    card.appendChild(node);
+  }
+  node.className = "card-note " + (kind || "");
+  node.textContent = text;
+}
+
 async function hireCandidate(card, cand) {
   const btn = card.querySelector(".hire");
-  if (btn.dataset.busy === "1") return;
-  btn.dataset.busy = "1";
-  btn.classList.add("busy");
-  btn.textContent = "بنوظّف…";
-  const out = await api("hire", { candidate: cand.id });
-  if (!out.ok) {
-    btn.dataset.busy = "";
-    btn.classList.remove("busy");
-    btn.textContent = "وظّف";
-    toast(out.msg, "bad");
-    return;
-  }
-  btn.textContent = "اتوظف ✓";
-  toast(out.msg, "ok");
-  waitForSeat(cand.name);
+  if (!btn || btn.dataset.busy === "1") return;
+  const out = await writeAction(btn, {
+    busy: "بنوظّف…",
+    action: "hire",
+    payload: { candidate: cand.id },
+    onOk: (o, secs) => {
+      btn.textContent = "اتوظف ✓";
+      cardNote(card, "ok", o.msg + " (" + secs + " ثانية)");
+      toast(o.msg, "ok");
+      waitForSeat(cand.name);
+    },
+    onFail: (o) => {
+      const msg = (o && o.msg) || "التوظيف فشل — جرّب تاني.";
+      cardNote(card, "bad", msg);
+      toast(msg, "bad");
+    },
+  });
+  if (!out) cardNote(card, "bad", "الزرار مشغول — استنى ثانية.");
 }
 
 /* ---------- مفتاح المزود ---------- */
@@ -309,63 +386,54 @@ function openKey(providerId) {
     const input = body.querySelector("#mk-in");
     const value = input.value.trim();
     if (value.length < 8) { setState("bad", "المفتاح قصير — أقل من ٨ حروف."); return; }
-    btn.disabled = true;
-    btn.textContent = "بيتحفظ…";
     setState("", "بنبعت المفتاح للسيرفر…");
-    const started = Date.now();
-    let out;
-    try {
-      out = await api("secret", { provider: providerId, key: value }, 10000);
-    } catch (err) {
-      out = { ok: false, msg: "مش قادر أوصل للسيرفر — جرّب تاني." };
-    }
-    if (!out || !out.ok) {
+    await writeAction(btn, {
+      busy: "بيتحفظ…",
+      action: "secret",
+      payload: { provider: providerId, key: value },
+      onOk: (o, secs) => {
+        btn.textContent = "اتحفظ ✓";
+        setState("ok", "اتحفظ ✓" + (o.masked ? " · آخر ٤: " + o.masked : "") + " (" + secs + " ثانية)");
+        setTimeout(() => {
+          closeModal();
+          toast(o.msg + " (" + secs + " ثانية)", "ok");
+          renderCtl();
+        }, 900);
+      },
       /* الفشل: النافذة تفضل مفتوحة والمفتاح ما يتمسحش من الخانة */
-      idle();
-      setState("bad", (out && out.msg) || "الحفظ فشل — جرّب تاني.");
-      return;
-    }
-    const secs = ((Date.now() - started) / 1000).toFixed(1);
-    setState("ok", "اتحفظ ✓" + (out.masked ? " · آخر ٤: " + out.masked : "") + " (" + secs + " ثانية)");
-    btn.textContent = "اتحفظ";
-    setTimeout(() => {
-      closeModal();
-      toast(out.msg + " (" + secs + " ثانية)", "ok");
-      renderCtl();
-    }, 900);
+      onFail: (o) => setState("bad", (o && o.msg) || "الحفظ فشل — جرّب تاني."),
+    });
   });
   setTimeout(() => body.querySelector("#mk-in").focus(), 80);
 }
 
 /* ---------- قرار على اقتراح ---------- */
 async function decideProposal(id, decision, btn) {
+  const card = btn ? btn.closest(".card") : null;
   const buttons = btn ? Array.from(btn.parentNode.querySelectorAll("[data-decide]")) : [];
-  const label = btn ? btn.textContent : "";
   buttons.forEach((b) => { b.disabled = true; });
-  if (btn) btn.textContent = decision === "approve" ? "بنوافق…" : "بنرفض…";
-  const restore = () => {
-    buttons.forEach((b) => { b.disabled = false; });
-    if (btn) btn.textContent = label;
-  };
-  const started = Date.now();
-  let out;
-  try {
-    out = await api("decide", { id, decision });
-  } catch (err) {
-    out = { ok: false, msg: "مش قادر أوصل للسيرفر — جرّب تاني." };
-  }
-  if (!out || !out.ok) {
-    restore();
-    toast((out && out.msg) || "الطلب فشل — جرّب تاني.", "bad");
-    return;
-  }
-  toast(out.msg + " (" + ((Date.now() - started) / 1000).toFixed(1) + " ثانية)", "ok");
-  try {
-    DATA = await D.load();
-    renderProps();
-  } catch (e) {
-    restore();
-  }
+  const out = await writeAction(btn, {
+    busy: decision === "approve" ? "بنوافق…" : "بنرفض…",
+    action: "decide",
+    payload: { id: id, decision: decision },
+    onOk: async (o, secs) => {
+      toast(o.msg + " (" + secs + " ثانية)", "ok");
+      if (card) cardNote(card, "ok", o.msg + " (" + secs + " ثانية)");
+      try {
+        DATA = await D.load();
+        renderProps();
+      } catch (e) {
+        buttons.forEach((b) => { b.disabled = false; });
+      }
+    },
+    onFail: (o) => {
+      buttons.forEach((b) => { b.disabled = false; });
+      const msg = (o && o.msg) || "الطلب فشل — جرّب تاني.";
+      if (card) cardNote(card, "bad", msg);
+      toast(msg, "bad");
+    },
+  });
+  if (!out) buttons.forEach((b) => { b.disabled = false; });
 }
 
 /* ---------- تبويب التحكم ---------- */
@@ -529,15 +597,18 @@ async function renderCtl() {
   box.querySelector("#sched-sw").addEventListener("click", async (ev) => {
     const btn = ev.currentTarget;
     const next = btn.getAttribute("aria-pressed") !== "true";
-    btn.disabled = true;
-    const out = await api("schedule", { on: next });
-    btn.disabled = false;
-    if (out.ok) {
-      btn.classList.toggle("on", next);
-      btn.setAttribute("aria-pressed", next ? "true" : "false");
-      btn.querySelector("span").textContent = next ? "شغال" : "واقف";
-    }
-    toast(out.msg, out.ok ? "ok" : "bad");
+    await writeAction(btn, {
+      busy: "…",
+      action: "schedule",
+      payload: { on: next },
+      onOk: (o) => {
+        btn.classList.toggle("on", next);
+        btn.setAttribute("aria-pressed", next ? "true" : "false");
+        btn.querySelector("span").textContent = next ? "شغال" : "واقف";
+        toast(o.msg, "ok");
+      },
+      onFail: (o) => toast((o && o.msg) || "مش قادر أغير الجدول — جرّب تاني.", "bad"),
+    });
   });
   box.querySelectorAll("[data-bool]").forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -585,29 +656,30 @@ async function renderCtl() {
       provPayload[node.getAttribute("data-provider")] = { model: node.value };
     });
     if (Object.keys(provPayload).length) payload.providers = provPayload;
-    btn.disabled = true;
-    btn.textContent = "بنحفظ…";
-    const out = await api("settings", payload);
-    btn.disabled = false;
-    btn.textContent = "حفظ التعديلات";
-    toast(out.msg, out.ok ? "ok" : "bad");
-    if (out.ok) {
-      if (out.settings) CTL.settings = out.settings;
-      renderCtl();
-    }
+    await writeAction(btn, {
+      busy: "بنحفظ…",
+      action: "settings",
+      payload: payload,
+      onOk: (o, secs) => {
+        toast(o.msg + " (" + secs + " ثانية)", "ok");
+        if (o.settings) CTL.settings = o.settings;
+        renderCtl();
+      },
+      onFail: (o) => toast((o && o.msg) || "الحفظ فشل — جرّب تاني.", "bad"),
+    });
   });
   const forget = box.querySelector("#forget-key");
   if (forget) forget.addEventListener("click", () => { keyClear(); renderCtl(); toast("اتمسح من الجهاز.", "ok"); });
 }
 
 async function runAction(btn, action, label) {
-  btn.disabled = true;
-  const old = btn.textContent;
-  btn.textContent = "…";
-  const out = await api(action);
-  btn.disabled = false;
-  btn.textContent = old || label;
-  toast(out.msg, out.ok ? "ok" : "bad");
+  await writeAction(btn, {
+    busy: "بيبدأ…",
+    action: action,
+    payload: {},
+    onOk: (o, secs) => toast(o.msg + " (" + secs + " ثانية)", "ok"),
+    onFail: (o) => toast((o && o.msg) || (label + " فشل — جرّب تاني."), "bad"),
+  });
 }
 
 
@@ -789,6 +861,8 @@ function initControl() {
     if (ev.target === document.getElementById("modal")) closeModal();
   });
   window.addEventListener("keydown", (ev) => { if (ev.key === "Escape") closeModal(); });
+  const sbx = document.getElementById("sb-x");
+  if (sbx) sbx.addEventListener("click", () => { document.getElementById("statusbar").hidden = true; });
 
   /* التبويب */
   document.querySelectorAll(".tab").forEach((node) => {

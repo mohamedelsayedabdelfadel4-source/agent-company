@@ -379,3 +379,16 @@ button{font-family:inherit;color:inherit}
 .hint-box.alt{background:rgba(255,255,255,.025);border-color:var(--line);color:var(--dim);margin-top:6px}
 .c-foot .alt{margin-inline-start:0;font-size:10px;color:var(--dim);text-decoration:none;border-bottom:1px dotted rgba(255,255,255,.2);padding-bottom:1px}
 .c-foot .alt:hover{color:#c9cdd4}
+
+/* سطر الحالة: آخر خطأ بشكل ظاهر فوق الصفحة */
+.statusbar{display:flex;align-items:center;gap:8px;margin:0 12px 6px;padding:8px 10px;border-radius:10px;
+  background:rgba(200,80,70,.16);border:1px solid rgba(230,110,100,.38);color:#ffd9d4;
+  font-size:11px;line-height:1.6}
+.statusbar .sb-tag{flex:none;font-weight:700;font-size:10px;color:#ffb3ab;letter-spacing:.02em}
+.statusbar .sb-txt{flex:1;min-width:0;overflow-wrap:anywhere}
+.statusbar .sb-x{flex:none;width:22px;height:22px;border-radius:6px;border:1px solid rgba(255,255,255,.18);
+  background:transparent;color:inherit;font-size:14px;line-height:1;cursor:pointer}
+.ctl-btn.busy,.go.busy,.decide.busy,.hire.busy,.key-btn.busy,.act.busy{opacity:.72;cursor:progress}
+.card-note{margin-top:8px;font-size:11px;line-height:1.7;padding:7px 9px;border-radius:8px}
+.card-note.bad{color:#ffb3ab;background:rgba(200,80,70,.14)}
+.card-note.ok{color:#8fd8a8;background:rgba(70,170,110,.14)}
