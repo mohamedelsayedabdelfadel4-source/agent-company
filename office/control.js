@@ -3,7 +3,8 @@
    المفتاح بيتخزن في المتصفح (localStorage)، ومش بيتبعت لأي حد غير الوركر.
    القراية كلها من غير مفتاح — المفتاح مطلوب بس للأكشنز. */
 
-const WORKER = "https://agent-company-hire.mohamedelsayedabdelfadel4.workers.dev";
+/* عنوان الـ API في مكان واحد (index.html) — نفس القيمة اللي data.js بيقراها */
+const WORKER = window.OFFICE_API || "https://agent-company-hire.mohamedelsayedabdelfadel4.workers.dev";
 const KEY_STORE = "office.hire.key";
 const CTL = { settings: null, status: null, last: null, busy: false, catalog: null };
 
@@ -110,7 +111,9 @@ function setStatus(kind, action, res) {
   if (!bar || !txt) return;
   const stamp = new Date().toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
   const status = res && res.status ? res.status : 0;
-  txt.textContent = stamp + " · " + action + " · HTTP " + (status || "—") + " · " +
+  let host = "";
+  try { host = new URL(WORKER).host; } catch (e) { host = WORKER; }
+  txt.textContent = stamp + " · " + action + " · " + host + " · HTTP " + (status || "—") + " · " +
     ((res && res.msg) || "الطلب فشل");
   bar.className = "statusbar " + (kind || "");
   bar.hidden = false;

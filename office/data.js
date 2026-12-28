@@ -53,7 +53,8 @@
     }[c]));
   }
 
-  const WORKER = "https://agent-company-hire.mohamedelsayedabdelfadel4.workers.dev";
+  /* عنوان الـ API في مكان واحد (index.html): بروكسي pages.dev لأن workers.dev محجوب على شبكات مصرية */
+  const WORKER = window.OFFICE_API || "https://agent-company-hire.mohamedelsayedabdelfadel4.workers.dev";
 
   async function getJSON(url) {
     const res = await fetch(url, { cache: "no-store" });
