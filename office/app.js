@@ -633,14 +633,31 @@ function renderHeader() {
 
   const stamp = DATA.company.updated_at;
   document.getElementById("stamp").textContent = "آخر تحديث " + D.relTime(stamp);
-  document.getElementById("mode").textContent =
-    DATA.counts.dry ? "وضع تجربة — بدون مفتاح" : "متصل · " + (DATA.company.model || "");
+  /* العنوان بيقول الحقيقة: كام مزوّد جاهز وكام كرسي، والتوزيع الفعلي — مش موديل واحد */
+  const provs = (DATA.raw.providers || []).filter((p) => p.status === "ready");
+  const plan = DATA.raw.provider_plan || {};
+  const nameOf = (pid) => {
+    const p = (DATA.raw.providers || []).find((x) => x.id === pid);
+    return (p && (p.name_ar || p.name)) || pid;
+  };
+  const mixMap = new Map();
+  DATA.seats.forEach((s) => {
+    if (s.kind === "human") return;
+    const pid = plan[s.id] || s.provider;
+    if (pid) mixMap.set(pid, (mixMap.get(pid) || 0) + 1);
+  });
+  const mix = Array.from(mixMap.entries()).sort((a, b) => b[1] - a[1]);
+  document.getElementById("mode").textContent = DATA.counts.dry
+    ? "وضع تجربة — بدون مفتاح"
+    : D.num(provs.length) + " مزوّدين · " + D.num(DATA.counts.hired) + " كرسي";
 
   document.getElementById("sheet").innerHTML =
     '<span class="sheet-row"><span>المخطط الأرضي</span><b>' + DATA.depts.length + " قسم · " +
       DATA.seats.length + " كرسي</b></span>" +
     '<span class="sheet-row"><span>آخر تحديث</span><b>' + D.relTime(stamp) + " — " + D.clock(stamp) + "</b></span>" +
-    '<span class="sheet-row"><span>الوضع</span><b>' + (DATA.counts.dry ? "تجربة · قوالب محلية" : "مباشر") + "</b></span>";
+    '<span class="sheet-row"><span>الوضع</span><b>' + (DATA.counts.dry ? "تجربة · قوالب محلية" : "مباشر") + "</b></span>" +
+    (mix.length ? '<span class="sheet-row"><span>التوزيع</span><b>' +
+      mix.map(([pid, n]) => D.esc(nameOf(pid)) + " " + D.num(n)).join(" · ") + "</b></span>" : "");
 
   document.body.dataset.seats = String(DATA.seats.length);
 }
