@@ -197,10 +197,16 @@ def main() -> int:
         # بترجع مستنية عشان التشغيل الجاي (كل ٥ دقايق) يعيد المحاولة،
         # بدل ما المهمة تتحرق وتتحسب فاشلة وهي محصلش لها حاجة.
         RETRY_MARKERS = ("429", "مشغول", "500", "502", "503", "504",
-                         "واقع", "مفيش اتصال", "وقت أطول")
+                         "واقع", "مفيش اتصال", "وقت أطول", "JSON غير صالح")
         if status != "done" and any(marker in err for marker in RETRY_MARKERS):
-            task.update({"status": "pending", "run_id": last.get("id") or "",
-                         "error": err[:200]})
+            tries = int(task.get("retries") or 0) + 1
+            if tries <= 2:
+                task.update({"status": "pending", "retries": tries,
+                             "run_id": last.get("id") or "", "error": err[:200]})
+            else:
+                # جرّبنا مرتين ومفيش فايدة: المهمة تتقفل فاشلة بدل ما تلف للأبد
+                task.update({"status": "failed", "retries": tries,
+                             "run_id": last.get("id") or "", "error": err[:300]})
         else:
             task.update({
                 "status": "done" if status == "done" else "failed",
