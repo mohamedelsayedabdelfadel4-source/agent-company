@@ -138,7 +138,10 @@ def check_deferred_is_not_silent_pass() -> None:
     gate = filegate.FileGate(None, None, FakeLLM())
     result = gate.run(project, "طلب", "هدف", step_full, run_id="run-def")
     assert result["deferred"] == result["files_total"], result
-    assert result["status"] == "deferred", result["status"]
+    # قرار محمد (٢٩ ديسمبر): المؤجل ما بيقفلش التسليم — الحالة pass،
+    # بس لازم يبان: مساراته مذكورة، وREVIEW.md بيقول «مؤجل».
+    assert result["status"] == "pass", result["status"]
+    assert result["deferred_paths"], result
     review = (Path(project["dir"]) / "REVIEW.md").read_text(encoding="utf-8")
     assert "مؤجل" in review, review[:400]
 
