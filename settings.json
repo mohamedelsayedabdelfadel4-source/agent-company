@@ -20,7 +20,9 @@
       "model": "gemini-3.5-flash-lite"
     },
     "openai": {
-      "model": "gpt-6-luna"
+      "model": "gpt-6-luna",
+      "key_last4": "HXAA",
+      "key_updated": "2026-12-28T19:06:24+00:00"
     },
     "anthropic": {
       "model": "claude-haiku-5-5"
