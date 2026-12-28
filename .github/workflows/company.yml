@@ -34,7 +34,7 @@ concurrency:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 6
+    timeout-minutes: 22
     steps:
       # التشغيل بياخد آخر كوميت على main وقت ما يبدأ فعلًا: تشغيل مستني في الطابور
       # ما يشتغلش بإعدادات قديمة، والنتيجة ما تتضربش بالمهمة اللي بعده.
@@ -90,7 +90,7 @@ jobs:
           # سلّم الموديلات المجانية: لو 3.5 مشغول أو واقع، الكود بيجرب اللي بعده
           MODEL_LADDER: 'gemini-3.5-flash-lite,gemini-3.1-flash-lite,gemini-flash-lite-latest'
           RUNS_PER_DAY: '48'
-          RUN_TIMEOUT: '240'
+          RUN_TIMEOUT: '900'
           SRC: ${{ inputs.src || 'manual' }}
         run: python3 publish.py
 
