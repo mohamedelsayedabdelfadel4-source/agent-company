@@ -158,6 +158,10 @@ class StateStore:
     def set_last_run(self, payload: dict | None) -> None:
         self.update(lambda state: state.__setitem__("last_run", payload))
 
+    def set_last_ask(self, payload: dict | None) -> None:
+        """آخر سؤال: نفس مكان last_run بس للسؤال اللي رايح للمدير أو لكرسي."""
+        self.update(lambda state: state.__setitem__("last_ask", payload))
+
     def add_handoff(self, from_id: str, to_id: str, label: str) -> None:
         """تسليم شغل من كرسي لكرسي — الكلاب بتمشي على السجل ده."""
         def mutate(state: dict) -> None:

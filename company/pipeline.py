@@ -155,6 +155,59 @@ class Company:
         threading.Thread(target=self._guarded_scan, args=(run_id,), daemon=True).start()
         return run_id
 
+    def start_ask(self, ask: dict) -> str:
+        """سؤال: مدير المشاريع يوزّعه على الأقسام، أو مدير قسم، أو كرسي واحد يرد لوحده.
+
+        نفس قفل التشغيل ونفس السقوف: السؤال مش بيتخطى الشركة، والشركة مش بتشتغل
+        على حاجتين في نفس الوقت.
+        """
+        question = str((ask or {}).get("question") or "").strip()
+        if not question:
+            raise ValueError("اكتب السؤال الأول.")
+        if not self._run_lock.acquire(blocking=False):
+            raise RuntimeError("الشركة شغالة على حاجة دلوقتي. استنى تخلص.")
+        run_id = "ask-" + datetime.now().strftime("%Y%m%d-%H%M%S") + "-" + uuid.uuid4().hex[:4]
+        payload = dict(ask or {})
+        payload["question"] = question
+        self.db.start_run(run_id, question, self.cfg.mode, self.cfg.model)
+        threading.Thread(target=self._guarded_ask, args=(run_id, payload), daemon=True).start()
+        return run_id
+
+    def _guarded_ask(self, run_id: str, ask: dict) -> None:
+        from .ask import AskDesk   # الاستيراد جوّه عشان مفيش دورة بين الملفين
+        self._touched = set()
+        question = str(ask.get("question") or "")
+        try:
+            result = AskDesk(self).answer(run_id, ask)
+            self.db.finish_run(run_id, result.get("status") or "done",
+                               int(result.get("tokens") or 0))
+        except BudgetHold as exc:
+            self._ask_failed(run_id, ask, str(exc))
+        except RateLimited as exc:
+            self._ask_failed(run_id, ask, str(exc))
+        except Exception as exc:  # noqa: BLE001 - أي عطل لازم يظهر لمحمد
+            self._ask_failed(run_id, ask, str(exc))
+        finally:
+            self._run_lock.release()
+
+    def _ask_failed(self, run_id: str, ask: dict, message: str) -> None:
+        failed = {"id": run_id, "route": str(ask.get("route") or "manager"),
+                  "question": str(ask.get("question") or ""), "status": "failed",
+                  "at": now_iso(), "answer": "", "deliverable": "", "error": message,
+                  "tokens": 0, "tasks": [], "gaps": [{"title": "السؤال", "reason": message}]}
+
+        def mutate(state: dict) -> None:
+            state.setdefault("totals", {})["running"] = False
+            state["totals"]["tasks_failed"] = int(state["totals"].get("tasks_failed", 0)) + 1
+            state["last_ask"] = failed
+            items = state.setdefault("asks", [])
+            items.insert(0, failed)
+            del items[20:]
+        self.store.update(mutate)
+        self.store.reset_statuses()
+        self.db.finish_run(run_id, "failed", 0, message)
+        print(f"[سؤال] فشل: {message}")
+
     # ------------------------------------------------------------------ تشغيل
     def _guarded(self, run_id: str, request: str) -> None:
         self._touched = set()
