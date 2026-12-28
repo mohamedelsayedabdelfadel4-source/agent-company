@@ -55,6 +55,24 @@ def main() -> int:
     if not text:
         print("نتيجة: فشل — المزود رد فاضي.")
         return 1
+
+    # المسار الكامل: نفس اللي بيحصل لما كرسي موظف ياخد شغل (شخصية + JSON + نص).
+    from company import agents  # noqa: E402
+
+    full_seat = {"id": "smoke", "name": "كرسي اختبار", "role": "كاتب", "dept": "marketing",
+                 "kind": "agent", "provider": pid, "model": binding["model"]}
+    try:
+        made = agents.specialist(llm, full_seat, "اكتب سطر واحد عن الشركة.",
+                                 "اختبار مسار الكرسي المربوط بمزود", 1)
+    except Exception as exc:  # noqa: BLE001
+        print(f"مسار الكرسي: فشل — {exc}")
+        return 1
+    body = ((made.get("data") or {}).get("text") or "").strip().replace("\n", " ")
+    print(f"مسار الكرسي: {made.get('summary', '')}")
+    print(f"نص الكرسي: {body[:150]}")
+    if not body:
+        print("نتيجة: فشل — مسار الكرسي رجع فاضي.")
+        return 1
     print("نتيجة: ok — الكرسي المربوط بالمزود نفّذ طلب حقيقي.")
     return 0
 
