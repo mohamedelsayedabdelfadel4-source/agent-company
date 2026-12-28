@@ -99,18 +99,7 @@ jobs:
             # أسئلة تانية ممكن تكون اتكتبت في نفس الوقت: بنضم أسئلتهم لأسئلتنا
             # بالمعرّف، وبنحتفظ بنسختنا للعنصر المشترك (احنا اللي خلصناه).
             if git show origin/main:asks.json > /tmp/remote-asks.json 2>/dev/null; then
-              REMOTE_ASKS=/tmp/remote-asks.json python3 - <<'ASK_MERGE'
-import json, os
-from pathlib import Path
-local = json.loads(Path("asks.json").read_text(encoding="utf-8"))
-remote = json.loads(Path(os.environ["REMOTE_ASKS"]).read_text(encoding="utf-8"))
-by_id = {item.get("id"): item for item in remote}
-for item in local:
-    by_id[item.get("id")] = item
-merged = sorted(by_id.values(), key=lambda item: str(item.get("asked_at") or ""))
-Path("asks.json").write_text(json.dumps(merged[-50:], ensure_ascii=False, indent=2) + "\n",
-                             encoding="utf-8")
-ASK_MERGE
+              python3 tests/merge_asks.py /tmp/remote-asks.json
               git add asks.json
               git commit --amend --no-edit --quiet || true
             fi
