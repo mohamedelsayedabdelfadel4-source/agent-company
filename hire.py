@@ -13,6 +13,10 @@
     DUTY        شغله بالتفصيل — بيعمل إيه وبيسلّم إيه
     REPORTS_TO  تحت مين (اختياري، id كرسي موجود)
     ISSUE_BODY  نص طلب التوظيف الجاي من Issue (اختياري — فيه علامة hire-request)
+    SOURCE      مين اللي وظّف: office (المكتب) أو recruit (قاعدة المواهب)
+    SEAT_ID     رقم الكرسي لو معروف (زي seo) بدل ما يتولّد من الاسم العربي
+    PLACED_BY   سطر الدليل اللي بيقول ليه الكرسي في القسم ده
+    PLAYBOOK_JSON  دفتر الكرسي الجاهز من الكتالوج (اختياري، JSON)
     SEAT        (في الشيل) اسم الكرسي أو رقمه
 
 اللي بيعمله: بيتحقق من المدخلات، بيضيف الكرسي ودفتره في company/seats_extra.json،
@@ -32,30 +36,14 @@ BASE = Path(__file__).resolve().parent
 sys.path.insert(0, str(BASE))
 
 from company.extra import load_extra, save_extra  # noqa: E402
-from company.seats import DEPARTMENTS, DEPT_BY_ID, SEAT_BY_ID, SEATS  # noqa: E402
+from company.seats import DEPT_BY_ID, SEAT_BY_ID, SEATS  # noqa: E402
+from company.talent import place as talent_place  # noqa: E402
 
 STATE = BASE / "state.json"
 
 MAX_NAME = 60
 MAX_ROLE = 90
 MAX_DUTY = 800
-
-# كلمات بندل بيها على القسم لو المدخل مش مكتوب صح
-DEPT_HINTS = {
-    "design": ("تصميم", "لوجو", "هوية", "واجه", "ألوان", "الوان", "شكل", "موشن", "أنيميشن", "انيميشن"),
-    "engineering": ("كود", "برمج", "موقع", "سيرفر", "قاعدة بيانات", "api", "تقني", "نشر", "أتمتة", "اتمتة"),
-    "qa": ("جودة", "فحص", "اختبار", "مراجعة", "أمان", "امان", "تدقيق", "باگ", "باج"),
-    "marketing": ("تسويق", "محتوى", "سوشيال", "إعلان", "اعلان", "كابشن", "حملة", "بوست", "نمو"),
-    "media": ("فيديو", "ريلز", "صوت", "مونتاج", "تصوير", "موسيقى"),
-    "research": ("بحث", "سوق", "منافس", "مصدر", "تحليل", "دراسة"),
-    "sales": ("مبيعات", "بيع", "عرض سعر", "عميل جديد", "عروض"),
-    "support": ("دعم", "شكوى", "استرجاع", "خدمة عملاء", "تذاكر", "العملاء", "عميل", "رد على"),
-    "finance": ("مالية", "فاتورة", "فواتير", "مدفوعات", "محاسب", "تكلفة", "مصروف",
-                "إيراد", "ايراد", "هامش"),
-    "product": ("منتج", "أولويات", "اولويات", "تجربة المستخدم", "ملاحظات"),
-    "management": ("إدارة", "ادارة", "مدير", "تنسيق", "متابعة", "توظيف"),
-}
-
 
 def now_iso() -> str:
     return datetime.now().astimezone().replace(microsecond=0).isoformat()
@@ -84,28 +72,6 @@ def proposal_payload(issue_body: str) -> dict:
     except ValueError:
         return {}
     return data if isinstance(data, dict) else {}
-
-
-def guess_dept(text: str) -> str:
-    """القسم من نص حر: بالكلمات المفتاحية. الافتراضي البحث."""
-    lowered = clean(text).lower()
-    best, best_hits = "research", 0
-    for dept_id, words in DEPT_HINTS.items():
-        hits = sum(1 for word in words if word in lowered)
-        if hits > best_hits:
-            best, best_hits = dept_id, hits
-    return best
-
-
-def resolve_dept(raw: str, *texts: str) -> str:
-    """القسم اللي محمد اختاره الأول؛ لو مش معروف، بندوّر في الكلام."""
-    chosen = clean(raw)
-    if chosen in DEPT_BY_ID:
-        return chosen
-    for dept in DEPARTMENTS:
-        if dept["name"] == chosen or (chosen and dept["name"] in chosen):
-            return dept["id"]
-    return guess_dept(" ".join([chosen, *[clean(t) for t in texts]]))
 
 
 def make_id(name: str, taken: set[str]) -> str:
@@ -139,6 +105,24 @@ def build_playbook(seat: dict) -> dict:
             "متنشرش ولا تصرف فلوس من غير موافقة محمد.",
         ],
     }
+
+
+def custom_playbook(env: dict) -> dict:
+    """دفتر الكرسي الجاي من الكتالوج (recruit.py) — دفتره هو، مش دفتر عام."""
+    raw = env.get("PLAYBOOK_JSON") or ""
+    if not raw.strip():
+        return {}
+    try:
+        data = json.loads(raw)
+    except ValueError:
+        print("تنبيه: PLAYBOOK_JSON مش JSON صالح — الكرسي هياخد الدفتر الافتراضي.")
+        return {}
+    if not isinstance(data, dict):
+        return {}
+    keep = ("identity", "mission", "process", "rules", "deliverables",
+            "examples", "style", "metrics", "never", "agency")
+    clean_data = {k: data[k] for k in keep if data.get(k)}
+    return clean_data if any(k in clean_data for k in ("process", "deliverables", "rules")) else {}
 
 
 # ------------------------------------------------------------------ الحالة
@@ -223,10 +207,16 @@ def hire(env: dict) -> int:
             print(f"الكرسي «{name}» موجود في الشركة بالفعل ({seat['id']}) — مفيش حاجة اتعملت.")
             return 0
 
-    dept = resolve_dept(dept_raw, name, role, duty)
+    # المكان: القسم اللي محمد كتبه لو كتبه، وإلا قاعدة المواهب بتقول هو يبدع فين
+    placement = talent_place(name=name, role=role, duty=duty, dept_raw=dept_raw)
+    dept = placement["dept"]
+    source = clean(env.get("SOURCE")) or "office"
+    placed_by = clean(env.get("PLACED_BY")) or placement["reason"]
+    wanted_id = clean(env.get("SEAT_ID")).lower()
     extra = load_extra()
     seat = {
-        "id": make_id(name, set(SEAT_BY_ID)),
+        "id": (wanted_id if re.fullmatch(r"[a-z0-9][a-z0-9-]{1,23}", wanted_id or "")
+               and wanted_id not in SEAT_BY_ID else make_id(name, set(SEAT_BY_ID))),
         "name": name,
         "role": role,
         "dept": dept,
@@ -234,7 +224,8 @@ def hire(env: dict) -> int:
         "hired": True,
         "duty": duty,
         "added_at": now_iso(),
-        "source": "office",
+        "source": source,
+        "placed_by": placed_by,
     }
     if reports_to in SEAT_BY_ID:
         seat["reports_to"] = reports_to
@@ -242,7 +233,7 @@ def hire(env: dict) -> int:
         print(f"تنبيه: «{reports_to}» مش رقم كرسي معروف، فالكرسي هيبقى تحت مدير قسمه.")
 
     extra["seats"].append(seat)
-    extra["playbooks"][seat["id"]] = build_playbook(seat)
+    extra["playbooks"][seat["id"]] = custom_playbook(env) or build_playbook(seat)
     save_extra(extra)
     add_seat_to_state(seat)
     mark_proposal_hired(proposal_id, seat["id"])
@@ -254,6 +245,7 @@ def hire(env: dict) -> int:
     print(f"  القسم: {dept_name} ({dept})")
     print(f"  الدور: {seat['role']}")
     print(f"  الشغل: {seat['duty']}")
+    print(f"  ليه القسم ده: {placed_by}")
     if seat.get("reports_to"):
         print(f"  تحت: {seat['reports_to']}")
     print(f"عدد الكراسي بقى {len(SEATS) + 1}.")

@@ -10,6 +10,7 @@ import re
 from .config import ROOT
 from .playbooks import playbook, rules_block
 from .seats import DEPARTMENTS, SEAT_BY_ID
+from .talent import CATALOG_BY_ID, hr_brief, recruit as talent_recruit, place as talent_place
 
 # ---------------------------------------------------------------- أدوات مساعدة
 
@@ -621,6 +622,7 @@ HR_SCHEMA = {
             "items": {
                 "type": "object",
                 "properties": {
+                    "candidate": {"type": "string"},
                     "title": {"type": "string"},
                     "dept": {"type": "string"},
                     "duty": {"type": "string"},
@@ -635,8 +637,10 @@ HR_SCHEMA = {
 }
 
 HR_SYSTEM = (
-    "انت مسؤول التوظيف في شركة وكلاء صغيرة. مهمتك إنك تلاقي الفجوة الحقيقية في "
-    "الشركة وتقترح كرسي جديد يسدها. "
+    "انت مسؤول التوظيف في شركة وكلاء صغيرة. شغلك الأساسي: البحث عن وكيل جديد "
+    "وتوظيفه في المكان اللي يبدع فيه — القسم اللي محتاج قدرته فعلًا ومش عنده "
+    "حد مسؤول عنها. "
+    "مهمتك إنك تلاقي الفجوة الحقيقية في الشركة وتقترح كرسي جديد يسدها. "
     "قواعد صارمة: مفيش تعيين من غير دليل من مقاييس كرسي أو قسم في الملخص "
     "(خطوات، مهام فاشلة، درجات مرشحين) — اذكر الرقم اللي بيثبت الفجوة. "
     "مفيش كرسي مكرر لشغل موجود بالفعل. اقتراح واحد بس في المرة، وبيتراجع، "
@@ -648,6 +652,18 @@ HR_SYSTEM = (
 
 
 def _dry_hr(digest: dict) -> dict:
+    top = talent_recruit(limit=1)["candidates"]
+    if top:
+        cand = top[0]
+        return {"proposals": [{
+            "candidate": cand["id"],
+            "title": cand["name"],
+            "dept": cand["dept"],
+            "duty": cand["duty"],
+            "why": cand["reason"],
+            "verify": f"بعد أسبوعين: هل شغل «{'، '.join(cand['fills'])}» بقى بيتعمل؟ "
+                      f"لو لأ، الكرسي يتشال.",
+        }]}
     depts = digest.get("departments") or []
     small = min(depts, key=lambda d: d.get("agents", 0)) if depts else {"id": "research", "name": "البحث"}
     return {"proposals": [{
@@ -663,10 +679,12 @@ def _dry_hr(digest: dict) -> dict:
 
 
 def hr_proposals(llm, digest: dict) -> dict:
+    brief = hr_brief()
     prompt = (
         "ملخص الشركة (أرقام من السجل):\n"
         + json.dumps(digest, ensure_ascii=False, indent=2)
-        + "\n\nاقترح كرسي واحد بس لو فيه فجوة حقيقية. JSON فقط."
+        + (brief + "\n" if brief else "")
+        + "\nاقترح كرسي واحد بس لو فيه فجوة حقيقية. JSON فقط."
     )
     out = llm.complete(
         "hr", HR_SYSTEM + rules_block("hr") + _extra("hr"), prompt,
@@ -682,8 +700,25 @@ def hr_proposals(llm, digest: dict) -> dict:
         dept = str(item.get("dept") or "").strip()
         if not title:
             continue
+        # المرشح اللي الـHR اختاره من قاعدة المواهب: بناخد مكانه من التقييم نفسه
+        picked = CATALOG_BY_ID.get(str(item.get("candidate") or "").strip())
+        if picked:
+            ranked = talent_recruit(limit=len(CATALOG_BY_ID))["all_candidates"]
+            hit = next((c for c in ranked if c["id"] == picked["id"]), None)
+            if hit:
+                extra_why = str(item.get("why") or "").strip()
+                why = hit["reason"] + (" " + extra_why if extra_why and extra_why != hit["reason"] else "")
+                proposals.append({
+                    "candidate": picked["id"],
+                    "title": picked["name"],
+                    "dept": hit["dept"],
+                    "duty": picked["duty"],
+                    "why": why[:600],
+                    "verify": str(item.get("verify") or "").strip()[:400],
+                })
+                continue
         if dept not in DEPT_IDS:
-            dept = guess_dept(title + " " + str(item.get("duty") or ""))
+            dept = talent_place(name=title, duty=str(item.get("duty") or ""))["dept"]
         proposals.append({
             "title": title[:120],
             "dept": dept,

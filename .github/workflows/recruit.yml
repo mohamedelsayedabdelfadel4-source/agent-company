@@ -1,0 +1,113 @@
+name: recruit — البحث عن موظفين
+
+# مسؤول التوظيف بيشتغل هنا: بيدوّر على وكلاء جداد في قاعدة المواهب
+# (company/talent.py)، وبيحدد لكل واحد المكان اللي يبدع فيه من فجوات كراسي
+# الشركة نفسها، وبينشر الترشيحات على جيت هب كـIssue.
+#
+# الطريقتين:
+#   1) تلقائي كل يوم: بيحسب الترشيحات من جديد وبيحدّث نفس الـIssue.
+#   2) يدوي من تبويب Actions: تشغيل من غير رقم = ترشيحات جديدة،
+#      أو اكتب رقم المرشح في خانة candidate = توظيف في المكان اللي يبدع فيه.
+#
+# مفيش أي سر في الووركفلو ده: حساب وملفات وكوميت بس. التوظيف بيمر على نفس
+# hire.py اللي المكتب بيستخدمه، فمفيش مسارين مختلفين للتوظيف.
+
+on:
+  schedule:
+    - cron: '23 6 * * *'
+  workflow_dispatch:
+    inputs:
+      candidate:
+        description: "رقم المرشح من الترشيحات (زي seo). سيبها فاضية لو عايز ترشيحات جديدة."
+        type: string
+        default: ""
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: seats
+  cancel-in-progress: false
+
+jobs:
+  recruit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: توظيف المرشح اللي محمد اختاره
+        if: github.event_name == 'workflow_dispatch' && inputs.candidate != ''
+        env:
+          CANDIDATE: ${{ inputs.candidate }}
+        run: python3 recruit.py --hire "$CANDIDATE"
+
+      - name: بحث جديد عن مرشحين
+        if: github.event_name != 'workflow_dispatch' || inputs.candidate == ''
+        run: python3 recruit.py --issue-file /tmp/recruit-issue.md
+
+      - name: كوميت بس لما يحصل تغيير فعلي
+        id: commit
+        run: |
+          set -euo pipefail
+          git config user.name "agent-company"
+          git config user.email "agent-company@users.noreply.github.com"
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "مفيش تغيير، مفيش كوميت."
+            echo "pushed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if [ -n "${{ inputs.candidate }}" ]; then
+            MSG="recruit: seat hired — ${{ inputs.candidate }} [skip ci]"
+          else
+            MSG="recruit: ترشيحات $(date -u +%Y-%m-%d) [skip ci]"
+          fi
+          # نفس منطق hire.yml: ممكن الشركة تكتب state.json في نفس اللحظة،
+          # فبنعيد الشغل على آخر main لو الدفع اترفض.
+          for attempt in 1 2 3 4; do
+            if [ -n "$(git status --porcelain)" ]; then
+              git add -A
+              git commit -m "$MSG" || true
+            fi
+            if git push; then
+              echo "اتدفع على main (محاولة $attempt)."
+              echo "pushed=true" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            echo "الدفع اترفض — بنجيب آخر main ونعيد (محاولة $attempt)."
+            git fetch origin main
+            git reset --hard origin/main
+            if [ -n "${{ inputs.candidate }}" ]; then
+              python3 recruit.py --hire "${{ inputs.candidate }}"
+            else
+              python3 recruit.py --issue-file /tmp/recruit-issue.md
+            fi
+          done
+          echo "مش قادر أدفع بعد ٤ محاولات."
+          exit 1
+
+      - name: نشر الترشيحات كـIssue على جيت هب
+        if: github.event_name != 'workflow_dispatch' || inputs.candidate == ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          # Issue واحد بس للترشيحات: لو موجود بنحدّثه، مش بنفتح واحد كل يوم.
+          N=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open \
+                --search 'in:title "ترشيحات التوظيف"' --json number \
+                --jq '.[0].number // empty')
+          if [ -n "$N" ]; then
+            gh issue edit "$N" --repo "$GITHUB_REPOSITORY" --body-file /tmp/recruit-issue.md
+            gh issue comment "$N" --repo "$GITHUB_REPOSITORY" \
+              --body "اتحدّثت الترشيحات على كراسي النهاردة ($(date -u +%Y-%m-%d))."
+            echo "اتحدّث الـIssue رقم $N."
+          else
+            gh issue create --repo "$GITHUB_REPOSITORY" \
+              --title "ترشيحات التوظيف — قاعدة المواهب" \
+              --body-file /tmp/recruit-issue.md
+          fi
