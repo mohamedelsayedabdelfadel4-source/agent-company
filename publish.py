@@ -192,14 +192,22 @@ def main() -> int:
         task.update({"status": "pending", "run_id": last.get("id") or "",
                      "note": (last.get("error") or "الكوتة خلصت")[:200]})
     else:
-        task.update({
-            "status": "done" if status == "done" else "failed",
-            "run_id": last.get("id") or "",
-            "deliverable": last.get("deliverable") or "",
-            "finished_at": now_iso(),
-        })
-        if status != "done":
-            task["error"] = (last.get("error") or status)[:300]
+        err = str(last.get("error") or "")
+        # سقف الدقيقة (429): الموديل مشغول دلوقتي، ودي مش غلطة المهمة.
+        # بترجع مستنية عشان التشغيل الجاي (كل ٥ دقايق) يعيد المحاولة،
+        # بدل ما المهمة تتحرق وتتحسب فاشلة وهي محصلش لها حاجة.
+        if status != "done" and ("429" in err or "مشغول" in err):
+            task.update({"status": "pending", "run_id": last.get("id") or "",
+                         "error": err[:200]})
+        else:
+            task.update({
+                "status": "done" if status == "done" else "failed",
+                "run_id": last.get("id") or "",
+                "deliverable": last.get("deliverable") or "",
+                "finished_at": now_iso(),
+            })
+            if status != "done":
+                task["error"] = (last.get("error") or status)[:300]
     write_json(TASKS, tasks)
 
     state = payload(cfg, store, db)
