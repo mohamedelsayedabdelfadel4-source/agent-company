@@ -737,13 +737,23 @@ class Company:
                 s for s in SEATS if s.get("kind") == "agent"
                 and s.get("hired", True) and not s.get("manager")
                 and (s.get("fn") or "specialist") == "specialist"]
-        mgr_seat, dist = self._step_pool(
-            run_id, (dept_mgr,), f"يوزّع شغل القسم: {title}",
-            lambda seat_id: (lambda: agents.dept_manager(
-                self.llm, self._on(SEAT_BY_ID[dept_mgr], tpid), task, request, employees, count)),
-            task_key=title)
+        if count == 1 and employees:
+            # خطة تقليل التوكن: مرشح واحد = توزيع حتمي من غير نداء مدير.
+            # بنختار أقرب موظف لكلمات المهمة في دوره وشغله.
+            words = set((title + " " + str(task.get("brief") or "")).split())
+            best = max(employees, key=lambda e: len(words & set(
+                (str(e.get("role") or "") + " " + str(e.get("duty") or "")).split())))
+            mgr_seat = dept_mgr
+            assignments = [{"seat_id": best["id"],
+                            "brief": str(task.get("brief") or title)[:800]}]
+        else:
+            mgr_seat, dist = self._step_pool(
+                run_id, (dept_mgr,), f"يوزّع شغل القسم: {title}",
+                lambda seat_id: (lambda: agents.dept_manager(
+                    self.llm, self._on(SEAT_BY_ID[dept_mgr], tpid), task, request, employees, count)),
+                task_key=title)
+            assignments = dist["data"]["assignments"]
         self.store.add_handoff(plan_seat, mgr_seat, title)
-        assignments = dist["data"]["assignments"]
 
         # ٢) الموظفين بيشتغلوا على البريف اللي جالهم من مديرهم
         by_id = {s["id"]: s for s in SEATS}
@@ -785,12 +795,20 @@ class Company:
             raise BudgetHold(f"مفيش موظف فاضي في ميزانية اليوم يشتغل على «{title}». "
                              "المهمة استنت لبكرة.")
 
-        judge_seat, judged = self._step_pool(
-            run_id, JUDGE_POOL, f"يحكم على مرشحي: {title}",
-            lambda seat_id: (lambda: self._judge_step(seat_id, request, title, candidates, dept)),
-            task_key=title)
+        if len(candidates) == 1:
+            # مرشح واحد: مفيش حكم بين مرشحين. بوابات الأرقام/الادعاءات تحت
+            # وبوابة الملفات على التسليم الأخير هي مراجعة الجودة الوحيدة.
+            judge_seat = "reviewer"
+            data = {"scores": [8], "decision": "pick", "winner": 1,
+                    "reason": "مرشح واحد — المراجعة على التسليم الأخير بس.",
+                    "merged_title": "", "merged_body": ""}
+        else:
+            judge_seat, judged = self._step_pool(
+                run_id, JUDGE_POOL, f"يحكم على مرشحي: {title}",
+                lambda seat_id: (lambda: self._judge_step(seat_id, request, title, candidates, dept)),
+                task_key=title)
+            data = judged["data"]
         self.store.add_handoff(pool_seats[0][0]["id"], judge_seat, f"حكم على: {title}")
-        data = judged["data"]
         scores = data["scores"]
         decision = data["decision"]
         winner = data["winner"]

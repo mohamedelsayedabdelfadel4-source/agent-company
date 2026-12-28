@@ -408,7 +408,7 @@ def _dry_writer(brief: str, request: str, feedback: str | None) -> str:
 
 
 def writer(llm, brief: str, request: str, feedback: str | None = None) -> dict:
-    prompt = f"طلب المالك الأصلي:\n{request}\n\nالمهمة المطلوبة منك:\n{brief}"
+    prompt = f"طلب المالك الأصلي:\n{str(request)[:1200]}\n\nالمهمة المطلوبة منك:\n{str(brief)[:800]}"  # سياق على قد المهمة
     if feedback:
         prompt += f"\n\nملاحظات بوابة الجودة على النسخة السابقة (لازم تتصلح):\n{feedback}"
     out = llm.complete(

@@ -99,7 +99,7 @@ class Config:
             self.step_delay = max(0.0, float(os.environ.get("DRY_STEP_DELAY", "1.1")))
         except ValueError:
             self.step_delay = 1.1
-        self.updater_every_run = _flag("UPDATER_EVERY_RUN", "1")
+        self.updater_every_run = _flag("UPDATER_EVERY_RUN", "0")  # مش كل تشغيل: بحث الأدوات عند الطلب/المسح بس
         # التوظيف: بيقترح مرة واحدة في اليوم كفاية، وعمره ما بيضيف كرسي لوحده
         self.hr_every_run = _flag("HR_EVERY_RUN", "1")
         # سقف مزوّد الموديل: ١٥ طلب في الدقيقة
@@ -124,9 +124,9 @@ class Config:
         self.per_agent_cap = 0
         # عدد المرشحين لكل مهمة: ٣ افتراضيًا، وبيتقرا من settings.json
         try:
-            self.candidates = max(1, min(4, int(os.environ.get("CANDIDATES", "3"))))
+            self.candidates = max(1, min(4, int(os.environ.get("CANDIDATES", "1"))))
         except ValueError:
-            self.candidates = 3
+            self.candidates = 1
 
     def model_for(self, agent_key: str) -> str:
         return self.models.get(agent_key) or self.model

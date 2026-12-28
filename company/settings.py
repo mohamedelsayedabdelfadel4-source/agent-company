@@ -10,7 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SETTINGS_PATH = ROOT / "settings.json"
 
-DEFAULT_CANDIDATES = 3
+DEFAULT_CANDIDATES = 1  # خطة تقليل التوكن ٢٨/١٢: مرشح واحد، والجودة على التسليم الأخير
 
 # التوظيف التلقائي: الشركة بتكبر لوحدها على المزودين المجانيين، بس بسقف.
 # كل الأرقام دي بتتغير من تبويب التحكم في المكتب (settings.json).
