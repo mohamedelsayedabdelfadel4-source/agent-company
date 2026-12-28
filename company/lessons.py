@@ -1,1 +1,83 @@
-IiIi2LDYp9mD2LHYqSDYqti52YTZkdmFINmE2YPZhCDZg9ix2LPZiiDigJQg2YTZiNit2K/Zhy4KCtmD2YQg2YjZg9mK2YQg2KjZitiz2KzZkdmEINin2YTZhNmKINmG2KzYrSDZiNin2YTZhNmKINi62YTYtyDZgdmKINi02LrZhNmHINmH2Ygg2KjYs9iMINmI2K/YsdmI2LPZhyDYqNiq2LHYrNi5INmE2KjYsdmI2YXYqNiq2Ycg2YfZiC4K2K/YsdizINmI2YPZitmEINmF2KfZitiq2LnZhdmF2LQg2LnZhNmJINmI2YPZitmEINiq2KfZhtmKOiDYp9mE2YXZhNmBINmF2KrZgtiz2YUg2KjYp9mE2YPYsdiz2YrYjCDZiNin2YTZgtix2KfYodipINio2KrYsdis2LkK2K/YsdmI2LMg2KfZhNmD2LHYs9mKINin2YTZhdi32YTZiNioINio2LMuCiIiIgpmcm9tIF9fZnV0dXJlX18gaW1wb3J0IGFubm90YXRpb25zCgppbXBvcnQganNvbgppbXBvcnQgdGhyZWFkaW5nCmZyb20gZGF0ZXRpbWUgaW1wb3J0IGRhdGV0aW1lCmZyb20gcGF0aGxpYiBpbXBvcnQgUGF0aAoKTUFYX1BFUl9TRUFUID0gMjQKSU5fUFJPTVBUID0gNApMRVNTT05fQ0hBUlMgPSAxNjAKCgpkZWYgX25vdygpIC0+IHN0cjoKICAgIHJldHVybiBkYXRldGltZS5ub3coKS5hc3RpbWV6b25lKCkucmVwbGFjZShtaWNyb3NlY29uZD0wKS5pc29mb3JtYXQoKQoKCmNsYXNzIExlc3NvbnM6CiAgICBkZWYgX19pbml0X18oc2VsZiwgcGF0aDogUGF0aCkgLT4gTm9uZToKICAgICAgICBzZWxmLnBhdGggPSBQYXRoKHBhdGgpCiAgICAgICAgc2VsZi5sb2NrID0gdGhyZWFkaW5nLlJMb2NrKCkKICAgICAgICBzZWxmLmRhdGE6IGRpY3Rbc3RyLCBsaXN0W2RpY3RdXSA9IHt9CiAgICAgICAgc2VsZi5sb2FkKCkKCiAgICAjIC0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0g2KrYrtiy2YrZhgogICAgZGVmIGxvYWQoc2VsZikgLT4gTm9uZToKICAgICAgICB0cnk6CiAgICAgICAgICAgIHJhdyA9IGpzb24ubG9hZHMoc2VsZi5wYXRoLnJlYWRfdGV4dChlbmNvZGluZz0idXRmLTgiKSkKICAgICAgICAgICAgaWYgaXNpbnN0YW5jZShyYXcsIGRpY3QpOgogICAgICAgICAgICAgICAgc2VsZi5kYXRhID0ge3N0cihrKTogdiBmb3IgaywgdiBpbiByYXcuaXRlbXMoKSBpZiBpc2luc3RhbmNlKHYsIGxpc3QpfQogICAgICAgIGV4Y2VwdCAoT1NFcnJvciwgVmFsdWVFcnJvcik6CiAgICAgICAgICAgIHNlbGYuZGF0YSA9IHt9CgogICAgZGVmIF9zYXZlKHNlbGYpIC0+IE5vbmU6CiAgICAgICAgc2VsZi5wYXRoLnBhcmVudC5ta2RpcihwYXJlbnRzPVRydWUsIGV4aXN0X29rPVRydWUpCiAgICAgICAgdG1wID0gc2VsZi5wYXRoLndpdGhfc3VmZml4KCIuanNvbi50bXAiKQogICAgICAgIHRtcC53cml0ZV90ZXh0KGpzb24uZHVtcHMoc2VsZi5kYXRhLCBlbnN1cmVfYXNjaWk9RmFsc2UsIGluZGVudD0yKSwgZW5jb2Rpbmc9InV0Zi04IikKICAgICAgICB0bXAucmVwbGFjZShzZWxmLnBhdGgpCgogICAgIyAtLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tINmD2KrYp9io2KkKICAgIGRlZiByZWNvcmQoc2VsZiwgc2VhdF9pZDogc3RyLCB0YXNrOiBzdHIsIHNjb3JlOiBpbnQsIGNob3NlbjogYm9vbCwKICAgICAgICAgICAgICAgbm90ZTogc3RyID0gIiIsIHZlcmRpY3Q6IHN0ciA9ICIiKSAtPiBOb25lOgogICAgICAgIGlmIG5vdCBzZWF0X2lkOgogICAgICAgICAgICByZXR1cm4KICAgICAgICBsZXNzb24gPSB7CiAgICAgICAgICAgICJhdCI6IF9ub3coKSwKICAgICAgICAgICAgInRhc2siOiAodGFzayBvciAiIilbOjgwXSwKICAgICAgICAgICAgInNjb3JlIjogaW50KHNjb3JlIG9yIDApLAogICAgICAgICAgICAiY2hvc2VuIjogYm9vbChjaG9zZW4pLAogICAgICAgICAgICAidmVyZGljdCI6ICh2ZXJkaWN0IG9yICIiKVs6MjBdLAogICAgICAgICAgICAibm90ZSI6IChub3RlIG9yICIiKS5zdHJpcCgpWzpMRVNTT05fQ0hBUlNdLAogICAgICAgIH0KICAgICAgICB3aXRoIHNlbGYubG9jazoKICAgICAgICAgICAgaXRlbXMgPSBzZWxmLmRhdGEuc2V0ZGVmYXVsdChzZWF0X2lkLCBbXSkKICAgICAgICAgICAgaXRlbXMuaW5zZXJ0KDAsIGxlc3NvbikKICAgICAgICAgICAgZGVsIGl0ZW1zW01BWF9QRVJfU0VBVDpdCiAgICAgICAgICAgIHNlbGYuX3NhdmUoKQoKICAgICMgLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLSDZgtix2KfYodipCiAgICBkZWYgZm9yX3NlYXQoc2VsZiwgc2VhdF9pZDogc3RyKSAtPiBsaXN0W2RpY3RdOgogICAgICAgIHdpdGggc2VsZi5sb2NrOgogICAgICAgICAgICByZXR1cm4gbGlzdChzZWxmLmRhdGEuZ2V0KHNlYXRfaWQsIFtdKSkKCiAgICBkZWYgYmxvY2soc2VsZiwgc2VhdF9pZDogc3RyKSAtPiBzdHI6CiAgICAgICAgIiIi2K/YsdmI2LMg2KfZhNmD2LHYs9mKINiv2Ycg2KjYsyDigJQg2YXYtCDYr9ix2YjYsyDYrdivINiq2KfZhtmKLiIiIgogICAgICAgIGl0ZW1zID0gc2VsZi5mb3Jfc2VhdChzZWF0X2lkKQogICAgICAgIGlmIG5vdCBpdGVtczoKICAgICAgICAgICAgcmV0dXJuICIiCiAgICAgICAgY2hvc2VuID0gW3ggZm9yIHggaW4gaXRlbXMgaWYgeC5nZXQoImNob3NlbiIpXVs6Ml0KICAgICAgICBtaXNzZWQgPSBbeCBmb3IgeCBpbiBpdGVtcyBpZiBub3QgeC5nZXQoImNob3NlbiIpIGFuZCB4LmdldCgibm90ZSIpXVs6Ml0KICAgICAgICBsaW5lcyA9IFsiIiwgItiv2LHZiNiz2YMg2YXZhiDYtNi62YTZgyDYp9mE2LPYp9io2YIgKNio2KrYp9i52KrZgyDYp9mG2KrYjCDZhdiq2KfYrtiv2Kkg2YXZhiDZhdix2KfYrNi52Kkg2KjZiNin2KjYqSDYp9mE2KzZiNiv2KkpOiJdCiAgICAgICAgZm9yIGl0ZW0gaW4gY2hvc2VuOgogICAgICAgICAgICBsaW5lcy5hcHBlbmQoZiItINmG2KzYrToge2l0ZW1bJ3Rhc2snXX0g4oCUIHtpdGVtLmdldCgnbm90ZScpIG9yICfYp9iq2YLYqNmEJ30gKHtpdGVtWydzY29yZSddfS8xMCkiKQogICAgICAgIGZvciBpdGVtIGluIG1pc3NlZDoKICAgICAgICAgICAgbGluZXMuYXBwZW5kKGYiLSDYp9iq2LHZgdi2OiB7aXRlbVsndGFzayddfSDigJQge2l0ZW0uZ2V0KCdub3RlJykgb3IgJ9mF2K3Yqtin2Kwg2KrYrdiz2YrZhid9ICh7aXRlbVsnc2NvcmUnXX0vMTApIikKICAgICAgICBpZiBsZW4obGluZXMpID09IDI6CiAgICAgICAgICAgIHJldHVybiAiIgogICAgICAgIHJldHVybiAiXG4iLmpvaW4obGluZXNbOiBJTl9QUk9NUFQgKyAyXSkK
+"""ذاكرة تعلّم لكل كرسي — لوحده.
+
+كل وكيل بيسجّل اللي نجح واللي غلط في شغله هو بس، ودروسه بترجع لبرومبته هو.
+درس وكيل مايتعممش على وكيل تاني: الملف متقسم بالكرسي، والقراءة بترجع
+دروس الكرسي المطلوب بس.
+"""
+from __future__ import annotations
+
+import json
+import threading
+from datetime import datetime
+from pathlib import Path
+
+MAX_PER_SEAT = 24
+IN_PROMPT = 4
+LESSON_CHARS = 160
+
+
+def _now() -> str:
+    return datetime.now().astimezone().replace(microsecond=0).isoformat()
+
+
+class Lessons:
+    def __init__(self, path: Path) -> None:
+        self.path = Path(path)
+        self.lock = threading.RLock()
+        self.data: dict[str, list[dict]] = {}
+        self.load()
+
+    # ---------------------------------------------------------------- تخزين
+    def load(self) -> None:
+        try:
+            raw = json.loads(self.path.read_text(encoding="utf-8"))
+            if isinstance(raw, dict):
+                self.data = {str(k): v for k, v in raw.items() if isinstance(v, list)}
+        except (OSError, ValueError):
+            self.data = {}
+
+    def _save(self) -> None:
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        tmp = self.path.with_suffix(".json.tmp")
+        tmp.write_text(json.dumps(self.data, ensure_ascii=False, indent=2), encoding="utf-8")
+        tmp.replace(self.path)
+
+    # ---------------------------------------------------------------- كتابة
+    def record(self, seat_id: str, task: str, score: int, chosen: bool,
+               note: str = "", verdict: str = "") -> None:
+        if not seat_id:
+            return
+        lesson = {
+            "at": _now(),
+            "task": (task or "")[:80],
+            "score": int(score or 0),
+            "chosen": bool(chosen),
+            "verdict": (verdict or "")[:20],
+            "note": (note or "").strip()[:LESSON_CHARS],
+        }
+        with self.lock:
+            items = self.data.setdefault(seat_id, [])
+            items.insert(0, lesson)
+            del items[MAX_PER_SEAT:]
+            self._save()
+
+    # ---------------------------------------------------------------- قراءة
+    def for_seat(self, seat_id: str) -> list[dict]:
+        with self.lock:
+            return list(self.data.get(seat_id, []))
+
+    def block(self, seat_id: str) -> str:
+        """دروس الكرسي ده بس — مش دروس حد تاني."""
+        items = self.for_seat(seat_id)
+        if not items:
+            return ""
+        chosen = [x for x in items if x.get("chosen")][:2]
+        missed = [x for x in items if not x.get("chosen") and x.get("note")][:2]
+        lines = ["", "دروسك من شغلك السابق (بتاعتك انت، متاخدة من مراجعة بوابة الجودة):"]
+        for item in chosen:
+            lines.append(f"- نجح: {item['task']} — {item.get('note') or 'اتقبل'} ({item['score']}/10)")
+        for item in missed:
+            lines.append(f"- اترفض: {item['task']} — {item.get('note') or 'محتاج تحسين'} ({item['score']}/10)")
+        if len(lines) == 2:
+            return ""
+        return "\n".join(lines[: IN_PROMPT + 2])
