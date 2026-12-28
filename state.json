@@ -6,13 +6,13 @@
     "mode": "live",
     "model": "gemini-3.5-flash-lite",
     "created_at": "2026-12-28T15:13:45+02:00",
-    "updated_at": "2026-12-28T17:44:59+00:00",
+    "updated_at": "2026-12-28T18:04:25+00:00",
     "usage": {
       "date": "2026-12-28",
-      "runs": 13
+      "runs": 14
     },
     "blocked_until": "غدًا",
-    "blocked_reason": "سقف الموظف اليومي (2000 توكن) خلص للكرسي mgr_media."
+    "blocked_reason": "سقف الموظف اليومي (2000 توكن) خلص للكرسي product."
   },
   "departments": [
     {
@@ -73,9 +73,9 @@
   ],
   "totals": {
     "tasks_done": 9,
-    "tasks_failed": 9,
+    "tasks_failed": 10,
     "running": false,
-    "tokens_today": 268965
+    "tokens_today": 267653
   },
   "seats": [
     {
@@ -173,8 +173,8 @@
       "last_summary": "قسّم الطلب لـ 2 مهام",
       "updated_at": "2026-12-28T17:44:58+00:00",
       "tokens_today": 10268,
-      "model": "gemini-3.5-flash-lite",
-      "provider": "gemini",
+      "model": "deepseek-v4.1-flash",
+      "provider": "inferaft",
       "provider_status": "ready",
       "provider_reason": ""
     },
@@ -193,8 +193,8 @@
       "last_summary": "اقترح: منسّق متابعة بعد التسليم",
       "updated_at": "2026-12-28T15:13:50+02:00",
       "tokens_today": 0,
-      "model": "gemini-3.5-flash-lite",
-      "provider": "gemini",
+      "model": "qwen/qwen4-35b-a3b-uncensored",
+      "provider": "inferway",
       "provider_status": "ready",
       "provider_reason": ""
     },
@@ -253,8 +253,8 @@
       "last_summary": "مصمم حركة: مراجعة سلاسة التمرير وحركة الانتقالات لعناصر القوالب على مقا",
       "updated_at": "2026-12-28T14:08:51+00:00",
       "tokens_today": 0,
-      "model": "gemini-3.5-flash-lite",
-      "provider": "gemini",
+      "model": "glm-5.3-flash-free",
+      "provider": "malibu",
       "provider_status": "ready",
       "provider_reason": ""
     },
@@ -273,8 +273,8 @@
       "last_summary": "مسؤول صور وخلفيات: تحديد قائمة لقطات بصرية مقترحة وثابتة أو حقيقية لكل فكرة من ",
       "updated_at": "2026-12-28T15:38:04+00:00",
       "tokens_today": 1307,
-      "model": "gemini-3.5-flash-lite",
-      "provider": "gemini",
+      "model": "deepseek-v4.1-flash",
+      "provider": "inferaft",
       "provider_status": "ready",
       "provider_reason": ""
     },
@@ -293,8 +293,8 @@
       "last_summary": "مهندس فرونت إند: مراجعة ملف كود تشغيل الصوت ومعالجة السبب الجذري لعدم عمله وت",
       "updated_at": "2026-12-28T14:45:57+00:00",
       "tokens_today": 1214,
-      "model": "gemini-3.5-flash-lite",
-      "provider": "gemini",
+      "model": "deepseek-v4.1-flash",
+      "provider": "inferaft",
       "provider_status": "ready",
       "provider_reason": ""
     },
@@ -313,8 +313,8 @@
       "last_summary": "مهندس باك إند: كتابة السكريبت الأساسي لتجربة ربط مكونين في LangChain والتأك",
       "updated_at": "2026-12-28T16:12:17+00:00",
       "tokens_today": 1597,
-      "model": "gemini-3.5-flash-lite",
-      "provider": "gemini",
+      "model": "claude-haiku-5.5",
+      "provider": "freemodel",
       "provider_status": "ready",
       "provider_reason": ""
     },
@@ -333,8 +333,8 @@
       "last_summary": "مهندس تشغيل: إعداد خطة النشر ونسخة الرجوع بعد التحقق من توافق المكتبة مع ",
       "updated_at": "2026-12-28T16:12:17+00:00",
       "tokens_today": 2927,
-      "model": "gemini-3.5-flash-lite",
-      "provider": "gemini",
+      "model": "glm-5.3-flash-free",
+      "provider": "malibu",
       "provider_status": "ready",
       "provider_reason": ""
     },
@@ -353,8 +353,8 @@
       "last_summary": "مهندس أتمتة: أتمتة تشغيل السكريبت واختبار تدفق البيانات بين المكونات.",
       "updated_at": "2026-12-28T16:12:17+00:00",
       "tokens_today": 2927,
-      "model": "gemini-3.5-flash-lite",
-      "provider": "gemini",
+      "model": "claude-haiku-5.5",
+      "provider": "freemodel",
       "provider_status": "ready",
       "provider_reason": ""
     },
@@ -372,7 +372,7 @@
       "tokens": 47365,
       "last_summary": "pick — مرشح 1",
       "updated_at": "2026-12-28T16:27:10+00:00",
-      "tokens_today": 43237,
+      "tokens_today": 41925,
       "model": "gemini-3.5-flash-lite",
       "provider": "gemini",
       "provider_status": "ready",
@@ -393,8 +393,8 @@
       "last_summary": "مراجعة 1 ملف — 01-المحتوى.md: revise",
       "updated_at": "2026-12-28T16:27:10+00:00",
       "tokens_today": 14242,
-      "model": "gemini-3.5-flash-lite",
-      "provider": "gemini",
+      "model": "glm-5.3-flash-free",
+      "provider": "malibu",
       "provider_status": "ready",
       "provider_reason": ""
     },
@@ -413,8 +413,8 @@
       "last_summary": "مراجعة 1 ملف — 01-المحتوى.md: revise",
       "updated_at": "2026-12-28T16:27:10+00:00",
       "tokens_today": 10578,
-      "model": "gemini-3.5-flash-lite",
-      "provider": "gemini",
+      "model": "deepseek-v4.1-flash",
+      "provider": "inferaft",
       "provider_status": "ready",
       "provider_reason": ""
     },
@@ -433,8 +433,8 @@
       "last_summary": "وقف: سقف توكن الحكم (273) مش كفاية لمراجعة 3 مرشحين.",
       "updated_at": "2026-12-28T16:12:17+00:00",
       "tokens_today": 6665,
-      "model": "gemini-3.5-flash-lite",
-      "provider": "gemini",
+      "model": "claude-haiku-5.5",
+      "provider": "freemodel",
       "provider_status": "ready",
       "provider_reason": ""
     },
@@ -453,8 +453,8 @@
       "last_summary": "كاتب محتوى: اكتب ٣ أفكار محتوى لريلز الأسبوع الجاي، كل فكرة بهوك ولقطات ",
       "updated_at": "2026-12-28T15:44:03+00:00",
       "tokens_today": 3108,
-      "model": "gemini-3.5-flash-lite",
-      "provider": "gemini",
+      "model": "claude-haiku-5.5",
+      "provider": "freemodel",
       "provider_status": "ready",
       "provider_reason": ""
     },
@@ -473,8 +473,8 @@
       "last_summary": "مسؤول سوشيال: راجع الأفكار الثلاثة وتأكد من ملائمتها للنشر على منصات السوش",
       "updated_at": "2026-12-28T15:44:03+00:00",
       "tokens_today": 1602,
-      "model": "gemini-3.5-flash-lite",
-      "provider": "gemini",
+      "model": "claude-haiku-5.5",
+      "provider": "freemodel",
       "provider_status": "ready",
       "provider_reason": ""
     },
@@ -513,8 +513,8 @@
       "last_summary": "محلل نمو: تحقق من تطابق أي أرقام أو تفاصيل مالية مع البيانات المعتمدة ",
       "updated_at": "2026-12-28T15:44:03+00:00",
       "tokens_today": 1556,
-      "model": "gemini-3.5-flash-lite",
-      "provider": "gemini",
+      "model": "claude-haiku-5.5",
+      "provider": "freemodel",
       "provider_status": "ready",
       "provider_reason": ""
     },
@@ -553,8 +553,8 @@
       "last_summary": "",
       "updated_at": "2026-12-28T15:13:45+02:00",
       "tokens_today": 0,
-      "model": "gemini-3.5-flash-lite",
-      "provider": "gemini",
+      "model": "qwen/qwen4-35b-a3b-uncensored",
+      "provider": "inferway",
       "provider_status": "ready",
       "provider_reason": ""
     },
@@ -573,8 +573,8 @@
       "last_summary": "",
       "updated_at": "2026-12-28T15:13:45+02:00",
       "tokens_today": 0,
-      "model": "gemini-3.5-flash-lite",
-      "provider": "gemini",
+      "model": "glm-5.3-flash-free",
+      "provider": "malibu",
       "provider_status": "ready",
       "provider_reason": ""
     },
@@ -613,8 +613,8 @@
       "last_summary": "باحث مصادر: التحقق من مصادر وتاريخ البيانات الخاصة بحركة الزوار والتهاني",
       "updated_at": "2026-12-28T16:27:10+00:00",
       "tokens_today": 8474,
-      "model": "gemini-3.5-flash-lite",
-      "provider": "gemini",
+      "model": "claude-haiku-5.5",
+      "provider": "freemodel",
       "provider_status": "ready",
       "provider_reason": ""
     },
@@ -633,8 +633,8 @@
       "last_summary": "اقترح 3 حاجات (معتمد للمراجعة)",
       "updated_at": "2026-12-28T17:44:58+00:00",
       "tokens_today": 8364,
-      "model": "gemini-3.5-flash-lite",
-      "provider": "gemini",
+      "model": "deepseek-v4.1-flash",
+      "provider": "inferaft",
       "provider_status": "ready",
       "provider_reason": ""
     },
@@ -653,8 +653,8 @@
       "last_summary": "مسؤول مبيعات: راجع ردود ومتابعات العملاء للطلبات المكتملة هذا الشهر لضمان ",
       "updated_at": "2026-12-28T14:49:43+00:00",
       "tokens_today": 982,
-      "model": "gemini-3.5-flash-lite",
-      "provider": "gemini",
+      "model": "deepseek-v4.1-flash",
+      "provider": "inferaft",
       "provider_status": "ready",
       "provider_reason": ""
     },
@@ -673,8 +673,8 @@
       "last_summary": "مهندس العرض والسعر: إيه رأيك في سعر الدعوة؟",
       "updated_at": "2026-12-28T15:30:10+00:00",
       "tokens_today": 3553,
-      "model": "gemini-3.5-flash-lite",
-      "provider": "gemini",
+      "model": "deepseek-v4.1-flash",
+      "provider": "inferaft",
       "provider_status": "ready",
       "provider_reason": ""
     },
@@ -693,8 +693,8 @@
       "last_summary": "محلل خط المبيعات: احصر إجمالي عدد طلبات دعوات الفرح الإلكترونية المنفذة والمكت",
       "updated_at": "2026-12-28T14:49:43+00:00",
       "tokens_today": 928,
-      "model": "gemini-3.5-flash-lite",
-      "provider": "gemini",
+      "model": "glm-5.3-flash-free",
+      "provider": "malibu",
       "provider_status": "ready",
       "provider_reason": ""
     },
@@ -773,8 +773,8 @@
       "last_summary": "محاسب ومتابع فلوس: مراجعة وتحليل حالة الإيرادات والطلبات استناداً حصرياً لبيانا",
       "updated_at": "2026-12-28T16:27:10+00:00",
       "tokens_today": 3526,
-      "model": "gemini-3.5-flash-lite",
-      "provider": "gemini",
+      "model": "qwen/qwen4-35b-a3b-uncensored",
+      "provider": "inferway",
       "provider_status": "ready",
       "provider_reason": ""
     },
@@ -793,8 +793,8 @@
       "last_summary": "محلل تكلفة وهامش: تحليل اقتصاديات الوحدات وتكلفة الطلبات والإعلان بناءً على أس",
       "updated_at": "2026-12-28T16:27:10+00:00",
       "tokens_today": 12120,
-      "model": "gemini-3.5-flash-lite",
-      "provider": "gemini",
+      "model": "claude-haiku-5.5",
+      "provider": "freemodel",
       "provider_status": "ready",
       "provider_reason": ""
     },
@@ -813,8 +813,8 @@
       "last_summary": "مسؤول فواتير ومدفوعات: مراجعة فواتير المدفوعات والتأكد من مطابقة الأرقام قبل تسليمه",
       "updated_at": "2026-12-28T14:49:43+00:00",
       "tokens_today": 3036,
-      "model": "gemini-3.5-flash-lite",
-      "provider": "gemini",
+      "model": "claude-haiku-5.5",
+      "provider": "freemodel",
       "provider_status": "ready",
       "provider_reason": ""
     },
@@ -853,8 +853,8 @@
       "last_summary": "محدد أولويات: بناءً على التقرير والتكلفة والبيانات المتاحة فقط، حدد التوصي",
       "updated_at": "2026-12-28T15:22:58+00:00",
       "tokens_today": 7354,
-      "model": "gemini-3.5-flash-lite",
-      "provider": "gemini",
+      "model": "claude-haiku-5.5",
+      "provider": "freemodel",
       "provider_status": "ready",
       "provider_reason": ""
     },
@@ -873,8 +873,8 @@
       "last_summary": "مهندس أول تجربة: إعداد وثيقة مواصفات التغيير الأول وخطوات التنفيذ التقنية وال",
       "updated_at": "2026-12-28T14:58:03+00:00",
       "tokens_today": 5072,
-      "model": "gemini-3.5-flash-lite",
-      "provider": "gemini",
+      "model": "qwen/qwen4-35b-a3b-uncensored",
+      "provider": "inferway",
       "provider_status": "ready",
       "provider_reason": ""
     },
@@ -893,8 +893,8 @@
       "last_summary": "تم توزيع مهمة تحديد اللقطات البصرية على مسؤول الصور والخلفيات لضمان تسليم قائمة مقترحة ودقيقة لكل ريل.",
       "updated_at": "2026-12-28T15:38:04+00:00",
       "tokens_today": 1396,
-      "model": "gemini-3.5-flash-lite",
-      "provider": "gemini",
+      "model": "qwen/qwen4-35b-a3b-uncensored",
+      "provider": "inferway",
       "provider_status": "ready",
       "provider_reason": ""
     },
@@ -913,8 +913,8 @@
       "last_summary": "توزيع مهام تجربة وطد مكتبة LangChain واختبارها محلياً مع تحضير خطة النشر والرجوع.",
       "updated_at": "2026-12-28T16:12:17+00:00",
       "tokens_today": 2659,
-      "model": "gemini-3.5-flash-lite",
-      "provider": "gemini",
+      "model": "qwen/qwen4-35b-a3b-uncensored",
+      "provider": "inferway",
       "provider_status": "ready",
       "provider_reason": ""
     },
@@ -933,8 +933,8 @@
       "last_summary": "تكامل: revise — 0/10",
       "updated_at": "2026-12-28T16:27:10+00:00",
       "tokens_today": 11391,
-      "model": "gemini-3.5-flash-lite",
-      "provider": "gemini",
+      "model": "qwen/qwen4-35b-a3b-uncensored",
+      "provider": "inferway",
       "provider_status": "ready",
       "provider_reason": ""
     },
@@ -953,8 +953,8 @@
       "last_summary": "توزيع مهام أفكار الريلز على كاتب المحتوى ومسؤول السوشيال ومحلل النمو مع الالتزام بالبيانات والأسعار المعتمدة.",
       "updated_at": "2026-12-28T15:44:03+00:00",
       "tokens_today": 2944,
-      "model": "gemini-3.5-flash-lite",
-      "provider": "gemini",
+      "model": "glm-5.3-flash-free",
+      "provider": "malibu",
       "provider_status": "ready",
       "provider_reason": ""
     },
@@ -993,8 +993,8 @@
       "last_summary": "توزيع المهمة على باحث السوق وباحث المصادر مع مراجعة دقة المصادر والأرقام وعدم وجود أي استنتاجات غير مبررة.",
       "updated_at": "2026-12-28T16:27:10+00:00",
       "tokens_today": 13445,
-      "model": "gemini-3.5-flash-lite",
-      "provider": "gemini",
+      "model": "deepseek-v4.1-flash",
+      "provider": "inferaft",
       "provider_status": "ready",
       "provider_reason": ""
     },
@@ -1013,8 +1013,8 @@
       "last_summary": "تم توزيع مهمة حصر الطلبات بدقة على الفريق مع الالتزام بالمراجعة الكاملة قبل تسليمها.",
       "updated_at": "2026-12-28T14:49:43+00:00",
       "tokens_today": 1064,
-      "model": "gemini-3.5-flash-lite",
-      "provider": "gemini",
+      "model": "glm-5.3-flash-free",
+      "provider": "malibu",
       "provider_status": "ready",
       "provider_reason": ""
     },
@@ -1033,8 +1033,8 @@
       "last_summary": "",
       "updated_at": "2026-12-28T15:13:45+02:00",
       "tokens_today": 0,
-      "model": "gemini-3.5-flash-lite",
-      "provider": "gemini",
+      "model": "glm-5.3-flash-free",
+      "provider": "malibu",
       "provider_status": "ready",
       "provider_reason": ""
     },
@@ -1092,10 +1092,10 @@
       "tokens": 0,
       "last_summary": "",
       "updated_at": "2026-12-28T16:14:35+00:00",
-      "provider": "gemini",
+      "provider": "freemodel",
       "provider_status": "ready",
       "provider_reason": "",
-      "model": "gemini-3.5-flash-lite",
+      "model": "claude-haiku-5.5",
       "tokens_today": 0
     },
     {
@@ -1112,8 +1112,8 @@
       "tokens": 0,
       "last_summary": "",
       "updated_at": "2026-12-28T16:14:35+00:00",
-      "provider": "gemini",
-      "model": "gemini-3.5-flash-lite",
+      "provider": "freemodel",
+      "model": "claude-haiku-5.5",
       "provider_status": "ready",
       "provider_reason": "",
       "tokens_today": 0
@@ -1132,8 +1132,8 @@
       "tokens": 0,
       "last_summary": "",
       "updated_at": "2026-12-28T16:19:33+00:00",
-      "provider": "gemini",
-      "model": "gemini-3.5-flash-lite",
+      "provider": "inferaft",
+      "model": "deepseek-v4.1-flash",
       "provider_status": "ready",
       "provider_reason": "",
       "tokens_today": 0
@@ -1153,10 +1153,10 @@
       "last_summary": "",
       "updated_at": "2026-12-28T16:38:23+00:00",
       "tokens_today": 0,
-      "provider": "gemini",
+      "provider": "freemodel",
       "provider_status": "ready",
       "provider_reason": "",
-      "model": "gemini-3.5-flash-lite"
+      "model": "claude-haiku-5.5"
     },
     {
       "id": "community",
@@ -1193,10 +1193,10 @@
       "last_summary": "",
       "updated_at": "2026-12-28T16:45:42+00:00",
       "tokens_today": 0,
-      "provider": "gemini",
+      "provider": "inferway",
       "provider_status": "ready",
       "provider_reason": "",
-      "model": "gemini-3.5-flash-lite"
+      "model": "qwen/qwen4-35b-a3b-uncensored"
     },
     {
       "id": "analytics",
@@ -1233,10 +1233,10 @@
       "last_summary": "",
       "updated_at": "2026-12-28T17:09:14+00:00",
       "tokens_today": 0,
-      "provider": "gemini",
+      "provider": "freemodel",
       "provider_status": "ready",
       "provider_reason": "",
-      "model": "gemini-3.5-flash-lite"
+      "model": "claude-haiku-5.5"
     },
     {
       "id": "a11y",
@@ -1253,10 +1253,10 @@
       "last_summary": "",
       "updated_at": "2026-12-28T17:09:55+00:00",
       "tokens_today": 0,
-      "provider": "gemini",
+      "provider": "freemodel",
       "provider_status": "ready",
       "provider_reason": "",
-      "model": "gemini-3.5-flash-lite"
+      "model": "claude-haiku-5.5"
     },
     {
       "id": "legal",
@@ -1273,10 +1273,10 @@
       "last_summary": "",
       "updated_at": "2026-12-28T17:42:26+00:00",
       "tokens_today": 0,
-      "provider": "gemini",
+      "provider": "freemodel",
       "provider_status": "ready",
       "provider_reason": "",
-      "model": "gemini-3.5-flash-lite"
+      "model": "claude-haiku-5.5"
     },
     {
       "id": "custom",
@@ -1291,7 +1291,12 @@
       "task": "",
       "tokens": 0,
       "last_summary": "",
-      "updated_at": "2026-12-28T17:46:42+00:00"
+      "updated_at": "2026-12-28T17:46:42+00:00",
+      "provider": "freemodel",
+      "model": "claude-haiku-5.5",
+      "provider_status": "ready",
+      "provider_reason": "",
+      "tokens_today": 0
     }
   ],
   "proposals": [
@@ -1357,7 +1362,11 @@
       "notes": "موافقة: الأدوات والموديلات مدعومة بمصادر رسمية واضحة وخطوات تحقق عملية وقابلة للتنفيذ بدون معلومات عملاء حقيقية أو أرقام متخترعة.",
       "owner_decision": "approved",
       "decided_at": "2026-12-28T19:42:49+02:00",
-      "decided_by": "محمد"
+      "decided_by": "محمد",
+      "outcome": "task",
+      "executed": true,
+      "task_id": "t-019",
+      "executed_at": "2026-12-28T18:04:23+00:00"
     },
     {
       "id": "prop-e8aac65f",
@@ -1370,7 +1379,11 @@
       "notes": "موافقة: الأدوات والموديلات مدعومة بمصادر رسمية واضحة وخطوات تحقق عملية وقابلة للتنفيذ بدون معلومات عملاء حقيقية أو أرقام متخترعة.",
       "owner_decision": "approved",
       "decided_at": "2026-12-28T19:42:56+02:00",
-      "decided_by": "محمد"
+      "decided_by": "محمد",
+      "outcome": "task",
+      "executed": true,
+      "task_id": "t-020",
+      "executed_at": "2026-12-28T18:04:23+00:00"
     },
     {
       "id": "prop-3cf98a43",
@@ -1383,7 +1396,11 @@
       "notes": "موافقة: الأدوات والموديلات مدعومة بمصادر رسمية واضحة وخطوات تحقق عملية وقابلة للتنفيذ بدون معلومات عملاء حقيقية أو أرقام متخترعة.",
       "owner_decision": "approved",
       "decided_at": "2026-12-28T19:43:05+02:00",
-      "decided_by": "محمد"
+      "decided_by": "محمد",
+      "outcome": "task",
+      "executed": true,
+      "task_id": "t-021",
+      "executed_at": "2026-12-28T18:04:23+00:00"
     },
     {
       "id": "prop-d6751a88",
@@ -2033,14 +2050,14 @@
     }
   ],
   "last_run": {
-    "id": "run-20261228-174309-c250",
+    "id": "run-20261228-180423-6108",
     "request": "اكتب سكريبت ريلز ١٥ ثانية لقالب بدر: إشعارات واتساب بتسأل الفرح امتى وفين، العريس يبعت اللينك، القالب الحقيقي يشتغل بملء الشاشة. النص اللي يظهر هو اللي يتقال، وآخره: مجانًا لحد 1/1/2027 وبعدها الحجز بتمن 3 أكواب قهوة. ممنوع ذكر تأكيد حضور RSVP.",
     "status": "blocked",
-    "error": "سقف الموظف اليومي (2000 توكن) خلص للكرسي mgr_media.",
-    "at": "2026-12-28T17:44:58+00:00",
+    "error": "سقف الموظف اليومي (2000 توكن) خلص للكرسي product.",
+    "at": "2026-12-28T18:04:25+00:00",
     "deliverable": ""
   },
-  "server_time": "2026-12-28T17:44:59+00:00",
+  "server_time": "2026-12-28T18:04:25+00:00",
   "settings": {
     "model": "gemini-3.5-flash-lite",
     "candidates": 2,
@@ -3105,5 +3122,66 @@
         "route": "manager"
       }
     ]
-  }
+  },
+  "provider_plan": {
+    "unit_econ": "freemodel",
+    "mgr_finance": "gemini",
+    "product": "inferaft",
+    "hr": "inferway",
+    "mgr_sales": "malibu",
+    "legal": "freemodel",
+    "mgr_product": "gemini",
+    "live": "freemodel",
+    "sales_lead": "inferaft",
+    "seo": "inferway",
+    "qa_mobile": "malibu",
+    "returns": "gemini",
+    "billing": "freemodel",
+    "ui": "gemini",
+    "pricing": "freemodel",
+    "art": "inferaft",
+    "first_run": "inferway",
+    "devops": "malibu",
+    "market": "gemini",
+    "automation": "freemodel",
+    "community": "gemini",
+    "a11y": "freemodel",
+    "qa_arabic": "inferaft",
+    "mgr_qa": "inferway",
+    "mgr_support": "malibu",
+    "video": "gemini",
+    "growth": "freemodel",
+    "analytics": "gemini",
+    "security": "freemodel",
+    "frontend": "inferaft",
+    "mgr_engineering": "inferway",
+    "motion": "malibu",
+    "orchestrator": "gemini",
+    "copywriter": "freemodel",
+    "ads": "gemini",
+    "email": "freemodel",
+    "updater": "inferaft",
+    "accountant": "inferway",
+    "photo": "malibu",
+    "faq": "gemini",
+    "custom": "freemodel",
+    "brand": "gemini",
+    "sources": "freemodel",
+    "perf": "inferaft",
+    "mgr_design": "inferway",
+    "mgr_marketing": "malibu",
+    "mgr_media": "gemini",
+    "priorities": "freemodel",
+    "support_agent": "gemini",
+    "partners": "freemodel",
+    "offer": "inferaft",
+    "audio": "inferway",
+    "pipeline": "malibu",
+    "reviewer": "gemini",
+    "social": "freemodel",
+    "feedback": "gemini",
+    "backend": "freemodel",
+    "mgr_research": "inferaft"
+  },
+  "provider_plan_at": "2026-12-28T18:04:25+00:00"
 }
