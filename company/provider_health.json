@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-28T19:06:00+00:00",
+  "checked_at": "2026-12-28T19:09:00+00:00",
   "run_id": "52353933424",
   "note": "نداء حقيقي صغير لكل مزوّد من ووركفلو providers (provider=all). اللي فشل بيخرج من التوزيع.",
   "providers": {
@@ -63,6 +63,13 @@
       "model": "gpt-6-luna",
       "checked_at": "2026-12-28T19:06:00+00:00",
       "reason": "GET https://api.openai.com/v1/models رجع 200 — المفتاح شغال واتحفظ في OPENAI_API_KEY (بعد ما محمد بعت القيمة الصح)"
+    },
+    "anthropic": {
+      "ok": true,
+      "kind": "ok",
+      "model": "claude-haiku-5-5",
+      "checked_at": "2026-12-28T19:09:00+00:00",
+      "reason": "GET https://api.anthropic.com/v1/models بهيدر x-api-key + anthropic-version رجع 200 — المفتاح شغال واتحفظ في ANTHROPIC_API_KEY"
     }
   }
 }
