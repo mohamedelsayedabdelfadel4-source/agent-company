@@ -1,1 +1,7 @@
-QGVjaG8gb2ZmCmNoY3AgNjUwMDEgPm51bApjZCAvZCAiJX5kcDAiCnRpdGxlIEFnZW50IENvbXBhbnkgLSBNb2hhbWVkCnB5IHJ1bi5weQppZiBlcnJvcmxldmVsIDEgcHl0aG9uIHJ1bi5weQpwYXVzZQo=
+@echo off
+chcp 65001 >nul
+cd /d "%~dp0"
+title Agent Company - Mohamed
+py run.py
+if errorlevel 1 python run.py
+pause

@@ -1,1 +1,63 @@
-IiIi2KXYudiv2KfYr9in2Kog2YTZiNit2Kkg2KfZhNiq2K3Zg9mFOiBzZXR0aW5ncy5qc29uINin2YTZhNmKINio2YrYqtmD2KrYqCDZhdmGINin2YTZhNmI2K3YqSAo2KzZiNis2YQpINij2Ygg2YXZhiDYp9mE2KXZitivLgoK2KPZiiDZgtmK2YXYqSDZhtin2YLYtdipINio2KrYsdis2Lkg2YTZhNin2YHYqtix2KfYttmK2Iwg2LnYtNin2YYg2KfZhNmF2YTZgSDZhNmIINin2KrZg9iq2Kgg2YbYp9mC2LUg2KfZhNi02LHZg9ipINmF2KrZgtmB2LQuCiIiIgpmcm9tIF9fZnV0dXJlX18gaW1wb3J0IGFubm90YXRpb25zCgppbXBvcnQganNvbgpmcm9tIHBhdGhsaWIgaW1wb3J0IFBhdGgKClJPT1QgPSBQYXRoKF9fZmlsZV9fKS5yZXNvbHZlKCkucGFyZW50LnBhcmVudApTRVRUSU5HU19QQVRIID0gUk9PVCAvICJzZXR0aW5ncy5qc29uIgoKREVGQVVMVF9DQU5ESURBVEVTID0gMwpNQVhfQ0FORElEQVRFUyA9IDQKREVGQVVMVF9DQVBTID0geyJwZXJfcmVxdWVzdCI6IDgwMCwgInBlcl9kYXkiOiAyMDAwMCwgInBlcl9hZ2VudCI6IDIwMDB9CgoKZGVmIGxvYWQocGF0aDogUGF0aCB8IE5vbmUgPSBOb25lKSAtPiBkaWN0OgogICAgcGF0aCA9IHBhdGggb3IgU0VUVElOR1NfUEFUSAogICAgdHJ5OgogICAgICAgIGRhdGEgPSBqc29uLmxvYWRzKHBhdGgucmVhZF90ZXh0KGVuY29kaW5nPSJ1dGYtOCIpKQogICAgZXhjZXB0IChPU0Vycm9yLCBWYWx1ZUVycm9yKToKICAgICAgICByZXR1cm4ge30KICAgIHJldHVybiBkYXRhIGlmIGlzaW5zdGFuY2UoZGF0YSwgZGljdCkgZWxzZSB7fQoKCmRlZiBjYXBzKGRhdGE6IGRpY3QgfCBOb25lKSAtPiBkaWN0OgogICAgcmF3ID0gKGRhdGEgb3Ige30pLmdldCgiY2FwcyIpCiAgICBvdXQ6IGRpY3Rbc3RyLCBpbnRdID0ge30KICAgIGZvciBrZXkgaW4gKCJwZXJfcmVxdWVzdCIsICJwZXJfZGF5IiwgInBlcl9hZ2VudCIpOgogICAgICAgIHRyeToKICAgICAgICAgICAgdmFsdWUgPSBpbnQoKHJhdyBvciB7fSkuZ2V0KGtleSkgb3IgMCkKICAgICAgICBleGNlcHQgKFR5cGVFcnJvciwgVmFsdWVFcnJvcik6CiAgICAgICAgICAgIHZhbHVlID0gMAogICAgICAgIG91dFtrZXldID0gdmFsdWUgaWYgdmFsdWUgPiAwIGVsc2UgMAogICAgcmV0dXJuIG91dAoKCmRlZiBjYW5kaWRhdGVzKGRhdGE6IGRpY3QgfCBOb25lKSAtPiBpbnQ6CiAgICAiIiLYudiv2K8g2KfZhNmF2LHYtNit2YrZhiDZhNmD2YQg2YXZh9mF2Kk6INmjINin2YHYqtix2KfYttmK2YvYp9iMINmI2YrZhtmB2Lkg2YXYrdmF2K8g2YrZhtiy2ZHZhNmH2Kcg2YTZgCDZoiDYo9mIINmhINmF2YYg2KfZhNmE2YjYrdipLiIiIgogICAgdHJ5OgogICAgICAgIHZhbHVlID0gaW50KChkYXRhIG9yIHt9KS5nZXQoImNhbmRpZGF0ZXMiKSBvciBERUZBVUxUX0NBTkRJREFURVMpCiAgICBleGNlcHQgKFR5cGVFcnJvciwgVmFsdWVFcnJvcik6CiAgICAgICAgdmFsdWUgPSBERUZBVUxUX0NBTkRJREFURVMKICAgIHJldHVybiBtYXgoMSwgbWluKE1BWF9DQU5ESURBVEVTLCB2YWx1ZSkpCgoKZGVmIGFwcGx5KGNmZywgZGF0YTogZGljdCB8IE5vbmUpIC0+IE5vbmU6CiAgICAiIiLYp9mE2YXZiNiv2YrZhCDZiNin2YTYrdiv2YjYryDZiNi52K/YryDYp9mE2YXYsdi02K3ZitmGINio2YrYqti32KjZgtmI2Kcg2LnZhNmJINin2YTYpdi52K/Yp9iv2KfYqiDZgtio2YQg2KPZiiDYtNi62YQuIiIiCiAgICBkYXRhID0gZGF0YSBvciB7fQogICAgbW9kZWwgPSBzdHIoZGF0YS5nZXQoIm1vZGVsIikgb3IgIiIpLnN0cmlwKCkKICAgIGlmIG1vZGVsIGFuZCBtb2RlbCAhPSAibG9jYWwiOgogICAgICAgIGNmZy5tb2RlbCA9IG1vZGVsCiAgICAgICAgZm9yIGtleSBpbiBsaXN0KGNmZy5tb2RlbHMpOgogICAgICAgICAgICBjZmcubW9kZWxzW2tleV0gPSBtb2RlbAogICAgbGltaXRzID0gY2FwcyhkYXRhKQogICAgaWYgbGltaXRzWyJwZXJfcmVxdWVzdCJdOgogICAgICAgIGNmZy5tYXhfb3V0cHV0X3Rva2VucyA9IG1pbihjZmcubWF4X291dHB1dF90b2tlbnMsIGxpbWl0c1sicGVyX3JlcXVlc3QiXSkKICAgIGNmZy5wZXJfZGF5X2NhcCA9IGxpbWl0c1sicGVyX2RheSJdCiAgICBjZmcucGVyX2FnZW50X2NhcCA9IGxpbWl0c1sicGVyX2FnZW50Il0KICAgIGNmZy5jYW5kaWRhdGVzID0gY2FuZGlkYXRlcyhkYXRhKQogICAgaWYgZGF0YS5nZXQoImRyeV9ydW4iKSBpcyBUcnVlOgogICAgICAgIGNmZy5kcnlfcnVuID0gVHJ1ZQo=
+"""إعدادات لوحة التحكم: settings.json اللي بيتكتب من اللوحة (جوجل) أو من الإيد.
+
+أي قيمة ناقصة بترجع للافتراضي، عشان الملف لو اتكتب ناقص الشركة متقفش.
+"""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SETTINGS_PATH = ROOT / "settings.json"
+
+DEFAULT_CANDIDATES = 3
+MAX_CANDIDATES = 4
+DEFAULT_CAPS = {"per_request": 800, "per_day": 20000, "per_agent": 2000}
+
+
+def load(path: Path | None = None) -> dict:
+    path = path or SETTINGS_PATH
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    return data if isinstance(data, dict) else {}
+
+
+def caps(data: dict | None) -> dict:
+    raw = (data or {}).get("caps")
+    out: dict[str, int] = {}
+    for key in ("per_request", "per_day", "per_agent"):
+        try:
+            value = int((raw or {}).get(key) or 0)
+        except (TypeError, ValueError):
+            value = 0
+        out[key] = value if value > 0 else 0
+    return out
+
+
+def candidates(data: dict | None) -> int:
+    """عدد المرشحين لكل مهمة: ٣ افتراضيًا، وينفع محمد ينزّلها لـ ٢ أو ١ من اللوحة."""
+    try:
+        value = int((data or {}).get("candidates") or DEFAULT_CANDIDATES)
+    except (TypeError, ValueError):
+        value = DEFAULT_CANDIDATES
+    return max(1, min(MAX_CANDIDATES, value))
+
+
+def apply(cfg, data: dict | None) -> None:
+    """الموديل والحدود وعدد المرشحين بيتطبقوا على الإعدادات قبل أي شغل."""
+    data = data or {}
+    model = str(data.get("model") or "").strip()
+    if model and model != "local":
+        cfg.model = model
+        for key in list(cfg.models):
+            cfg.models[key] = model
+    limits = caps(data)
+    if limits["per_request"]:
+        cfg.max_output_tokens = min(cfg.max_output_tokens, limits["per_request"])
+    cfg.per_day_cap = limits["per_day"]
+    cfg.per_agent_cap = limits["per_agent"]
+    cfg.candidates = candidates(data)
+    if data.get("dry_run") is True:
+        cfg.dry_run = True

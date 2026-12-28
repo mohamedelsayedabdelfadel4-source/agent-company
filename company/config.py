@@ -1,1 +1,95 @@
-IiIi2KXYudiv2KfYr9in2Kog2KfZhNi02LHZg9ipOiDYqtmC2LHYpyDZhdmE2YEgLmVudiDZiNiq2K3ZiNmR2YTZhyDZhNil2LnYr9in2K/Yp9iqINis2KfZh9iy2KkuIiIiCmZyb20gX19mdXR1cmVfXyBpbXBvcnQgYW5ub3RhdGlvbnMKCmltcG9ydCBvcwpmcm9tIHBhdGhsaWIgaW1wb3J0IFBhdGgKClJPT1QgPSBQYXRoKF9fZmlsZV9fKS5yZXNvbHZlKCkucGFyZW50LnBhcmVudApERUZBVUxUX01PREVMID0gImdlbWluaS0zLjUtZmxhc2gtbGl0ZSIKCgpkZWYgbG9hZF9lbnYocGF0aDogUGF0aCB8IE5vbmUgPSBOb25lKSAtPiBOb25lOgogICAgIiIi2YrZgtix2KcgLmVudiDZhNmIINmF2YjYrNmI2K8uINin2YTZgtmK2YUg2KfZhNmE2Yog2YHZiiDYp9mE2KjZitim2Kkg2KfZhNin2LXZhNinINio2KrZgdi22YQg2YfZiiDYp9mE2YTZiiDYqtiq2K3Ys9ioLiIiIgogICAgcGF0aCA9IHBhdGggb3IgKFJPT1QgLyAiLmVudiIpCiAgICBpZiBub3QgcGF0aC5leGlzdHMoKToKICAgICAgICByZXR1cm4KICAgIHRyeToKICAgICAgICByYXcgPSBwYXRoLnJlYWRfdGV4dChlbmNvZGluZz0idXRmLTgiKQogICAgZXhjZXB0IE9TRXJyb3I6CiAgICAgICAgcmV0dXJuCiAgICBmb3IgbGluZSBpbiByYXcuc3BsaXRsaW5lcygpOgogICAgICAgIGxpbmUgPSBsaW5lLnN0cmlwKCkKICAgICAgICBpZiBub3QgbGluZSBvciBsaW5lLnN0YXJ0c3dpdGgoIiMiKSBvciAiPSIgbm90IGluIGxpbmU6CiAgICAgICAgICAgIGNvbnRpbnVlCiAgICAgICAga2V5LCB2YWx1ZSA9IGxpbmUuc3BsaXQoIj0iLCAxKQogICAgICAgIGtleSA9IGtleS5zdHJpcCgpCiAgICAgICAgdmFsdWUgPSB2YWx1ZS5zdHJpcCgpLnN0cmlwKCciJykuc3RyaXAoIiciKQogICAgICAgIGlmIGtleSBhbmQga2V5IG5vdCBpbiBvcy5lbnZpcm9uOgogICAgICAgICAgICBvcy5lbnZpcm9uW2tleV0gPSB2YWx1ZQoKCmRlZiBfZmxhZyhuYW1lOiBzdHIsIGRlZmF1bHQ6IHN0ciA9ICIwIikgLT4gYm9vbDoKICAgIHJldHVybiBvcy5lbnZpcm9uLmdldChuYW1lLCBkZWZhdWx0KS5zdHJpcCgpLmxvd2VyKCkgaW4gKCIxIiwgInRydWUiLCAieWVzIiwgIm9uIikKCgpjbGFzcyBDb25maWc6CiAgICBkZWYgX19pbml0X18oc2VsZikgLT4gTm9uZToKICAgICAgICBsb2FkX2VudigpCiAgICAgICAgc2VsZi5hcGlfa2V5ID0gb3MuZW52aXJvbi5nZXQoIkdFTUlOSV9BUElfS0VZIiwgIiIpLnN0cmlwKCkKICAgICAgICBzZWxmLm1vZGVsID0gKG9zLmVudmlyb24uZ2V0KCJHRU1JTklfTU9ERUwiLCAiIikuc3RyaXAoKSBvciBERUZBVUxUX01PREVMKQogICAgICAgICMg2LPZhNmR2YUg2KfZhNmF2YjYr9mK2YTYp9iqOiDZg9mEINmI2LjZitmB2Kkg2YTZitmH2Kcg2YXZiNiv2YrZhNmH2KfYjCDZiNmD2YTZh9mFINmF2YYg2KfZhNil2LnYr9in2K/Yp9iqINmF2LQg2YXZhiDYp9mE2YPZiNivCiAgICAgICAgY2hlYXAgPSBvcy5lbnZpcm9uLmdldCgiTU9ERUxfQ0hFQVAiLCAiIikuc3RyaXAoKSBvciBzZWxmLm1vZGVsCiAgICAgICAgc2VsZi5tb2RlbHMgPSB7CiAgICAgICAgICAgICJ3cml0ZXIiOiBvcy5lbnZpcm9uLmdldCgiTU9ERUxfV1JJVEVSIiwgIiIpLnN0cmlwKCkgb3Igc2VsZi5tb2RlbCwKICAgICAgICAgICAgInJldmlld2VyIjogb3MuZW52aXJvbi5nZXQoIk1PREVMX1JFVklFV0VSIiwgIiIpLnN0cmlwKCkgb3Igc2VsZi5tb2RlbCwKICAgICAgICAgICAgIm9yY2hlc3RyYXRvciI6IG9zLmVudmlyb24uZ2V0KCJNT0RFTF9PUkNIRVNUUkFUT1IiLCAiIikuc3RyaXAoKSBvciBjaGVhcCwKICAgICAgICAgICAgInVwZGF0ZXIiOiBvcy5lbnZpcm9uLmdldCgiTU9ERUxfVVBEQVRFUiIsICIiKS5zdHJpcCgpIG9yIGNoZWFwLAogICAgICAgICAgICAicHJvZHVjdCI6IG9zLmVudmlyb24uZ2V0KCJNT0RFTF9SRVZJRVciLCAiIikuc3RyaXAoKSBvciBjaGVhcCwKICAgICAgICAgICAgIm1hbmFnZXIiOiBvcy5lbnZpcm9uLmdldCgiTU9ERUxfTUFOQUdFUiIsICIiKS5zdHJpcCgpIG9yIGNoZWFwLAogICAgICAgICAgICAiaHIiOiBvcy5lbnZpcm9uLmdldCgiTU9ERUxfSFIiLCAiIikuc3RyaXAoKSBvciBjaGVhcCwKICAgICAgICB9CiAgICAgICAgbGFkZGVyID0gW20uc3RyaXAoKSBmb3IgbSBpbiBvcy5lbnZpcm9uLmdldCgiTU9ERUxfTEFEREVSIiwgIiIpLnNwbGl0KCIsIikgaWYgbS5zdHJpcCgpXQogICAgICAgIHNlbGYubW9kZWxfbGFkZGVyID0gbGFkZGVyIG9yIGxpc3QoZGljdC5mcm9ta2V5cyhbc2VsZi5tb2RlbCwgY2hlYXBdKSkKICAgICAgICBzZWxmLmdyb3FfYXBpX2tleSA9IG9zLmVudmlyb24uZ2V0KCJHUk9RX0FQSV9LRVkiLCAiIikuc3RyaXAoKQogICAgICAgIHNlbGYuZ3JvcV9tb2RlbCA9IG9zLmVudmlyb24uZ2V0KCJHUk9RX01PREVMIiwgIiIpLnN0cmlwKCkgb3IgImxsYW1hLTMuMy03MGItdmVyc2F0aWxlIgogICAgICAgICMg2YXZhiDYutmK2LEg2YXZgdiq2KfYrSA9INmI2LbYuSDYqtis2LHYqNipINiv2KfZitmF2YvYp9iMINit2KrZiSDZhNmIIERSWV9SVU49MAogICAgICAgIHNlbGYuZHJ5X3J1biA9IChub3Qgc2VsZi5hcGlfa2V5KSBvciBfZmxhZygiRFJZX1JVTiIpCiAgICAgICAgc2VsZi5ob3N0ID0gb3MuZW52aXJvbi5nZXQoIkhPU1QiLCAiMC4wLjAuMCIpLnN0cmlwKCkgb3IgIjAuMC4wLjAiCiAgICAgICAgdHJ5OgogICAgICAgICAgICBzZWxmLnBvcnQgPSBpbnQob3MuZW52aXJvbi5nZXQoIlBPUlQiLCAiODAwMCIpKQogICAgICAgIGV4Y2VwdCBWYWx1ZUVycm9yOgogICAgICAgICAgICBzZWxmLnBvcnQgPSA4MDAwCiAgICAgICAgdHJ5OgogICAgICAgICAgICBzZWxmLnN0ZXBfZGVsYXkgPSBtYXgoMC4wLCBmbG9hdChvcy5lbnZpcm9uLmdldCgiRFJZX1NURVBfREVMQVkiLCAiMS4xIikpKQogICAgICAgIGV4Y2VwdCBWYWx1ZUVycm9yOgogICAgICAgICAgICBzZWxmLnN0ZXBfZGVsYXkgPSAxLjEKICAgICAgICBzZWxmLnVwZGF0ZXJfZXZlcnlfcnVuID0gX2ZsYWcoIlVQREFURVJfRVZFUllfUlVOIiwgIjEiKQogICAgICAgICMg2KfZhNiq2YjYuNmK2YE6INio2YrZgtiq2LHYrSDZhdix2Kkg2YjYp9it2K/YqSDZgdmKINin2YTZitmI2YUg2YPZgdin2YrYqdiMINmI2LnZhdix2Ycg2YXYpyDYqNmK2LbZitmBINmD2LHYs9mKINmE2YjYrdiv2YcKICAgICAgICBzZWxmLmhyX2V2ZXJ5X3J1biA9IF9mbGFnKCJIUl9FVkVSWV9SVU4iLCAiMSIpCiAgICAgICAgdHJ5OgogICAgICAgICAgICBzZWxmLm1heF90YXNrcyA9IG1heCgxLCBtaW4oNCwgaW50KG9zLmVudmlyb24uZ2V0KCJNQVhfVEFTS1MiLCAiMyIpKSkpCiAgICAgICAgZXhjZXB0IFZhbHVlRXJyb3I6CiAgICAgICAgICAgIHNlbGYubWF4X3Rhc2tzID0gMwogICAgICAgIHRyeToKICAgICAgICAgICAgc2VsZi5tYXhfb3V0cHV0X3Rva2VucyA9IGludChvcy5lbnZpcm9uLmdldCgiTUFYX09VVFBVVF9UT0tFTlMiLCAiMTIwMCIpKQogICAgICAgIGV4Y2VwdCBWYWx1ZUVycm9yOgogICAgICAgICAgICBzZWxmLm1heF9vdXRwdXRfdG9rZW5zID0gMTIwMAogICAgICAgIHRyeToKICAgICAgICAgICAgc2VsZi5yZXZpZXdfdG9rZW5fY2FwID0gaW50KG9zLmVudmlyb24uZ2V0KCJSRVZJRVdfVE9LRU5fQ0FQIiwgIjE1MDAiKSkKICAgICAgICBleGNlcHQgVmFsdWVFcnJvcjoKICAgICAgICAgICAgc2VsZi5yZXZpZXdfdG9rZW5fY2FwID0gMTUwMAogICAgICAgICMg2LPZgtmI2YEg2KfZhNmD2YjYqtipOiDYtdmB2LEg2YXYudmG2KfZh9inINmF2YHYqtmI2K0uINmE2YjYrdipINin2YTYqtit2YPZhSDZh9mKINin2YTZhNmKINio2KrYrdi32YfYpyDZgdmKIHNldHRpbmdzLmpzb24KICAgICAgICBzZWxmLnBlcl9kYXlfY2FwID0gMAogICAgICAgIHNlbGYucGVyX2FnZW50X2NhcCA9IDAKICAgICAgICAjINi52K/YryDYp9mE2YXYsdi02K3ZitmGINmE2YPZhCDZhdmH2YXYqTog2aMg2KfZgdiq2LHYp9i22YrZi9in2Iwg2YjYqNmK2KrZgtix2Kcg2YXZhiBzZXR0aW5ncy5qc29uCiAgICAgICAgdHJ5OgogICAgICAgICAgICBzZWxmLmNhbmRpZGF0ZXMgPSBtYXgoMSwgbWluKDQsIGludChvcy5lbnZpcm9uLmdldCgiQ0FORElEQVRFUyIsICIzIikpKSkKICAgICAgICBleGNlcHQgVmFsdWVFcnJvcjoKICAgICAgICAgICAgc2VsZi5jYW5kaWRhdGVzID0gMwoKICAgIGRlZiBtb2RlbF9mb3Ioc2VsZiwgYWdlbnRfa2V5OiBzdHIpIC0+IHN0cjoKICAgICAgICByZXR1cm4gc2VsZi5tb2RlbHMuZ2V0KGFnZW50X2tleSkgb3Igc2VsZi5tb2RlbAoKICAgIEBwcm9wZXJ0eQogICAgZGVmIG1vZGUoc2VsZikgLT4gc3RyOgogICAgICAgIHJldHVybiAiZHJ5IiBpZiBzZWxmLmRyeV9ydW4gZWxzZSAibGl2ZSIK
+"""إعدادات الشركة: تقرا ملف .env وتحوّله لإعدادات جاهزة."""
+from __future__ import annotations
+
+import os
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+DEFAULT_MODEL = "gemini-3.5-flash-lite"
+
+
+def load_env(path: Path | None = None) -> None:
+    """يقرا .env لو موجود. القيم اللي في البيئة الاصلا بتفضل هي اللي تتحسب."""
+    path = path or (ROOT / ".env")
+    if not path.exists():
+        return
+    try:
+        raw = path.read_text(encoding="utf-8")
+    except OSError:
+        return
+    for line in raw.splitlines():
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, value = line.split("=", 1)
+        key = key.strip()
+        value = value.strip().strip('"').strip("'")
+        if key and key not in os.environ:
+            os.environ[key] = value
+
+
+def _flag(name: str, default: str = "0") -> bool:
+    return os.environ.get(name, default).strip().lower() in ("1", "true", "yes", "on")
+
+
+class Config:
+    def __init__(self) -> None:
+        load_env()
+        self.api_key = os.environ.get("GEMINI_API_KEY", "").strip()
+        self.model = (os.environ.get("GEMINI_MODEL", "").strip() or DEFAULT_MODEL)
+        # سلّم الموديلات: كل وظيفة ليها موديلها، وكلهم من الإعدادات مش من الكود
+        cheap = os.environ.get("MODEL_CHEAP", "").strip() or self.model
+        self.models = {
+            "writer": os.environ.get("MODEL_WRITER", "").strip() or self.model,
+            "reviewer": os.environ.get("MODEL_REVIEWER", "").strip() or self.model,
+            "orchestrator": os.environ.get("MODEL_ORCHESTRATOR", "").strip() or cheap,
+            "updater": os.environ.get("MODEL_UPDATER", "").strip() or cheap,
+            "product": os.environ.get("MODEL_REVIEW", "").strip() or cheap,
+            "manager": os.environ.get("MODEL_MANAGER", "").strip() or cheap,
+            "hr": os.environ.get("MODEL_HR", "").strip() or cheap,
+        }
+        ladder = [m.strip() for m in os.environ.get("MODEL_LADDER", "").split(",") if m.strip()]
+        self.model_ladder = ladder or list(dict.fromkeys([self.model, cheap]))
+        self.groq_api_key = os.environ.get("GROQ_API_KEY", "").strip()
+        self.groq_model = os.environ.get("GROQ_MODEL", "").strip() or "llama-3.3-70b-versatile"
+        # من غير مفتاح = وضع تجربة دايمًا، حتى لو DRY_RUN=0
+        self.dry_run = (not self.api_key) or _flag("DRY_RUN")
+        self.host = os.environ.get("HOST", "0.0.0.0").strip() or "0.0.0.0"
+        try:
+            self.port = int(os.environ.get("PORT", "8000"))
+        except ValueError:
+            self.port = 8000
+        try:
+            self.step_delay = max(0.0, float(os.environ.get("DRY_STEP_DELAY", "1.1")))
+        except ValueError:
+            self.step_delay = 1.1
+        self.updater_every_run = _flag("UPDATER_EVERY_RUN", "1")
+        # التوظيف: بيقترح مرة واحدة في اليوم كفاية، وعمره ما بيضيف كرسي لوحده
+        self.hr_every_run = _flag("HR_EVERY_RUN", "1")
+        try:
+            self.max_tasks = max(1, min(4, int(os.environ.get("MAX_TASKS", "3"))))
+        except ValueError:
+            self.max_tasks = 3
+        try:
+            self.max_output_tokens = int(os.environ.get("MAX_OUTPUT_TOKENS", "1200"))
+        except ValueError:
+            self.max_output_tokens = 1200
+        try:
+            self.review_token_cap = int(os.environ.get("REVIEW_TOKEN_CAP", "1500"))
+        except ValueError:
+            self.review_token_cap = 1500
+        # سقوف الكوتة: صفر معناها مفتوح. لوحة التحكم هي اللي بتحطها في settings.json
+        self.per_day_cap = 0
+        self.per_agent_cap = 0
+        # عدد المرشحين لكل مهمة: ٣ افتراضيًا، وبيتقرا من settings.json
+        try:
+            self.candidates = max(1, min(4, int(os.environ.get("CANDIDATES", "3"))))
+        except ValueError:
+            self.candidates = 3
+
+    def model_for(self, agent_key: str) -> str:
+        return self.models.get(agent_key) or self.model
+
+    @property
+    def mode(self) -> str:
+        return "dry" if self.dry_run else "live"

@@ -1,1 +1,59 @@
-bmFtZTogY29tcGFueQoKIyDYp9mE2KrYtNi62YrZhCDYp9mE2YXYrNiv2YjZhCDYqNiz2Iwg2YjZhdi52KfZhyDYqti02LrZitmEINmK2K/ZiNmKINmF2YYg2KrYqNmI2YrYqCBBY3Rpb25zLgojINmF2YHZiti0IHB1c2gg2YjZhNinIHB1bGxfcmVxdWVzdCDZiNmE2KcgcHVsbF9yZXF1ZXN0X3RhcmdldNiMINmE2KPZhiDYp9mE2LTYutmEINio2YrZhdiz2YMKIyBHRU1JTklfQVBJX0tFWSDZhdmGINin2YTYs9mK2YPYsdiq2LPYjCDZiNij2Yog2KrYsdmK2KzYsSDZhdmGINio2LHZkdmHINin2YTYsdmK2KjZiCDZhdmF2YPZhiDZiti52LHZkdi22YcuCm9uOgogICMg2KzZitiqINmH2Kgg2KjZitij2K7YsSDYo9mI2YQg2KrYtNi62YrZhCDZhdis2K/ZiNmEINi02YjZitipINio2LnYryDZhdinINin2YTZiNix2YPZgdmE2Ygg2YrYqti22KfZgdiMINmI2K/ZhyDYt9io2YrYudmKLgogIHNjaGVkdWxlOgogICAgLSBjcm9uOiAnKi81ICogKiAqIConCiAgd29ya2Zsb3dfZGlzcGF0Y2g6CiAgICBpbnB1dHM6CiAgICAgIG1vZGU6CiAgICAgICAgZGVzY3JpcHRpb246ICJydW4gPSDYqti02LrZitmEINi52KfYr9mK2IwgcmV2aWV3ID0g2YXYsdin2KzYudipINin2YTZhtmH2KfYsdiv2KkiCiAgICAgICAgdHlwZTogY2hvaWNlCiAgICAgICAgb3B0aW9uczoKICAgICAgICAgIC0gcnVuCiAgICAgICAgICAtIHJldmlldwogICAgICAgIGRlZmF1bHQ6IHJ1bgoKcGVybWlzc2lvbnM6CiAgY29udGVudHM6IHdyaXRlCgpjb25jdXJyZW5jeToKICBncm91cDogY29tcGFueS1ydW4KICBjYW5jZWwtaW4tcHJvZ3Jlc3M6IGZhbHNlCgpqb2JzOgogIHJ1bjoKICAgIHJ1bnMtb246IHVidW50dS1sYXRlc3QKICAgIHRpbWVvdXQtbWludXRlczogNgogICAgc3RlcHM6CiAgICAgIC0gdXNlczogYWN0aW9ucy9jaGVja291dEB2NAoKICAgICAgLSB1c2VzOiBhY3Rpb25zL3NldHVwLXB5dGhvbkB2NQogICAgICAgIHdpdGg6CiAgICAgICAgICBweXRob24tdmVyc2lvbjogJzMuMTInCgogICAgICAtIG5hbWU6INiq2LTYutmK2YQg2K/ZiNix2Kkg2YjYp9it2K/YqQogICAgICAgIGVudjoKICAgICAgICAgIEdFTUlOSV9BUElfS0VZOiAke3sgc2VjcmV0cy5HRU1JTklfQVBJX0tFWSB9fQogICAgICAgICAgR1JPUV9BUElfS0VZOiAke3sgc2VjcmV0cy5HUk9RX0FQSV9LRVkgfX0KICAgICAgICAgIE1PREU6ICR7eyBpbnB1dHMubW9kZSB8fCAncnVuJyB9fQogICAgICAgICAgUlVOU19QRVJfREFZOiAnNDgnCiAgICAgICAgICBSVU5fVElNRU9VVDogJzI0MCcKICAgICAgICBydW46IHB5dGhvbjMgcHVibGlzaC5weQoKICAgICAgLSBuYW1lOiDZg9mI2YXZitiqINio2LMg2YTZhdinINmK2K3YtdmEINiq2LrZitmK2LEg2YHYudmE2YoKICAgICAgICBydW46IHwKICAgICAgICAgIHNldCAtZXVvIHBpcGVmYWlsCiAgICAgICAgICBpZiBbIC16ICIkKGdpdCBzdGF0dXMgLS1wb3JjZWxhaW4pIiBdOyB0aGVuCiAgICAgICAgICAgIGVjaG8gItmF2YHZiti0INiq2LrZitmK2LHYjCDZhdmB2YrYtCDZg9mI2YXZitiqLiIKICAgICAgICAgICAgZXhpdCAwCiAgICAgICAgICBmaQogICAgICAgICAgZ2l0IGNvbmZpZyB1c2VyLm5hbWUgImFnZW50LWNvbXBhbnkiCiAgICAgICAgICBnaXQgY29uZmlnIHVzZXIuZW1haWwgImFnZW50LWNvbXBhbnlAdXNlcnMubm9yZXBseS5naXRodWIuY29tIgogICAgICAgICAgZ2l0IGFkZCAtQQogICAgICAgICAgZ2l0IGNvbW1pdCAtbSAiY29tcGFueTogcnVuICQoZGF0ZSAtdSArJVktJW0tJWRUJUg6JU1aKSBbc2tpcCBjaV0iCiAgICAgICAgICAjINmF2YXZg9mGINit2K8g2KrYp9mG2Yog2YrZg9mI2YYg2K/Zgdi5INmB2Yog2YbZgdizINin2YTZhNit2LjYqTog2YbYudmK2K8g2KfZhNmF2K3Yp9mI2YTYqSDZgdmI2YIg2KPYrdiv2Ksg2YPZiNmF2YrYqgogICAgICAgICAgZ2l0IHB1c2ggfHwgKGdpdCBwdWxsIC0tcmViYXNlIC0tYXV0b3N0YXNoICYmIGdpdCBwdXNoKQo=
+name: company
+
+# التشغيل المجدول بس، ومعاه تشغيل يدوي من تبويب Actions.
+# مفيش push ولا pull_request ولا pull_request_target، لأن الشغل بيمسك
+# GEMINI_API_KEY من السيكرتس، وأي تريجر من برّه الريبو ممكن يعرّضه.
+on:
+  # جيت هب بيأخر أول تشغيل مجدول شوية بعد ما الوركفلو يتضاف، وده طبيعي.
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "run = تشغيل عادي، review = مراجعة النهاردة"
+        type: choice
+        options:
+          - run
+          - review
+        default: run
+
+permissions:
+  contents: write
+
+concurrency:
+  group: company-run
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: تشغيل دورة واحدة
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          MODE: ${{ inputs.mode || 'run' }}
+          RUNS_PER_DAY: '48'
+          RUN_TIMEOUT: '240'
+        run: python3 publish.py
+
+      - name: كوميت بس لما يحصل تغيير فعلي
+        run: |
+          set -euo pipefail
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "مفيش تغيير، مفيش كوميت."
+            exit 0
+          fi
+          git config user.name "agent-company"
+          git config user.email "agent-company@users.noreply.github.com"
+          git add -A
+          git commit -m "company: run $(date -u +%Y-%m-%dT%H:%MZ) [skip ci]"
+          # ممكن حد تاني يكون دفع في نفس اللحظة: نعيد المحاولة فوق أحدث كوميت
+          git push || (git pull --rebase --autostash && git push)

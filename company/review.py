@@ -1,1 +1,209 @@
-IiIi2KfZhNmF2LHYp9is2LnYqSDYp9mE2YrZiNmF2YrYqTog2KfZhNi02LHZg9ipINio2KrYqNi1INi52YTZiSDYs9is2YTZkdmH2Kcg2YPZhCDZitmI2YUg2YjYqtmC2KrYsditINiq2LrZitmK2LEg2YjYp9it2K8g2KjYsy4KCtmC2YjYp9i52K8g2LXYp9ix2YXYqToKLSDYp9mC2KrYsdin2K0g2YjYp9it2K8g2YHZiiDYp9mE2YrZiNmF2Iwg2YXYtCDZhNiz2KrYqS4KLSDZg9mEINin2YTYo9ix2YLYp9mFINis2KfZitipINmF2YYgU1FMaXRl2Iwg2YXYtCDZhdmGINiv2YXYp9i6INin2YTZhdmI2K/ZitmELgotINiz2YLZgSDYqtmI2YPZhiDZitmI2YXZiiDYtdix2YrYrSDZhNmE2YXYsdin2KzYudipINmG2YHYs9mH2KcuCi0g2YXZgdmK2LQg2KPZiiDYqti62YrZitixINio2YrYqti32KjZkdmCINi62YrYsSDZhNmF2Kcg2YXYrdmF2K8g2YrZiNin2YHZgtiMINmI2KfZhNmC2LHYp9ixICjZhdmI2KfZgdmC2Kkg2KPZiCDYsdmB2LYpINio2YrYqtiz2KzZhAogINi52LTYp9mGINin2YTZgdmD2LHYqSDYp9mE2YXYsdmB2YjYttipINmF2Kcg2KrYqtmD2LHYsdi0LgoiIiIKZnJvbSBfX2Z1dHVyZV9fIGltcG9ydCBhbm5vdGF0aW9ucwoKaW1wb3J0IGpzb24KaW1wb3J0IHRocmVhZGluZwppbXBvcnQgdXVpZApmcm9tIGRhdGV0aW1lIGltcG9ydCBkYXRlLCBkYXRldGltZSwgdGltZWRlbHRhCmZyb20gcGF0aGxpYiBpbXBvcnQgUGF0aAoKZnJvbSAuIGltcG9ydCBhZ2VudHMKZnJvbSAuc2VhdHMgaW1wb3J0IFNFQVRfQllfSUQKClJFVklFV19TRUFUID0gInByb2R1Y3QiClJFVklFV19IT1VSID0gMjAgICMg2KjYudivINin2YTYs9in2LnYqSDZqCDYqNin2YTZhNmK2YQg2KfZhNmF2LHYp9is2LnYqSDYqtio2YLZiSDZhdiz2KrYrdmC2KkKCgpkZWYgbm93X2lzbygpIC0+IHN0cjoKICAgIHJldHVybiBkYXRldGltZS5ub3coKS5hc3RpbWV6b25lKCkucmVwbGFjZShtaWNyb3NlY29uZD0wKS5pc29mb3JtYXQoKQoKCmRlZiBfZGF5X2JvdW5kcyhkYXk6IHN0cikgLT4gdHVwbGVbc3RyLCBzdHJdOgogICAgc3RhcnQgPSBkYXRldGltZS5mcm9taXNvZm9ybWF0KGRheSArICJUMDA6MDA6MDAiKS5hc3RpbWV6b25lKCkKICAgIGVuZCA9IHN0YXJ0ICsgdGltZWRlbHRhKGRheXM9MSkKICAgIHJldHVybiBzdGFydC5pc29mb3JtYXQoKSwgZW5kLmlzb2Zvcm1hdCgpCgoKY2xhc3MgRGFpbHlSZXZpZXc6CiAgICBkZWYgX19pbml0X18oc2VsZiwgY2ZnLCBzdG9yZSwgZGIsIGxsbSwgZGF0YV9kaXI6IFBhdGgpIC0+IE5vbmU6CiAgICAgICAgc2VsZi5jZmcgPSBjZmcKICAgICAgICBzZWxmLnN0b3JlID0gc3RvcmUKICAgICAgICBzZWxmLmRiID0gZGIKICAgICAgICBzZWxmLmxsbSA9IGxsbQogICAgICAgIHNlbGYuZGF0YV9kaXIgPSBQYXRoKGRhdGFfZGlyKQogICAgICAgIHNlbGYuZGF0YV9kaXIubWtkaXIocGFyZW50cz1UcnVlLCBleGlzdF9vaz1UcnVlKQogICAgICAgIHNlbGYuX2xvY2sgPSB0aHJlYWRpbmcuTG9jaygpCiAgICAgICAgc2VsZi5jYXAgPSBpbnQoZ2V0YXR0cihjZmcsICJyZXZpZXdfdG9rZW5fY2FwIiwgMTUwMCkgb3IgMTUwMCkKCiAgICAjIC0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLSDZhdiq2Ykg2KrYrNmK2Kgg2YbYqtmK2KzYqQogICAgZGVmIHRhcmdldF9kYXRlKHNlbGYpIC0+IHN0ciB8IE5vbmU6CiAgICAgICAgIiIi2KLYrtixINmK2YjZhSDZgdmK2Ycg2LTYutmEINmI2YTYs9mHINmF2KfYqtix2KfYrNi52LQgKNin2YTZhtmH2KfYsdiv2Kkg2KPZiCDYo9mKINmK2YjZhSDZgdin2Kog2YHZiiDYotiu2LEg2KPYs9io2YjYuSkuIiIiCiAgICAgICAgdG9kYXkgPSBkYXRlLnRvZGF5KCkKICAgICAgICByZXZpZXdlZCA9IHNlbGYuZGIucmV2aWV3X2RhdGVzKCkKICAgICAgICBmb3IgYmFjayBpbiByYW5nZSgwLCA3KToKICAgICAgICAgICAgZGF5ID0gKHRvZGF5IC0gdGltZWRlbHRhKGRheXM9YmFjaykpLmlzb2Zvcm1hdCgpCiAgICAgICAgICAgIGlmIGRheSBpbiByZXZpZXdlZDoKICAgICAgICAgICAgICAgIGNvbnRpbnVlCiAgICAgICAgICAgIHN0YXJ0LCBlbmQgPSBfZGF5X2JvdW5kcyhkYXkpCiAgICAgICAgICAgIGlmIHNlbGYuZGIuc3RlcHNfYmV0d2VlbihzdGFydCwgZW5kKToKICAgICAgICAgICAgICAgIGlmIGJhY2sgPT0gMCBhbmQgZGF0ZXRpbWUubm93KCkuaG91ciA8IFJFVklFV19IT1VSOgogICAgICAgICAgICAgICAgICAgIGNvbnRpbnVlICAjINin2YTZhtmH2KfYsdiv2Kkg2YTYs9mHINio2K/YsdmK2Iwg2YbYs9iq2YbZiSDZhNio2LnYryDYp9mE2LPYp9i52Kkg2agKICAgICAgICAgICAgICAgIHJldHVybiBkYXkKICAgICAgICByZXR1cm4gTm9uZQoKICAgICMgLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tINin2YTYqti02LrZitmECiAgICBkZWYgcnVuKHNlbGYsIGRheTogc3RyIHwgTm9uZSA9IE5vbmUsIG1hbnVhbDogYm9vbCA9IEZhbHNlKSAtPiBkaWN0OgogICAgICAgIGlmIG5vdCBzZWxmLl9sb2NrLmFjcXVpcmUoYmxvY2tpbmc9RmFsc2UpOgogICAgICAgICAgICByZXR1cm4geyJzdGF0dXMiOiAiYnVzeSIsICJtZXNzYWdlIjogItin2YTZhdix2KfYrNi52Kkg2LTYutin2YTYqSDYr9mE2YjZgtiq2YouIn0KICAgICAgICB0cnk6CiAgICAgICAgICAgIGRheSA9IGRheSBvciBzZWxmLnRhcmdldF9kYXRlKCkKICAgICAgICAgICAgaWYgbm90IGRheToKICAgICAgICAgICAgICAgIHJldHVybiB7InN0YXR1cyI6ICJza2lwIiwgIm1lc3NhZ2UiOiAi2YXZgdmK2LQg2YrZiNmFINmF2K3Yqtin2Kwg2YXYsdin2KzYudipINiv2YTZiNmC2KrZii4ifQogICAgICAgICAgICBpZiBzZWxmLmRiLnJldmlld19mb3JfZGF0ZShkYXkpOgogICAgICAgICAgICAgICAgcmV0dXJuIHsic3RhdHVzIjogInNraXAiLCAibWVzc2FnZSI6IGYi2YrZiNmFIHtkYXl9INin2KrYsdin2KzYuSDYrtmE2KfYtS4ifQogICAgICAgICAgICBzcGVudCA9IHNlbGYuZGIudG9rZW5zX2Zvcl9zZWF0X2JldHdlZW4oUkVWSUVXX1NFQVQsICpfZGF5X2JvdW5kcyhkYXkpKQogICAgICAgICAgICBpZiBzcGVudCA+PSBzZWxmLmNhcCBhbmQgbm90IG1hbnVhbDoKICAgICAgICAgICAgICAgIHJldHVybiB7InN0YXR1cyI6ICJza2lwIiwgIm1lc3NhZ2UiOiBmItiz2YLZgSDYp9mE2YXYsdin2KzYudipINin2YTZitmI2YXZiiAoe3NlbGYuY2FwfSDYqtmI2YPZhikg2K7ZhNi1LiJ9CiAgICAgICAgICAgIGRpZ2VzdCA9IHNlbGYuYnVpbGRfZGlnZXN0KGRheSkKICAgICAgICAgICAgaWYgbm90IGRpZ2VzdFsic3RlcHNfdG90YWwiXToKICAgICAgICAgICAgICAgIHJldHVybiB7InN0YXR1cyI6ICJza2lwIiwgIm1lc3NhZ2UiOiAi2YXZgdmK2LQg2LTYutmEINmB2Yog2KfZhNmK2YjZhSDYr9mHINmK2KrYsdin2KzYuS4ifQoKICAgICAgICAgICAgc2VsZi5zdG9yZS5zZXRfc2VhdChSRVZJRVdfU0VBVCwgc3RhdHVzPSJ3b3JraW5nIiwgdGFzaz1mItio2YrYsdin2KzYuSDZitmI2YUge2RheX0iKQogICAgICAgICAgICByZXN1bHQgPSBhZ2VudHMuZGFpbHlfcmV2aWV3KHNlbGYubGxtLCBkaWdlc3QsIHNlbGYuX3Bhc3RfcmVqZWN0aW9ucygpKQogICAgICAgICAgICB1c2FnZSA9IHJlc3VsdC5nZXQoInVzYWdlIikgb3Ige30KICAgICAgICAgICAgdG9rZW5zID0gaW50KHVzYWdlLmdldCgiaW4iLCAwKSkgKyBpbnQodXNhZ2UuZ2V0KCJvdXQiLCAwKSkKICAgICAgICAgICAgc2VsZi5zdG9yZS5hZGRfdG9rZW5zKFJFVklFV19TRUFULCB0b2tlbnMpCgogICAgICAgICAgICBkYXRhID0gcmVzdWx0WyJkYXRhIl0KICAgICAgICAgICAgcmV2aWV3X2lkID0gInJldi0iICsgdXVpZC51dWlkNCgpLmhleFs6OF0KICAgICAgICAgICAgcmVwZWF0X29mID0gc2VsZi5fcmVwZWF0X29mKGRhdGEuZ2V0KCJ0aXRsZSIsICIiKSkKICAgICAgICAgICAgc2VsZi5kYi5hZGRfcmV2aWV3KAogICAgICAgICAgICAgICAgcmV2aWV3X2lkPXJldmlld19pZCwgcmV2aWV3X2RhdGU9ZGF5LCBkaWdlc3Q9anNvbi5kdW1wcyhkaWdlc3QsIGVuc3VyZV9hc2NpaT1GYWxzZSksCiAgICAgICAgICAgICAgICB0aXRsZT1kYXRhLmdldCgidGl0bGUiLCAiIiksIGJvZHk9ZGF0YS5nZXQoImJvZHkiLCAiIiksIGtpbmQ9ZGF0YS5nZXQoImtpbmQiLCAiIiksCiAgICAgICAgICAgICAgICB0YXJnZXQ9ZGF0YS5nZXQoInRhcmdldCIsICIiKSwgc3RhdHVzPSJwZW5kaW5nIiwgdG9rZW5zPXRva2VucywKICAgICAgICAgICAgICAgIG1vZGU9dXNhZ2UuZ2V0KCJtb2RlIiwgc2VsZi5jZmcubW9kZSksIHJlcGVhdF9vZj1yZXBlYXRfb2YsCiAgICAgICAgICAgICAgICB3aHk9ZGF0YS5nZXQoIndoeSIsICIiKSwKICAgICAgICAgICAgKQogICAgICAgICAgICBlbnRyeSA9IHsKICAgICAgICAgICAgICAgICJpZCI6IHJldmlld19pZCwgImRhdGUiOiBkYXksICJ0aXRsZSI6IGRhdGEuZ2V0KCJ0aXRsZSIsICIiKSwKICAgICAgICAgICAgICAgICJib2R5IjogZGF0YS5nZXQoImJvZHkiLCAiIiksICJ3aHkiOiBkYXRhLmdldCgid2h5IiwgIiIpLAogICAgICAgICAgICAgICAgImtpbmQiOiBkYXRhLmdldCgia2luZCIsICIiKSwKICAgICAgICAgICAgICAgICJ0YXJnZXQiOiBkYXRhLmdldCgidGFyZ2V0IiwgIiIpLCAic3RhdHVzIjogInBlbmRpbmciLAogICAgICAgICAgICAgICAgImNyZWF0ZWRfYXQiOiBub3dfaXNvKCksICJ0b2tlbnMiOiB0b2tlbnMsICJyZXBlYXRfb2YiOiByZXBlYXRfb2YsCiAgICAgICAgICAgIH0KCiAgICAgICAgICAgIGRlZiBhZGRfdG9fc3RhdGUoc3Q6IGRpY3QpIC0+IE5vbmU6CiAgICAgICAgICAgICAgICBpdGVtcyA9IHN0LnNldGRlZmF1bHQoInJldmlld3MiLCBbXSkKICAgICAgICAgICAgICAgIGl0ZW1zLmluc2VydCgwLCBkaWN0KGVudHJ5KSkKICAgICAgICAgICAgICAgIGRlbCBpdGVtc1sxMjpdCgogICAgICAgICAgICBzZWxmLnN0b3JlLnVwZGF0ZShhZGRfdG9fc3RhdGUpCiAgICAgICAgICAgIHNlbGYuc3RvcmUuc2V0X3NlYXQoUkVWSUVXX1NFQVQsIHN0YXR1cz0iZG9uZSIsIHRhc2s9IiIsCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgbGFzdF9zdW1tYXJ5PWYi2YXYsdin2KzYudipIHtkYXl9OiB7ZGF0YS5nZXQoJ3RpdGxlJywgJycpWzo2MF19IikKICAgICAgICAgICAgdGhyZWFkaW5nLlRpbWVyKDEyLCBsYW1iZGE6IHNlbGYuc3RvcmUuc2V0X3NlYXQoUkVWSUVXX1NFQVQsIHN0YXR1cz0iaWRsZSIsIHRhc2s9IiIpKS5zdGFydCgpCiAgICAgICAgICAgIHJldHVybiB7InN0YXR1cyI6ICJkb25lIiwgInJldmlldyI6IHNlbGYuZGIucmV2aWV3X2Zvcl9kYXRlKGRheSl9CiAgICAgICAgZXhjZXB0IEV4Y2VwdGlvbiBhcyBleGM6ICAjIG5vcWE6IEJMRTAwMQogICAgICAgICAgICBzZWxmLnN0b3JlLnNldF9zZWF0KFJFVklFV19TRUFULCBzdGF0dXM9ImlkbGUiLCB0YXNrPSIiLCBsYXN0X3N1bW1hcnk9ZiLZiNmC2YE6IHtleGN9Ils6MTIwXSkKICAgICAgICAgICAgcmV0dXJuIHsic3RhdHVzIjogImVycm9yIiwgIm1lc3NhZ2UiOiBzdHIoZXhjKX0KICAgICAgICBmaW5hbGx5OgogICAgICAgICAgICBzZWxmLl9sb2NrLnJlbGVhc2UoKQoKICAgICMgLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tINin2YTYo9ix2YLYp9mFCiAgICBkZWYgYnVpbGRfZGlnZXN0KHNlbGYsIGRheTogc3RyKSAtPiBkaWN0OgogICAgICAgIHN0YXJ0LCBlbmQgPSBfZGF5X2JvdW5kcyhkYXkpCiAgICAgICAgcnVucyA9IHNlbGYuZGIucnVuc19iZXR3ZWVuKHN0YXJ0LCBlbmQpCiAgICAgICAgc3RlcHMgPSBzZWxmLmRiLnN0ZXBzX2JldHdlZW4oc3RhcnQsIGVuZCkKICAgICAgICBieV9zZWF0OiBkaWN0W3N0ciwgZGljdF0gPSB7fQogICAgICAgIGZvciBzdGVwIGluIHN0ZXBzOgogICAgICAgICAgICBrZXkgPSBzdGVwLmdldCgic2VhdF9uYW1lIikgb3Igc3RlcC5nZXQoInNlYXRfaWQiKSBvciAi2J8iCiAgICAgICAgICAgIHJvdyA9IGJ5X3NlYXQuc2V0ZGVmYXVsdChrZXksIHsic3RlcHMiOiAwLCAidG9rZW5zIjogMCwgImZhaWxlZCI6IDB9KQogICAgICAgICAgICByb3dbInN0ZXBzIl0gKz0gMQogICAgICAgICAgICByb3dbInRva2VucyJdICs9IGludChzdGVwLmdldCgidG9rZW5zIikgb3IgMCkKICAgICAgICAgICAgaWYgc3RlcC5nZXQoInN0YXR1cyIpID09ICJmYWlsZWQiOgogICAgICAgICAgICAgICAgcm93WyJmYWlsZWQiXSArPSAxCiAgICAgICAgZmFpbHVyZXMgPSBbCiAgICAgICAgICAgIHsic2VhdCI6IHMuZ2V0KCJzZWF0X25hbWUiKSwgInRhc2siOiBzLmdldCgidGFzayIpLCAiZXJyb3IiOiAocy5nZXQoIm91dHB1dCIpIG9yICIiKVs6MTgwXX0KICAgICAgICAgICAgZm9yIHMgaW4gc3RlcHMgaWYgcy5nZXQoInN0YXR1cyIpID09ICJmYWlsZWQiCiAgICAgICAgXVs6NV0KICAgICAgICBwcm9wb3NhbHMgPSBzZWxmLmRiLnByb3Bvc2Fsc19iZXR3ZWVuKHN0YXJ0LCBlbmQpCiAgICAgICAgcmV0dXJuIHsKICAgICAgICAgICAgImRhdGUiOiBkYXksCiAgICAgICAgICAgICJydW5zX3RvdGFsIjogbGVuKHJ1bnMpLAogICAgICAgICAgICAicnVuc19kb25lIjogc3VtKDEgZm9yIHIgaW4gcnVucyBpZiByLmdldCgic3RhdHVzIikgPT0gImRvbmUiKSwKICAgICAgICAgICAgInJ1bnNfZmFpbGVkIjogc3VtKDEgZm9yIHIgaW4gcnVucyBpZiByLmdldCgic3RhdHVzIikgPT0gImZhaWxlZCIpLAogICAgICAgICAgICAidG9rZW5zX3RvdGFsIjogc3VtKGludChzLmdldCgidG9rZW5zIikgb3IgMCkgZm9yIHMgaW4gc3RlcHMpLAogICAgICAgICAgICAic3RlcHNfdG90YWwiOiBsZW4oc3RlcHMpLAogICAgICAgICAgICAic2VhdHMiOiBbeyJuYW1lIjogaywgKip2fSBmb3IgaywgdiBpbiBieV9zZWF0Lml0ZW1zKCldLAogICAgICAgICAgICAiZmFpbHVyZXMiOiBmYWlsdXJlcywKICAgICAgICAgICAgInByb3Bvc2Fsc19jcmVhdGVkIjogbGVuKHByb3Bvc2FscyksCiAgICAgICAgICAgICJwcm9wb3NhbHNfcmVqZWN0ZWQiOiBzdW0oMSBmb3IgcCBpbiBwcm9wb3NhbHMgaWYgItmF2LHZgdmI2LYiIGluIChwLmdldCgic3RhdHVzIikgb3IgIiIpKSwKICAgICAgICB9CgogICAgZGVmIF9wYXN0X3JlamVjdGlvbnMoc2VsZikgLT4gbGlzdFtzdHJdOgogICAgICAgIHJldHVybiBbclsidGl0bGUiXSBmb3IgciBpbiBzZWxmLmRiLnJldmlld3MoMjApIGlmIHIuZ2V0KCJzdGF0dXMiKSA9PSAicmVqZWN0ZWQiXQoKICAgIGRlZiBfcmVwZWF0X29mKHNlbGYsIHRpdGxlOiBzdHIpIC0+IHN0cjoKICAgICAgICAiIiLZhNmIINin2YTYp9mC2KrYsdin2K0g2KfZhNis2K/ZitivINi02KjZhyDYp9mC2KrYsdin2K0g2YXYsdmB2YjYtiDZgtio2YQg2YPYr9mH2Iwg2KjZhti52YTZkdmFINi52YTZitmHLiIiIgogICAgICAgIHdvcmRzID0gc2V0KHcgZm9yIHcgaW4gKHRpdGxlIG9yICIiKS5zcGxpdCgpIGlmIGxlbih3KSA+IDIpCiAgICAgICAgaWYgbm90IHdvcmRzOgogICAgICAgICAgICByZXR1cm4gIiIKICAgICAgICBmb3Igb2xkIGluIHNlbGYuZGIucmV2aWV3cygzMCk6CiAgICAgICAgICAgIGlmIG9sZC5nZXQoInN0YXR1cyIpICE9ICJyZWplY3RlZCI6CiAgICAgICAgICAgICAgICBjb250aW51ZQogICAgICAgICAgICBvbGRfd29yZHMgPSBzZXQodyBmb3IgdyBpbiAob2xkLmdldCgidGl0bGUiKSBvciAiIikuc3BsaXQoKSBpZiBsZW4odykgPiAyKQogICAgICAgICAgICBpZiBub3Qgb2xkX3dvcmRzOgogICAgICAgICAgICAgICAgY29udGludWUKICAgICAgICAgICAgb3ZlcmxhcCA9IGxlbih3b3JkcyAmIG9sZF93b3JkcykgLyBtYXgoMSwgbGVuKHdvcmRzIHwgb2xkX3dvcmRzKSkKICAgICAgICAgICAgaWYgb3ZlcmxhcCA+PSAwLjY6CiAgICAgICAgICAgICAgICByZXR1cm4gb2xkLmdldCgidGl0bGUiLCAiIikKICAgICAgICByZXR1cm4gIiIKCiAgICAjIC0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLSDYp9mE2YLYsdin2LEKICAgIGRlZiBkZWNpZGUoc2VsZiwgcmV2aWV3X2lkOiBzdHIsIGFwcHJvdmVkOiBib29sLCBub3RlOiBzdHIgPSAiIikgLT4gZGljdDoKICAgICAgICByZXZpZXcgPSBzZWxmLmRiLmdldF9yZXZpZXcocmV2aWV3X2lkKQogICAgICAgIGlmIG5vdCByZXZpZXc6CiAgICAgICAgICAgIHJldHVybiB7InN0YXR1cyI6ICJlcnJvciIsICJtZXNzYWdlIjogItmF2YHZiti0INmF2LHYp9is2LnYqSDYqNin2YTYsdmC2YUg2K/Zhy4ifQogICAgICAgIGlmIHJldmlldy5nZXQoInN0YXR1cyIpICE9ICJwZW5kaW5nIjoKICAgICAgICAgICAgcmV0dXJuIHsic3RhdHVzIjogImVycm9yIiwgIm1lc3NhZ2UiOiAi2KfZhNmF2LHYp9is2LnYqSDYr9mKINin2KrZgtix2LEg2YHZitmH2Kcg2K7ZhNin2LUuIn0KICAgICAgICBhcHBsaWVkID0gRmFsc2UKICAgICAgICBhcHBseV9ub3RlID0gIiIKICAgICAgICBpZiBhcHByb3ZlZDoKICAgICAgICAgICAgYXBwbGllZCwgYXBwbHlfbm90ZSA9IHNlbGYuYXBwbHkocmV2aWV3KQogICAgICAgIHN0YXR1cyA9ICJhcHByb3ZlZCIgaWYgYXBwcm92ZWQgZWxzZSAicmVqZWN0ZWQiCiAgICAgICAgc2VsZi5kYi5kZWNpZGVfcmV2aWV3KHJldmlld19pZCwgc3RhdHVzLCBub3RlIG9yICgi2KfYqti52KrZhdivIiBpZiBhcHByb3ZlZCBlbHNlICLZhdix2YHZiNi2IiksCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIGFwcGxpZWQsIGFwcGx5X25vdGUpCiAgICAgICAgZGVmIG1hcmsoc3Q6IGRpY3QpIC0+IE5vbmU6CiAgICAgICAgICAgIGZvciBpdGVtIGluIHN0LmdldCgicmV2aWV3cyIsIFtdKToKICAgICAgICAgICAgICAgIGlmIGl0ZW0uZ2V0KCJpZCIpID09IHJldmlld19pZDoKICAgICAgICAgICAgICAgICAgICBpdGVtLnVwZGF0ZSh7InN0YXR1cyI6IHN0YXR1cywgImRlY2lzaW9uX25vdGUiOiBub3RlIG9yICIiLAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAiYXBwbGllZCI6IGFwcGxpZWQsICJhcHBseV9ub3RlIjogYXBwbHlfbm90ZX0pCgogICAgICAgIHNlbGYuc3RvcmUudXBkYXRlKG1hcmspCiAgICAgICAgcmV0dXJuIHsic3RhdHVzIjogc3RhdHVzLCAiYXBwbGllZCI6IGFwcGxpZWQsICJub3RlIjogYXBwbHlfbm90ZX0KCiAgICBkZWYgYXBwbHkoc2VsZiwgcmV2aWV3OiBkaWN0KSAtPiB0dXBsZVtib29sLCBzdHJdOgogICAgICAgICIiItin2YTYqti32KjZitmCINin2YTZhdmK2YPYp9mG2YrZg9mKINin2YTYotmF2YY6INiq2LnYr9mK2YQg2KrYudmE2YrZhdin2Kog2YjZg9mK2YQuINi62YrYsSDZg9iv2Ycg2YrYqtiz2KzZhCDZhNmE2YXYqtin2KjYudipLiIiIgogICAgICAgIGtpbmQgPSAocmV2aWV3LmdldCgia2luZCIpIG9yICIiKS5zdHJpcCgpCiAgICAgICAgdGFyZ2V0ID0gKHJldmlldy5nZXQoInRhcmdldCIpIG9yICIiKS5zdHJpcCgpCiAgICAgICAgYm9keSA9IChyZXZpZXcuZ2V0KCJib2R5Iikgb3IgIiIpLnN0cmlwKCkKICAgICAgICBhcHBsaWNhYmxlID0gc2V0KGFnZW50cy5SRUdJU1RSWSkgfCBzZXQoU0VBVF9CWV9JRCkgfCB7InByb2R1Y3QifQogICAgICAgIGlmIGtpbmQgaW4gKCJwcm9tcHRfZml4IiwgItiq2LnZhNmK2YXYp9iqIikgYW5kIHRhcmdldCBpbiBhcHBsaWNhYmxlIGFuZCBib2R5OgogICAgICAgICAgICBwYXRoID0gc2VsZi5kYXRhX2RpciAvICJwcm9tcHRzLmpzb24iCiAgICAgICAgICAgIHRyeToKICAgICAgICAgICAgICAgIGRhdGEgPSBqc29uLmxvYWRzKHBhdGgucmVhZF90ZXh0KGVuY29kaW5nPSJ1dGYtOCIpKSBpZiBwYXRoLmV4aXN0cygpIGVsc2Uge30KICAgICAgICAgICAgZXhjZXB0IChPU0Vycm9yLCBWYWx1ZUVycm9yKToKICAgICAgICAgICAgICAgIGRhdGEgPSB7fQogICAgICAgICAgICBkYXRhLnNldGRlZmF1bHQodGFyZ2V0LCBbXSkuYXBwZW5kKGJvZHkpCiAgICAgICAgICAgIGRhdGFbdGFyZ2V0XSA9IGRhdGFbdGFyZ2V0XVstNTpdCiAgICAgICAgICAgIHBhdGgud3JpdGVfdGV4dChqc29uLmR1bXBzKGRhdGEsIGVuc3VyZV9hc2NpaT1GYWxzZSwgaW5kZW50PTIpLCBlbmNvZGluZz0idXRmLTgiKQogICAgICAgICAgICByZXR1cm4gVHJ1ZSwgZiLYp9iq2LbYp9mB2Kog2KrYudmE2YrZhdin2Kog2KzYr9mK2K/YqSDZhNmAIHt0YXJnZXR9INmB2YogZGF0YS9wcm9tcHRzLmpzb24iCiAgICAgICAgcmV0dXJuIEZhbHNlLCAoItin2KrYudiq2YXYr9iMINio2LMg2YXYrdiq2KfYrCDYqtmG2YHZitiwINmF2YYg2KXZhtiz2KrZhtmD2KogKNin2YTYqti62YrZitixINmF2LQg2KrYudiv2YrZhCDYqti52YTZitmF2KfYqiDZhNmI2KfYrdivINmF2YY6ICIKICAgICAgICAgICAgICAgICAgICAgICArICIsICIuam9pbihzb3J0ZWQoYXBwbGljYWJsZSkpICsgIikuIikK
+"""المراجعة اليومية: الشركة بتبص على سجلّها كل يوم وتقترح تغيير واحد بس.
+
+قواعد صارمة:
+- اقتراح واحد في اليوم، مش لستة.
+- كل الأرقام جاية من SQLite، مش من دماغ الموديل.
+- سقف توكن يومي صريح للمراجعة نفسها.
+- مفيش أي تغيير بيتطبّق غير لما محمد يوافق، والقرار (موافقة أو رفض) بيتسجل
+  عشان الفكرة المرفوضة ما تتكررش.
+"""
+from __future__ import annotations
+
+import json
+import threading
+import uuid
+from datetime import date, datetime, timedelta
+from pathlib import Path
+
+from . import agents
+from .seats import SEAT_BY_ID
+
+REVIEW_SEAT = "product"
+REVIEW_HOUR = 20  # بعد الساعة ٨ بالليل المراجعة تبقى مستحقة
+
+
+def now_iso() -> str:
+    return datetime.now().astimezone().replace(microsecond=0).isoformat()
+
+
+def _day_bounds(day: str) -> tuple[str, str]:
+    start = datetime.fromisoformat(day + "T00:00:00").astimezone()
+    end = start + timedelta(days=1)
+    return start.isoformat(), end.isoformat()
+
+
+class DailyReview:
+    def __init__(self, cfg, store, db, llm, data_dir: Path) -> None:
+        self.cfg = cfg
+        self.store = store
+        self.db = db
+        self.llm = llm
+        self.data_dir = Path(data_dir)
+        self.data_dir.mkdir(parents=True, exist_ok=True)
+        self._lock = threading.Lock()
+        self.cap = int(getattr(cfg, "review_token_cap", 1500) or 1500)
+
+    # ------------------------------------------------------------------ متى تجيب نتيجة
+    def target_date(self) -> str | None:
+        """آخر يوم فيه شغل ولسه ماتراجعش (النهاردة أو أي يوم فات في آخر أسبوع)."""
+        today = date.today()
+        reviewed = self.db.review_dates()
+        for back in range(0, 7):
+            day = (today - timedelta(days=back)).isoformat()
+            if day in reviewed:
+                continue
+            start, end = _day_bounds(day)
+            if self.db.steps_between(start, end):
+                if back == 0 and datetime.now().hour < REVIEW_HOUR:
+                    continue  # النهاردة لسه بدري، نستنى لبعد الساعة ٨
+                return day
+        return None
+
+    # ------------------------------------------------------------------ التشغيل
+    def run(self, day: str | None = None, manual: bool = False) -> dict:
+        if not self._lock.acquire(blocking=False):
+            return {"status": "busy", "message": "المراجعة شغالة دلوقتي."}
+        try:
+            day = day or self.target_date()
+            if not day:
+                return {"status": "skip", "message": "مفيش يوم محتاج مراجعة دلوقتي."}
+            if self.db.review_for_date(day):
+                return {"status": "skip", "message": f"يوم {day} اتراجع خلاص."}
+            spent = self.db.tokens_for_seat_between(REVIEW_SEAT, *_day_bounds(day))
+            if spent >= self.cap and not manual:
+                return {"status": "skip", "message": f"سقف المراجعة اليومي ({self.cap} توكن) خلص."}
+            digest = self.build_digest(day)
+            if not digest["steps_total"]:
+                return {"status": "skip", "message": "مفيش شغل في اليوم ده يتراجع."}
+
+            self.store.set_seat(REVIEW_SEAT, status="working", task=f"بيراجع يوم {day}")
+            result = agents.daily_review(self.llm, digest, self._past_rejections())
+            usage = result.get("usage") or {}
+            tokens = int(usage.get("in", 0)) + int(usage.get("out", 0))
+            self.store.add_tokens(REVIEW_SEAT, tokens)
+
+            data = result["data"]
+            review_id = "rev-" + uuid.uuid4().hex[:8]
+            repeat_of = self._repeat_of(data.get("title", ""))
+            self.db.add_review(
+                review_id=review_id, review_date=day, digest=json.dumps(digest, ensure_ascii=False),
+                title=data.get("title", ""), body=data.get("body", ""), kind=data.get("kind", ""),
+                target=data.get("target", ""), status="pending", tokens=tokens,
+                mode=usage.get("mode", self.cfg.mode), repeat_of=repeat_of,
+                why=data.get("why", ""),
+            )
+            entry = {
+                "id": review_id, "date": day, "title": data.get("title", ""),
+                "body": data.get("body", ""), "why": data.get("why", ""),
+                "kind": data.get("kind", ""),
+                "target": data.get("target", ""), "status": "pending",
+                "created_at": now_iso(), "tokens": tokens, "repeat_of": repeat_of,
+            }
+
+            def add_to_state(st: dict) -> None:
+                items = st.setdefault("reviews", [])
+                items.insert(0, dict(entry))
+                del items[12:]
+
+            self.store.update(add_to_state)
+            self.store.set_seat(REVIEW_SEAT, status="done", task="",
+                                last_summary=f"مراجعة {day}: {data.get('title', '')[:60]}")
+            threading.Timer(12, lambda: self.store.set_seat(REVIEW_SEAT, status="idle", task="")).start()
+            return {"status": "done", "review": self.db.review_for_date(day)}
+        except Exception as exc:  # noqa: BLE001
+            self.store.set_seat(REVIEW_SEAT, status="idle", task="", last_summary=f"وقف: {exc}"[:120])
+            return {"status": "error", "message": str(exc)}
+        finally:
+            self._lock.release()
+
+    # ------------------------------------------------------------------ الأرقام
+    def build_digest(self, day: str) -> dict:
+        start, end = _day_bounds(day)
+        runs = self.db.runs_between(start, end)
+        steps = self.db.steps_between(start, end)
+        by_seat: dict[str, dict] = {}
+        for step in steps:
+            key = step.get("seat_name") or step.get("seat_id") or "؟"
+            row = by_seat.setdefault(key, {"steps": 0, "tokens": 0, "failed": 0})
+            row["steps"] += 1
+            row["tokens"] += int(step.get("tokens") or 0)
+            if step.get("status") == "failed":
+                row["failed"] += 1
+        failures = [
+            {"seat": s.get("seat_name"), "task": s.get("task"), "error": (s.get("output") or "")[:180]}
+            for s in steps if s.get("status") == "failed"
+        ][:5]
+        proposals = self.db.proposals_between(start, end)
+        return {
+            "date": day,
+            "runs_total": len(runs),
+            "runs_done": sum(1 for r in runs if r.get("status") == "done"),
+            "runs_failed": sum(1 for r in runs if r.get("status") == "failed"),
+            "tokens_total": sum(int(s.get("tokens") or 0) for s in steps),
+            "steps_total": len(steps),
+            "seats": [{"name": k, **v} for k, v in by_seat.items()],
+            "failures": failures,
+            "proposals_created": len(proposals),
+            "proposals_rejected": sum(1 for p in proposals if "مرفوض" in (p.get("status") or "")),
+        }
+
+    def _past_rejections(self) -> list[str]:
+        return [r["title"] for r in self.db.reviews(20) if r.get("status") == "rejected"]
+
+    def _repeat_of(self, title: str) -> str:
+        """لو الاقتراح الجديد شبه اقتراح مرفوض قبل كده، بنعلّم عليه."""
+        words = set(w for w in (title or "").split() if len(w) > 2)
+        if not words:
+            return ""
+        for old in self.db.reviews(30):
+            if old.get("status") != "rejected":
+                continue
+            old_words = set(w for w in (old.get("title") or "").split() if len(w) > 2)
+            if not old_words:
+                continue
+            overlap = len(words & old_words) / max(1, len(words | old_words))
+            if overlap >= 0.6:
+                return old.get("title", "")
+        return ""
+
+    # ------------------------------------------------------------------ القرار
+    def decide(self, review_id: str, approved: bool, note: str = "") -> dict:
+        review = self.db.get_review(review_id)
+        if not review:
+            return {"status": "error", "message": "مفيش مراجعة بالرقم ده."}
+        if review.get("status") != "pending":
+            return {"status": "error", "message": "المراجعة دي اتقرر فيها خلاص."}
+        applied = False
+        apply_note = ""
+        if approved:
+            applied, apply_note = self.apply(review)
+        status = "approved" if approved else "rejected"
+        self.db.decide_review(review_id, status, note or ("اتعتمد" if approved else "مرفوض"),
+                              applied, apply_note)
+        def mark(st: dict) -> None:
+            for item in st.get("reviews", []):
+                if item.get("id") == review_id:
+                    item.update({"status": status, "decision_note": note or "",
+                                 "applied": applied, "apply_note": apply_note})
+
+        self.store.update(mark)
+        return {"status": status, "applied": applied, "note": apply_note}
+
+    def apply(self, review: dict) -> tuple[bool, str]:
+        """التطبيق الميكانيكي الآمن: تعديل تعليمات وكيل. غير كده يتسجل للمتابعة."""
+        kind = (review.get("kind") or "").strip()
+        target = (review.get("target") or "").strip()
+        body = (review.get("body") or "").strip()
+        applicable = set(agents.REGISTRY) | set(SEAT_BY_ID) | {"product"}
+        if kind in ("prompt_fix", "تعليمات") and target in applicable and body:
+            path = self.data_dir / "prompts.json"
+            try:
+                data = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+            except (OSError, ValueError):
+                data = {}
+            data.setdefault(target, []).append(body)
+            data[target] = data[target][-5:]
+            path.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+            return True, f"اتضافت تعليمات جديدة لـ {target} في data/prompts.json"
+        return False, ("اتعتمد، بس محتاج تنفيذ من إنستنكت (التغيير مش تعديل تعليمات لواحد من: "
+                       + ", ".join(sorted(applicable)) + ").")

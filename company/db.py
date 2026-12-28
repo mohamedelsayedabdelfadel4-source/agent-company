@@ -1,1 +1,323 @@
-IiIi2LPYrNmEIFNRTGl0ZTog2YPZhCDZhdmH2YXYqdiMINmD2YQg2YbYqtmK2KzYqdiMINmI2YPZhCDYqtmI2YPZhiDigJQg2LnYtNin2YYg2KrYudix2YEg2YXZitmGINio2YrYtNiq2LrZhCDZiNmF2YrZhiDYqNmK2K3YsdmCLiIiIgpmcm9tIF9fZnV0dXJlX18gaW1wb3J0IGFubm90YXRpb25zCgppbXBvcnQgc3FsaXRlMwppbXBvcnQgdGhyZWFkaW5nCmZyb20gZGF0ZXRpbWUgaW1wb3J0IGRhdGV0aW1lLCB0aW1lZGVsdGEKZnJvbSBwYXRobGliIGltcG9ydCBQYXRoCgpTQ0hFTUEgPSAiIiIKQ1JFQVRFIFRBQkxFIElGIE5PVCBFWElTVFMgcnVucyAoCiAgaWQgVEVYVCBQUklNQVJZIEtFWSwKICByZXF1ZXN0IFRFWFQgTk9UIE5VTEwsCiAgc3RhdHVzIFRFWFQgTk9UIE5VTEwsCiAgbW9kZSBURVhULAogIG1vZGVsIFRFWFQsCiAgdG9rZW5zIElOVEVHRVIgREVGQVVMVCAwLAogIHN0YXJ0ZWRfYXQgVEVYVCwKICBmaW5pc2hlZF9hdCBURVhULAogIGVycm9yIFRFWFQKKTsKQ1JFQVRFIFRBQkxFIElGIE5PVCBFWElTVFMgc3RlcHMgKAogIGlkIFRFWFQgUFJJTUFSWSBLRVksCiAgcnVuX2lkIFRFWFQgTk9UIE5VTEwsCiAgc2VhdF9pZCBURVhULAogIHNlYXRfbmFtZSBURVhULAogIHJvbGUgVEVYVCwKICB0YXNrIFRFWFQsCiAgdGFza19rZXkgVEVYVCBERUZBVUxUICcnLAogIG91dHB1dCBURVhULAogIHRva2Vuc19pbiBJTlRFR0VSIERFRkFVTFQgMCwKICB0b2tlbnNfb3V0IElOVEVHRVIgREVGQVVMVCAwLAogIHRva2VucyBJTlRFR0VSIERFRkFVTFQgMCwKICBtb2RlIFRFWFQsCiAgbW9kZWwgVEVYVCBERUZBVUxUICcnLAogIHN0YXR1cyBURVhULAogIHN0YXJ0ZWRfYXQgVEVYVCwKICBlbmRlZF9hdCBURVhUCik7CkNSRUFURSBUQUJMRSBJRiBOT1QgRVhJU1RTIHByb3Bvc2FscyAoCiAgaWQgVEVYVCBQUklNQVJZIEtFWSwKICBzZWF0X2lkIFRFWFQsCiAgdGl0bGUgVEVYVCwKICBib2R5IFRFWFQsCiAgd2h5IFRFWFQsCiAgc3RhdHVzIFRFWFQsCiAgY3JlYXRlZF9hdCBURVhUCik7CkNSRUFURSBUQUJMRSBJRiBOT1QgRVhJU1RTIHJldmlld3MgKAogIGlkIFRFWFQgUFJJTUFSWSBLRVksCiAgcmV2aWV3X2RhdGUgVEVYVCBVTklRVUUsCiAgY3JlYXRlZF9hdCBURVhULAogIGRpZ2VzdCBURVhULAogIHRpdGxlIFRFWFQsCiAgYm9keSBURVhULAogIHdoeSBURVhULAogIGtpbmQgVEVYVCwKICB0YXJnZXQgVEVYVCwKICBzdGF0dXMgVEVYVCwKICBkZWNpZGVkX2F0IFRFWFQsCiAgZGVjaXNpb25fbm90ZSBURVhULAogIGFwcGxpZWQgSU5URUdFUiBERUZBVUxUIDAsCiAgYXBwbHlfbm90ZSBURVhULAogIHJlcGVhdF9vZiBURVhULAogIHRva2VucyBJTlRFR0VSIERFRkFVTFQgMCwKICBtb2RlIFRFWFQKKTsKQ1JFQVRFIFRBQkxFIElGIE5PVCBFWElTVFMgY2FuZGlkYXRlcyAoCiAgaWQgVEVYVCBQUklNQVJZIEtFWSwKICBydW5faWQgVEVYVCBOT1QgTlVMTCwKICB0YXNrX2tleSBURVhUIERFRkFVTFQgJycsCiAgc2VhdF9pZCBURVhULAogIHNlYXRfbmFtZSBURVhULAogIHJvbGUgVEVYVCwKICBvdXRwdXQgVEVYVCwKICBzY29yZSBJTlRFR0VSIERFRkFVTFQgMCwKICBjaG9zZW4gSU5URUdFUiBERUZBVUxUIDAsCiAgbm90ZSBURVhULAogIHN0YXR1cyBURVhULAogIHRva2VucyBJTlRFR0VSIERFRkFVTFQgMCwKICBtb2RlIFRFWFQsCiAgY3JlYXRlZF9hdCBURVhUCik7CkNSRUFURSBJTkRFWCBJRiBOT1QgRVhJU1RTIGlkeF9zdGVwc19ydW4gT04gc3RlcHMocnVuX2lkKTsKQ1JFQVRFIElOREVYIElGIE5PVCBFWElTVFMgaWR4X2NhbmRpZGF0ZXNfcnVuIE9OIGNhbmRpZGF0ZXMocnVuX2lkKTsKQ1JFQVRFIElOREVYIElGIE5PVCBFWElTVFMgaWR4X3N0ZXBzX3N0YXJ0ZWQgT04gc3RlcHMoc3RhcnRlZF9hdCk7CiIiIgoKCmRlZiBub3dfaXNvKCkgLT4gc3RyOgogICAgcmV0dXJuIGRhdGV0aW1lLm5vdygpLmFzdGltZXpvbmUoKS5yZXBsYWNlKG1pY3Jvc2Vjb25kPTApLmlzb2Zvcm1hdCgpCgoKZGVmIHRvZGF5X3N0YXJ0X2lzbygpIC0+IHN0cjoKICAgIHN0YXJ0ID0gZGF0ZXRpbWUubm93KCkuYXN0aW1lem9uZSgpLnJlcGxhY2UoaG91cj0wLCBtaW51dGU9MCwgc2Vjb25kPTAsIG1pY3Jvc2Vjb25kPTApCiAgICByZXR1cm4gc3RhcnQuaXNvZm9ybWF0KCkKCgpjbGFzcyBEQjoKICAgIGRlZiBfX2luaXRfXyhzZWxmLCBwYXRoOiBQYXRoKSAtPiBOb25lOgogICAgICAgIHNlbGYucGF0aCA9IFBhdGgocGF0aCkKICAgICAgICBzZWxmLnBhdGgucGFyZW50Lm1rZGlyKHBhcmVudHM9VHJ1ZSwgZXhpc3Rfb2s9VHJ1ZSkKICAgICAgICBzZWxmLmxvY2sgPSB0aHJlYWRpbmcuTG9jaygpCiAgICAgICAgc2VsZi5jb25uID0gc3FsaXRlMy5jb25uZWN0KHN0cihzZWxmLnBhdGgpLCBjaGVja19zYW1lX3RocmVhZD1GYWxzZSkKICAgICAgICBzZWxmLmNvbm4ucm93X2ZhY3RvcnkgPSBzcWxpdGUzLlJvdwogICAgICAgIHdpdGggc2VsZi5sb2NrOgogICAgICAgICAgICBzZWxmLmNvbm4uZXhlY3V0ZXNjcmlwdChTQ0hFTUEpCiAgICAgICAgICAgIHRyeToKICAgICAgICAgICAgICAgIHNlbGYuY29ubi5leGVjdXRlKCJBTFRFUiBUQUJMRSBzdGVwcyBBREQgQ09MVU1OIHRhc2tfa2V5IFRFWFQgREVGQVVMVCAnJyIpCiAgICAgICAgICAgIGV4Y2VwdCBzcWxpdGUzLk9wZXJhdGlvbmFsRXJyb3I6CiAgICAgICAgICAgICAgICBwYXNzCiAgICAgICAgICAgIHRyeToKICAgICAgICAgICAgICAgIHNlbGYuY29ubi5leGVjdXRlKCJBTFRFUiBUQUJMRSByZXZpZXdzIEFERCBDT0xVTU4gd2h5IFRFWFQiKQogICAgICAgICAgICBleGNlcHQgc3FsaXRlMy5PcGVyYXRpb25hbEVycm9yOgogICAgICAgICAgICAgICAgcGFzcwogICAgICAgICAgICB0cnk6CiAgICAgICAgICAgICAgICBzZWxmLmNvbm4uZXhlY3V0ZSgiQUxURVIgVEFCTEUgc3RlcHMgQUREIENPTFVNTiBtb2RlbCBURVhUIERFRkFVTFQgJyciKQogICAgICAgICAgICBleGNlcHQgc3FsaXRlMy5PcGVyYXRpb25hbEVycm9yOgogICAgICAgICAgICAgICAgcGFzcwogICAgICAgICAgICBzZWxmLmNvbm4uY29tbWl0KCkKCiAgICBkZWYgX2V4ZWMoc2VsZiwgc3FsOiBzdHIsIHBhcmFtczogdHVwbGUgPSAoKSkgLT4gc3FsaXRlMy5DdXJzb3I6CiAgICAgICAgd2l0aCBzZWxmLmxvY2s6CiAgICAgICAgICAgIGN1ciA9IHNlbGYuY29ubi5leGVjdXRlKHNxbCwgcGFyYW1zKQogICAgICAgICAgICBzZWxmLmNvbm4uY29tbWl0KCkKICAgICAgICAgICAgcmV0dXJuIGN1cgoKICAgICMgLS0tIHJ1bnMKICAgIGRlZiBzdGFydF9ydW4oc2VsZiwgcnVuX2lkOiBzdHIsIHJlcXVlc3Q6IHN0ciwgbW9kZTogc3RyLCBtb2RlbDogc3RyKSAtPiBOb25lOgogICAgICAgIHNlbGYuX2V4ZWMoCiAgICAgICAgICAgICJJTlNFUlQgSU5UTyBydW5zIChpZCwgcmVxdWVzdCwgc3RhdHVzLCBtb2RlLCBtb2RlbCwgc3RhcnRlZF9hdCkgVkFMVUVTICg/LD8sPyw/LD8sPykiLAogICAgICAgICAgICAocnVuX2lkLCByZXF1ZXN0LCAicnVubmluZyIsIG1vZGUsIG1vZGVsLCBub3dfaXNvKCkpLAogICAgICAgICkKCiAgICBkZWYgZmluaXNoX3J1bihzZWxmLCBydW5faWQ6IHN0ciwgc3RhdHVzOiBzdHIsIHRva2VuczogaW50ID0gMCwgZXJyb3I6IHN0ciB8IE5vbmUgPSBOb25lKSAtPiBOb25lOgogICAgICAgIHNlbGYuX2V4ZWMoCiAgICAgICAgICAgICJVUERBVEUgcnVucyBTRVQgc3RhdHVzPT8sIHRva2Vucz0/LCBmaW5pc2hlZF9hdD0/LCBlcnJvcj0/IFdIRVJFIGlkPT8iLAogICAgICAgICAgICAoc3RhdHVzLCBpbnQodG9rZW5zKSwgbm93X2lzbygpLCBlcnJvciwgcnVuX2lkKSwKICAgICAgICApCgogICAgZGVmIGdldF9ydW4oc2VsZiwgcnVuX2lkOiBzdHIpIC0+IGRpY3QgfCBOb25lOgogICAgICAgIHJvd3MgPSBzZWxmLl9leGVjKCJTRUxFQ1QgKiBGUk9NIHJ1bnMgV0hFUkUgaWQ9PyIsIChydW5faWQsKSkuZmV0Y2hhbGwoKQogICAgICAgIHJldHVybiBkaWN0KHJvd3NbMF0pIGlmIHJvd3MgZWxzZSBOb25lCgogICAgIyAtLS0gc3RlcHMKICAgIGRlZiBhZGRfc3RlcChzZWxmLCBzdGVwX2lkOiBzdHIsIHJ1bl9pZDogc3RyLCBzZWF0X2lkOiBzdHIsIHNlYXRfbmFtZTogc3RyLCByb2xlOiBzdHIsIHRhc2s6IHN0ciwKICAgICAgICAgICAgICAgICB0YXNrX2tleTogc3RyID0gIiIpIC0+IE5vbmU6CiAgICAgICAgc2VsZi5fZXhlYygKICAgICAgICAgICAgIklOU0VSVCBJTlRPIHN0ZXBzIChpZCwgcnVuX2lkLCBzZWF0X2lkLCBzZWF0X25hbWUsIHJvbGUsIHRhc2ssIHRhc2tfa2V5LCBzdGF0dXMsIHN0YXJ0ZWRfYXQpIgogICAgICAgICAgICAiIFZBTFVFUyAoPyw/LD8sPyw/LD8sPyw/LD8pIiwKICAgICAgICAgICAgKHN0ZXBfaWQsIHJ1bl9pZCwgc2VhdF9pZCwgc2VhdF9uYW1lLCByb2xlLCB0YXNrLCB0YXNrX2tleSwgIndvcmtpbmciLCBub3dfaXNvKCkpLAogICAgICAgICkKCiAgICBkZWYgZmluaXNoX3N0ZXAoc2VsZiwgc3RlcF9pZDogc3RyLCBvdXRwdXQ6IHN0ciwgdG9rZW5zX2luOiBpbnQsIHRva2Vuc19vdXQ6IGludCwgbW9kZTogc3RyLAogICAgICAgICAgICAgICAgICAgIHN0YXR1czogc3RyID0gImRvbmUiLCBtb2RlbDogc3RyID0gIiIpIC0+IE5vbmU6CiAgICAgICAgc2VsZi5fZXhlYygKICAgICAgICAgICAgIlVQREFURSBzdGVwcyBTRVQgb3V0cHV0PT8sIHRva2Vuc19pbj0/LCB0b2tlbnNfb3V0PT8sIHRva2Vucz0/LCBtb2RlPT8sIG1vZGVsPT8sIHN0YXR1cz0/LCIKICAgICAgICAgICAgIiBlbmRlZF9hdD0/IFdIRVJFIGlkPT8iLAogICAgICAgICAgICAob3V0cHV0LCBpbnQodG9rZW5zX2luKSwgaW50KHRva2Vuc19vdXQpLCBpbnQodG9rZW5zX2luKSArIGludCh0b2tlbnNfb3V0KSwgbW9kZSwgbW9kZWwsCiAgICAgICAgICAgICBzdGF0dXMsIG5vd19pc28oKSwgc3RlcF9pZCksCiAgICAgICAgKQoKICAgIGRlZiByZWNlbnRfc3RlcHMoc2VsZiwgbGltaXQ6IGludCA9IDQwKSAtPiBsaXN0W2RpY3RdOgogICAgICAgIHJvd3MgPSBzZWxmLl9leGVjKAogICAgICAgICAgICAiU0VMRUNUIGlkLCBydW5faWQsIHNlYXRfaWQsIHNlYXRfbmFtZSwgcm9sZSwgdGFzaywgdG9rZW5zLCBtb2RlLCBtb2RlbCwgc3RhdHVzLCBzdGFydGVkX2F0LCIKICAgICAgICAgICAgIiBlbmRlZF9hdCBGUk9NIHN0ZXBzIE9SREVSIEJZIHN0YXJ0ZWRfYXQgREVTQyBMSU1JVCA/IiwgKGludChsaW1pdCksKQogICAgICAgICkuZmV0Y2hhbGwoKQogICAgICAgIHJldHVybiBbZGljdChyKSBmb3IgciBpbiByb3dzXQoKICAgIGRlZiBzdGVwc19mb3Jfc2VhdChzZWxmLCBzZWF0X2lkOiBzdHIsIGxpbWl0OiBpbnQgPSAzMCkgLT4gbGlzdFtkaWN0XToKICAgICAgICAiIiLZg9mEINin2YTZhNmKINin2YTZg9ix2LPZiiDYr9mHINi52YXZhNmH2Iwg2YjZhdi52KfZhyDYp9mE2YbYp9iq2Kwg2YbZgdiz2YcgKNmD2YjYryDYo9mIINmG2LUpLiIiIgogICAgICAgIHJvd3MgPSBzZWxmLl9leGVjKAogICAgICAgICAgICAiU0VMRUNUIGlkLCBydW5faWQsIHNlYXRfaWQsIHNlYXRfbmFtZSwgcm9sZSwgdGFzaywgdGFza19rZXksIG91dHB1dCwgdG9rZW5zLCBtb2RlLCBtb2RlbCwiCiAgICAgICAgICAgICIgc3RhdHVzLCBzdGFydGVkX2F0LCBlbmRlZF9hdCBGUk9NIHN0ZXBzIFdIRVJFIHNlYXRfaWQ9PyBPUkRFUiBCWSBzdGFydGVkX2F0IERFU0MgTElNSVQgPyIsCiAgICAgICAgICAgIChzZWF0X2lkLCBpbnQobGltaXQpKSwKICAgICAgICApLmZldGNoYWxsKCkKICAgICAgICByZXR1cm4gW2RpY3QocikgZm9yIHIgaW4gcm93c10KCiAgICBkZWYgcnVuX3N0ZXBzKHNlbGYsIHJ1bl9pZDogc3RyKSAtPiBsaXN0W2RpY3RdOgogICAgICAgIHJvd3MgPSBzZWxmLl9leGVjKAogICAgICAgICAgICAiU0VMRUNUICogRlJPTSBzdGVwcyBXSEVSRSBydW5faWQ9PyBPUkRFUiBCWSBzdGFydGVkX2F0IEFTQyIsIChydW5faWQsKQogICAgICAgICkuZmV0Y2hhbGwoKQogICAgICAgIHJldHVybiBbZGljdChyKSBmb3IgciBpbiByb3dzXQoKICAgIGRlZiB0b2tlbnNfdG9kYXkoc2VsZiwgc2VhdF9pZDogc3RyIHwgTm9uZSA9IE5vbmUpIC0+IGludDoKICAgICAgICAiIiLYp9mE2KrZiNmD2YYg2KfZhNmE2Yog2KjZitiq2K3Ys9ioINi52YTZiSDYp9mE2LPZgtmI2YEuCgogICAgICAgINiu2LfZiNin2Kog2YjYtti5INin2YTYqtis2LHYqNipINmF2LQg2KjYqtiq2K3Ys9ioOiDZhdmB2YrYtCDZhdmI2K/ZitmEINin2LTYqti62YQg2YjZhNinINiq2YjZg9mGINit2YLZitmC2Yog2KfYqti12LHZgdiMCiAgICAgICAg2YHZhdmK2YbZgdi52LQg2KrYtNmK2YQg2YXZhiDZg9mI2KrYqSDYp9mE2YrZiNmFLiDYqNiq2YHYttmEINmF2KrYs9is2YTYqSDZgdmKINin2YTYs9is2YQg2KjYsdmC2YXZh9inINin2YTYqtmC2K/Zitix2YouCiAgICAgICAgIiIiCiAgICAgICAgc3RhcnQgPSB0b2RheV9zdGFydF9pc28oKQogICAgICAgIGlmIHNlYXRfaWQ6CiAgICAgICAgICAgIHJvd3MgPSBzZWxmLl9leGVjKAogICAgICAgICAgICAgICAgIlNFTEVDVCBDT0FMRVNDRShTVU0odG9rZW5zKSwwKSBBUyB0IEZST00gc3RlcHMgIgogICAgICAgICAgICAgICAgIldIRVJFIHN0YXJ0ZWRfYXQ+PT8gQU5EIHNlYXRfaWQ9PyBBTkQgQ09BTEVTQ0UobW9kZSwnJyk8PidkcnknIiwKICAgICAgICAgICAgICAgIChzdGFydCwgc2VhdF9pZCksCiAgICAgICAgICAgICkuZmV0Y2hhbGwoKQogICAgICAgIGVsc2U6CiAgICAgICAgICAgIHJvd3MgPSBzZWxmLl9leGVjKAogICAgICAgICAgICAgICAgIlNFTEVDVCBDT0FMRVNDRShTVU0odG9rZW5zKSwwKSBBUyB0IEZST00gc3RlcHMgIgogICAgICAgICAgICAgICAgIldIRVJFIHN0YXJ0ZWRfYXQ+PT8gQU5EIENPQUxFU0NFKG1vZGUsJycpPD4nZHJ5JyIsIChzdGFydCwpCiAgICAgICAgICAgICkuZmV0Y2hhbGwoKQogICAgICAgIHJldHVybiBpbnQocm93c1swXVsidCJdIG9yIDApCgogICAgZGVmIHRva2Vuc19ieV9zZWF0X3RvZGF5KHNlbGYpIC0+IGRpY3Rbc3RyLCBpbnRdOgogICAgICAgIHJvd3MgPSBzZWxmLl9leGVjKAogICAgICAgICAgICAiU0VMRUNUIHNlYXRfaWQsIENPQUxFU0NFKFNVTSh0b2tlbnMpLDApIEFTIHQgRlJPTSBzdGVwcyAiCiAgICAgICAgICAgICJXSEVSRSBzdGFydGVkX2F0Pj0/IEFORCBDT0FMRVNDRShtb2RlLCcnKTw+J2RyeScgR1JPVVAgQlkgc2VhdF9pZCIsCiAgICAgICAgICAgICh0b2RheV9zdGFydF9pc28oKSwpLAogICAgICAgICkuZmV0Y2hhbGwoKQogICAgICAgIHJldHVybiB7clsic2VhdF9pZCJdOiBpbnQoclsidCJdIG9yIDApIGZvciByIGluIHJvd3N9CgogICAgIyAtLS0g2KfZhNmF2LHYtNit2YrZhiAo2aMg2YTZg9mEINmF2YfZhdipKQogICAgZGVmIGFkZF9jYW5kaWRhdGUoc2VsZiwgY2FuZGlkYXRlX2lkOiBzdHIsIHJ1bl9pZDogc3RyLCB0YXNrX2tleTogc3RyLCBzZWF0X2lkOiBzdHIsCiAgICAgICAgICAgICAgICAgICAgICBzZWF0X25hbWU6IHN0ciwgcm9sZTogc3RyLCBvdXRwdXQ6IHN0ciwgdG9rZW5zOiBpbnQsIG1vZGU6IHN0ciwKICAgICAgICAgICAgICAgICAgICAgIHN0YXR1czogc3RyID0gImRvbmUiKSAtPiBOb25lOgogICAgICAgIHNlbGYuX2V4ZWMoCiAgICAgICAgICAgICJJTlNFUlQgSU5UTyBjYW5kaWRhdGVzIChpZCwgcnVuX2lkLCB0YXNrX2tleSwgc2VhdF9pZCwgc2VhdF9uYW1lLCByb2xlLCBvdXRwdXQsIHRva2VucywiCiAgICAgICAgICAgICIgbW9kZSwgc3RhdHVzLCBjcmVhdGVkX2F0KSBWQUxVRVMgKD8sPyw/LD8sPyw/LD8sPyw/LD8sPykiLAogICAgICAgICAgICAoY2FuZGlkYXRlX2lkLCBydW5faWQsIHRhc2tfa2V5LCBzZWF0X2lkLCBzZWF0X25hbWUsIHJvbGUsIG91dHB1dCwgaW50KHRva2VucyksIG1vZGUsCiAgICAgICAgICAgICBzdGF0dXMsIG5vd19pc28oKSksCiAgICAgICAgKQoKICAgIGRlZiBzY29yZV9jYW5kaWRhdGUoc2VsZiwgY2FuZGlkYXRlX2lkOiBzdHIsIHNjb3JlOiBpbnQsIGNob3NlbjogYm9vbCwgbm90ZTogc3RyID0gIiIpIC0+IE5vbmU6CiAgICAgICAgc2VsZi5fZXhlYygiVVBEQVRFIGNhbmRpZGF0ZXMgU0VUIHNjb3JlPT8sIGNob3Nlbj0/LCBub3RlPT8gV0hFUkUgaWQ9PyIsCiAgICAgICAgICAgICAgICAgICAoaW50KHNjb3JlKSwgMSBpZiBjaG9zZW4gZWxzZSAwLCBub3RlLCBjYW5kaWRhdGVfaWQpKQoKICAgIGRlZiByZWNlbnRfY2FuZGlkYXRlcyhzZWxmLCBsaW1pdDogaW50ID0gNjApIC0+IGxpc3RbZGljdF06CiAgICAgICAgcm93cyA9IHNlbGYuX2V4ZWMoCiAgICAgICAgICAgICJTRUxFQ1QgaWQsIHJ1bl9pZCwgdGFza19rZXksIHNlYXRfaWQsIHNlYXRfbmFtZSwgcm9sZSwgb3V0cHV0LCBzY29yZSwgY2hvc2VuLCBub3RlLCIKICAgICAgICAgICAgIiBzdGF0dXMsIHRva2VucywgbW9kZSwgY3JlYXRlZF9hdCBGUk9NIGNhbmRpZGF0ZXMgT1JERVIgQlkgY3JlYXRlZF9hdCBERVNDIExJTUlUID8iLAogICAgICAgICAgICAoaW50KGxpbWl0KSwpLAogICAgICAgICkuZmV0Y2hhbGwoKQogICAgICAgIHJldHVybiBbZGljdChyKSBmb3IgciBpbiByb3dzXQoKICAgIGRlZiBjYW5kaWRhdGVzX2Zvcl9ydW4oc2VsZiwgcnVuX2lkOiBzdHIpIC0+IGxpc3RbZGljdF06CiAgICAgICAgcm93cyA9IHNlbGYuX2V4ZWMoCiAgICAgICAgICAgICJTRUxFQ1QgKiBGUk9NIGNhbmRpZGF0ZXMgV0hFUkUgcnVuX2lkPT8gT1JERVIgQlkgY3JlYXRlZF9hdCBBU0MiLCAocnVuX2lkLCkKICAgICAgICApLmZldGNoYWxsKCkKICAgICAgICByZXR1cm4gW2RpY3QocikgZm9yIHIgaW4gcm93c10KCiAgICAjIC0tLSBwcm9wb3NhbHMKICAgIGRlZiBhZGRfcHJvcG9zYWwoc2VsZiwgcHJvcG9zYWxfaWQ6IHN0ciwgc2VhdF9pZDogc3RyLCB0aXRsZTogc3RyLCBib2R5OiBzdHIsIHdoeTogc3RyLAogICAgICAgICAgICAgICAgICAgICBzdGF0dXM6IHN0cikgLT4gTm9uZToKICAgICAgICBzZWxmLl9leGVjKAogICAgICAgICAgICAiSU5TRVJUIElOVE8gcHJvcG9zYWxzIChpZCwgc2VhdF9pZCwgdGl0bGUsIGJvZHksIHdoeSwgc3RhdHVzLCBjcmVhdGVkX2F0KSBWQUxVRVMgKD8sPyw/LD8sPyw/LD8pIiwKICAgICAgICAgICAgKHByb3Bvc2FsX2lkLCBzZWF0X2lkLCB0aXRsZSwgYm9keSwgd2h5LCBzdGF0dXMsIG5vd19pc28oKSksCiAgICAgICAgKQoKICAgIGRlZiBzZXRfcHJvcG9zYWxfc3RhdHVzKHNlbGYsIHByb3Bvc2FsX2lkOiBzdHIsIHN0YXR1czogc3RyKSAtPiBOb25lOgogICAgICAgIHNlbGYuX2V4ZWMoIlVQREFURSBwcm9wb3NhbHMgU0VUIHN0YXR1cz0/IFdIRVJFIGlkPT8iLCAoc3RhdHVzLCBwcm9wb3NhbF9pZCkpCgogICAgIyAtLS0g2YXYsdin2KzYudipINmK2YjZhdmK2KkKICAgIGRlZiBhZGRfcmV2aWV3KHNlbGYsIHJldmlld19pZDogc3RyLCByZXZpZXdfZGF0ZTogc3RyLCBkaWdlc3Q6IHN0ciwgdGl0bGU6IHN0ciwgYm9keTogc3RyLAogICAgICAgICAgICAgICAgICAga2luZDogc3RyLCB0YXJnZXQ6IHN0ciwgc3RhdHVzOiBzdHIsIHRva2VuczogaW50LCBtb2RlOiBzdHIsCiAgICAgICAgICAgICAgICAgICByZXBlYXRfb2Y6IHN0ciA9ICIiLCB3aHk6IHN0ciA9ICIiKSAtPiBOb25lOgogICAgICAgIHNlbGYuX2V4ZWMoCiAgICAgICAgICAgICJJTlNFUlQgSU5UTyByZXZpZXdzIChpZCwgcmV2aWV3X2RhdGUsIGNyZWF0ZWRfYXQsIGRpZ2VzdCwgdGl0bGUsIGJvZHksIHdoeSwga2luZCwgdGFyZ2V0LCIKICAgICAgICAgICAgIiBzdGF0dXMsIHRva2VucywgbW9kZSwgcmVwZWF0X29mKSBWQUxVRVMgKD8sPyw/LD8sPyw/LD8sPyw/LD8sPyw/LD8pIiwKICAgICAgICAgICAgKHJldmlld19pZCwgcmV2aWV3X2RhdGUsIG5vd19pc28oKSwgZGlnZXN0LCB0aXRsZSwgYm9keSwgd2h5LCBraW5kLCB0YXJnZXQsIHN0YXR1cywKICAgICAgICAgICAgIGludCh0b2tlbnMpLCBtb2RlLCByZXBlYXRfb2YpLAogICAgICAgICkKCiAgICBkZWYgZ2V0X3JldmlldyhzZWxmLCByZXZpZXdfaWQ6IHN0cikgLT4gZGljdCB8IE5vbmU6CiAgICAgICAgcm93cyA9IHNlbGYuX2V4ZWMoIlNFTEVDVCAqIEZST00gcmV2aWV3cyBXSEVSRSBpZD0/IiwgKHJldmlld19pZCwpKS5mZXRjaGFsbCgpCiAgICAgICAgcmV0dXJuIGRpY3Qocm93c1swXSkgaWYgcm93cyBlbHNlIE5vbmUKCiAgICBkZWYgcmV2aWV3X2Zvcl9kYXRlKHNlbGYsIGRheTogc3RyKSAtPiBkaWN0IHwgTm9uZToKICAgICAgICByb3dzID0gc2VsZi5fZXhlYygiU0VMRUNUICogRlJPTSByZXZpZXdzIFdIRVJFIHJldmlld19kYXRlPT8iLCAoZGF5LCkpLmZldGNoYWxsKCkKICAgICAgICByZXR1cm4gZGljdChyb3dzWzBdKSBpZiByb3dzIGVsc2UgTm9uZQoKICAgIGRlZiByZXZpZXdfZGF0ZXMoc2VsZikgLT4gc2V0W3N0cl06CiAgICAgICAgcm93cyA9IHNlbGYuX2V4ZWMoIlNFTEVDVCByZXZpZXdfZGF0ZSBGUk9NIHJldmlld3MiKS5mZXRjaGFsbCgpCiAgICAgICAgcmV0dXJuIHtyWyJyZXZpZXdfZGF0ZSJdIGZvciByIGluIHJvd3N9CgogICAgZGVmIHJldmlld3Moc2VsZiwgbGltaXQ6IGludCA9IDIwKSAtPiBsaXN0W2RpY3RdOgogICAgICAgIHJvd3MgPSBzZWxmLl9leGVjKAogICAgICAgICAgICAiU0VMRUNUICogRlJPTSByZXZpZXdzIE9SREVSIEJZIHJldmlld19kYXRlIERFU0MgTElNSVQgPyIsIChpbnQobGltaXQpLCkKICAgICAgICApLmZldGNoYWxsKCkKICAgICAgICByZXR1cm4gW2RpY3QocikgZm9yIHIgaW4gcm93c10KCiAgICBkZWYgZGVjaWRlX3JldmlldyhzZWxmLCByZXZpZXdfaWQ6IHN0ciwgc3RhdHVzOiBzdHIsIG5vdGU6IHN0ciwgYXBwbGllZDogYm9vbCwKICAgICAgICAgICAgICAgICAgICAgIGFwcGx5X25vdGU6IHN0cikgLT4gTm9uZToKICAgICAgICBzZWxmLl9leGVjKAogICAgICAgICAgICAiVVBEQVRFIHJldmlld3MgU0VUIHN0YXR1cz0/LCBkZWNpc2lvbl9ub3RlPT8sIGRlY2lkZWRfYXQ9PywgYXBwbGllZD0/LCBhcHBseV9ub3RlPT8iCiAgICAgICAgICAgICIgV0hFUkUgaWQ9PyIsCiAgICAgICAgICAgIChzdGF0dXMsIG5vdGUsIG5vd19pc28oKSwgMSBpZiBhcHBsaWVkIGVsc2UgMCwgYXBwbHlfbm90ZSwgcmV2aWV3X2lkKSwKICAgICAgICApCgogICAgIyAtLS0g2KfYs9iq2LnZhNin2YXYp9iqINio2YXYr9mJINiy2YXZhtmKICjZhNmE2YXYsdin2KzYudipINin2YTZitmI2YXZitipKQogICAgZGVmIHN0ZXBzX2JldHdlZW4oc2VsZiwgc3RhcnQ6IHN0ciwgZW5kOiBzdHIpIC0+IGxpc3RbZGljdF06CiAgICAgICAgcm93cyA9IHNlbGYuX2V4ZWMoCiAgICAgICAgICAgICJTRUxFQ1QgaWQsIHJ1bl9pZCwgc2VhdF9pZCwgc2VhdF9uYW1lLCB0YXNrLCB0YXNrX2tleSwgb3V0cHV0LCB0b2tlbnMsIG1vZGUsIHN0YXR1cywiCiAgICAgICAgICAgICIgc3RhcnRlZF9hdCwgZW5kZWRfYXQgRlJPTSBzdGVwcyBXSEVSRSBzdGFydGVkX2F0Pj0/IEFORCBzdGFydGVkX2F0PD8iCiAgICAgICAgICAgICIgT1JERVIgQlkgc3RhcnRlZF9hdCBBU0MiLCAoc3RhcnQsIGVuZCksCiAgICAgICAgKS5mZXRjaGFsbCgpCiAgICAgICAgcmV0dXJuIFtkaWN0KHIpIGZvciByIGluIHJvd3NdCgogICAgZGVmIHJ1bnNfYmV0d2VlbihzZWxmLCBzdGFydDogc3RyLCBlbmQ6IHN0cikgLT4gbGlzdFtkaWN0XToKICAgICAgICByb3dzID0gc2VsZi5fZXhlYygKICAgICAgICAgICAgIlNFTEVDVCBpZCwgcmVxdWVzdCwgc3RhdHVzLCB0b2tlbnMsIHN0YXJ0ZWRfYXQsIGZpbmlzaGVkX2F0LCBlcnJvciBGUk9NIHJ1bnMiCiAgICAgICAgICAgICIgV0hFUkUgc3RhcnRlZF9hdD49PyBBTkQgc3RhcnRlZF9hdDw/IE9SREVSIEJZIHN0YXJ0ZWRfYXQgQVNDIiwgKHN0YXJ0LCBlbmQpLAogICAgICAgICkuZmV0Y2hhbGwoKQogICAgICAgIHJldHVybiBbZGljdChyKSBmb3IgciBpbiByb3dzXQoKICAgIGRlZiBwcm9wb3NhbHNfYmV0d2VlbihzZWxmLCBzdGFydDogc3RyLCBlbmQ6IHN0cikgLT4gbGlzdFtkaWN0XToKICAgICAgICByb3dzID0gc2VsZi5fZXhlYygKICAgICAgICAgICAgIlNFTEVDVCBpZCwgdGl0bGUsIHN0YXR1cywgY3JlYXRlZF9hdCBGUk9NIHByb3Bvc2FscyBXSEVSRSBjcmVhdGVkX2F0Pj0/IEFORCBjcmVhdGVkX2F0PD8iLAogICAgICAgICAgICAoc3RhcnQsIGVuZCksCiAgICAgICAgKS5mZXRjaGFsbCgpCiAgICAgICAgcmV0dXJuIFtkaWN0KHIpIGZvciByIGluIHJvd3NdCgogICAgZGVmIHRva2Vuc19mb3Jfc2VhdF9iZXR3ZWVuKHNlbGYsIHNlYXRfaWQ6IHN0ciwgc3RhcnQ6IHN0ciwgZW5kOiBzdHIpIC0+IGludDoKICAgICAgICByb3dzID0gc2VsZi5fZXhlYygKICAgICAgICAgICAgIlNFTEVDVCBDT0FMRVNDRShTVU0odG9rZW5zKSwwKSBBUyB0IEZST00gc3RlcHMgV0hFUkUgc2VhdF9pZD0/IEFORCBzdGFydGVkX2F0Pj0/IgogICAgICAgICAgICAiIEFORCBzdGFydGVkX2F0PD8iLCAoc2VhdF9pZCwgc3RhcnQsIGVuZCksCiAgICAgICAgKS5mZXRjaGFsbCgpCiAgICAgICAgcmV0dXJuIGludChyb3dzWzBdWyJ0Il0gb3IgMCkKCiAgICBkZWYgcHJvcG9zYWxzKHNlbGYsIGxpbWl0OiBpbnQgPSAyMCkgLT4gbGlzdFtkaWN0XToKICAgICAgICByb3dzID0gc2VsZi5fZXhlYygKICAgICAgICAgICAgIlNFTEVDVCAqIEZST00gcHJvcG9zYWxzIE9SREVSIEJZIGNyZWF0ZWRfYXQgREVTQyBMSU1JVCA/IiwgKGludChsaW1pdCksKQogICAgICAgICkuZmV0Y2hhbGwoKQogICAgICAgIHJldHVybiBbZGljdChyKSBmb3IgciBpbiByb3dzXQo=
+"""سجل SQLite: كل مهمة، كل نتيجة، وكل توكن — عشان تعرف مين بيشتغل ومين بيحرق."""
+from __future__ import annotations
+
+import sqlite3
+import threading
+from datetime import datetime, timedelta
+from pathlib import Path
+
+SCHEMA = """
+CREATE TABLE IF NOT EXISTS runs (
+  id TEXT PRIMARY KEY,
+  request TEXT NOT NULL,
+  status TEXT NOT NULL,
+  mode TEXT,
+  model TEXT,
+  tokens INTEGER DEFAULT 0,
+  started_at TEXT,
+  finished_at TEXT,
+  error TEXT
+);
+CREATE TABLE IF NOT EXISTS steps (
+  id TEXT PRIMARY KEY,
+  run_id TEXT NOT NULL,
+  seat_id TEXT,
+  seat_name TEXT,
+  role TEXT,
+  task TEXT,
+  task_key TEXT DEFAULT '',
+  output TEXT,
+  tokens_in INTEGER DEFAULT 0,
+  tokens_out INTEGER DEFAULT 0,
+  tokens INTEGER DEFAULT 0,
+  mode TEXT,
+  model TEXT DEFAULT '',
+  status TEXT,
+  started_at TEXT,
+  ended_at TEXT
+);
+CREATE TABLE IF NOT EXISTS proposals (
+  id TEXT PRIMARY KEY,
+  seat_id TEXT,
+  title TEXT,
+  body TEXT,
+  why TEXT,
+  status TEXT,
+  created_at TEXT
+);
+CREATE TABLE IF NOT EXISTS reviews (
+  id TEXT PRIMARY KEY,
+  review_date TEXT UNIQUE,
+  created_at TEXT,
+  digest TEXT,
+  title TEXT,
+  body TEXT,
+  why TEXT,
+  kind TEXT,
+  target TEXT,
+  status TEXT,
+  decided_at TEXT,
+  decision_note TEXT,
+  applied INTEGER DEFAULT 0,
+  apply_note TEXT,
+  repeat_of TEXT,
+  tokens INTEGER DEFAULT 0,
+  mode TEXT
+);
+CREATE TABLE IF NOT EXISTS candidates (
+  id TEXT PRIMARY KEY,
+  run_id TEXT NOT NULL,
+  task_key TEXT DEFAULT '',
+  seat_id TEXT,
+  seat_name TEXT,
+  role TEXT,
+  output TEXT,
+  score INTEGER DEFAULT 0,
+  chosen INTEGER DEFAULT 0,
+  note TEXT,
+  status TEXT,
+  tokens INTEGER DEFAULT 0,
+  mode TEXT,
+  created_at TEXT
+);
+CREATE INDEX IF NOT EXISTS idx_steps_run ON steps(run_id);
+CREATE INDEX IF NOT EXISTS idx_candidates_run ON candidates(run_id);
+CREATE INDEX IF NOT EXISTS idx_steps_started ON steps(started_at);
+"""
+
+
+def now_iso() -> str:
+    return datetime.now().astimezone().replace(microsecond=0).isoformat()
+
+
+def today_start_iso() -> str:
+    start = datetime.now().astimezone().replace(hour=0, minute=0, second=0, microsecond=0)
+    return start.isoformat()
+
+
+class DB:
+    def __init__(self, path: Path) -> None:
+        self.path = Path(path)
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        self.lock = threading.Lock()
+        self.conn = sqlite3.connect(str(self.path), check_same_thread=False)
+        self.conn.row_factory = sqlite3.Row
+        with self.lock:
+            self.conn.executescript(SCHEMA)
+            try:
+                self.conn.execute("ALTER TABLE steps ADD COLUMN task_key TEXT DEFAULT ''")
+            except sqlite3.OperationalError:
+                pass
+            try:
+                self.conn.execute("ALTER TABLE reviews ADD COLUMN why TEXT")
+            except sqlite3.OperationalError:
+                pass
+            try:
+                self.conn.execute("ALTER TABLE steps ADD COLUMN model TEXT DEFAULT ''")
+            except sqlite3.OperationalError:
+                pass
+            self.conn.commit()
+
+    def _exec(self, sql: str, params: tuple = ()) -> sqlite3.Cursor:
+        with self.lock:
+            cur = self.conn.execute(sql, params)
+            self.conn.commit()
+            return cur
+
+    # --- runs
+    def start_run(self, run_id: str, request: str, mode: str, model: str) -> None:
+        self._exec(
+            "INSERT INTO runs (id, request, status, mode, model, started_at) VALUES (?,?,?,?,?,?)",
+            (run_id, request, "running", mode, model, now_iso()),
+        )
+
+    def finish_run(self, run_id: str, status: str, tokens: int = 0, error: str | None = None) -> None:
+        self._exec(
+            "UPDATE runs SET status=?, tokens=?, finished_at=?, error=? WHERE id=?",
+            (status, int(tokens), now_iso(), error, run_id),
+        )
+
+    def get_run(self, run_id: str) -> dict | None:
+        rows = self._exec("SELECT * FROM runs WHERE id=?", (run_id,)).fetchall()
+        return dict(rows[0]) if rows else None
+
+    # --- steps
+    def add_step(self, step_id: str, run_id: str, seat_id: str, seat_name: str, role: str, task: str,
+                 task_key: str = "") -> None:
+        self._exec(
+            "INSERT INTO steps (id, run_id, seat_id, seat_name, role, task, task_key, status, started_at)"
+            " VALUES (?,?,?,?,?,?,?,?,?)",
+            (step_id, run_id, seat_id, seat_name, role, task, task_key, "working", now_iso()),
+        )
+
+    def finish_step(self, step_id: str, output: str, tokens_in: int, tokens_out: int, mode: str,
+                    status: str = "done", model: str = "") -> None:
+        self._exec(
+            "UPDATE steps SET output=?, tokens_in=?, tokens_out=?, tokens=?, mode=?, model=?, status=?,"
+            " ended_at=? WHERE id=?",
+            (output, int(tokens_in), int(tokens_out), int(tokens_in) + int(tokens_out), mode, model,
+             status, now_iso(), step_id),
+        )
+
+    def recent_steps(self, limit: int = 40) -> list[dict]:
+        rows = self._exec(
+            "SELECT id, run_id, seat_id, seat_name, role, task, tokens, mode, model, status, started_at,"
+            " ended_at FROM steps ORDER BY started_at DESC LIMIT ?", (int(limit),)
+        ).fetchall()
+        return [dict(r) for r in rows]
+
+    def steps_for_seat(self, seat_id: str, limit: int = 30) -> list[dict]:
+        """كل اللي الكرسي ده عمله، ومعاه الناتج نفسه (كود أو نص)."""
+        rows = self._exec(
+            "SELECT id, run_id, seat_id, seat_name, role, task, task_key, output, tokens, mode, model,"
+            " status, started_at, ended_at FROM steps WHERE seat_id=? ORDER BY started_at DESC LIMIT ?",
+            (seat_id, int(limit)),
+        ).fetchall()
+        return [dict(r) for r in rows]
+
+    def run_steps(self, run_id: str) -> list[dict]:
+        rows = self._exec(
+            "SELECT * FROM steps WHERE run_id=? ORDER BY started_at ASC", (run_id,)
+        ).fetchall()
+        return [dict(r) for r in rows]
+
+    def tokens_today(self, seat_id: str | None = None) -> int:
+        """التوكن اللي بيتحسب على السقوف.
+
+        خطوات وضع التجربة مش بتتحسب: مفيش موديل اشتغل ولا توكن حقيقي اتصرف،
+        فمينفعش تشيل من كوتة اليوم. بتفضل متسجلة في السجل برقمها التقديري.
+        """
+        start = today_start_iso()
+        if seat_id:
+            rows = self._exec(
+                "SELECT COALESCE(SUM(tokens),0) AS t FROM steps "
+                "WHERE started_at>=? AND seat_id=? AND COALESCE(mode,'')<>'dry'",
+                (start, seat_id),
+            ).fetchall()
+        else:
+            rows = self._exec(
+                "SELECT COALESCE(SUM(tokens),0) AS t FROM steps "
+                "WHERE started_at>=? AND COALESCE(mode,'')<>'dry'", (start,)
+            ).fetchall()
+        return int(rows[0]["t"] or 0)
+
+    def tokens_by_seat_today(self) -> dict[str, int]:
+        rows = self._exec(
+            "SELECT seat_id, COALESCE(SUM(tokens),0) AS t FROM steps "
+            "WHERE started_at>=? AND COALESCE(mode,'')<>'dry' GROUP BY seat_id",
+            (today_start_iso(),),
+        ).fetchall()
+        return {r["seat_id"]: int(r["t"] or 0) for r in rows}
+
+    # --- المرشحين (٣ لكل مهمة)
+    def add_candidate(self, candidate_id: str, run_id: str, task_key: str, seat_id: str,
+                      seat_name: str, role: str, output: str, tokens: int, mode: str,
+                      status: str = "done") -> None:
+        self._exec(
+            "INSERT INTO candidates (id, run_id, task_key, seat_id, seat_name, role, output, tokens,"
+            " mode, status, created_at) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+            (candidate_id, run_id, task_key, seat_id, seat_name, role, output, int(tokens), mode,
+             status, now_iso()),
+        )
+
+    def score_candidate(self, candidate_id: str, score: int, chosen: bool, note: str = "") -> None:
+        self._exec("UPDATE candidates SET score=?, chosen=?, note=? WHERE id=?",
+                   (int(score), 1 if chosen else 0, note, candidate_id))
+
+    def recent_candidates(self, limit: int = 60) -> list[dict]:
+        rows = self._exec(
+            "SELECT id, run_id, task_key, seat_id, seat_name, role, output, score, chosen, note,"
+            " status, tokens, mode, created_at FROM candidates ORDER BY created_at DESC LIMIT ?",
+            (int(limit),),
+        ).fetchall()
+        return [dict(r) for r in rows]
+
+    def candidates_for_run(self, run_id: str) -> list[dict]:
+        rows = self._exec(
+            "SELECT * FROM candidates WHERE run_id=? ORDER BY created_at ASC", (run_id,)
+        ).fetchall()
+        return [dict(r) for r in rows]
+
+    # --- proposals
+    def add_proposal(self, proposal_id: str, seat_id: str, title: str, body: str, why: str,
+                     status: str) -> None:
+        self._exec(
+            "INSERT INTO proposals (id, seat_id, title, body, why, status, created_at) VALUES (?,?,?,?,?,?,?)",
+            (proposal_id, seat_id, title, body, why, status, now_iso()),
+        )
+
+    def set_proposal_status(self, proposal_id: str, status: str) -> None:
+        self._exec("UPDATE proposals SET status=? WHERE id=?", (status, proposal_id))
+
+    # --- مراجعة يومية
+    def add_review(self, review_id: str, review_date: str, digest: str, title: str, body: str,
+                   kind: str, target: str, status: str, tokens: int, mode: str,
+                   repeat_of: str = "", why: str = "") -> None:
+        self._exec(
+            "INSERT INTO reviews (id, review_date, created_at, digest, title, body, why, kind, target,"
+            " status, tokens, mode, repeat_of) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)",
+            (review_id, review_date, now_iso(), digest, title, body, why, kind, target, status,
+             int(tokens), mode, repeat_of),
+        )
+
+    def get_review(self, review_id: str) -> dict | None:
+        rows = self._exec("SELECT * FROM reviews WHERE id=?", (review_id,)).fetchall()
+        return dict(rows[0]) if rows else None
+
+    def review_for_date(self, day: str) -> dict | None:
+        rows = self._exec("SELECT * FROM reviews WHERE review_date=?", (day,)).fetchall()
+        return dict(rows[0]) if rows else None
+
+    def review_dates(self) -> set[str]:
+        rows = self._exec("SELECT review_date FROM reviews").fetchall()
+        return {r["review_date"] for r in rows}
+
+    def reviews(self, limit: int = 20) -> list[dict]:
+        rows = self._exec(
+            "SELECT * FROM reviews ORDER BY review_date DESC LIMIT ?", (int(limit),)
+        ).fetchall()
+        return [dict(r) for r in rows]
+
+    def decide_review(self, review_id: str, status: str, note: str, applied: bool,
+                      apply_note: str) -> None:
+        self._exec(
+            "UPDATE reviews SET status=?, decision_note=?, decided_at=?, applied=?, apply_note=?"
+            " WHERE id=?",
+            (status, note, now_iso(), 1 if applied else 0, apply_note, review_id),
+        )
+
+    # --- استعلامات بمدى زمني (للمراجعة اليومية)
+    def steps_between(self, start: str, end: str) -> list[dict]:
+        rows = self._exec(
+            "SELECT id, run_id, seat_id, seat_name, task, task_key, output, tokens, mode, status,"
+            " started_at, ended_at FROM steps WHERE started_at>=? AND started_at<?"
+            " ORDER BY started_at ASC", (start, end),
+        ).fetchall()
+        return [dict(r) for r in rows]
+
+    def runs_between(self, start: str, end: str) -> list[dict]:
+        rows = self._exec(
+            "SELECT id, request, status, tokens, started_at, finished_at, error FROM runs"
+            " WHERE started_at>=? AND started_at<? ORDER BY started_at ASC", (start, end),
+        ).fetchall()
+        return [dict(r) for r in rows]
+
+    def proposals_between(self, start: str, end: str) -> list[dict]:
+        rows = self._exec(
+            "SELECT id, title, status, created_at FROM proposals WHERE created_at>=? AND created_at<?",
+            (start, end),
+        ).fetchall()
+        return [dict(r) for r in rows]
+
+    def tokens_for_seat_between(self, seat_id: str, start: str, end: str) -> int:
+        rows = self._exec(
+            "SELECT COALESCE(SUM(tokens),0) AS t FROM steps WHERE seat_id=? AND started_at>=?"
+            " AND started_at<?", (seat_id, start, end),
+        ).fetchall()
+        return int(rows[0]["t"] or 0)
+
+    def proposals(self, limit: int = 20) -> list[dict]:
+        rows = self._exec(
+            "SELECT * FROM proposals ORDER BY created_at DESC LIMIT ?", (int(limit),)
+        ).fetchall()
+        return [dict(r) for r in rows]

@@ -1,1 +1,195 @@
-IiIi2YXZhNmBINin2YTYrdin2YTYqSDigJQg2KfZhNmF2LXYr9ixINin2YTZiNit2YrYryDZhNmE2K3ZgtmK2YLYqS4g2KPZiiDYrdivINio2YrZgtix2Kcg2KPZiCDZitmD2KrYqCDZhdmG2Ycg2KjYsy4iIiIKZnJvbSBfX2Z1dHVyZV9fIGltcG9ydCBhbm5vdGF0aW9ucwoKaW1wb3J0IGpzb24KaW1wb3J0IHRocmVhZGluZwppbXBvcnQgdXVpZApmcm9tIGRhdGV0aW1lIGltcG9ydCBkYXRldGltZQpmcm9tIHBhdGhsaWIgaW1wb3J0IFBhdGgKZnJvbSB0eXBpbmcgaW1wb3J0IEFueSwgQ2FsbGFibGUKCmZyb20gLnNlYXRzIGltcG9ydCBERVBBUlRNRU5UUywgU0VBVFMKCgpkZWYgbm93X2lzbygpIC0+IHN0cjoKICAgIHJldHVybiBkYXRldGltZS5ub3coKS5hc3RpbWV6b25lKCkucmVwbGFjZShtaWNyb3NlY29uZD0wKS5pc29mb3JtYXQoKQoKCmRlZiBpbml0X3N0YXRlKG1vZGU6IHN0ciwgbW9kZWw6IHN0cikgLT4gZGljdDoKICAgIHNlYXRzID0gW10KICAgIGZvciBzZWF0IGluIFNFQVRTOgogICAgICAgIHNlYXRzLmFwcGVuZCh7CiAgICAgICAgICAgICJpZCI6IHNlYXRbImlkIl0sCiAgICAgICAgICAgICJuYW1lIjogc2VhdFsibmFtZSJdLAogICAgICAgICAgICAicm9sZSI6IHNlYXRbInJvbGUiXSwKICAgICAgICAgICAgImRlcHQiOiBzZWF0WyJkZXB0Il0sCiAgICAgICAgICAgICJraW5kIjogc2VhdFsia2luZCJdLAogICAgICAgICAgICAiZHV0eSI6IHNlYXQuZ2V0KCJkdXR5IiwgIiIpLAogICAgICAgICAgICAibWFuYWdlciI6IGJvb2woc2VhdC5nZXQoIm1hbmFnZXIiKSksCiAgICAgICAgICAgICJoaXJlZCI6IGJvb2woc2VhdC5nZXQoImhpcmVkIikpLAogICAgICAgICAgICAic3RhdHVzIjogImlkbGUiLAogICAgICAgICAgICAidGFzayI6ICIiLAogICAgICAgICAgICAidG9rZW5zIjogMCwKICAgICAgICAgICAgImxhc3Rfc3VtbWFyeSI6ICIiLAogICAgICAgICAgICAidXBkYXRlZF9hdCI6IG5vd19pc28oKSwKICAgICAgICB9KQogICAgcmV0dXJuIHsKICAgICAgICAiY29tcGFueSI6IHsKICAgICAgICAgICAgIm5hbWUiOiAi2LTYsdmD2Kkg2YXYrdmF2K8iLAogICAgICAgICAgICAib3duZXIiOiAi2YXYrdmF2K8iLAogICAgICAgICAgICAidmVyc2lvbiI6ICIxLjAuMCIsCiAgICAgICAgICAgICJtb2RlIjogbW9kZSwKICAgICAgICAgICAgIm1vZGVsIjogbW9kZWwsCiAgICAgICAgICAgICJjcmVhdGVkX2F0Ijogbm93X2lzbygpLAogICAgICAgICAgICAidXBkYXRlZF9hdCI6IG5vd19pc28oKSwKICAgICAgICB9LAogICAgICAgICJkZXBhcnRtZW50cyI6IERFUEFSVE1FTlRTLAogICAgICAgICJ0b3RhbHMiOiB7InRhc2tzX2RvbmUiOiAwLCAidGFza3NfZmFpbGVkIjogMCwgInJ1bm5pbmciOiBGYWxzZX0sCiAgICAgICAgInNlYXRzIjogc2VhdHMsCiAgICAgICAgInByb3Bvc2FscyI6IFtdLAogICAgICAgICJyZXZpZXdzIjogW10sCiAgICAgICAgImhhbmRvZmZzIjogW10sCiAgICAgICAgImxhc3RfcnVuIjogTm9uZSwKICAgIH0KCgpjbGFzcyBTdGF0ZVN0b3JlOgogICAgZGVmIF9faW5pdF9fKHNlbGYsIHBhdGg6IFBhdGgsIG1vZGU6IHN0ciA9ICJkcnkiLCBtb2RlbDogc3RyID0gIiIpIC0+IE5vbmU6CiAgICAgICAgc2VsZi5wYXRoID0gUGF0aChwYXRoKQogICAgICAgIHNlbGYubG9jayA9IHRocmVhZGluZy5STG9jaygpCiAgICAgICAgc2VsZi5tb2RlID0gbW9kZQogICAgICAgIHNlbGYubW9kZWwgPSBtb2RlbAogICAgICAgIHNlbGYuZGF0YTogZGljdCA9IHt9CiAgICAgICAgc2VsZi5sb2FkKCkKCiAgICAjIC0tLSDZgtix2KfYodipINmI2YPYqtin2KjYqQogICAgZGVmIGxvYWQoc2VsZikgLT4gZGljdDoKICAgICAgICB3aXRoIHNlbGYubG9jazoKICAgICAgICAgICAgaWYgc2VsZi5wYXRoLmV4aXN0cygpOgogICAgICAgICAgICAgICAgdHJ5OgogICAgICAgICAgICAgICAgICAgIHNlbGYuZGF0YSA9IGpzb24ubG9hZHMoc2VsZi5wYXRoLnJlYWRfdGV4dChlbmNvZGluZz0idXRmLTgiKSkKICAgICAgICAgICAgICAgICAgICBpZiBub3QgaXNpbnN0YW5jZShzZWxmLmRhdGEsIGRpY3QpIG9yICJzZWF0cyIgbm90IGluIHNlbGYuZGF0YToKICAgICAgICAgICAgICAgICAgICAgICAgcmFpc2UgVmFsdWVFcnJvcigiYmFkIHN0YXRlIikKICAgICAgICAgICAgICAgIGV4Y2VwdCAoT1NFcnJvciwgVmFsdWVFcnJvciwganNvbi5KU09ORGVjb2RlRXJyb3IpOgogICAgICAgICAgICAgICAgICAgIHNlbGYuZGF0YSA9IGluaXRfc3RhdGUoc2VsZi5tb2RlLCBzZWxmLm1vZGVsKQogICAgICAgICAgICBlbHNlOgogICAgICAgICAgICAgICAgc2VsZi5kYXRhID0gaW5pdF9zdGF0ZShzZWxmLm1vZGUsIHNlbGYubW9kZWwpCiAgICAgICAgICAgIHNlbGYuX3N5bmNfY29tcGFueSgpCiAgICAgICAgICAgIHNlbGYuX3dyaXRlKCkKICAgICAgICAgICAgcmV0dXJuIHNlbGYuZGF0YQoKICAgIGRlZiBfc3luY19jb21wYW55KHNlbGYpIC0+IE5vbmU6CiAgICAgICAgY29tcGFueSA9IHNlbGYuZGF0YS5zZXRkZWZhdWx0KCJjb21wYW55Iiwge30pCiAgICAgICAgY29tcGFueVsibW9kZSJdID0gc2VsZi5tb2RlCiAgICAgICAgY29tcGFueVsibW9kZWwiXSA9IHNlbGYubW9kZWwKICAgICAgICBzZWxmLmRhdGFbImRlcGFydG1lbnRzIl0gPSBERVBBUlRNRU5UUwogICAgICAgIHNlbGYuZGF0YS5zZXRkZWZhdWx0KCJoYW5kb2ZmcyIsIFtdKQogICAgICAgIHNlbGYuZGF0YS5zZXRkZWZhdWx0KCJyZXZpZXdzIiwgW10pCiAgICAgICAgIyDYo9mKINmD2LHYs9mKINis2K/ZitivINmB2Yogc2VhdHMucHkg2KjZitiq2LbYp9mB2Iwg2YjYp9mE2YXYqti52YrZkdmGINio2YrYqtit2K/ZkdirINmF2YYg2LrZitixINmF2Kcg2YbZhdiz2K0g2KfZhNit2KfZhNipINin2YTZgtiv2YrZhdipCiAgICAgICAga25vd24gPSB7cy5nZXQoImlkIikgZm9yIHMgaW4gc2VsZi5kYXRhLmdldCgic2VhdHMiLCBbXSl9CiAgICAgICAgYnlfaWQgPSB7cy5nZXQoImlkIik6IHMgZm9yIHMgaW4gc2VsZi5kYXRhLmdldCgic2VhdHMiLCBbXSl9CiAgICAgICAgZm9yIHNlYXQgaW4gU0VBVFM6CiAgICAgICAgICAgIGlmIHNlYXRbImlkIl0gaW4gYnlfaWQ6CiAgICAgICAgICAgICAgICByb3cgPSBieV9pZFtzZWF0WyJpZCJdXQogICAgICAgICAgICAgICAgcm93WyJuYW1lIl0gPSBzZWF0WyJuYW1lIl0KICAgICAgICAgICAgICAgIHJvd1sicm9sZSJdID0gc2VhdFsicm9sZSJdCiAgICAgICAgICAgICAgICByb3dbImRlcHQiXSA9IHNlYXRbImRlcHQiXQogICAgICAgICAgICAgICAgcm93WyJraW5kIl0gPSBzZWF0WyJraW5kIl0KICAgICAgICAgICAgICAgIHJvd1siZHV0eSJdID0gc2VhdC5nZXQoImR1dHkiLCAiIikKICAgICAgICAgICAgICAgIHJvd1sibWFuYWdlciJdID0gYm9vbChzZWF0LmdldCgibWFuYWdlciIpKQogICAgICAgICAgICAgICAgcm93WyJoaXJlZCJdID0gYm9vbChzZWF0LmdldCgiaGlyZWQiKSkKICAgICAgICAgICAgICAgIGNvbnRpbnVlCiAgICAgICAgICAgIGlmIHNlYXRbImlkIl0gbm90IGluIGtub3duOgogICAgICAgICAgICAgICAgc2VsZi5kYXRhWyJzZWF0cyJdLmFwcGVuZCh7CiAgICAgICAgICAgICAgICAgICAgImlkIjogc2VhdFsiaWQiXSwgIm5hbWUiOiBzZWF0WyJuYW1lIl0sICJyb2xlIjogc2VhdFsicm9sZSJdLAogICAgICAgICAgICAgICAgICAgICJkZXB0Ijogc2VhdFsiZGVwdCJdLCAia2luZCI6IHNlYXRbImtpbmQiXSwgImR1dHkiOiBzZWF0LmdldCgiZHV0eSIsICIiKSwKICAgICAgICAgICAgICAgICAgICAibWFuYWdlciI6IGJvb2woc2VhdC5nZXQoIm1hbmFnZXIiKSksCiAgICAgICAgICAgICAgICAgICAgImhpcmVkIjogYm9vbChzZWF0LmdldCgiaGlyZWQiKSksCiAgICAgICAgICAgICAgICAgICAgInN0YXR1cyI6ICJpZGxlIiwgInRhc2siOiAiIiwgInRva2VucyI6IDAsICJsYXN0X3N1bW1hcnkiOiAiIiwKICAgICAgICAgICAgICAgICAgICAidXBkYXRlZF9hdCI6IG5vd19pc28oKSwKICAgICAgICAgICAgICAgIH0pCgogICAgZGVmIF93cml0ZShzZWxmKSAtPiBOb25lOgogICAgICAgIHNlbGYucGF0aC5wYXJlbnQubWtkaXIocGFyZW50cz1UcnVlLCBleGlzdF9vaz1UcnVlKQogICAgICAgIHRtcCA9IHNlbGYucGF0aC53aXRoX3N1ZmZpeCgiLmpzb24udG1wIikKICAgICAgICB0bXAud3JpdGVfdGV4dChqc29uLmR1bXBzKHNlbGYuZGF0YSwgZW5zdXJlX2FzY2lpPUZhbHNlLCBpbmRlbnQ9MiksIGVuY29kaW5nPSJ1dGYtOCIpCiAgICAgICAgdG1wLnJlcGxhY2Uoc2VsZi5wYXRoKQoKICAgIGRlZiBzbmFwc2hvdChzZWxmKSAtPiBkaWN0OgogICAgICAgIHdpdGggc2VsZi5sb2NrOgogICAgICAgICAgICByZXR1cm4ganNvbi5sb2Fkcyhqc29uLmR1bXBzKHNlbGYuZGF0YSwgZW5zdXJlX2FzY2lpPUZhbHNlKSkKCiAgICBkZWYgdXBkYXRlKHNlbGYsIGZuOiBDYWxsYWJsZVtbZGljdF0sIEFueV0pIC0+IGRpY3Q6CiAgICAgICAgIiIi2KrYudiv2YrZhCDYotmF2YY6INio2YbZgtmB2YTYjCDYqNmG2LnYr9mR2YTYjCDYqNmG2YPYqtio2Iwg2YjYqNi52K/ZitmGINio2YbYsdis2Lkg2YbYs9iu2KkuIiIiCiAgICAgICAgd2l0aCBzZWxmLmxvY2s6CiAgICAgICAgICAgIGZuKHNlbGYuZGF0YSkKICAgICAgICAgICAgc2VsZi5kYXRhWyJjb21wYW55Il1bInVwZGF0ZWRfYXQiXSA9IG5vd19pc28oKQogICAgICAgICAgICBzZWxmLl93cml0ZSgpCiAgICAgICAgICAgIHJldHVybiBqc29uLmxvYWRzKGpzb24uZHVtcHMoc2VsZi5kYXRhLCBlbnN1cmVfYXNjaWk9RmFsc2UpKQoKICAgICMgLS0tINmF2LPYp9i52K/Yp9iqCiAgICBkZWYgc2VhdChzZWxmLCBzZWF0X2lkOiBzdHIpIC0+IGRpY3Q6CiAgICAgICAgZm9yIHNlYXQgaW4gc2VsZi5kYXRhLmdldCgic2VhdHMiLCBbXSk6CiAgICAgICAgICAgIGlmIHNlYXRbImlkIl0gPT0gc2VhdF9pZDoKICAgICAgICAgICAgICAgIHJldHVybiBzZWF0CiAgICAgICAgcmFpc2UgS2V5RXJyb3Ioc2VhdF9pZCkKCiAgICBkZWYgc2V0X3NlYXQoc2VsZiwgc2VhdF9pZDogc3RyLCAqKmZpZWxkcykgLT4gTm9uZToKICAgICAgICBkZWYgbXV0YXRlKHN0YXRlOiBkaWN0KSAtPiBOb25lOgogICAgICAgICAgICBmb3Igc2VhdCBpbiBzdGF0ZS5nZXQoInNlYXRzIiwgW10pOgogICAgICAgICAgICAgICAgaWYgc2VhdFsiaWQiXSA9PSBzZWF0X2lkOgogICAgICAgICAgICAgICAgICAgIHNlYXQudXBkYXRlKGZpZWxkcykKICAgICAgICAgICAgICAgICAgICBzZWF0WyJ1cGRhdGVkX2F0Il0gPSBub3dfaXNvKCkKICAgICAgICAgICAgICAgICAgICByZXR1cm4KICAgICAgICBzZWxmLnVwZGF0ZShtdXRhdGUpCgogICAgZGVmIGFkZF90b2tlbnMoc2VsZiwgc2VhdF9pZDogc3RyLCB0b2tlbnM6IGludCkgLT4gTm9uZToKICAgICAgICBkZWYgbXV0YXRlKHN0YXRlOiBkaWN0KSAtPiBOb25lOgogICAgICAgICAgICBmb3Igc2VhdCBpbiBzdGF0ZS5nZXQoInNlYXRzIiwgW10pOgogICAgICAgICAgICAgICAgaWYgc2VhdFsiaWQiXSA9PSBzZWF0X2lkOgogICAgICAgICAgICAgICAgICAgIHNlYXRbInRva2VucyJdID0gaW50KHNlYXQuZ2V0KCJ0b2tlbnMiLCAwKSkgKyBpbnQodG9rZW5zKQogICAgICAgICAgICAgICAgICAgIHNlYXRbInVwZGF0ZWRfYXQiXSA9IG5vd19pc28oKQogICAgICAgICAgICAgICAgICAgIHJldHVybgogICAgICAgIHNlbGYudXBkYXRlKG11dGF0ZSkKCiAgICBkZWYgc2V0X3RvdGFscyhzZWxmLCAqKmZpZWxkcykgLT4gTm9uZToKICAgICAgICBzZWxmLnVwZGF0ZShsYW1iZGEgc3RhdGU6IHN0YXRlLnNldGRlZmF1bHQoInRvdGFscyIsIHt9KS51cGRhdGUoZmllbGRzKSkKCiAgICBkZWYgc2V0X2xhc3RfcnVuKHNlbGYsIHBheWxvYWQ6IGRpY3QgfCBOb25lKSAtPiBOb25lOgogICAgICAgIHNlbGYudXBkYXRlKGxhbWJkYSBzdGF0ZTogc3RhdGUuX19zZXRpdGVtX18oImxhc3RfcnVuIiwgcGF5bG9hZCkpCgogICAgZGVmIGFkZF9oYW5kb2ZmKHNlbGYsIGZyb21faWQ6IHN0ciwgdG9faWQ6IHN0ciwgbGFiZWw6IHN0cikgLT4gTm9uZToKICAgICAgICAiIiLYqtiz2YTZitmFINi02LrZhCDZhdmGINmD2LHYs9mKINmE2YPYsdiz2Yog4oCUINin2YTZg9mE2KfYqCDYqNiq2YXYtNmKINi52YTZiSDYp9mE2LPYrNmEINiv2YcuIiIiCiAgICAgICAgZGVmIG11dGF0ZShzdGF0ZTogZGljdCkgLT4gTm9uZToKICAgICAgICAgICAgaXRlbXMgPSBzdGF0ZS5zZXRkZWZhdWx0KCJoYW5kb2ZmcyIsIFtdKQogICAgICAgICAgICBpdGVtcy5pbnNlcnQoMCwgewogICAgICAgICAgICAgICAgImlkIjogImhvLSIgKyB1dWlkLnV1aWQ0KCkuaGV4WzoxMF0sCiAgICAgICAgICAgICAgICAiZnJvbSI6IGZyb21faWQsCiAgICAgICAgICAgICAgICAidG8iOiB0b19pZCwKICAgICAgICAgICAgICAgICJsYWJlbCI6IChsYWJlbCBvciAiIilbOjkwXSwKICAgICAgICAgICAgICAgICJhdCI6IG5vd19pc28oKSwKICAgICAgICAgICAgfSkKICAgICAgICAgICAgZGVsIGl0ZW1zWzQwOl0KICAgICAgICBzZWxmLnVwZGF0ZShtdXRhdGUpCgogICAgZGVmIGFkZF9wcm9wb3NhbChzZWxmLCBwcm9wb3NhbDogZGljdCkgLT4gTm9uZToKICAgICAgICBkZWYgbXV0YXRlKHN0YXRlOiBkaWN0KSAtPiBOb25lOgogICAgICAgICAgICBpdGVtcyA9IHN0YXRlLnNldGRlZmF1bHQoInByb3Bvc2FscyIsIFtdKQogICAgICAgICAgICBpdGVtcy5pbnNlcnQoMCwgcHJvcG9zYWwpCiAgICAgICAgICAgIGRlbCBpdGVtc1s0MDpdCiAgICAgICAgc2VsZi51cGRhdGUobXV0YXRlKQoKICAgIGRlZiB1cGRhdGVfcHJvcG9zYWwoc2VsZiwgcHJvcG9zYWxfaWQ6IHN0ciwgKipmaWVsZHMpIC0+IE5vbmU6CiAgICAgICAgZGVmIG11dGF0ZShzdGF0ZTogZGljdCkgLT4gTm9uZToKICAgICAgICAgICAgZm9yIGl0ZW0gaW4gc3RhdGUuZ2V0KCJwcm9wb3NhbHMiLCBbXSk6CiAgICAgICAgICAgICAgICBpZiBpdGVtLmdldCgiaWQiKSA9PSBwcm9wb3NhbF9pZDoKICAgICAgICAgICAgICAgICAgICBpdGVtLnVwZGF0ZShmaWVsZHMpCiAgICAgICAgc2VsZi51cGRhdGUobXV0YXRlKQoKICAgIGRlZiByZXNldF9zdGF0dXNlcyhzZWxmKSAtPiBOb25lOgogICAgICAgIGRlZiBtdXRhdGUoc3RhdGU6IGRpY3QpIC0+IE5vbmU6CiAgICAgICAgICAgIGZvciBzZWF0IGluIHN0YXRlLmdldCgic2VhdHMiLCBbXSk6CiAgICAgICAgICAgICAgICBpZiBzZWF0LmdldCgic3RhdHVzIikgaW4gKCJ3b3JraW5nIiwgIndhaXRpbmciKToKICAgICAgICAgICAgICAgICAgICBzZWF0WyJzdGF0dXMiXSA9ICJpZGxlIgogICAgICAgICAgICAgICAgICAgIHNlYXRbInRhc2siXSA9ICIiCiAgICAgICAgc2VsZi51cGRhdGUobXV0YXRlKQo=
+"""ملف الحالة — المصدر الوحيد للحقيقة. أي حد بيقرا أو يكتب منه بس."""
+from __future__ import annotations
+
+import json
+import threading
+import uuid
+from datetime import datetime
+from pathlib import Path
+from typing import Any, Callable
+
+from .seats import DEPARTMENTS, SEATS
+
+
+def now_iso() -> str:
+    return datetime.now().astimezone().replace(microsecond=0).isoformat()
+
+
+def init_state(mode: str, model: str) -> dict:
+    seats = []
+    for seat in SEATS:
+        seats.append({
+            "id": seat["id"],
+            "name": seat["name"],
+            "role": seat["role"],
+            "dept": seat["dept"],
+            "kind": seat["kind"],
+            "duty": seat.get("duty", ""),
+            "manager": bool(seat.get("manager")),
+            "hired": bool(seat.get("hired")),
+            "status": "idle",
+            "task": "",
+            "tokens": 0,
+            "last_summary": "",
+            "updated_at": now_iso(),
+        })
+    return {
+        "company": {
+            "name": "شركة محمد",
+            "owner": "محمد",
+            "version": "1.0.0",
+            "mode": mode,
+            "model": model,
+            "created_at": now_iso(),
+            "updated_at": now_iso(),
+        },
+        "departments": DEPARTMENTS,
+        "totals": {"tasks_done": 0, "tasks_failed": 0, "running": False},
+        "seats": seats,
+        "proposals": [],
+        "reviews": [],
+        "handoffs": [],
+        "last_run": None,
+    }
+
+
+class StateStore:
+    def __init__(self, path: Path, mode: str = "dry", model: str = "") -> None:
+        self.path = Path(path)
+        self.lock = threading.RLock()
+        self.mode = mode
+        self.model = model
+        self.data: dict = {}
+        self.load()
+
+    # --- قراءة وكتابة
+    def load(self) -> dict:
+        with self.lock:
+            if self.path.exists():
+                try:
+                    self.data = json.loads(self.path.read_text(encoding="utf-8"))
+                    if not isinstance(self.data, dict) or "seats" not in self.data:
+                        raise ValueError("bad state")
+                except (OSError, ValueError, json.JSONDecodeError):
+                    self.data = init_state(self.mode, self.model)
+            else:
+                self.data = init_state(self.mode, self.model)
+            self._sync_company()
+            self._write()
+            return self.data
+
+    def _sync_company(self) -> None:
+        company = self.data.setdefault("company", {})
+        company["mode"] = self.mode
+        company["model"] = self.model
+        self.data["departments"] = DEPARTMENTS
+        self.data.setdefault("handoffs", [])
+        self.data.setdefault("reviews", [])
+        # أي كرسي جديد في seats.py بيتضاف، والمتعيّن بيتحدّث من غير ما نمسح الحالة القديمة
+        known = {s.get("id") for s in self.data.get("seats", [])}
+        by_id = {s.get("id"): s for s in self.data.get("seats", [])}
+        for seat in SEATS:
+            if seat["id"] in by_id:
+                row = by_id[seat["id"]]
+                row["name"] = seat["name"]
+                row["role"] = seat["role"]
+                row["dept"] = seat["dept"]
+                row["kind"] = seat["kind"]
+                row["duty"] = seat.get("duty", "")
+                row["manager"] = bool(seat.get("manager"))
+                row["hired"] = bool(seat.get("hired"))
+                continue
+            if seat["id"] not in known:
+                self.data["seats"].append({
+                    "id": seat["id"], "name": seat["name"], "role": seat["role"],
+                    "dept": seat["dept"], "kind": seat["kind"], "duty": seat.get("duty", ""),
+                    "manager": bool(seat.get("manager")),
+                    "hired": bool(seat.get("hired")),
+                    "status": "idle", "task": "", "tokens": 0, "last_summary": "",
+                    "updated_at": now_iso(),
+                })
+
+    def _write(self) -> None:
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        tmp = self.path.with_suffix(".json.tmp")
+        tmp.write_text(json.dumps(self.data, ensure_ascii=False, indent=2), encoding="utf-8")
+        tmp.replace(self.path)
+
+    def snapshot(self) -> dict:
+        with self.lock:
+            return json.loads(json.dumps(self.data, ensure_ascii=False))
+
+    def update(self, fn: Callable[[dict], Any]) -> dict:
+        """تعديل آمن: بنقفل، بنعدّل، بنكتب، وبعدين بنرجع نسخة."""
+        with self.lock:
+            fn(self.data)
+            self.data["company"]["updated_at"] = now_iso()
+            self._write()
+            return json.loads(json.dumps(self.data, ensure_ascii=False))
+
+    # --- مساعدات
+    def seat(self, seat_id: str) -> dict:
+        for seat in self.data.get("seats", []):
+            if seat["id"] == seat_id:
+                return seat
+        raise KeyError(seat_id)
+
+    def set_seat(self, seat_id: str, **fields) -> None:
+        def mutate(state: dict) -> None:
+            for seat in state.get("seats", []):
+                if seat["id"] == seat_id:
+                    seat.update(fields)
+                    seat["updated_at"] = now_iso()
+                    return
+        self.update(mutate)
+
+    def add_tokens(self, seat_id: str, tokens: int) -> None:
+        def mutate(state: dict) -> None:
+            for seat in state.get("seats", []):
+                if seat["id"] == seat_id:
+                    seat["tokens"] = int(seat.get("tokens", 0)) + int(tokens)
+                    seat["updated_at"] = now_iso()
+                    return
+        self.update(mutate)
+
+    def set_totals(self, **fields) -> None:
+        self.update(lambda state: state.setdefault("totals", {}).update(fields))
+
+    def set_last_run(self, payload: dict | None) -> None:
+        self.update(lambda state: state.__setitem__("last_run", payload))
+
+    def add_handoff(self, from_id: str, to_id: str, label: str) -> None:
+        """تسليم شغل من كرسي لكرسي — الكلاب بتمشي على السجل ده."""
+        def mutate(state: dict) -> None:
+            items = state.setdefault("handoffs", [])
+            items.insert(0, {
+                "id": "ho-" + uuid.uuid4().hex[:10],
+                "from": from_id,
+                "to": to_id,
+                "label": (label or "")[:90],
+                "at": now_iso(),
+            })
+            del items[40:]
+        self.update(mutate)
+
+    def add_proposal(self, proposal: dict) -> None:
+        def mutate(state: dict) -> None:
+            items = state.setdefault("proposals", [])
+            items.insert(0, proposal)
+            del items[40:]
+        self.update(mutate)
+
+    def update_proposal(self, proposal_id: str, **fields) -> None:
+        def mutate(state: dict) -> None:
+            for item in state.get("proposals", []):
+                if item.get("id") == proposal_id:
+                    item.update(fields)
+        self.update(mutate)
+
+    def reset_statuses(self) -> None:
+        def mutate(state: dict) -> None:
+            for seat in state.get("seats", []):
+                if seat.get("status") in ("working", "waiting"):
+                    seat["status"] = "idle"
+                    seat["task"] = ""
+        self.update(mutate)

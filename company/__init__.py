@@ -1,1 +1,2 @@
-IiIi2LTYsdmD2Kkg2YXYrdmF2K8g4oCUINi02LHZg9ipINmI2YPZhNin2KEg2LnZhNmJINis2YrYqiDZh9ioLiIiIgpfX3ZlcnNpb25fXyA9ICIxLjAuMCIK
+"""شركة محمد — شركة وكلاء على جيت هب."""
+__version__ = "1.0.0"

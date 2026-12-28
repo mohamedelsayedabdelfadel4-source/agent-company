@@ -1,1 +1,223 @@
-IiIi2KfZhNin2KrYtdin2YQg2KjYp9mE2YXZiNiv2YrZhDogR2VtaW5pINio2YXYrtix2KzYp9iqINmF2YbYuNmF2KnYjCDYs9mE2ZHZhSDZhdmI2K/ZitmE2KfYqtiMINmI2KXYudin2K/YqSDZhdit2KfZiNmE2Kkg2KjYqtmC2LHYpyDYp9mE2K7Yt9ijLgoK2YLZiNin2LnYryDZhdmH2YXYqToKLSDZhdmB2YrYtCDYo9mKINmF2YPYqtio2Kkg2LLZitin2K/YqS4g2KfZhNmASlNPTiBzY2hlbWEg2KjZitiq2KjYudiqINmE2YTZgEFQSSDYstmKINmF2Kcg2YfZiC4KLSA0Mjkg2KjZitiq2YHYsdmR2YIg2KjZitmGICLYp9iz2KrZhtmJINir2YjYp9mG2YoiINmIItin2YTYs9mC2YEg2KfZhNmK2YjZhdmKINiu2YTYtSI6INin2YTYqtin2YbZiiDYqNmK2YjZgtmBINin2YTYtNi62YQg2YTZhNmK2YjZhdiMCiAg2YjZhdi0INio2YrYudmK2K8g2KfZhNmF2K3Yp9mI2YTYqSDZgdmKINmE2YjYqCAo2KfZhNi32YTYqCDYp9mE2YHYp9i02YQg2KjZitin2K7YryDZhdmGINin2YTZg9mI2KrYqSDYqNix2LbZhykuCi0gR3JvcSDZhdmI2KzZiNivINmD2K/ZhNmIINiq2KfZhtmKINio2LMg2YXYtCDYtNi62KfZhCDYutmK2LEg2YTZhdinINmK2KjZgtmJINmB2YrZhyDZhdmB2KrYp9itLgoiIiIKZnJvbSBfX2Z1dHVyZV9fIGltcG9ydCBhbm5vdGF0aW9ucwoKaW1wb3J0IGpzb24KaW1wb3J0IHJlCmltcG9ydCB0aW1lCmltcG9ydCB1cmxsaWIuZXJyb3IKaW1wb3J0IHVybGxpYi5yZXF1ZXN0CmZyb20gZGF0ZXRpbWUgaW1wb3J0IGRhdGUKCmZyb20gLmdyb3EgaW1wb3J0IEdyb3FBZGFwdGVyCgpFTkRQT0lOVCA9ICJodHRwczovL2dlbmVyYXRpdmVsYW5ndWFnZS5nb29nbGVhcGlzLmNvbS92MWJldGEvbW9kZWxzL3ttb2RlbH06Z2VuZXJhdGVDb250ZW50IgoKCmNsYXNzIExMTUVycm9yKEV4Y2VwdGlvbik6CiAgICAiIiLYrti32KMg2YHZiiDYp9mE2KfYqti12KfZhCDYqNin2YTZhdmI2K/ZitmEIOKAlCDYp9mE2LHYs9in2YTYqSDYqNin2YTYudix2KjZiiDYudi02KfZhiDYqtiq2LnYsdi2INmB2Yog2KfZhNmI2KfYrNmH2KkuIiIiCgoKY2xhc3MgUmF0ZUxpbWl0ZWQoTExNRXJyb3IpOgogICAgZGVmIF9faW5pdF9fKHNlbGYsIG1lc3NhZ2U6IHN0ciwgc2NvcGU6IHN0ciA9ICJtaW51dGUiLCByZXRyeV9hZnRlcjogZmxvYXQgfCBOb25lID0gTm9uZSwKICAgICAgICAgICAgICAgICBtb2RlbDogc3RyID0gIiIpIC0+IE5vbmU6CiAgICAgICAgc3VwZXIoKS5fX2luaXRfXyhtZXNzYWdlKQogICAgICAgIHNlbGYuc2NvcGUgPSBzY29wZSAgICAgICAgICAjICJkYXkiINij2YggIm1pbnV0ZSIKICAgICAgICBzZWxmLnJldHJ5X2FmdGVyID0gcmV0cnlfYWZ0ZXIKICAgICAgICBzZWxmLm1vZGVsID0gbW9kZWwKCgpkZWYgZXN0aW1hdGVfdG9rZW5zKHRleHQ6IHN0cikgLT4gaW50OgogICAgcmV0dXJuIG1heCgxLCBpbnQobGVuKHRleHQgb3IgIiIpIC8gNCkpCgoKZGVmIF9yZXRyeV9hZnRlcl9zZWNvbmRzKGJvZHk6IHN0cikgLT4gZmxvYXQgfCBOb25lOgogICAgbWF0Y2ggPSByZS5zZWFyY2gocicicmV0cnlEZWxheSJccyo6XHMqIihcZCsoPzpcLlxkKyk/KXMiJywgYm9keSBvciAiIikKICAgIGlmIG1hdGNoOgogICAgICAgIHRyeToKICAgICAgICAgICAgcmV0dXJuIGZsb2F0KG1hdGNoLmdyb3VwKDEpKQogICAgICAgIGV4Y2VwdCBWYWx1ZUVycm9yOgogICAgICAgICAgICByZXR1cm4gTm9uZQogICAgcmV0dXJuIE5vbmUKCgpkZWYgX2lzX2RhaWx5X2NhcChib2R5OiBzdHIpIC0+IGJvb2w6CiAgICBib2R5ID0gYm9keSBvciAiIgogICAgaWYgIlBlckRheSIgaW4gYm9keSBvciAicGVyIGRheSIgaW4gYm9keS5sb3dlcigpOgogICAgICAgIHJldHVybiBUcnVlCiAgICBpZiAicXVvdGFWYWx1ZSIgaW4gYm9keSBhbmQgIlBlckRheSIgaW4gYm9keToKICAgICAgICByZXR1cm4gVHJ1ZQogICAgcmV0dXJuIEZhbHNlCgoKY2xhc3MgTExNOgogICAgZGVmIF9faW5pdF9fKHNlbGYsIGNmZykgLT4gTm9uZToKICAgICAgICBzZWxmLmNmZyA9IGNmZwogICAgICAgIHNlbGYuYmxvY2tlZDogZGljdFtzdHIsIHN0cl0gPSB7fSAgICMg2YXZiNiv2YrZhCAtPiDYp9mE2YrZiNmFINin2YTZhNmKINin2KrZgtmB2YQg2YHZitmHCiAgICAgICAgc2VsZi5ncm9xID0gR3JvcUFkYXB0ZXIoZ2V0YXR0cihjZmcsICJncm9xX2FwaV9rZXkiLCAiIiksCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgZ2V0YXR0cihjZmcsICJncm9xX21vZGVsIiwgImxsYW1hLTMuMy03MGItdmVyc2F0aWxlIikpCgogICAgQHByb3BlcnR5CiAgICBkZWYgbW9kZShzZWxmKSAtPiBzdHI6CiAgICAgICAgcmV0dXJuICJkcnkiIGlmIHNlbGYuY2ZnLmRyeV9ydW4gZWxzZSAibGl2ZSIKCiAgICAjIC0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLSDYp9iu2KrZitin2LEg2KfZhNmF2YjYr9mK2YQKICAgIGRlZiBtb2RlbF9mb3Ioc2VsZiwgYWdlbnRfa2V5OiBzdHIpIC0+IHN0cjoKICAgICAgICBwcmVmZXJyZWQgPSBzZWxmLmNmZy5tb2RlbF9mb3IoYWdlbnRfa2V5KQogICAgICAgIGZvciBtb2RlbCBpbiBbcHJlZmVycmVkXSArIFttIGZvciBtIGluIHNlbGYuY2ZnLm1vZGVsX2xhZGRlciBpZiBtICE9IHByZWZlcnJlZF06CiAgICAgICAgICAgIGlmIHNlbGYuYmxvY2tlZC5nZXQobW9kZWwpICE9IGRhdGUudG9kYXkoKS5pc29mb3JtYXQoKToKICAgICAgICAgICAgICAgIHJldHVybiBtb2RlbAogICAgICAgIHJldHVybiAiIiAgICMg2YPZhCDYp9mE2YXZiNiv2YrZhNin2Kog2YXZgtmB2YjZhNipINin2YTZhtmH2KfYsdiv2KkKCiAgICBkZWYgYmxvY2tlZF90b2RheShzZWxmKSAtPiBib29sOgogICAgICAgIHJldHVybiBub3Qgc2VsZi5tb2RlbF9mb3IoIndyaXRlciIpIGFuZCBub3Qgc2VsZi5ncm9xLmF2YWlsYWJsZSgpCgogICAgIyAtLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0g2KfZhNmG2K/Yp9ihCiAgICBkZWYgY29tcGxldGUoc2VsZiwgYWdlbnRfa2V5OiBzdHIsIHN5c3RlbTogc3RyLCBwcm9tcHQ6IHN0ciwgZHJ5X2ZuPU5vbmUsCiAgICAgICAgICAgICAgICAgdGVtcGVyYXR1cmU6IGZsb2F0ID0gMC42LCBtYXhfb3V0cHV0X3Rva2VuczogaW50IHwgTm9uZSA9IE5vbmUsCiAgICAgICAgICAgICAgICAgc2NoZW1hOiBkaWN0IHwgTm9uZSA9IE5vbmUpIC0+IGRpY3Q6CiAgICAgICAgIiIi2KjZitix2KzYuSB7InRleHQiLCAianNvbiIsICJpbiIsICJvdXQiLCAibW9kZSIsICJtb2RlbCJ9LiIiIgogICAgICAgIGlmIHNlbGYuY2ZnLmRyeV9ydW46CiAgICAgICAgICAgIHRleHQgPSBkcnlfZm4oKSBpZiBkcnlfZm4gZWxzZSAi2YbYtSDYqtis2LHZitio2YouIgogICAgICAgICAgICBpZiBzZWxmLmNmZy5zdGVwX2RlbGF5OgogICAgICAgICAgICAgICAgdGltZS5zbGVlcChzZWxmLmNmZy5zdGVwX2RlbGF5KQogICAgICAgICAgICBwYXJzZWQgPSBOb25lCiAgICAgICAgICAgIGlmIHNjaGVtYToKICAgICAgICAgICAgICAgIHRyeToKICAgICAgICAgICAgICAgICAgICBwYXJzZWQgPSBqc29uLmxvYWRzKHRleHQpCiAgICAgICAgICAgICAgICBleGNlcHQgKFZhbHVlRXJyb3IsIFR5cGVFcnJvcik6CiAgICAgICAgICAgICAgICAgICAgcGFyc2VkID0gTm9uZQogICAgICAgICAgICByZXR1cm4geyJ0ZXh0IjogdGV4dCwgImpzb24iOiBwYXJzZWQsICJpbiI6IGVzdGltYXRlX3Rva2VucyhzeXN0ZW0gKyBwcm9tcHQpLAogICAgICAgICAgICAgICAgICAgICJvdXQiOiBlc3RpbWF0ZV90b2tlbnModGV4dCksICJtb2RlIjogImRyeSIsICJtb2RlbCI6ICLZgtin2YTYqCDZhdit2YTZiiJ9CgogICAgICAgIG1vZGVsID0gc2VsZi5tb2RlbF9mb3IoYWdlbnRfa2V5KQogICAgICAgIGlmIG5vdCBtb2RlbDoKICAgICAgICAgICAgaWYgc2VsZi5ncm9xLmF2YWlsYWJsZSgpOgogICAgICAgICAgICAgICAgcmV0dXJuIHNlbGYuX3ZpYV9ncm9xKHN5c3RlbSwgcHJvbXB0LCBzY2hlbWEsIHRlbXBlcmF0dXJlLCBtYXhfb3V0cHV0X3Rva2VucykKICAgICAgICAgICAgcmFpc2UgUmF0ZUxpbWl0ZWQoItiz2YLZgSDYp9mE2YXZiNiv2YrZhNin2Kog2KfZhNmF2KzYp9mG2YrYqSDYrtmE2LUg2KfZhNmG2YfYp9ix2K/YqS4g2KfZhNi02LHZg9ipINmH2KrYtNiq2LrZhCDYqtin2YbZiiDYqNmD2LHYqS4iLAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICBzY29wZT0iZGF5IikKCiAgICAgICAgcGF5bG9hZCA9IHsKICAgICAgICAgICAgInN5c3RlbUluc3RydWN0aW9uIjogeyJwYXJ0cyI6IFt7InRleHQiOiBzeXN0ZW19XX0sCiAgICAgICAgICAgICJjb250ZW50cyI6IFt7InJvbGUiOiAidXNlciIsICJwYXJ0cyI6IFt7InRleHQiOiBwcm9tcHR9XX1dLAogICAgICAgICAgICAiZ2VuZXJhdGlvbkNvbmZpZyI6IHsKICAgICAgICAgICAgICAgICJ0ZW1wZXJhdHVyZSI6IHRlbXBlcmF0dXJlLAogICAgICAgICAgICAgICAgIm1heE91dHB1dFRva2VucyI6IG1heF9vdXRwdXRfdG9rZW5zIG9yIHNlbGYuY2ZnLm1heF9vdXRwdXRfdG9rZW5zLAogICAgICAgICAgICB9LAogICAgICAgIH0KICAgICAgICBpZiBzY2hlbWE6CiAgICAgICAgICAgIHBheWxvYWRbImdlbmVyYXRpb25Db25maWciXVsicmVzcG9uc2VNaW1lVHlwZSJdID0gImFwcGxpY2F0aW9uL2pzb24iCiAgICAgICAgICAgIHBheWxvYWRbImdlbmVyYXRpb25Db25maWciXVsicmVzcG9uc2VTY2hlbWEiXSA9IHNjaGVtYQoKICAgICAgICB0cnk6CiAgICAgICAgICAgIHJldHVybiBzZWxmLl9wb3N0KG1vZGVsLCBwYXlsb2FkLCBzeXN0ZW0sIHByb21wdCwgc2NoZW1hKQogICAgICAgIGV4Y2VwdCBSYXRlTGltaXRlZCBhcyBleGM6CiAgICAgICAgICAgIGlmIGV4Yy5zY29wZSA9PSAiZGF5IjoKICAgICAgICAgICAgICAgIHNlbGYuYmxvY2tlZFttb2RlbF0gPSBkYXRlLnRvZGF5KCkuaXNvZm9ybWF0KCkKICAgICAgICAgICAgICAgIGZhbGxiYWNrID0gc2VsZi5tb2RlbF9mb3IoYWdlbnRfa2V5KQogICAgICAgICAgICAgICAgaWYgZmFsbGJhY2sgYW5kIGZhbGxiYWNrICE9IG1vZGVsOgogICAgICAgICAgICAgICAgICAgIHBheWxvYWRbIl9tb2RlbCJdID0gZmFsbGJhY2sKICAgICAgICAgICAgICAgICAgICByZXR1cm4gc2VsZi5fcG9zdChmYWxsYmFjaywgcGF5bG9hZCwgc3lzdGVtLCBwcm9tcHQsIHNjaGVtYSkKICAgICAgICAgICAgICAgIGlmIHNlbGYuZ3JvcS5hdmFpbGFibGUoKToKICAgICAgICAgICAgICAgICAgICByZXR1cm4gc2VsZi5fdmlhX2dyb3Eoc3lzdGVtLCBwcm9tcHQsIHNjaGVtYSwgdGVtcGVyYXR1cmUsIG1heF9vdXRwdXRfdG9rZW5zKQogICAgICAgICAgICByYWlzZQoKICAgIGRlZiBfcG9zdChzZWxmLCBtb2RlbDogc3RyLCBwYXlsb2FkOiBkaWN0LCBzeXN0ZW06IHN0ciwgcHJvbXB0OiBzdHIsCiAgICAgICAgICAgICAgc2NoZW1hOiBkaWN0IHwgTm9uZSkgLT4gZGljdDoKICAgICAgICBib2R5ID0ganNvbi5kdW1wcyhwYXlsb2FkLCBlbnN1cmVfYXNjaWk9RmFsc2UpLmVuY29kZSgidXRmLTgiKQogICAgICAgIHVybCA9IEVORFBPSU5ULmZvcm1hdChtb2RlbD1tb2RlbCkKICAgICAgICBhdHRlbXB0ID0gMAogICAgICAgIHdoaWxlIFRydWU6CiAgICAgICAgICAgIHJlcXVlc3QgPSB1cmxsaWIucmVxdWVzdC5SZXF1ZXN0KAogICAgICAgICAgICAgICAgdXJsLCBkYXRhPWJvZHksCiAgICAgICAgICAgICAgICBoZWFkZXJzPXsiQ29udGVudC1UeXBlIjogImFwcGxpY2F0aW9uL2pzb24iLCAieC1nb29nLWFwaS1rZXkiOiBzZWxmLmNmZy5hcGlfa2V5fSwKICAgICAgICAgICAgICAgIG1ldGhvZD0iUE9TVCIsCiAgICAgICAgICAgICkKICAgICAgICAgICAgdHJ5OgogICAgICAgICAgICAgICAgd2l0aCB1cmxsaWIucmVxdWVzdC51cmxvcGVuKHJlcXVlc3QsIHRpbWVvdXQ9OTApIGFzIHJlc3BvbnNlOgogICAgICAgICAgICAgICAgICAgIGRhdGEgPSBqc29uLmxvYWRzKHJlc3BvbnNlLnJlYWQoKS5kZWNvZGUoInV0Zi04IikpCiAgICAgICAgICAgICAgICByZXR1cm4gc2VsZi5fcGFyc2UoZGF0YSwgc3lzdGVtLCBwcm9tcHQsIHNjaGVtYSwgbW9kZWwpCiAgICAgICAgICAgIGV4Y2VwdCB1cmxsaWIuZXJyb3IuSFRUUEVycm9yIGFzIGV4YzoKICAgICAgICAgICAgICAgIGRldGFpbCA9ICIiCiAgICAgICAgICAgICAgICB0cnk6CiAgICAgICAgICAgICAgICAgICAgZGV0YWlsID0gZXhjLnJlYWQoKS5kZWNvZGUoInV0Zi04IiwgInJlcGxhY2UiKVs6NjAwXQogICAgICAgICAgICAgICAgZXhjZXB0IEV4Y2VwdGlvbjogICMgbm9xYTogQkxFMDAxCiAgICAgICAgICAgICAgICAgICAgcGFzcwogICAgICAgICAgICAgICAgaWYgZXhjLmNvZGUgPT0gNDI5OgogICAgICAgICAgICAgICAgICAgIHNjb3BlID0gImRheSIgaWYgX2lzX2RhaWx5X2NhcChkZXRhaWwpIGVsc2UgIm1pbnV0ZSIKICAgICAgICAgICAgICAgICAgICB3YWl0ID0gX3JldHJ5X2FmdGVyX3NlY29uZHMoZGV0YWlsKQogICAgICAgICAgICAgICAgICAgICMg2KfZhNi32YTYqCDYp9mE2YHYp9i02YQg2KjZitin2K7YryDZhdmGINin2YTZg9mI2KrYqdiMINmB2KjZhti52YrYryDZhdix2Kkg2YjYp9it2K/YqSDYqNizINmI2KjYudiv2YfYpyDYqNmG2LHZgdi5INin2YTYudmE2YUKICAgICAgICAgICAgICAgICAgICBpZiBzY29wZSA9PSAibWludXRlIiBhbmQgYXR0ZW1wdCA9PSAwIGFuZCAod2FpdCBvciAwKSA8PSA2NToKICAgICAgICAgICAgICAgICAgICAgICAgdGltZS5zbGVlcChtaW4od2FpdCBvciAyMCwgNjUpKQogICAgICAgICAgICAgICAgICAgICAgICBhdHRlbXB0ICs9IDEKICAgICAgICAgICAgICAgICAgICAgICAgY29udGludWUKICAgICAgICAgICAgICAgICAgICBpZiBzY29wZSA9PSAiZGF5IjoKICAgICAgICAgICAgICAgICAgICAgICAgcmFpc2UgUmF0ZUxpbWl0ZWQoCiAgICAgICAgICAgICAgICAgICAgICAgICAgICBmItiz2YLZgSB7bW9kZWx9INin2YTZitmI2YXZiiDYrtmE2LUuINin2YTYtNix2YPYqSDZh9iq2LTYqti62YQg2KrYp9mG2Yog2KjZg9ix2KkuIiwKICAgICAgICAgICAgICAgICAgICAgICAgICAgIHNjb3BlPSJkYXkiLCByZXRyeV9hZnRlcj13YWl0LCBtb2RlbD1tb2RlbCkgZnJvbSBleGMKICAgICAgICAgICAgICAgICAgICByYWlzZSBSYXRlTGltaXRlZCgKICAgICAgICAgICAgICAgICAgICAgICAgZiJ7bW9kZWx9INmF2LTYutmI2YQg2K/ZhNmI2YLYqtmKICg0MjkpLiDYp9iz2KrZhtmJIHtpbnQod2FpdCBvciAyMCl9INir2KfZhtmK2Kkg2YjYrNix2ZHYqCDYqtin2YbZii4iLAogICAgICAgICAgICAgICAgICAgICAgICBzY29wZT0ibWludXRlIiwgcmV0cnlfYWZ0ZXI9d2FpdCwgbW9kZWw9bW9kZWwpIGZyb20gZXhjCiAgICAgICAgICAgICAgICBpZiBleGMuY29kZSBpbiAoNDAwLCA0MDEsIDQwMyk6CiAgICAgICAgICAgICAgICAgICAgaWYgIkFQSSBrZXkiIGluIGRldGFpbCBvciAiQVBJX0tFWSIgaW4gZGV0YWlsOgogICAgICAgICAgICAgICAgICAgICAgICByYWlzZSBMTE1FcnJvcigKICAgICAgICAgICAgICAgICAgICAgICAgICAgICLYp9mE2YXZgdiq2KfYrSDZhdi0INmF2YLYqNmI2YQuINix2KfYrNi5IEdFTUlOSV9BUElfS0VZINmB2Yog2YXZhNmBIC5lbnYuIikgZnJvbSBleGMKICAgICAgICAgICAgICAgICAgICByYWlzZSBMTE1FcnJvcigKICAgICAgICAgICAgICAgICAgICAgICAgZiLYp9mE2YXZiNiv2YrZhCB7bW9kZWx9INmF2LQg2YXYqtin2K0g2YTYrdiz2KfYqNmDINij2Ygg2KfZhNi32YTYqCDYutmE2LcgKHtleGMuY29kZX0pLiAiCiAgICAgICAgICAgICAgICAgICAgICAgIGYi2KzYsdmR2Kgg2KrYutmK2ZHYsSDYp9mE2YXZiNiv2YrZhCDZgdmKIC5lbnYuINiq2YHYp9i12YrZhDoge2RldGFpbFs6MjAwXX0iKSBmcm9tIGV4YwogICAgICAgICAgICAgICAgaWYgZXhjLmNvZGUgaW4gKDUwMCwgNTAyLCA1MDMsIDUwNCkgYW5kIGF0dGVtcHQgPT0gMDoKICAgICAgICAgICAgICAgICAgICB0aW1lLnNsZWVwKDQpCiAgICAgICAgICAgICAgICAgICAgYXR0ZW1wdCArPSAxCiAgICAgICAgICAgICAgICAgICAgY29udGludWUKICAgICAgICAgICAgICAgIHJhaXNlIExMTUVycm9yKGYiR2VtaW5pINix2KzZkdi5INiu2LfYoyAoe2V4Yy5jb2RlfSkuIHtkZXRhaWxbOjIwMF19IikgZnJvbSBleGMKICAgICAgICAgICAgZXhjZXB0IHVybGxpYi5lcnJvci5VUkxFcnJvciBhcyBleGM6CiAgICAgICAgICAgICAgICBpZiBhdHRlbXB0ID09IDA6CiAgICAgICAgICAgICAgICAgICAgdGltZS5zbGVlcCgyKQogICAgICAgICAgICAgICAgICAgIGF0dGVtcHQgKz0gMQogICAgICAgICAgICAgICAgICAgIGNvbnRpbnVlCiAgICAgICAgICAgICAgICByYWlzZSBMTE1FcnJvcihmItmF2YHZiti0INin2KrYtdin2YQg2KjZgCBHZW1pbmkuINin2KrYo9mD2K8g2YXZhiDYp9mE2KXZhtiq2LHZhtiqLiB7ZXhjLnJlYXNvbn0iKSBmcm9tIGV4YwogICAgICAgICAgICBleGNlcHQgVGltZW91dEVycm9yIGFzIGV4YzoKICAgICAgICAgICAgICAgIHJhaXNlIExMTUVycm9yKCJHZW1pbmkg2K7YryDZiNmC2Kog2KPYt9mI2YQg2YXZhiDYp9mE2YXYs9mF2YjYrS4g2KzYsdmR2Kgg2KrYp9mG2YouIikgZnJvbSBleGMKCiAgICBkZWYgX3BhcnNlKHNlbGYsIGRhdGE6IGRpY3QsIHN5c3RlbTogc3RyLCBwcm9tcHQ6IHN0ciwgc2NoZW1hOiBkaWN0IHwgTm9uZSwKICAgICAgICAgICAgICAgbW9kZWw6IHN0cikgLT4gZGljdDoKICAgICAgICBjYW5kaWRhdGVzID0gZGF0YS5nZXQoImNhbmRpZGF0ZXMiKSBvciBbXQogICAgICAgIGlmIG5vdCBjYW5kaWRhdGVzOgogICAgICAgICAgICBmZWVkYmFjayA9IChkYXRhLmdldCgicHJvbXB0RmVlZGJhY2siKSBvciB7fSkuZ2V0KCJibG9ja1JlYXNvbiIpCiAgICAgICAgICAgIHJhaXNlIExMTUVycm9yKGYi2KfZhNmF2YjYr9mK2YQg2YXYsdit2ZHYrNi0INij2Yog2YbYqtmK2KzYqS4g2KfZhNiz2KjYqDoge2ZlZWRiYWNrIG9yICfZhdi0INmF2LnYsdmI2YEnfSIpCiAgICAgICAgcGFydHMgPSAoKGNhbmRpZGF0ZXNbMF0uZ2V0KCJjb250ZW50Iikgb3Ige30pLmdldCgicGFydHMiKSBvciBbXSkKICAgICAgICB0ZXh0ID0gIiIuam9pbihwYXJ0LmdldCgidGV4dCIsICIiKSBmb3IgcGFydCBpbiBwYXJ0cykuc3RyaXAoKQogICAgICAgIGlmIG5vdCB0ZXh0OgogICAgICAgICAgICBmaW5pc2ggPSBjYW5kaWRhdGVzWzBdLmdldCgiZmluaXNoUmVhc29uIiwgIiIpCiAgICAgICAgICAgIGlmIGZpbmlzaCA9PSAiTUFYX1RPS0VOUyI6CiAgICAgICAgICAgICAgICByYWlzZSBMTE1FcnJvcigi2KfZhNix2K8g2KfYqtmC2LfYuSDZhNij2YbZhyDYt9mI2YrZhC4g2YLZhNmEINin2YTZhdmH2YXYqSDYo9mIINiy2YjZkdivIE1BWF9PVVRQVVRfVE9LRU5TLiIpCiAgICAgICAgICAgIHJhaXNlIExMTUVycm9yKGYi2KfZhNmF2YjYr9mK2YQg2LHYrNmR2Lkg2YbYtSDZgdin2LbZiiAo2KfZhNiz2KjYqDoge2ZpbmlzaCBvciAn2YXYtCDZhdi52LHZiNmBJ30pLiIpCiAgICAgICAgcGFyc2VkID0gTm9uZQogICAgICAgIGlmIHNjaGVtYToKICAgICAgICAgICAgdHJ5OgogICAgICAgICAgICAgICAgcGFyc2VkID0ganNvbi5sb2Fkcyh0ZXh0KQogICAgICAgICAgICBleGNlcHQgVmFsdWVFcnJvciBhcyBleGM6CiAgICAgICAgICAgICAgICByYWlzZSBMTE1FcnJvcigi2KfZhNmF2YjYr9mK2YQg2LHYrNmR2LkgSlNPTiDYutmK2LEg2LXYp9mE2K0uINis2LHZkdioINiq2KfZhtmKLiIpIGZyb20gZXhjCiAgICAgICAgdXNhZ2UgPSBkYXRhLmdldCgidXNhZ2VNZXRhZGF0YSIpIG9yIHt9CiAgICAgICAgcmV0dXJuIHsKICAgICAgICAgICAgInRleHQiOiB0ZXh0LAogICAgICAgICAgICAianNvbiI6IHBhcnNlZCwKICAgICAgICAgICAgImluIjogaW50KHVzYWdlLmdldCgicHJvbXB0VG9rZW5Db3VudCIpIG9yIGVzdGltYXRlX3Rva2VucyhzeXN0ZW0gKyBwcm9tcHQpKSwKICAgICAgICAgICAgIm91dCI6IGludCh1c2FnZS5nZXQoImNhbmRpZGF0ZXNUb2tlbkNvdW50Iikgb3IgZXN0aW1hdGVfdG9rZW5zKHRleHQpKSwKICAgICAgICAgICAgIm1vZGUiOiAibGl2ZSIsCiAgICAgICAgICAgICJtb2RlbCI6IG1vZGVsLAogICAgICAgIH0KCiAgICAjIC0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLSBHcm9xICjYp9it2KrZitin2LfZiikKICAgIGRlZiBfdmlhX2dyb3Eoc2VsZiwgc3lzdGVtOiBzdHIsIHByb21wdDogc3RyLCBzY2hlbWE6IGRpY3QgfCBOb25lLCB0ZW1wZXJhdHVyZTogZmxvYXQsCiAgICAgICAgICAgICAgICAgIG1heF9vdXRwdXRfdG9rZW5zOiBpbnQgfCBOb25lKSAtPiBkaWN0OgogICAgICAgIHJlc3VsdCA9IHNlbGYuZ3JvcS5jb21wbGV0ZShzeXN0ZW0sIHByb21wdCwgc2NoZW1hPXNjaGVtYSwgdGVtcGVyYXR1cmU9dGVtcGVyYXR1cmUsCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIG1heF90b2tlbnM9bWF4X291dHB1dF90b2tlbnMgb3Igc2VsZi5jZmcubWF4X291dHB1dF90b2tlbnMpCiAgICAgICAgcmVzdWx0WyJtb2RlIl0gPSAibGl2ZSIKICAgICAgICByZXR1cm4gcmVzdWx0Cg==
+"""الاتصال بالموديل: Gemini بمخرجات منظمة، سلّم موديلات، وإعادة محاولة بتقرا الخطأ.
+
+قواعد مهمة:
+- مفيش أي مكتبة زيادة. الـJSON schema بيتبعت للـAPI زي ما هو.
+- 429 بيتفرّق بين "استنى ثواني" و"السقف اليومي خلص": التاني بيوقف الشغل لليوم،
+  ومش بيعيد المحاولة في لوب (الطلب الفاشل بياخد من الكوتة برضه).
+- Groq موجود كدلو تاني بس مش شغال غير لما يبقى فيه مفتاح.
+"""
+from __future__ import annotations
+
+import json
+import re
+import time
+import urllib.error
+import urllib.request
+from datetime import date
+
+from .groq import GroqAdapter
+
+ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+
+
+class LLMError(Exception):
+    """خطأ في الاتصال بالموديل — الرسالة بالعربي عشان تتعرض في الواجهة."""
+
+
+class RateLimited(LLMError):
+    def __init__(self, message: str, scope: str = "minute", retry_after: float | None = None,
+                 model: str = "") -> None:
+        super().__init__(message)
+        self.scope = scope          # "day" أو "minute"
+        self.retry_after = retry_after
+        self.model = model
+
+
+def estimate_tokens(text: str) -> int:
+    return max(1, int(len(text or "") / 4))
+
+
+def _retry_after_seconds(body: str) -> float | None:
+    match = re.search(r'"retryDelay"\s*:\s*"(\d+(?:\.\d+)?)s"', body or "")
+    if match:
+        try:
+            return float(match.group(1))
+        except ValueError:
+            return None
+    return None
+
+
+def _is_daily_cap(body: str) -> bool:
+    body = body or ""
+    if "PerDay" in body or "per day" in body.lower():
+        return True
+    if "quotaValue" in body and "PerDay" in body:
+        return True
+    return False
+
+
+class LLM:
+    def __init__(self, cfg) -> None:
+        self.cfg = cfg
+        self.blocked: dict[str, str] = {}   # موديل -> اليوم اللي اتقفل فيه
+        self.groq = GroqAdapter(getattr(cfg, "groq_api_key", ""),
+                                getattr(cfg, "groq_model", "llama-3.3-70b-versatile"))
+
+    @property
+    def mode(self) -> str:
+        return "dry" if self.cfg.dry_run else "live"
+
+    # ------------------------------------------------------------------ اختيار الموديل
+    def model_for(self, agent_key: str) -> str:
+        preferred = self.cfg.model_for(agent_key)
+        for model in [preferred] + [m for m in self.cfg.model_ladder if m != preferred]:
+            if self.blocked.get(model) != date.today().isoformat():
+                return model
+        return ""   # كل الموديلات مقفولة النهاردة
+
+    def blocked_today(self) -> bool:
+        return not self.model_for("writer") and not self.groq.available()
+
+    # ------------------------------------------------------------------ النداء
+    def complete(self, agent_key: str, system: str, prompt: str, dry_fn=None,
+                 temperature: float = 0.6, max_output_tokens: int | None = None,
+                 schema: dict | None = None) -> dict:
+        """بيرجع {"text", "json", "in", "out", "mode", "model"}."""
+        if self.cfg.dry_run:
+            text = dry_fn() if dry_fn else "نص تجريبي."
+            if self.cfg.step_delay:
+                time.sleep(self.cfg.step_delay)
+            parsed = None
+            if schema:
+                try:
+                    parsed = json.loads(text)
+                except (ValueError, TypeError):
+                    parsed = None
+            return {"text": text, "json": parsed, "in": estimate_tokens(system + prompt),
+                    "out": estimate_tokens(text), "mode": "dry", "model": "قالب محلي"}
+
+        model = self.model_for(agent_key)
+        if not model:
+            if self.groq.available():
+                return self._via_groq(system, prompt, schema, temperature, max_output_tokens)
+            raise RateLimited("سقف الموديلات المجانية خلص النهاردة. الشركة هتشتغل تاني بكرة.",
+                              scope="day")
+
+        payload = {
+            "systemInstruction": {"parts": [{"text": system}]},
+            "contents": [{"role": "user", "parts": [{"text": prompt}]}],
+            "generationConfig": {
+                "temperature": temperature,
+                "maxOutputTokens": max_output_tokens or self.cfg.max_output_tokens,
+            },
+        }
+        if schema:
+            payload["generationConfig"]["responseMimeType"] = "application/json"
+            payload["generationConfig"]["responseSchema"] = schema
+
+        try:
+            return self._post(model, payload, system, prompt, schema)
+        except RateLimited as exc:
+            if exc.scope == "day":
+                self.blocked[model] = date.today().isoformat()
+                fallback = self.model_for(agent_key)
+                if fallback and fallback != model:
+                    payload["_model"] = fallback
+                    return self._post(fallback, payload, system, prompt, schema)
+                if self.groq.available():
+                    return self._via_groq(system, prompt, schema, temperature, max_output_tokens)
+            raise
+
+    def _post(self, model: str, payload: dict, system: str, prompt: str,
+              schema: dict | None) -> dict:
+        body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+        url = ENDPOINT.format(model=model)
+        attempt = 0
+        while True:
+            request = urllib.request.Request(
+                url, data=body,
+                headers={"Content-Type": "application/json", "x-goog-api-key": self.cfg.api_key},
+                method="POST",
+            )
+            try:
+                with urllib.request.urlopen(request, timeout=90) as response:
+                    data = json.loads(response.read().decode("utf-8"))
+                return self._parse(data, system, prompt, schema, model)
+            except urllib.error.HTTPError as exc:
+                detail = ""
+                try:
+                    detail = exc.read().decode("utf-8", "replace")[:600]
+                except Exception:  # noqa: BLE001
+                    pass
+                if exc.code == 429:
+                    scope = "day" if _is_daily_cap(detail) else "minute"
+                    wait = _retry_after_seconds(detail)
+                    # الطلب الفاشل بياخد من الكوتة، فبنعيد مرة واحدة بس وبعدها بنرفع العلم
+                    if scope == "minute" and attempt == 0 and (wait or 0) <= 65:
+                        time.sleep(min(wait or 20, 65))
+                        attempt += 1
+                        continue
+                    if scope == "day":
+                        raise RateLimited(
+                            f"سقف {model} اليومي خلص. الشركة هتشتغل تاني بكرة.",
+                            scope="day", retry_after=wait, model=model) from exc
+                    raise RateLimited(
+                        f"{model} مشغول دلوقتي (429). استنى {int(wait or 20)} ثانية وجرّب تاني.",
+                        scope="minute", retry_after=wait, model=model) from exc
+                if exc.code in (400, 401, 403):
+                    if "API key" in detail or "API_KEY" in detail:
+                        raise LLMError(
+                            "المفتاح مش مقبول. راجع GEMINI_API_KEY في ملف .env.") from exc
+                    raise LLMError(
+                        f"الموديل {model} مش متاح لحسابك أو الطلب غلط ({exc.code}). "
+                        f"جرّب تغيّر الموديل في .env. تفاصيل: {detail[:200]}") from exc
+                if exc.code in (500, 502, 503, 504) and attempt == 0:
+                    time.sleep(4)
+                    attempt += 1
+                    continue
+                raise LLMError(f"Gemini رجّع خطأ ({exc.code}). {detail[:200]}") from exc
+            except urllib.error.URLError as exc:
+                if attempt == 0:
+                    time.sleep(2)
+                    attempt += 1
+                    continue
+                raise LLMError(f"مفيش اتصال بـ Gemini. اتأكد من الإنترنت. {exc.reason}") from exc
+            except TimeoutError as exc:
+                raise LLMError("Gemini خد وقت أطول من المسموح. جرّب تاني.") from exc
+
+    def _parse(self, data: dict, system: str, prompt: str, schema: dict | None,
+               model: str) -> dict:
+        candidates = data.get("candidates") or []
+        if not candidates:
+            feedback = (data.get("promptFeedback") or {}).get("blockReason")
+            raise LLMError(f"الموديل مرحّجش أي نتيجة. السبب: {feedback or 'مش معروف'}")
+        parts = ((candidates[0].get("content") or {}).get("parts") or [])
+        text = "".join(part.get("text", "") for part in parts).strip()
+        if not text:
+            finish = candidates[0].get("finishReason", "")
+            if finish == "MAX_TOKENS":
+                raise LLMError("الرد اتقطع لأنه طويل. قلل المهمة أو زوّد MAX_OUTPUT_TOKENS.")
+            raise LLMError(f"الموديل رجّع نص فاضي (السبب: {finish or 'مش معروف'}).")
+        parsed = None
+        if schema:
+            try:
+                parsed = json.loads(text)
+            except ValueError as exc:
+                raise LLMError("الموديل رجّع JSON غير صالح. جرّب تاني.") from exc
+        usage = data.get("usageMetadata") or {}
+        return {
+            "text": text,
+            "json": parsed,
+            "in": int(usage.get("promptTokenCount") or estimate_tokens(system + prompt)),
+            "out": int(usage.get("candidatesTokenCount") or estimate_tokens(text)),
+            "mode": "live",
+            "model": model,
+        }
+
+    # ------------------------------------------------------------------ Groq (احتياطي)
+    def _via_groq(self, system: str, prompt: str, schema: dict | None, temperature: float,
+                  max_output_tokens: int | None) -> dict:
+        result = self.groq.complete(system, prompt, schema=schema, temperature=temperature,
+                                    max_tokens=max_output_tokens or self.cfg.max_output_tokens)
+        result["mode"] = "live"
+        return result

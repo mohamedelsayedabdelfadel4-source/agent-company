@@ -1,1 +1,90 @@
-IyDYqti02LrZitmE2YfYpyDYudmE2Ykg2KzZitiqINmH2Kgg4oCUINmF2YYg2KfZhNi12YHYsQoK2YPZhCDYp9mE2YTZiiDZhdit2KrYp9is2Yc6INit2LPYp9ioINis2YrYqiDZh9ioICsg2YXZgdiq2KfYrSBHZW1pbmkg2YXYrNin2YbZii4g2YXZgdmK2LQg2YHZhNmI2LMg2YjZhdmB2YrYtCDYs9mK2LHZgdixLgoKIyMg2KfZhNix2YrYqNmICgotICoq2KfZhNin2LPZhSDYp9mE2YXZgtiq2LHYrToqKiBgYWdlbnQtY29tcGFueWAKLSAqKtin2YTYrdiz2KfYqDoqKiBgbW9oYW1lZGVsc2F5ZWRhYmRlbGZhZGVsNC1zb3VyY2VgICjZhtmB2LMg2KfZhNit2LPYp9ioINin2YTZhNmKINi52YTZitmHIGB2b3dseS1zb3VyY2VgKQotICoq2KfZhNi42YfZiNixOioqIFB1YmxpYyDigJQg2KPYqNiz2Lcg2YjYo9ix2K7YtdiMINmI2LXZgdit2KfYqiDYrNmK2Kog2YfYqCDZiNin2YTYo9mD2LTZhtiyINio2YrYtNiq2LrZhNmI2Kcg2LnZhNmK2Ycg2YXZhiDYutmK2LEKICDZhdinINiq2K/Zgdi52Iwg2YjYr9mC2KfZitmCINin2YTYo9mD2LTZhtiyINi52YTZiSDYp9mE2LHZitio2Ygg2KfZhNi52KfZhSDZhdi0INio2KrYqtiu2LXZhSDZhdmGINit2LXYqSDYrdiz2KfYqNmDLgoK2KfYs9mFINin2YTYsdmK2KjZiCDZhdi0INi02LHYt9iMINij2Yog2KfYs9mFINio2YrZhdi02YouINio2LMg2KfZhNix2KfYqNi3INio2YrYqtio2YbZiiDZhdmG2YfYjCDZgdiu2YTZkdmK2Ycg2KvYp9io2Kog2YXZhiDYp9mE2KPZiNmELgoKIyMg2KfZhNiu2LfZiNin2KoKCiMjIyDZoSkg2KfYudmF2YQg2KfZhNix2YrYqNmICgpHaXRIdWIg4oaSIE5ldyByZXBvc2l0b3J5IOKGkiDYp9mE2KfYs9mFIGBhZ2VudC1jb21wYW55YCDihpIgUHVibGljIOKGkiAqKtmF2YYg2LrZitixKiogUkVBRE1FCtmI2YXZhiDYutmK2LEgLmdpdGlnbm9yZSAo2LnYtNin2YYg2KfZhNix2YHYuSDZitio2YLZiSDZhti42YrZgSkuCgojIyMg2aIpINin2LHZgdi5INin2YTZhdmE2YHYp9iqINmB2Yog2KfZhNix2YjYqgoK2YTYp9iy2YUg2YXYrdiq2YjZitin2Kog2KfZhNmB2YjZhNiv2LEgKirZhtmB2LPZh9inKiog2KrYt9mE2Lkg2YHZiiDYp9mE2LHZiNiq2Iwg2YXYtCDYp9mE2YHZiNmE2K/YsSDYrNmI2ZHZhyDZgdmI2YTYr9ixINiq2KfZhtmKLgrZiti52YbZiiBgcnVuLnB5YCDZiGBjb21wYW55L2Ag2Yhgb2ZmaWNlL2Ag2YhgLmdpdGh1Yi9gINmD2YTZh9mFINi52YTZiSDYo9mI2YQg2YXYs9iq2YjZiS4KCtij2LPZh9mEINi32LHZitmC2Kkg2YXZhiDYutmK2LEgZ2l0OiBgQWRkIGZpbGUg4oaSIFVwbG9hZCBmaWxlc2DYjCDZiNin2LPYrdioINmD2YQg2KfZhNmF2YTZgdin2Kog2YjYp9mE2YHZiNmE2K/Ysdin2KouCtis2YrYqiDZh9ioINio2YrYrdin2YHYuCDYudmE2Ykg2KfZhNmB2YjZhNiv2LHYp9iq2Iwg2KjYsyDZhNin2LLZhSDYqtiq2KPZg9ivINil2YYgYC5naXRodWJgINin2KrYsdmB2LnYqiAo2YXYrtmB2YrYjCDZgdmF2YXZg9mGCtmF2Kcg2YrYqtiz2K3YqNi0KS4g2YTZiCDZhdi0INin2KrYsdmB2LnYjCDYp9i52YXZhCDYp9mE2YXZhNmBINio2KXZitiv2YMg2YXZhiBgQWRkIGZpbGUg4oaSIENyZWF0ZSBuZXcgZmlsZWAK2KjYp9mE2YXYs9in2LEgYC5naXRodWIvd29ya2Zsb3dzL2NvbXBhbnkueW1sYCDZiNin2YbYs9iuINmF2K3YqtmI2KfZhy4KCiMjIyDZoykg2KfZhNiz2YrZg9ix2KrYswoKYFNldHRpbmdzIOKGkiBTZWNyZXRzIGFuZCB2YXJpYWJsZXMg4oaSIEFjdGlvbnMg4oaSIE5ldyByZXBvc2l0b3J5IHNlY3JldGAKCnwg2KfZhNin2LPZhSB8INmE2KfYstmF2J8gfCDYqNmK2KfYrtiv2Ycg2YXZhtmK2YYgfAp8IC0tLSB8IC0tLSB8IC0tLSB8CnwgYEdFTUlOSV9BUElfS0VZYCB8ICoq2KPZitmI2YcqKiDigJQg2YXZhiDYutmK2LHZhyDYp9mE2LTYsdmD2Kkg2KjYqtmB2LbZhCDZiNi22Lkg2KrYrNix2KjYqSB8IGh0dHBzOi8vYWlzdHVkaW8uZ29vZ2xlLmNvbS9hcGlrZXkgKNmF2KzYp9mG2YopIHwKfCBgR1JPUV9BUElfS0VZYCB8INin2K7YqtmK2KfYsdmKIOKAlCDYr9mE2Ygg2KfYrdiq2YrYp9i32Yog2YTZhdinINiz2YLZgSBHZW1pbmkg2YrYrtmE2LUgfCDZhNmI2K3YqSBHcm9xINi52YTZiSBjb25zb2xlLmdyb3EuY29tIHwKCtmF2YHZiti0INij2Yog2YXZgdiq2KfYrSDYqNmK2KrZg9iq2Kgg2YHZiiDZhdmE2YEg2YHZiiDYp9mE2LHZitio2YguINmE2Ygg2K3Yt9mK2KrZhyDZgdmKINmF2YTZgdiMINin2KrZhdiz2K0g2YHZiNix2YvYpyDZhdmGINin2YTZg9mI2K8K2YjZhdmGINiq2KfYsdmK2K4g2KfZhNmD2YjZhdmK2KrYp9iq2Iwg2YjYqNi52K/ZitmGINin2LnZhdmE2Ycgcm90YXRlINmF2YYg2KfZhNin2LPYqtmI2K/ZitmILgoKIyMjINmkKSDYp9mE2LXZgdit2KfYqgoKYFNldHRpbmdzIOKGkiBQYWdlcyDihpIgU291cmNlOiBEZXBsb3kgZnJvbSBhIGJyYW5jaCDihpIgQnJhbmNoOiBtYWluIC8gKHJvb3QpIOKGkiBTYXZlYAoK2KjYudivINiv2YLZitmC2Kkg2KPZiCDYp9iq2YbZitmGINin2YTYtdmB2K3YqSDYqNiq2KjZgtmJINi02LrYp9mE2KnYjCDZiNin2YTYsdin2KjYtyDYp9mE2K3ZgtmK2YLZiiDYqNmK2LjZh9ixINmB2Yog2YbZgdizINin2YTYtdmB2K3YqS4K2LTZg9mE2Ycg2YfZitio2YLZiSDYstmKIGBodHRwczovL21vaGFtZWRlbHNheWVkYWJkZWxmYWRlbDQtc291cmNlLmdpdGh1Yi5pby9hZ2VudC1jb21wYW55L2AK4oCUINiu2K8g2KfZhNix2KfYqNi3INmF2YYgU2V0dGluZ3Mg4oaQIFBhZ2VzINmG2YHYs9mH2Iwg2YXYtCDZhdmGINmH2YbYpy4KCiMjIyDZpSkg2KPZiNmEINiq2LTYutmK2YQg2KjYpdmK2K/ZgwoKYEFjdGlvbnMg4oaSIGNvbXBhbnkg4oaSIFJ1biB3b3JrZmxvdyDihpIgbW9kZTogcnVuIOKGkiBSdW4gd29ya2Zsb3dgCgrYp9mE2YjYsdmD2YHZhNmIINin2YTZhdis2K/ZiNmEINio2YrYp9iu2K8g2LTZiNmK2Kkg2KjYudivINmF2Kcg2YrYqti22KfZgSAo2KzZitiqINmH2Kgg2KjZitij2K7YsSDYo9mI2YQg2KrYtNi62YrZhCDZhdis2K/ZiNmEINi52KfYr9ipKdiMCtmB2KfZhNiq2LTYutmK2YQg2KfZhNmK2K/ZiNmKINiv2Ycg2YfZiCDYp9mE2YTZiiDYqNmK2KvYqNiqINil2YYg2YPZhCDYrdin2KzYqSDZhdiq2LHZg9mR2KjYqSDYtditLgoKIyMjINmmKSDYp9iq2KPZg9ivINil2YbZh9inINi02LrYp9mE2KkKCi0g2KfZhNiq2LTYutmK2YQg2YHZiiDYqtio2YjZitioIEFjdGlvbnMg2KjZitio2YLZiSAqKtij2K7YttixKirYjCDZiNmB2Yog2KLYrtixINiu2LfZiNipINio2YrZgtmI2YQgYNiu2YTYtdiqOiBkb25lYC4KLSBgc3RhdGUuanNvbmAg2YHZiiDYp9mE2LHZitio2Ygg2KfYqti62YrZkdix2Iwg2YjZgdmK2YcgYCJtb2RlIjogImxpdmUiYC4KLSDYtdmB2K3YqSDYp9mE2YXZg9iq2Kgg2KjYqtmC2YjZhCAqKsKr2YXYqti12YQg2KjZgCBnZW1pbmktMy41LWZsYXNoLWxpdGXCuyoqINio2K/ZhCDCq9mI2LbYuSDYqtis2LHYqNipwrsuCi0g2YXZhNmBINis2K/ZitivINmB2YogYG91dHB1dHMvYCDYp9iz2YXZhyDYstmKIGBydW4tMjAyNjEyMjgtLi4uLm1kYC4KLSDYp9mE2YXZh9mF2Kkg2YHZiiBgdGFza3MuanNvbmAg2KjZgtiqIGBkb25lYCDZiNmF2LnYp9mH2Kcg2KfYs9mFINmF2YTZgSDYp9mE2KrYs9mE2YrZhS4KCiMjINmE2Ygg2K3Yp9is2Kkg2YjZgtmB2KoKCnwg2KfZhNmE2Yog2KjZitit2LXZhCB8INin2YTYs9io2Kgg2YjYp9mE2LnZhNin2KwgfAp8IC0tLSB8IC0tLSB8Cnwg2KfZhNij2YPYtNmG2LIg2KjYqtmB2LTZhCDZgdmKINiu2LfZiNipINin2YTZg9mI2YXZitiqIHwgYFNldHRpbmdzIOKGkiBBY3Rpb25zIOKGkiBHZW5lcmFsIOKGkiBXb3JrZmxvdyBwZXJtaXNzaW9ucyDihpIgUmVhZCBhbmQgd3JpdGVgIHwKfCDYp9mE2KPZg9i02YbYsiDYtNi62KfZhNipINio2LMgYNmF2YHZiti0IEdFTUlOSV9BUElfS0VZYCB8INin2YTYs9mK2YPYsdiqINmF2LQg2YXYttin2YHYjCDYo9mIINmF2LbYp9mBINmD2YAgVmFyaWFibGUg2YXYtCBTZWNyZXQgfAp8IGDYp9mE2YXZiNiv2YrZhCDZhdi0INmF2KrYp9itINmE2K3Ys9in2KjZg2AgfCDYutmK2ZHYsSBgR0VNSU5JX01PREVMYCDZiGBNT0RFTF9MQURERVJgINmB2YogYC5lbnZgINij2Ygg2KfZhNmI2LHZg9mB2YTZiCDZhNmF2YjYr9mK2YQg2YXZiNis2YjYryDZgdmKINit2LPYp9io2YMg2YHZiiBBSSBTdHVkaW8gfAp8INin2YTZhdmD2KrYqCDZgdin2LbZhCDYudmE2YkgwqvZiNi22Lkg2KrYrNix2KjYqcK7IHwg2KfZhNmF2YHYqtin2K0g2YXYtCDZiNin2LXZhNiMINij2YggYHNldHRpbmdzLmpzb25gINmB2YrZhyBgImRyeV9ydW4iOiB0cnVlYCB8Cnwg2KfZhNij2YPYtNmG2LIg2YXYtCDYqNiq2LTYqti62YQg2YTZiNit2K/Zh9inIHwg2KzZitiqINmH2Kgg2KjZitmI2YLZgSDYp9mE2YjYsdmD2YHZhNmIINin2YTZhdis2K/ZiNmEINio2LnYryDZptmgINmK2YjZhSDZhdmGINi62YrYsSDZhti02KfYtyDYudmE2Ykg2KfZhNix2YrYqNmI2Jsg2KPZiiDZg9mI2YXZitiqINio2YrYsdis2ZHYudmHIHwKCiMjINil2LLYp9mKINiq2YjZgtmB2YfYpyDYo9mIINiq2YXYs9itINit2KfZhNipINin2YTYqtis2LHYqNipCgotICoq2KrZiNmC2YE6KiogYEFjdGlvbnMg4oaSIGNvbXBhbnkg4oaSIC4uLiDihpIgRGlzYWJsZSB3b3JrZmxvd2AuINin2YTYtNix2YPYqSDYqNiq2KjZgtmJINiy2Yog2YXYpyDZh9mK2IwKICDZiNmF2YHZiti0INiq2YjZg9mGINio2YrYqti12LHZgS4KLSAqKtiq2YXYs9itINit2KfZhNipINin2YTYqtis2LHYqNipINmI2KrYqNiv2KMg2YbYttmK2YE6Kiog2KfZhdiz2K0gYHN0YXRlLmpzb25gINmIYGxvZy5qc29uYCDZiNmF2K3YqtmI2YkgYG91dHB1dHMvYNiMCiAg2YjYs9mK2KggYHRhc2tzLmpzb25gINio2YXZh9mF2Kkg2YjYp9it2K/YqSBgcGVuZGluZ2AuINin2YTZhdmE2YHYp9iqINiv2Yog2KjYqtiq2YjZhNivINiq2KfZhtmKINij2YjZhCDYqti02LrZitmELgoKIyMg2K3Yp9is2KfYqiDZhNin2LLZhSDYqti52LHZgdmH2KcKCi0gKirYp9mE2YPZiNmF2YrYqiDYqNmK2K3YtdmEINio2LMg2YTZiCDZgdmKINiq2LrZitmK2LEg2YHYudmE2YouKiog2YTZiCDZhdmB2YrYtCDZhdmH2YXYqSDZhdiz2KrZhtmK2KnYjCDYp9mE2KrYtNi62YrZhCDYqNmK2YLZgdmECiAg2YXZhiDYutmK2LEg2YPZiNmF2YrYqtiMINmB2YXYtCDZh9iq2YTYp9mC2Yog2YPZiNmF2YrYqiDZg9mEINmlINiv2YLYp9mK2YIuCi0gKirYp9mE2LHZitio2Ygg2K/ZhyDZhdi0INmF2LHYqNmI2Lcg2KjapNin2YjZhNmKLioqINiv2Ycg2LTYsdmD2Kkg2YXZhtmB2LXZhNipINiq2YXYp9mF2YvYp9ibINmF2YHZiti0INij2Yog2YjYtdmI2YQg2YTZg9mI2K8g2qTYp9mI2YTZigogINmI2YTYpyDZhNiz2YrYsdmB2LHYp9iq2Ycg2YjZhNinINmE2YXZgdin2KrZitit2Ycg2YXZhiDZh9mG2KcuCi0gKirYp9mE2KPYs9i52KfYsSDZiNin2YTZhti02LEg2YjYp9mE2YLYsdin2LHYp9iqINin2YTZhdin2YTZitipINmF2LQg2LTYutmEINin2YTYtNix2YPYqS4qKiDYo9mKINit2KfYrNipINmB2YrZh9inINmB2YTZiNizINij2Ygg2YbYtNixCiAg2LnZhNmJINin2YTYrdmKINio2KrYqtmD2KrYqCDZgdmKINin2YTYqtiz2YTZitmFINiq2K3YqiDCq9in2YTZhNmKINmF2K3Yqtin2Kwg2YLYsdin2LEg2YXYrdmF2K/CuyDZiNio2KrYs9iq2YbZiSDZgtix2KfYsdmDLgo=
+# تشغيلها على جيت هب — من الصفر
+
+كل اللي محتاجه: حساب جيت هب + مفتاح Gemini مجاني. مفيش فلوس ومفيش سيرفر.
+
+## الريبو
+
+- **الاسم المقترح:** `agent-company`
+- **الحساب:** `mohamedelsayedabdelfadel4-source` (نفس الحساب اللي عليه `vowly-source`)
+- **الظهور:** Public — أبسط وأرخص، وصفحات جيت هب والأكشنز بيشتغلوا عليه من غير
+  ما تدفع، ودقايق الأكشنز على الريبو العام مش بتتخصم من حصة حسابك.
+
+اسم الريبو مش شرط، أي اسم بيمشي. بس الرابط بيتبني منه، فخلّيه ثابت من الأول.
+
+## الخطوات
+
+### ١) اعمل الريبو
+
+GitHub → New repository → الاسم `agent-company` → Public → **من غير** README
+ومن غير .gitignore (عشان الرفع يبقى نظيف).
+
+### ٢) ارفع الملفات في الروت
+
+لازم محتويات الفولدر **نفسها** تطلع في الروت، مش الفولدر جوّه فولدر تاني.
+يعني `run.py` و`company/` و`office/` و`.github/` كلهم على أول مستوى.
+
+أسهل طريقة من غير git: `Add file → Upload files`، واسحب كل الملفات والفولدرات.
+جيت هب بيحافظ على الفولدرات، بس لازم تتأكد إن `.github` اترفعت (مخفي، فممكن
+ما يتسحبش). لو مش اترفع، اعمل الملف بإيدك من `Add file → Create new file`
+بالمسار `.github/workflows/company.yml` وانسخ محتواه.
+
+### ٣) السيكرتس
+
+`Settings → Secrets and variables → Actions → New repository secret`
+
+| الاسم | لازم؟ | بياخده منين |
+| --- | --- | --- |
+| `GEMINI_API_KEY` | **أيوه** — من غيره الشركة بتفضل وضع تجربة | https://aistudio.google.com/apikey (مجاني) |
+| `GROQ_API_KEY` | اختياري — دلو احتياطي لما سقف Gemini يخلص | لوحة Groq على console.groq.com |
+
+مفيش أي مفتاح بيتكتب في ملف في الريبو. لو حطيته في ملف، اتمسح فورًا من الكود
+ومن تاريخ الكوميتات، وبعدين اعمله rotate من الاستوديو.
+
+### ٤) الصفحات
+
+`Settings → Pages → Source: Deploy from a branch → Branch: main / (root) → Save`
+
+بعد دقيقة أو اتنين الصفحة بتبقى شغالة، والرابط الحقيقي بيظهر في نفس الصفحة.
+شكله هيبقى زي `https://mohamedelsayedabdelfadel4-source.github.io/agent-company/`
+— خد الرابط من Settings ← Pages نفسه، مش من هنا.
+
+### ٥) أول تشغيل بإيدك
+
+`Actions → company → Run workflow → mode: run → Run workflow`
+
+الوركفلو المجدول بياخد شوية بعد ما يتضاف (جيت هب بيأخر أول تشغيل مجدول عادة)،
+فالتشغيل اليدوي ده هو اللي بيثبت إن كل حاجة متركّبة صح.
+
+### ٦) اتأكد إنها شغالة
+
+- التشغيل في تبويب Actions بيبقى **أخضر**، وفي آخر خطوة بيقول `خلصت: done`.
+- `state.json` في الريبو اتغيّر، وفيه `"mode": "live"`.
+- صفحة المكتب بتقول **«متصل بـ gemini-3.5-flash-lite»** بدل «وضع تجربة».
+- ملف جديد في `outputs/` اسمه زي `run-20261228-....md`.
+- المهمة في `tasks.json` بقت `done` ومعاها اسم ملف التسليم.
+
+## لو حاجة وقفت
+
+| اللي بيحصل | السبب والعلاج |
+| --- | --- |
+| الأكشنز بتفشل في خطوة الكوميت | `Settings → Actions → General → Workflow permissions → Read and write` |
+| الأكشنز شغالة بس `مفيش GEMINI_API_KEY` | السيكرت مش مضاف، أو مضاف كـ Variable مش Secret |
+| `الموديل مش متاح لحسابك` | غيّر `GEMINI_MODEL` و`MODEL_LADDER` في `.env` أو الوركفلو لموديل موجود في حسابك في AI Studio |
+| المكتب فاضل على «وضع تجربة» | المفتاح مش واصل، أو `settings.json` فيه `"dry_run": true` |
+| الأكشنز مش بتشتغل لوحدها | جيت هب بيوقف الوركفلو المجدول بعد ٦٠ يوم من غير نشاط على الريبو؛ أي كوميت بيرجّعه |
+
+## إزاي توقفها أو تمسح حالة التجربة
+
+- **توقف:** `Actions → company → ... → Disable workflow`. الشركة بتبقى زي ما هي،
+  ومفيش توكن بيتصرف.
+- **تمسح حالة التجربة وتبدأ نضيف:** امسح `state.json` و`log.json` ومحتوى `outputs/`،
+  وسيب `tasks.json` بمهمة واحدة `pending`. الملفات دي بتتولد تاني أول تشغيل.
+
+## حاجات لازم تعرفها
+
+- **الكوميت بيحصل بس لو في تغيير فعلي.** لو مفيش مهمة مستنية، التشغيل بيقفل
+  من غير كوميت، فمش هتلاقي كوميت كل ٥ دقايق.
+- **الريبو ده مش مربوط بڤاولي.** ده شركة منفصلة تمامًا؛ مفيش أي وصول لكود ڤاولي
+  ولا لسيرفراته ولا لمفاتيحه من هنا.
+- **الأسعار والنشر والقرارات المالية مش شغل الشركة.** أي حاجة فيها فلوس أو نشر
+  على الحي بتتكتب في التسليم تحت «اللي محتاج قرار محمد» وبتستنى قرارك.

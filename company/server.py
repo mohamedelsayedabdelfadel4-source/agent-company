@@ -1,1 +1,205 @@
-IiIi2LPZitix2YHYsSDZhdit2YTZiiDYtdi62YrYsTog2KjZitmC2K/ZkdmFINin2YTZhdmD2KrYqCDZiNmKINmD2YTZkdmFINin2YTYtNix2YPYqS4iIiIKZnJvbSBfX2Z1dHVyZV9fIGltcG9ydCBhbm5vdGF0aW9ucwoKaW1wb3J0IGpzb24KaW1wb3J0IG1pbWV0eXBlcwppbXBvcnQgdGhyZWFkaW5nCmZyb20gZGF0ZXRpbWUgaW1wb3J0IGRhdGV0aW1lCmZyb20gaHR0cC5zZXJ2ZXIgaW1wb3J0IEJhc2VIVFRQUmVxdWVzdEhhbmRsZXIsIFRocmVhZGluZ0hUVFBTZXJ2ZXIKZnJvbSBwYXRobGliIGltcG9ydCBQYXRoCmZyb20gdXJsbGliLnBhcnNlIGltcG9ydCBwYXJzZV9xcywgdXJscGFyc2UKCm1pbWV0eXBlcy5hZGRfdHlwZSgiYXBwbGljYXRpb24vamF2YXNjcmlwdCIsICIuanMiKQptaW1ldHlwZXMuYWRkX3R5cGUoInRleHQvY3NzIiwgIi5jc3MiKQoKCmRlZiBub3dfaXNvKCkgLT4gc3RyOgogICAgcmV0dXJuIGRhdGV0aW1lLm5vdygpLmFzdGltZXpvbmUoKS5yZXBsYWNlKG1pY3Jvc2Vjb25kPTApLmlzb2Zvcm1hdCgpCgoKY2xhc3MgQXBwOgogICAgZGVmIF9faW5pdF9fKHNlbGYsIGNmZywgc3RvcmUsIGRiLCBjb21wYW55LCBvZmZpY2VfZGlyOiBQYXRoLCBvdXRwdXRzX2RpcjogUGF0aCwKICAgICAgICAgICAgICAgICByZXZpZXdlcj1Ob25lKSAtPiBOb25lOgogICAgICAgIHNlbGYuY2ZnID0gY2ZnCiAgICAgICAgc2VsZi5zdG9yZSA9IHN0b3JlCiAgICAgICAgc2VsZi5kYiA9IGRiCiAgICAgICAgc2VsZi5jb21wYW55ID0gY29tcGFueQogICAgICAgIHNlbGYub2ZmaWNlX2RpciA9IFBhdGgob2ZmaWNlX2RpcikucmVzb2x2ZSgpCiAgICAgICAgc2VsZi5vdXRwdXRzX2RpciA9IFBhdGgob3V0cHV0c19kaXIpLnJlc29sdmUoKQogICAgICAgIHNlbGYucmV2aWV3ZXIgPSByZXZpZXdlcgoKICAgIGRlZiBzdGF0ZV9wYXlsb2FkKHNlbGYpIC0+IGRpY3Q6CiAgICAgICAgc3RhdGUgPSBzZWxmLnN0b3JlLnNuYXBzaG90KCkKICAgICAgICBieV9zZWF0ID0gc2VsZi5kYi50b2tlbnNfYnlfc2VhdF90b2RheSgpCiAgICAgICAgZm9yIHNlYXQgaW4gc3RhdGUuZ2V0KCJzZWF0cyIsIFtdKToKICAgICAgICAgICAgc2VhdFsidG9rZW5zX3RvZGF5Il0gPSBieV9zZWF0LmdldChzZWF0WyJpZCJdLCAwKQogICAgICAgICAgICBzZWF0WyJtb2RlbCJdID0gc2VsZi5jZmcubW9kZWxfZm9yKHNlYXRbImlkIl0pIGlmIHNlYXQuZ2V0KCJraW5kIikgPT0gImFnZW50IiBlbHNlICIiCiAgICAgICAgdG90YWxzID0gc3RhdGUuc2V0ZGVmYXVsdCgidG90YWxzIiwge30pCiAgICAgICAgdG90YWxzWyJ0b2tlbnNfdG9kYXkiXSA9IHNlbGYuZGIudG9rZW5zX3RvZGF5KCkKICAgICAgICB0b3RhbHNbInJ1bm5pbmciXSA9IHNlbGYuY29tcGFueS5idXN5KCkKICAgICAgICBzdGF0ZVsic2VydmVyX3RpbWUiXSA9IG5vd19pc28oKQogICAgICAgIHN0YXRlWyJjYW5kaWRhdGVzIl0gPSBpbnQoZ2V0YXR0cihzZWxmLmNmZywgImNhbmRpZGF0ZXMiLCAzKSBvciAzKQogICAgICAgIHJldHVybiBzdGF0ZQoKICAgIGRlZiBkZWxpdmVyYWJsZV90ZXh0KHNlbGYsIHJ1bl9pZDogc3RyIHwgTm9uZSkgLT4gdHVwbGVbc3RyLCBzdHJdOgogICAgICAgICIiItio2YrYsdis2LkgKNin2LPZhSDYp9mE2YXZhNmB2Iwg2KfZhNmG2LUpLiIiIgogICAgICAgIGxhc3QgPSBzZWxmLnN0b3JlLmRhdGEuZ2V0KCJsYXN0X3J1biIpIG9yIHt9CiAgICAgICAgbmFtZSA9IGxhc3QuZ2V0KCJkZWxpdmVyYWJsZSIpIGlmIG5vdCBydW5faWQgb3IgcnVuX2lkID09ICJsYXN0IiBlbHNlIGYie3J1bl9pZH0ubWQiCiAgICAgICAgaWYgbm90IG5hbWU6CiAgICAgICAgICAgIHJldHVybiAiIiwgItmE2LPZhyDZhdmB2YrYtCDYqtiz2YTZitmFLiIKICAgICAgICBwYXRoID0gKHNlbGYub3V0cHV0c19kaXIgLyBuYW1lKS5yZXNvbHZlKCkKICAgICAgICBpZiBzZWxmLm91dHB1dHNfZGlyIG5vdCBpbiBwYXRoLnBhcmVudHMgb3Igbm90IHBhdGguZXhpc3RzKCk6CiAgICAgICAgICAgIHJldHVybiBuYW1lLCAi2YXYtCDZhNin2YLZiiDZhdmE2YEg2KfZhNiq2LPZhNmK2YUuIgogICAgICAgIHJldHVybiBuYW1lLCBwYXRoLnJlYWRfdGV4dChlbmNvZGluZz0idXRmLTgiKQoKCmRlZiBtYWtlX2hhbmRsZXIoYXBwOiBBcHApOgogICAgY2xhc3MgSGFuZGxlcihCYXNlSFRUUFJlcXVlc3RIYW5kbGVyKToKICAgICAgICBzZXJ2ZXJfdmVyc2lvbiA9ICJBZ2VudENvbXBhbnkvMS4wIgogICAgICAgIHByb3RvY29sX3ZlcnNpb24gPSAiSFRUUC8xLjEiCgogICAgICAgICMgLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLSDYo9iv2YjYp9iqCiAgICAgICAgZGVmIF9zZW5kKHNlbGYsIGNvZGU6IGludCwgYm9keTogYnl0ZXMsIGN0eXBlOiBzdHIpIC0+IE5vbmU6CiAgICAgICAgICAgIHNlbGYuc2VuZF9yZXNwb25zZShjb2RlKQogICAgICAgICAgICBzZWxmLnNlbmRfaGVhZGVyKCJDb250ZW50LVR5cGUiLCBjdHlwZSkKICAgICAgICAgICAgc2VsZi5zZW5kX2hlYWRlcigiQ29udGVudC1MZW5ndGgiLCBzdHIobGVuKGJvZHkpKSkKICAgICAgICAgICAgc2VsZi5zZW5kX2hlYWRlcigiQ2FjaGUtQ29udHJvbCIsICJuby1zdG9yZSIpCiAgICAgICAgICAgIHNlbGYuZW5kX2hlYWRlcnMoKQogICAgICAgICAgICB0cnk6CiAgICAgICAgICAgICAgICBzZWxmLndmaWxlLndyaXRlKGJvZHkpCiAgICAgICAgICAgIGV4Y2VwdCAoQnJva2VuUGlwZUVycm9yLCBDb25uZWN0aW9uUmVzZXRFcnJvcik6CiAgICAgICAgICAgICAgICBwYXNzCgogICAgICAgIGRlZiBfanNvbihzZWxmLCBwYXlsb2FkOiBkaWN0LCBjb2RlOiBpbnQgPSAyMDApIC0+IE5vbmU6CiAgICAgICAgICAgIGJvZHkgPSBqc29uLmR1bXBzKHBheWxvYWQsIGVuc3VyZV9hc2NpaT1GYWxzZSkuZW5jb2RlKCJ1dGYtOCIpCiAgICAgICAgICAgIHNlbGYuX3NlbmQoY29kZSwgYm9keSwgImFwcGxpY2F0aW9uL2pzb247IGNoYXJzZXQ9dXRmLTgiKQoKICAgICAgICBkZWYgX3RleHQoc2VsZiwgdGV4dDogc3RyLCBjb2RlOiBpbnQgPSAyMDAsIGN0eXBlOiBzdHIgPSAidGV4dC9wbGFpbjsgY2hhcnNldD11dGYtOCIpIC0+IE5vbmU6CiAgICAgICAgICAgIHNlbGYuX3NlbmQoY29kZSwgdGV4dC5lbmNvZGUoInV0Zi04IiksIGN0eXBlKQoKICAgICAgICBkZWYgbG9nX21lc3NhZ2Uoc2VsZiwgZm10LCAqYXJncyk6ICAjINmH2KfYr9mKINmB2Yog2KfZhNmD2YjZhtiz2YjZhAogICAgICAgICAgICByZXR1cm4KCiAgICAgICAgZGVmIF9ib2R5KHNlbGYpIC0+IGRpY3Q6CiAgICAgICAgICAgIHRyeToKICAgICAgICAgICAgICAgIGxlbmd0aCA9IGludChzZWxmLmhlYWRlcnMuZ2V0KCJDb250ZW50LUxlbmd0aCIpIG9yIDApCiAgICAgICAgICAgIGV4Y2VwdCBWYWx1ZUVycm9yOgogICAgICAgICAgICAgICAgbGVuZ3RoID0gMAogICAgICAgICAgICBpZiBub3QgbGVuZ3RoOgogICAgICAgICAgICAgICAgcmV0dXJuIHt9CiAgICAgICAgICAgIHJhdyA9IHNlbGYucmZpbGUucmVhZChsZW5ndGgpCiAgICAgICAgICAgIHRyeToKICAgICAgICAgICAgICAgIGRhdGEgPSBqc29uLmxvYWRzKHJhdy5kZWNvZGUoInV0Zi04IikpCiAgICAgICAgICAgICAgICByZXR1cm4gZGF0YSBpZiBpc2luc3RhbmNlKGRhdGEsIGRpY3QpIGVsc2Uge30KICAgICAgICAgICAgZXhjZXB0IChqc29uLkpTT05EZWNvZGVFcnJvciwgVW5pY29kZURlY29kZUVycm9yKToKICAgICAgICAgICAgICAgIHJldHVybiB7fQoKICAgICAgICAjIC0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0gR0VUCiAgICAgICAgZGVmIGRvX0dFVChzZWxmKTogICMgbm9xYTogTjgwMgogICAgICAgICAgICBwYXJzZWQgPSB1cmxwYXJzZShzZWxmLnBhdGgpCiAgICAgICAgICAgIHBhdGggPSBwYXJzZWQucGF0aAogICAgICAgICAgICBpZiBwYXRoID09ICIvYXBpL3N0YXRlIjoKICAgICAgICAgICAgICAgIHJldHVybiBzZWxmLl9qc29uKGFwcC5zdGF0ZV9wYXlsb2FkKCkpCiAgICAgICAgICAgIGlmIHBhdGggPT0gIi9hcGkvbG9nIjoKICAgICAgICAgICAgICAgIHFzID0gcGFyc2VfcXMocGFyc2VkLnF1ZXJ5KQogICAgICAgICAgICAgICAgdHJ5OgogICAgICAgICAgICAgICAgICAgIGxpbWl0ID0gbWF4KDEsIG1pbigyMDAsIGludChxcy5nZXQoImxpbWl0IiwgWyI0MCJdKVswXSkpKQogICAgICAgICAgICAgICAgZXhjZXB0IFZhbHVlRXJyb3I6CiAgICAgICAgICAgICAgICAgICAgbGltaXQgPSA0MAogICAgICAgICAgICAgICAgcmV0dXJuIHNlbGYuX2pzb24oewogICAgICAgICAgICAgICAgICAgICJzdGVwcyI6IGFwcC5kYi5yZWNlbnRfc3RlcHMobGltaXQpLAogICAgICAgICAgICAgICAgICAgICJjYW5kaWRhdGVzIjogYXBwLmRiLnJlY2VudF9jYW5kaWRhdGVzKDYwKSwKICAgICAgICAgICAgICAgICAgICAicHJvcG9zYWxzIjogYXBwLmRiLnByb3Bvc2FscygyMCksCiAgICAgICAgICAgICAgICAgICAgInJldmlld3MiOiBhcHAuZGIucmV2aWV3cygxMCksCiAgICAgICAgICAgICAgICB9KQogICAgICAgICAgICBpZiBwYXRoID09ICIvYXBpL3NlYXQiOgogICAgICAgICAgICAgICAgcXMgPSBwYXJzZV9xcyhwYXJzZWQucXVlcnkpCiAgICAgICAgICAgICAgICBzZWF0X2lkID0gKHFzLmdldCgiaWQiKSBvciBbIiJdKVswXQogICAgICAgICAgICAgICAgc2VhdCA9IG5leHQoKHMgZm9yIHMgaW4gYXBwLnN0b3JlLmRhdGEuZ2V0KCJzZWF0cyIsIFtdKSBpZiBzWyJpZCJdID09IHNlYXRfaWQpLCBOb25lKQogICAgICAgICAgICAgICAgaWYgbm90IHNlYXQ6CiAgICAgICAgICAgICAgICAgICAgcmV0dXJuIHNlbGYuX2pzb24oeyJlcnJvciI6ICLZhdmB2YrYtCDZg9ix2LPZiiDYqNin2YTYp9iz2YUg2K/Zhy4ifSwgNDA0KQogICAgICAgICAgICAgICAgc3RlcHMgPSBhcHAuZGIuc3RlcHNfZm9yX3NlYXQoc2VhdF9pZCwgMzApCiAgICAgICAgICAgICAgICBsYXN0ID0gYXBwLnN0b3JlLmRhdGEuZ2V0KCJsYXN0X3J1biIpIG9yIHt9CiAgICAgICAgICAgICAgICBwbGFuID0gbGFzdC5nZXQoInBsYW4iKSBvciBbXQogICAgICAgICAgICAgICAgZG9uZV9rZXlzID0gc2V0KCkKICAgICAgICAgICAgICAgIGlmIGxhc3QuZ2V0KCJpZCIpOgogICAgICAgICAgICAgICAgICAgIGZvciBpdGVtIGluIGFwcC5kYi5ydW5fc3RlcHMobGFzdFsiaWQiXSk6CiAgICAgICAgICAgICAgICAgICAgICAgIGlmIChpdGVtLmdldCgic2VhdF9pZCIpID09IHNlYXRfaWQgYW5kIGl0ZW0uZ2V0KCJzdGF0dXMiKSA9PSAiZG9uZSIKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBhbmQgaXRlbS5nZXQoInRhc2tfa2V5IikpOgogICAgICAgICAgICAgICAgICAgICAgICAgICAgZG9uZV9rZXlzLmFkZChpdGVtWyJ0YXNrX2tleSJdKQogICAgICAgICAgICAgICAgcmVtYWluaW5nID0gW10KICAgICAgICAgICAgICAgIGlmIHNlYXRfaWQgPT0gInJldmlld2VyIiBhbmQgcGxhbjoKICAgICAgICAgICAgICAgICAgICByZW1haW5pbmcgPSBbdC5nZXQoInRpdGxlIiwgIiIpIGZvciB0IGluIHBsYW4KICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgaWYgdC5nZXQoInRpdGxlIikgYW5kIHQuZ2V0KCJ0aXRsZSIpIG5vdCBpbiBkb25lX2tleXNdCiAgICAgICAgICAgICAgICByZXR1cm4gc2VsZi5fanNvbih7CiAgICAgICAgICAgICAgICAgICAgInNlYXQiOiBkaWN0KHNlYXQsIHRva2Vuc190b2RheT1hcHAuZGIudG9rZW5zX3RvZGF5KHNlYXRfaWQpLAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBtb2RlbD1hcHAuY2ZnLm1vZGVsX2ZvcihzZWF0X2lkKSBpZiBzZWF0LmdldCgia2luZCIpID09ICJhZ2VudCIgZWxzZSAiIiksCiAgICAgICAgICAgICAgICAgICAgInN0ZXBzIjogc3RlcHMsCiAgICAgICAgICAgICAgICAgICAgInJlbWFpbmluZyI6IHJlbWFpbmluZywKICAgICAgICAgICAgICAgICAgICAicnVuIjogeyJpZCI6IGxhc3QuZ2V0KCJpZCIpLCAicmVxdWVzdCI6IGxhc3QuZ2V0KCJyZXF1ZXN0IiksCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAic3RhdHVzIjogbGFzdC5nZXQoInN0YXR1cyIpLCAiYXQiOiBsYXN0LmdldCgiYXQiKX0sCiAgICAgICAgICAgICAgICAgICAgImJ1c3kiOiBhcHAuY29tcGFueS5idXN5KCksCiAgICAgICAgICAgICAgICB9KQogICAgICAgICAgICBpZiBwYXRoID09ICIvYXBpL2RlbGl2ZXJhYmxlIjoKICAgICAgICAgICAgICAgIHFzID0gcGFyc2VfcXMocGFyc2VkLnF1ZXJ5KQogICAgICAgICAgICAgICAgbmFtZSwgdGV4dCA9IGFwcC5kZWxpdmVyYWJsZV90ZXh0KHFzLmdldCgicnVuX2lkIiwgWyJsYXN0Il0pWzBdKQogICAgICAgICAgICAgICAgcmV0dXJuIHNlbGYuX2pzb24oeyJuYW1lIjogbmFtZSwgInRleHQiOiB0ZXh0fSkKICAgICAgICAgICAgaWYgcGF0aCA9PSAiL2FwaS9yZXZpZXdzIjoKICAgICAgICAgICAgICAgIHJldHVybiBzZWxmLl9qc29uKHsicmV2aWV3cyI6IGFwcC5kYi5yZXZpZXdzKDEwKX0pCiAgICAgICAgICAgIGlmIHBhdGggPT0gIi9hcGkvaGVhbHRoIjoKICAgICAgICAgICAgICAgIHJldHVybiBzZWxmLl9qc29uKHsib2siOiBUcnVlLCAibW9kZSI6IGFwcC5jZmcubW9kZSwgIm1vZGVsIjogYXBwLmNmZy5tb2RlbCwKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAiYnVzeSI6IGFwcC5jb21wYW55LmJ1c3koKX0pCiAgICAgICAgICAgIHJldHVybiBzZWxmLl9zdGF0aWMocGF0aCkKCiAgICAgICAgZGVmIF9zdGF0aWMoc2VsZiwgcGF0aDogc3RyKSAtPiBOb25lOgogICAgICAgICAgICByZWwgPSAiaW5kZXguaHRtbCIgaWYgcGF0aCBpbiAoIi8iLCAiIikgZWxzZSBwYXRoLmxzdHJpcCgiLyIpCiAgICAgICAgICAgIHRhcmdldCA9IChhcHAub2ZmaWNlX2RpciAvIHJlbCkucmVzb2x2ZSgpCiAgICAgICAgICAgIGlmIGFwcC5vZmZpY2VfZGlyIG5vdCBpbiB0YXJnZXQucGFyZW50cyBhbmQgdGFyZ2V0ICE9IGFwcC5vZmZpY2VfZGlyIC8gImluZGV4Lmh0bWwiOgogICAgICAgICAgICAgICAgcmV0dXJuIHNlbGYuX3RleHQoItmF2LQg2YXYs9mF2YjYrSIsIDQwMykKICAgICAgICAgICAgaWYgbm90IHRhcmdldC5pc19maWxlKCk6CiAgICAgICAgICAgICAgICByZXR1cm4gc2VsZi5fdGV4dCgi2YXYtCDZhdmI2KzZiNivIiwgNDA0KQogICAgICAgICAgICBjdHlwZSA9IG1pbWV0eXBlcy5ndWVzc190eXBlKHN0cih0YXJnZXQpKVswXSBvciAiYXBwbGljYXRpb24vb2N0ZXQtc3RyZWFtIgogICAgICAgICAgICBpZiBjdHlwZS5zdGFydHN3aXRoKCJ0ZXh0LyIpIG9yIGN0eXBlIGluICgiYXBwbGljYXRpb24vamF2YXNjcmlwdCIsICJhcHBsaWNhdGlvbi9qc29uIik6CiAgICAgICAgICAgICAgICBjdHlwZSArPSAiOyBjaGFyc2V0PXV0Zi04IgogICAgICAgICAgICByZXR1cm4gc2VsZi5fc2VuZCgyMDAsIHRhcmdldC5yZWFkX2J5dGVzKCksIGN0eXBlKQoKICAgICAgICAjIC0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0gUE9TVAogICAgICAgIGRlZiBkb19QT1NUKHNlbGYpOiAgIyBub3FhOiBOODAyCiAgICAgICAgICAgIHBhdGggPSB1cmxwYXJzZShzZWxmLnBhdGgpLnBhdGgKICAgICAgICAgICAgaWYgcGF0aCA9PSAiL2FwaS9yZXZpZXciOgogICAgICAgICAgICAgICAgaWYgbm90IGFwcC5yZXZpZXdlcjoKICAgICAgICAgICAgICAgICAgICByZXR1cm4gc2VsZi5fanNvbih7ImVycm9yIjogItin2YTZhdix2KfYrNi52Kkg2KfZhNmK2YjZhdmK2Kkg2YXYtCDZhdiq2KfYrdipLiJ9LCA0MDApCiAgICAgICAgICAgICAgICB0aHJlYWRpbmcuVGhyZWFkKHRhcmdldD1hcHAucmV2aWV3ZXIucnVuLCBrd2FyZ3M9eyJtYW51YWwiOiBUcnVlfSwgZGFlbW9uPVRydWUpLnN0YXJ0KCkKICAgICAgICAgICAgICAgIHJldHVybiBzZWxmLl9qc29uKHsic3RhdHVzIjogInN0YXJ0ZWQifSwgMjAyKQogICAgICAgICAgICBpZiBwYXRoID09ICIvYXBpL3Jldmlldy9kZWNpZGUiOgogICAgICAgICAgICAgICAgZGF0YSA9IHNlbGYuX2JvZHkoKQogICAgICAgICAgICAgICAgaWYgbm90IGFwcC5yZXZpZXdlcjoKICAgICAgICAgICAgICAgICAgICByZXR1cm4gc2VsZi5fanNvbih7ImVycm9yIjogItin2YTZhdix2KfYrNi52Kkg2KfZhNmK2YjZhdmK2Kkg2YXYtCDZhdiq2KfYrdipLiJ9LCA0MDApCiAgICAgICAgICAgICAgICByZXN1bHQgPSBhcHAucmV2aWV3ZXIuZGVjaWRlKHN0cihkYXRhLmdldCgiaWQiKSBvciAiIiksIGJvb2woZGF0YS5nZXQoImFwcHJvdmVkIikpLAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBzdHIoZGF0YS5nZXQoIm5vdGUiKSBvciAiIikpCiAgICAgICAgICAgICAgICBjb2RlID0gMjAwIGlmIHJlc3VsdC5nZXQoInN0YXR1cyIpIGluICgiYXBwcm92ZWQiLCAicmVqZWN0ZWQiKSBlbHNlIDQwMAogICAgICAgICAgICAgICAgcmV0dXJuIHNlbGYuX2pzb24ocmVzdWx0LCBjb2RlKQogICAgICAgICAgICBpZiBwYXRoIG5vdCBpbiAoIi9hcGkvcnVuIiwgIi9hcGkvc2NhbiIpOgogICAgICAgICAgICAgICAgcmV0dXJuIHNlbGYuX2pzb24oeyJlcnJvciI6ICLZhdi0INmF2YjYrNmI2K8ifSwgNDA0KQogICAgICAgICAgICBkYXRhID0gc2VsZi5fYm9keSgpCiAgICAgICAgICAgIHRyeToKICAgICAgICAgICAgICAgIGlmIHBhdGggPT0gIi9hcGkvcnVuIjoKICAgICAgICAgICAgICAgICAgICByZXF1ZXN0ID0gc3RyKGRhdGEuZ2V0KCJyZXF1ZXN0Iikgb3IgIiIpLnN0cmlwKCkKICAgICAgICAgICAgICAgICAgICBydW5faWQgPSBhcHAuY29tcGFueS5zdGFydChyZXF1ZXN0LCBkYXRhLmdldCgiY2FuZGlkYXRlcyIpKQogICAgICAgICAgICAgICAgICAgIHJldHVybiBzZWxmLl9qc29uKHsicnVuX2lkIjogcnVuX2lkLCAic3RhdHVzIjogInJ1bm5pbmcifSwgMjAyKQogICAgICAgICAgICAgICAgcnVuX2lkID0gYXBwLmNvbXBhbnkuc3RhcnRfc2NhbigpCiAgICAgICAgICAgICAgICByZXR1cm4gc2VsZi5fanNvbih7InJ1bl9pZCI6IHJ1bl9pZCwgInN0YXR1cyI6ICJydW5uaW5nIn0sIDIwMikKICAgICAgICAgICAgZXhjZXB0IFZhbHVlRXJyb3IgYXMgZXhjOgogICAgICAgICAgICAgICAgcmV0dXJuIHNlbGYuX2pzb24oeyJlcnJvciI6IHN0cihleGMpfSwgNDAwKQogICAgICAgICAgICBleGNlcHQgUnVudGltZUVycm9yIGFzIGV4YzoKICAgICAgICAgICAgICAgIHJldHVybiBzZWxmLl9qc29uKHsiZXJyb3IiOiBzdHIoZXhjKX0sIDQwOSkKICAgICAgICAgICAgZXhjZXB0IEV4Y2VwdGlvbiBhcyBleGM6ICAjIG5vcWE6IEJMRTAwMQogICAgICAgICAgICAgICAgcmV0dXJuIHNlbGYuX2pzb24oeyJlcnJvciI6IGYi2K3YtdmEINiu2LfYozoge2V4Y30ifSwgNTAwKQoKICAgIHJldHVybiBIYW5kbGVyCgoKZGVmIG1ha2Vfc2VydmVyKGFwcDogQXBwLCBob3N0OiBzdHIsIHBvcnQ6IGludCkgLT4gVGhyZWFkaW5nSFRUUFNlcnZlcjoKICAgIHNlcnZlciA9IFRocmVhZGluZ0hUVFBTZXJ2ZXIoKGhvc3QsIHBvcnQpLCBtYWtlX2hhbmRsZXIoYXBwKSkKICAgIHNlcnZlci5kYWVtb25fdGhyZWFkcyA9IFRydWUKICAgIHJldHVybiBzZXJ2ZXIK
+"""سيرفر محلي صغير: بيقدّم المكتب وي كلّم الشركة."""
+from __future__ import annotations
+
+import json
+import mimetypes
+import threading
+from datetime import datetime
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from urllib.parse import parse_qs, urlparse
+
+mimetypes.add_type("application/javascript", ".js")
+mimetypes.add_type("text/css", ".css")
+
+
+def now_iso() -> str:
+    return datetime.now().astimezone().replace(microsecond=0).isoformat()
+
+
+class App:
+    def __init__(self, cfg, store, db, company, office_dir: Path, outputs_dir: Path,
+                 reviewer=None) -> None:
+        self.cfg = cfg
+        self.store = store
+        self.db = db
+        self.company = company
+        self.office_dir = Path(office_dir).resolve()
+        self.outputs_dir = Path(outputs_dir).resolve()
+        self.reviewer = reviewer
+
+    def state_payload(self) -> dict:
+        state = self.store.snapshot()
+        by_seat = self.db.tokens_by_seat_today()
+        for seat in state.get("seats", []):
+            seat["tokens_today"] = by_seat.get(seat["id"], 0)
+            seat["model"] = self.cfg.model_for(seat["id"]) if seat.get("kind") == "agent" else ""
+        totals = state.setdefault("totals", {})
+        totals["tokens_today"] = self.db.tokens_today()
+        totals["running"] = self.company.busy()
+        state["server_time"] = now_iso()
+        state["candidates"] = int(getattr(self.cfg, "candidates", 3) or 3)
+        return state
+
+    def deliverable_text(self, run_id: str | None) -> tuple[str, str]:
+        """بيرجع (اسم الملف، النص)."""
+        last = self.store.data.get("last_run") or {}
+        name = last.get("deliverable") if not run_id or run_id == "last" else f"{run_id}.md"
+        if not name:
+            return "", "لسه مفيش تسليم."
+        path = (self.outputs_dir / name).resolve()
+        if self.outputs_dir not in path.parents or not path.exists():
+            return name, "مش لاقي ملف التسليم."
+        return name, path.read_text(encoding="utf-8")
+
+
+def make_handler(app: App):
+    class Handler(BaseHTTPRequestHandler):
+        server_version = "AgentCompany/1.0"
+        protocol_version = "HTTP/1.1"
+
+        # ---------------------------------------------------------- أدوات
+        def _send(self, code: int, body: bytes, ctype: str) -> None:
+            self.send_response(code)
+            self.send_header("Content-Type", ctype)
+            self.send_header("Content-Length", str(len(body)))
+            self.send_header("Cache-Control", "no-store")
+            self.end_headers()
+            try:
+                self.wfile.write(body)
+            except (BrokenPipeError, ConnectionResetError):
+                pass
+
+        def _json(self, payload: dict, code: int = 200) -> None:
+            body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+            self._send(code, body, "application/json; charset=utf-8")
+
+        def _text(self, text: str, code: int = 200, ctype: str = "text/plain; charset=utf-8") -> None:
+            self._send(code, text.encode("utf-8"), ctype)
+
+        def log_message(self, fmt, *args):  # هادي في الكونسول
+            return
+
+        def _body(self) -> dict:
+            try:
+                length = int(self.headers.get("Content-Length") or 0)
+            except ValueError:
+                length = 0
+            if not length:
+                return {}
+            raw = self.rfile.read(length)
+            try:
+                data = json.loads(raw.decode("utf-8"))
+                return data if isinstance(data, dict) else {}
+            except (json.JSONDecodeError, UnicodeDecodeError):
+                return {}
+
+        # ---------------------------------------------------------- GET
+        def do_GET(self):  # noqa: N802
+            parsed = urlparse(self.path)
+            path = parsed.path
+            if path == "/api/state":
+                return self._json(app.state_payload())
+            if path == "/api/log":
+                qs = parse_qs(parsed.query)
+                try:
+                    limit = max(1, min(200, int(qs.get("limit", ["40"])[0])))
+                except ValueError:
+                    limit = 40
+                return self._json({
+                    "steps": app.db.recent_steps(limit),
+                    "candidates": app.db.recent_candidates(60),
+                    "proposals": app.db.proposals(20),
+                    "reviews": app.db.reviews(10),
+                })
+            if path == "/api/seat":
+                qs = parse_qs(parsed.query)
+                seat_id = (qs.get("id") or [""])[0]
+                seat = next((s for s in app.store.data.get("seats", []) if s["id"] == seat_id), None)
+                if not seat:
+                    return self._json({"error": "مفيش كرسي بالاسم ده."}, 404)
+                steps = app.db.steps_for_seat(seat_id, 30)
+                last = app.store.data.get("last_run") or {}
+                plan = last.get("plan") or []
+                done_keys = set()
+                if last.get("id"):
+                    for item in app.db.run_steps(last["id"]):
+                        if (item.get("seat_id") == seat_id and item.get("status") == "done"
+                                and item.get("task_key")):
+                            done_keys.add(item["task_key"])
+                remaining = []
+                if seat_id == "reviewer" and plan:
+                    remaining = [t.get("title", "") for t in plan
+                                 if t.get("title") and t.get("title") not in done_keys]
+                return self._json({
+                    "seat": dict(seat, tokens_today=app.db.tokens_today(seat_id),
+                                 model=app.cfg.model_for(seat_id) if seat.get("kind") == "agent" else ""),
+                    "steps": steps,
+                    "remaining": remaining,
+                    "run": {"id": last.get("id"), "request": last.get("request"),
+                            "status": last.get("status"), "at": last.get("at")},
+                    "busy": app.company.busy(),
+                })
+            if path == "/api/deliverable":
+                qs = parse_qs(parsed.query)
+                name, text = app.deliverable_text(qs.get("run_id", ["last"])[0])
+                return self._json({"name": name, "text": text})
+            if path == "/api/reviews":
+                return self._json({"reviews": app.db.reviews(10)})
+            if path == "/api/health":
+                return self._json({"ok": True, "mode": app.cfg.mode, "model": app.cfg.model,
+                                   "busy": app.company.busy()})
+            return self._static(path)
+
+        def _static(self, path: str) -> None:
+            rel = "index.html" if path in ("/", "") else path.lstrip("/")
+            target = (app.office_dir / rel).resolve()
+            if app.office_dir not in target.parents and target != app.office_dir / "index.html":
+                return self._text("مش مسموح", 403)
+            if not target.is_file():
+                return self._text("مش موجود", 404)
+            ctype = mimetypes.guess_type(str(target))[0] or "application/octet-stream"
+            if ctype.startswith("text/") or ctype in ("application/javascript", "application/json"):
+                ctype += "; charset=utf-8"
+            return self._send(200, target.read_bytes(), ctype)
+
+        # ---------------------------------------------------------- POST
+        def do_POST(self):  # noqa: N802
+            path = urlparse(self.path).path
+            if path == "/api/review":
+                if not app.reviewer:
+                    return self._json({"error": "المراجعة اليومية مش متاحة."}, 400)
+                threading.Thread(target=app.reviewer.run, kwargs={"manual": True}, daemon=True).start()
+                return self._json({"status": "started"}, 202)
+            if path == "/api/review/decide":
+                data = self._body()
+                if not app.reviewer:
+                    return self._json({"error": "المراجعة اليومية مش متاحة."}, 400)
+                result = app.reviewer.decide(str(data.get("id") or ""), bool(data.get("approved")),
+                                             str(data.get("note") or ""))
+                code = 200 if result.get("status") in ("approved", "rejected") else 400
+                return self._json(result, code)
+            if path not in ("/api/run", "/api/scan"):
+                return self._json({"error": "مش موجود"}, 404)
+            data = self._body()
+            try:
+                if path == "/api/run":
+                    request = str(data.get("request") or "").strip()
+                    run_id = app.company.start(request, data.get("candidates"))
+                    return self._json({"run_id": run_id, "status": "running"}, 202)
+                run_id = app.company.start_scan()
+                return self._json({"run_id": run_id, "status": "running"}, 202)
+            except ValueError as exc:
+                return self._json({"error": str(exc)}, 400)
+            except RuntimeError as exc:
+                return self._json({"error": str(exc)}, 409)
+            except Exception as exc:  # noqa: BLE001
+                return self._json({"error": f"حصل خطأ: {exc}"}, 500)
+
+    return Handler
+
+
+def make_server(app: App, host: str, port: int) -> ThreadingHTTPServer:
+    server = ThreadingHTTPServer((host, port), make_handler(app))
+    server.daemon_threads = True
+    return server

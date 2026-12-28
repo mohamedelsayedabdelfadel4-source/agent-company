@@ -1,1 +1,221 @@
-IyEvdXNyL2Jpbi9lbnYgcHl0aG9uMwoiIiLYqti02LrZitmEINin2YTYtNix2YPYqSDZhdix2Kkg2YjYp9it2K/YqSDigJQg2K/ZhyDYp9mE2YTZiiDYrNmK2Kog2YfYqCDYo9mD2LTZhtiyINio2YrZhtiv2Ycg2LnZhNmK2Ycg2YPZhCDZpSDYr9mC2KfZitmCLgoK2KjZitin2K7YryDYo9mI2YQg2YXZh9mF2Kkg2K3Yp9mE2KrZh9inIHBlbmRpbmcg2YXZhiB0YXNrcy5qc29u2Iwg2KjZiti02LrZkdmEINin2YTYtNix2YPYqSDYudmE2YrZh9in2Iwg2YjYqNi52K/ZitmGINio2YrZg9iq2KgKc3RhdGUuanNvbiDZiGxvZy5qc29uINin2YTZhNmKINi12YHYrdipINin2YTZhdmD2KrYqCDYqNiq2YLYsdin2YfZhS4g2YTZiCDZhdmB2YrYtCDZhdmB2KrYp9it2Iwg2KPZiCDZhdmB2YrYtCDZhdmH2YXYqdiMCtij2Ygg2KfZhNmD2YjYqtipINin2YTZitmI2YXZitipINiu2YTYtdiq2Iwg2KjZitmC2YHZhCDZhdmGINi62YrYsSDZhdinINmK2LrZitmR2LEg2K3Yp9is2KkuCgogICAgcHl0aG9uMyBwdWJsaXNoLnB5ICAgICAgICAgICAgIyDYp9mE2YTZiiDYp9mE2KPZg9i02YbYsiDYqNiq2LnZhdmE2YcKICAgIERFTU89MSBweXRob24zIHB1Ymxpc2gucHkgICAgICMg2KrYrNix2KjYqSDZhdmGINi62YrYsSDZhdmB2KrYp9itICjYqNiq2LnZhdmEINit2KfZhNipINi52LHYtikKIiIiCmZyb20gX19mdXR1cmVfXyBpbXBvcnQgYW5ub3RhdGlvbnMKCmltcG9ydCBqc29uCmltcG9ydCBvcwppbXBvcnQgc3lzCmltcG9ydCB0aW1lCmltcG9ydCB0cmFjZWJhY2sKZnJvbSBkYXRldGltZSBpbXBvcnQgZGF0ZXRpbWUKZnJvbSBwYXRobGliIGltcG9ydCBQYXRoCgpCQVNFID0gUGF0aChfX2ZpbGVfXykucmVzb2x2ZSgpLnBhcmVudApzeXMucGF0aC5pbnNlcnQoMCwgc3RyKEJBU0UpKQoKZnJvbSBjb21wYW55LmNvbmZpZyBpbXBvcnQgQ29uZmlnICAjIG5vcWE6IEU0MDIKZnJvbSBjb21wYW55LmRiIGltcG9ydCBEQiAgIyBub3FhOiBFNDAyCmZyb20gY29tcGFueS5sbG0gaW1wb3J0IExMTSAgIyBub3FhOiBFNDAyCmZyb20gY29tcGFueS5waXBlbGluZSBpbXBvcnQgQ29tcGFueSAgIyBub3FhOiBFNDAyCmZyb20gY29tcGFueS5yZXZpZXcgaW1wb3J0IERhaWx5UmV2aWV3ICAjIG5vcWE6IEU0MDIKZnJvbSBjb21wYW55LnN0YXRlIGltcG9ydCBTdGF0ZVN0b3JlICAjIG5vcWE6IEU0MDIKZnJvbSBjb21wYW55IGltcG9ydCBzZXR0aW5ncyBhcyBzZXR0aW5nc19tb2QgICMgbm9xYTogRTQwMgoKU1RBVEUgPSBCQVNFIC8gInN0YXRlLmpzb24iCkxPRyA9IEJBU0UgLyAibG9nLmpzb24iClRBU0tTID0gQkFTRSAvICJ0YXNrcy5qc29uIgpEQl9QQVRIID0gQkFTRSAvICJkYXRhIiAvICJjb21wYW55LmRiIgpPVVRQVVRTID0gQkFTRSAvICJvdXRwdXRzIgoKUlVOU19QRVJfREFZID0gaW50KG9zLmVudmlyb24uZ2V0KCJSVU5TX1BFUl9EQVkiLCAiNDgiKSBvciAiNDgiKQpSVU5fVElNRU9VVCA9IGludChvcy5lbnZpcm9uLmdldCgiUlVOX1RJTUVPVVQiLCAiMjQwIikgb3IgIjI0MCIpCkxPR19LRUVQID0gMjAwClNFVFRJTkdTID0gQkFTRSAvICJzZXR0aW5ncy5qc29uIgoKZGVmIGxvYWRfc2V0dGluZ3MoKSAtPiBkaWN0OgogICAgIiIi2KfZhNil2LnYr9in2K/Yp9iqINin2YTZhNmKINmE2YjYrdipINin2YTYqtit2YPZhSDYqNiq2YPYqtio2YfYpy4g2KPZiiDZgtmK2YXYqSDZhtin2YLYtdipINio2KrYsdis2Lkg2YTZhNin2YHYqtix2KfYttmKLiIiIgogICAgcmV0dXJuIHNldHRpbmdzX21vZC5sb2FkKFNFVFRJTkdTKQoKZGVmIHNldHRpbmdzX2NhcHMoZGF0YTogZGljdCkgLT4gZGljdDoKICAgIHJldHVybiBzZXR0aW5nc19tb2QuY2FwcyhkYXRhKQoKZGVmIGFwcGx5X3NldHRpbmdzKGNmZzogQ29uZmlnLCBkYXRhOiBkaWN0KSAtPiBOb25lOgogICAgIiIi2KfZhNmF2YjYr9mK2YQg2YjYp9mE2K3Yr9mI2K8g2YjYudiv2K8g2KfZhNmF2LHYtNit2YrZhiDYqNmK2KrYt9io2YLZiNinINi52YTZiSDYp9mE2KXYudiv2KfYr9in2Kog2YLYqNmEINij2Yog2LTYutmELiIiIgogICAgc2V0dGluZ3NfbW9kLmFwcGx5KGNmZywgZGF0YSkKCgpkZWYgbm93X2lzbygpIC0+IHN0cjoKICAgIHJldHVybiBkYXRldGltZS5ub3coKS5hc3RpbWV6b25lKCkucmVwbGFjZShtaWNyb3NlY29uZD0wKS5pc29mb3JtYXQoKQoKCmRlZiB0b2RheSgpIC0+IHN0cjoKICAgIHJldHVybiBkYXRldGltZS5ub3coKS5hc3RpbWV6b25lKCkuZGF0ZSgpLmlzb2Zvcm1hdCgpCgoKZGVmIGxvYWRfanNvbihwYXRoOiBQYXRoLCBkZWZhdWx0KToKICAgIHRyeToKICAgICAgICByZXR1cm4ganNvbi5sb2FkcyhwYXRoLnJlYWRfdGV4dChlbmNvZGluZz0idXRmLTgiKSkKICAgIGV4Y2VwdCAoT1NFcnJvciwgVmFsdWVFcnJvcik6CiAgICAgICAgcmV0dXJuIGRlZmF1bHQKCgpkZWYgd3JpdGVfanNvbihwYXRoOiBQYXRoLCBkYXRhKSAtPiBOb25lOgogICAgdG1wID0gcGF0aC53aXRoX3N1ZmZpeChwYXRoLnN1ZmZpeCArICIudG1wIikKICAgIHRtcC53cml0ZV90ZXh0KGpzb24uZHVtcHMoZGF0YSwgZW5zdXJlX2FzY2lpPUZhbHNlLCBpbmRlbnQ9MikgKyAiXG4iLCBlbmNvZGluZz0idXRmLTgiKQogICAgdG1wLnJlcGxhY2UocGF0aCkKCgpkZWYgcGF5bG9hZChjZmc6IENvbmZpZywgc3RvcmU6IFN0YXRlU3RvcmUsIGRiOiBEQikgLT4gZGljdDoKICAgICIiItmG2YHYsyDYp9mE2LTZg9mEINin2YTZhNmKINin2YTYs9mK2LHZgdixINin2YTZhdit2YTZiiDYqNmK2KjYudiq2YfYjCDYudi02KfZhiDYp9mE2LXZgdit2Kkg2KrYqNmC2Ykg2YjYp9it2K/YqSDZgdmKINin2YTYrdin2YTYqtmK2YYuIiIiCiAgICBzdGF0ZSA9IHN0b3JlLnNuYXBzaG90KCkKICAgIGJ5X3NlYXQgPSBkYi50b2tlbnNfYnlfc2VhdF90b2RheSgpCiAgICBmb3Igc2VhdCBpbiBzdGF0ZS5nZXQoInNlYXRzIiwgW10pOgogICAgICAgIHNlYXRbInRva2Vuc190b2RheSJdID0gYnlfc2VhdC5nZXQoc2VhdFsiaWQiXSwgMCkKICAgICAgICBzZWF0WyJtb2RlbCJdID0gY2ZnLm1vZGVsX2ZvcihzZWF0WyJpZCJdKSBpZiBzZWF0LmdldCgia2luZCIpID09ICJhZ2VudCIgZWxzZSAiIgogICAgdG90YWxzID0gc3RhdGUuc2V0ZGVmYXVsdCgidG90YWxzIiwge30pCiAgICB0b3RhbHNbInRva2Vuc190b2RheSJdID0gZGIudG9rZW5zX3RvZGF5KCkKICAgIHRvdGFsc1sicnVubmluZyJdID0gRmFsc2UKICAgIHN0YXRlWyJzZXJ2ZXJfdGltZSJdID0gbm93X2lzbygpCiAgICBzdGF0ZVsic2V0dGluZ3MiXSA9IGxvYWRfc2V0dGluZ3MoKQogICAgc3RhdGVbImNhbmRpZGF0ZXMiXSA9IGludChnZXRhdHRyKGNmZywgImNhbmRpZGF0ZXMiLCAzKSBvciAzKQogICAgcmV0dXJuIHN0YXRlCgoKQ0FORElEQVRFX0tFRVAgPSA2MApDQU5ESURBVEVfVEVYVCA9IDQwMDAKCgpkZWYgdHJpbV9jYW5kaWRhdGVzKGl0ZW1zOiBsaXN0W2RpY3RdKSAtPiBsaXN0W2RpY3RdOgogICAgb3V0ID0gW10KICAgIGZvciBpdGVtIGluIGl0ZW1zOgogICAgICAgIHJvdyA9IGRpY3QoaXRlbSkKICAgICAgICByb3dbIm91dHB1dCJdID0gKHJvdy5nZXQoIm91dHB1dCIpIG9yICIiKVs6Q0FORElEQVRFX1RFWFRdCiAgICAgICAgb3V0LmFwcGVuZChyb3cpCiAgICByZXR1cm4gb3V0CgoKZGVmIG1lcmdlZF9sb2coc3RhdGU6IGRpY3QsIGRiOiBEQikgLT4gZGljdDoKICAgICIiItin2YTYs9is2YQg2KjZitmD2YXZhCDZhdmGINiq2LTYutmK2YQg2YTZhNiq2LTYutmK2YTYjCDZhNij2YYg2YLYp9i52K/YqSDYp9mE2KjZitin2YbYp9iqINmG2YHYs9mH2Kcg2YXYtCDYqNiq2LHZgdi5INmF2Lkg2KfZhNix2YrYqNmILiIiIgogICAgZnJlc2ggPSBkYi5yZWNlbnRfc3RlcHMoTE9HX0tFRVApCiAgICBrbm93biA9IHtzdGVwLmdldCgiaWQiKSBmb3Igc3RlcCBpbiBmcmVzaH0KICAgIG9sZCA9IGxvYWRfanNvbihMT0csIHt9KSBvciB7fQogICAgc3RlcHMgPSBmcmVzaCArIFtzIGZvciBzIGluIChvbGQuZ2V0KCJzdGVwcyIpIG9yIFtdKSBpZiBzLmdldCgiaWQiKSBub3QgaW4ga25vd25dCiAgICBmcmVzaF9jYW5kcyA9IGRiLnJlY2VudF9jYW5kaWRhdGVzKENBTkRJREFURV9LRUVQKQogICAga25vd25fY2FuZHMgPSB7Yy5nZXQoImlkIikgZm9yIGMgaW4gZnJlc2hfY2FuZHN9CiAgICBvbGRfY2FuZHMgPSBbYyBmb3IgYyBpbiAob2xkLmdldCgiY2FuZGlkYXRlcyIpIG9yIFtdKSBpZiBjLmdldCgiaWQiKSBub3QgaW4ga25vd25fY2FuZHNdCiAgICByZXR1cm4gewogICAgICAgICJzdGVwcyI6IHN0ZXBzWzpMT0dfS0VFUF0sCiAgICAgICAgImNhbmRpZGF0ZXMiOiB0cmltX2NhbmRpZGF0ZXMoZnJlc2hfY2FuZHMgKyBvbGRfY2FuZHMpWzpDQU5ESURBVEVfS0VFUF0sCiAgICAgICAgInByb3Bvc2FscyI6IChzdGF0ZS5nZXQoInByb3Bvc2FscyIpIG9yIFtdKVs6MjBdLAogICAgICAgICJyZXZpZXdzIjogKHN0YXRlLmdldCgicmV2aWV3cyIpIG9yIFtdKVs6MTBdLAogICAgfQoKCmRlZiBydW5fb25lKGNmZzogQ29uZmlnLCBzdG9yZTogU3RhdGVTdG9yZSwgZGI6IERCLCByZXF1ZXN0OiBzdHIsCiAgICAgICAgICAgIGNhbmRpZGF0ZXM6IGludCB8IE5vbmUgPSBOb25lKSAtPiBkaWN0OgogICAgY29tcGFueSA9IENvbXBhbnkoY2ZnLCBzdG9yZSwgZGIsIExMTShjZmcpLCBPVVRQVVRTKQogICAgY29tcGFueS5zdGFydChyZXF1ZXN0LCBjYW5kaWRhdGVzKQogICAgZGVhZGxpbmUgPSB0aW1lLnRpbWUoKSArIFJVTl9USU1FT1VUCiAgICB3aGlsZSBjb21wYW55LmJ1c3koKSBhbmQgdGltZS50aW1lKCkgPCBkZWFkbGluZToKICAgICAgICB0aW1lLnNsZWVwKDEpCiAgICByZXR1cm4gc3RvcmUuZGF0YS5nZXQoImxhc3RfcnVuIikgb3Ige30KCgpkZWYgbWFpbigpIC0+IGludDoKICAgIGNmZyA9IENvbmZpZygpCiAgICBzZXR0aW5ncyA9IGxvYWRfc2V0dGluZ3MoKQogICAgYXBwbHlfc2V0dGluZ3MoY2ZnLCBzZXR0aW5ncykKICAgIGRlbW8gPSBvcy5lbnZpcm9uLmdldCgiREVNTyIsICIiKS5zdHJpcCgpIGluICgiMSIsICJ0cnVlIiwgInllcyIpCiAgICBtb2RlID0gb3MuZW52aXJvbi5nZXQoIk1PREUiLCAiIikuc3RyaXAoKS5sb3dlcigpIG9yICJydW4iCgogICAgaWYgbm90IGNmZy5hcGlfa2V5IGFuZCBub3QgZGVtbzoKICAgICAgICBwcmludCgi2YXZgdmK2LQgR0VNSU5JX0FQSV9LRVkg2YHZiiDYs9mK2YPYsdiq2LMg2KfZhNix2YrYqNmI2Iwg2YHZhdmB2YrYtCDYtNi62YQg2K3ZgtmK2YLZii4iKQogICAgICAgIHByaW50KCLYp9mE2LXZgdit2Kkg2YfYqtmB2LbZhCDYudmE2Ykg2KLYrtixINit2KfZhNipINmF2K3ZgdmI2LjYqdiMINmI2K/ZhyDYp9mE2YTZiiDYqNin2YrZhiDZgdmK2YfYpy4iKQogICAgICAgIHJldHVybiAwCgogICAgaWYgbW9kZSA9PSAicmV2aWV3IjoKICAgICAgICAjINiy2LHYp9ixIMKr2LHYp9is2Lkg2KfZhNmG2YfYp9ix2K/YqcK7INmB2Yog2KfZhNmE2YjYrdipINio2YrZiNi12YQg2YfZhtinOiDZhdix2KfYrNi52Kkg2KjYr9ix2Yog2KjYr9mEINiq2LTYutmK2YQg2YXZh9mF2KkuCiAgICAgICAgc3RvcmUgPSBTdGF0ZVN0b3JlKFNUQVRFLCBjZmcubW9kZSwgY2ZnLm1vZGVsKQogICAgICAgIGRiID0gREIoREJfUEFUSCkKICAgICAgICByZXZpZXdlciA9IERhaWx5UmV2aWV3KGNmZywgc3RvcmUsIGRiLCBMTE0oY2ZnKSwgQkFTRSAvICJkYXRhIikKICAgICAgICByZXN1bHQgPSByZXZpZXdlci5ydW4obWFudWFsPVRydWUpCiAgICAgICAgc3RhdGUgPSBwYXlsb2FkKGNmZywgc3RvcmUsIGRiKQogICAgICAgIHdyaXRlX2pzb24oU1RBVEUsIHN0YXRlKQogICAgICAgIHdyaXRlX2pzb24oTE9HLCBtZXJnZWRfbG9nKHN0YXRlLCBkYikpCiAgICAgICAgcHJpbnQoZiLZhdix2KfYrNi52Kk6IHtyZXN1bHQuZ2V0KCdzdGF0dXMnKX0g4oCUIHtyZXN1bHQuZ2V0KCdtZXNzYWdlJywgJycpfSIpCiAgICAgICAgcmV0dXJuIDAKCiAgICB0YXNrcyA9IGxvYWRfanNvbihUQVNLUywgW10pCiAgICBpZiBub3QgaXNpbnN0YW5jZSh0YXNrcywgbGlzdCk6CiAgICAgICAgcHJpbnQoInRhc2tzLmpzb24g2YXYtCDZgtin2YrZhdipLiDZhdi0INmH2LnZhdmEINit2KfYrNipLiIpCiAgICAgICAgcmV0dXJuIDAKICAgIHBlbmRpbmcgPSBbdCBmb3IgdCBpbiB0YXNrcyBpZiBpc2luc3RhbmNlKHQsIGRpY3QpIGFuZCB0LmdldCgic3RhdHVzIikgPT0gInBlbmRpbmciXQogICAgaWYgbm90IHBlbmRpbmc6CiAgICAgICAgcHJpbnQoItmF2YHZiti0INmF2YfYp9mFINmF2LPYqtmG2YrYqSDZgdmKIHRhc2tzLmpzb24uIikKICAgICAgICByZXR1cm4gMAogICAgdGFzayA9IHBlbmRpbmdbMF0KCiAgICBzdG9yZSA9IFN0YXRlU3RvcmUoU1RBVEUsIGNmZy5tb2RlLCBjZmcubW9kZWwpCiAgICBjb21wYW55X3N0YXRlID0gc3RvcmUuZGF0YS5zZXRkZWZhdWx0KCJjb21wYW55Iiwge30pCiAgICB1c2FnZSA9IGNvbXBhbnlfc3RhdGUuZ2V0KCJ1c2FnZSIpIG9yIHt9CiAgICBpZiB1c2FnZS5nZXQoImRhdGUiKSAhPSB0b2RheSgpOgogICAgICAgIHVzYWdlID0geyJkYXRlIjogdG9kYXkoKSwgInJ1bnMiOiAwfQogICAgaWYgaW50KHVzYWdlLmdldCgicnVucyIsIDApKSA+PSBSVU5TX1BFUl9EQVk6CiAgICAgICAgcHJpbnQoZiLYp9mE2YPZiNiq2Kkg2KfZhNmK2YjZhdmK2Kkg2K7ZhNi12KogKHt1c2FnZS5nZXQoJ3J1bnMnKX0ve1JVTlNfUEVSX0RBWX0pLiDYp9mE2LTYsdmD2Kkg2KrYsdis2Lkg2KjZg9ix2KkuIikKICAgICAgICByZXR1cm4gMAoKICAgIGRiID0gREIoREJfUEFUSCkKICAgIGRheV9jYXAgPSBzZXR0aW5nc19jYXBzKHNldHRpbmdzKVsicGVyX2RheSJdCiAgICBpZiBkYXlfY2FwIGFuZCBkYi50b2tlbnNfdG9kYXkoKSA+PSBkYXlfY2FwOgogICAgICAgIHByaW50KGYi2K3YryDYp9mE2KrZiNmD2YYg2KfZhNmK2YjZhdmKINiu2YTYtSAoe2RiLnRva2Vuc190b2RheSgpfS97ZGF5X2NhcH0pLiDYp9mE2LTYsdmD2Kkg2KrYsdis2Lkg2KjZg9ix2KkuIikKICAgICAgICByZXR1cm4gMAogICAgbGFzdCA9IHJ1bl9vbmUoY2ZnLCBzdG9yZSwgZGIsIHN0cih0YXNrLmdldCgicmVxdWVzdCIpIG9yICIiKSwgdGFzay5nZXQoImNhbmRpZGF0ZXMiKSkKCiAgICB1c2FnZVsicnVucyJdID0gaW50KHVzYWdlLmdldCgicnVucyIsIDApKSArIDEKICAgIHN0b3JlLnVwZGF0ZShsYW1iZGEgc3Q6IHN0WyJjb21wYW55Il0uX19zZXRpdGVtX18oInVzYWdlIiwgdXNhZ2UpKQoKICAgIHN0YXR1cyA9IGxhc3QuZ2V0KCJzdGF0dXMiKSBvciAidW5rbm93biIKICAgIGlmIHN0YXR1cyA9PSAicnVubmluZyI6CiAgICAgICAgIyDYp9mE2KrYtNi62YrZhCDZhNiz2Ycg2YXZg9mF2ZHZhNi0INmB2Yog2KfZhNmI2YLYqiDYp9mE2YXYs9mF2YjYrTog2KfZhNmF2YfZhdipINiq2LHYrNi5INmF2LPYqtmG2YrYqSDYstmKINmF2Kcg2YPYp9mG2KoKICAgICAgICBwcmludCgi2KfZhNiq2LTYutmK2YQg2YTYs9mHINi02LrZkdin2YQg2YjYrtmE2LUg2KfZhNmI2YLYqiDYp9mE2YXYs9mF2YjYrdiMINin2YTZhdmH2YXYqSDYsdis2LnYqiDZhdiz2KrZhtmK2KkuIikKICAgICAgICB0YXNrLnVwZGF0ZSh7InN0YXR1cyI6ICJwZW5kaW5nIiwgInJ1bl9pZCI6IGxhc3QuZ2V0KCJpZCIpIG9yICIifSkKICAgIGVsaWYgc3RhdHVzID09ICJibG9ja2VkIjoKICAgICAgICAjINin2YTZg9mI2KrYqSDYp9mE2YrZiNmF2YrYqTog2YXYtCDYutmE2LfYqSDYp9mE2YXZh9mF2KnYjCDZgdio2KrYsdis2Lkg2YXYs9iq2YbZitipINio2YPYsdipCiAgICAgICAgdGFzay51cGRhdGUoeyJzdGF0dXMiOiAicGVuZGluZyIsICJydW5faWQiOiBsYXN0LmdldCgiaWQiKSBvciAiIiwKICAgICAgICAgICAgICAgICAgICAgIm5vdGUiOiAobGFzdC5nZXQoImVycm9yIikgb3IgItin2YTZg9mI2KrYqSDYrtmE2LXYqiIpWzoyMDBdfSkKICAgIGVsc2U6CiAgICAgICAgdGFzay51cGRhdGUoewogICAgICAgICAgICAic3RhdHVzIjogImRvbmUiIGlmIHN0YXR1cyA9PSAiZG9uZSIgZWxzZSAiZmFpbGVkIiwKICAgICAgICAgICAgInJ1bl9pZCI6IGxhc3QuZ2V0KCJpZCIpIG9yICIiLAogICAgICAgICAgICAiZGVsaXZlcmFibGUiOiBsYXN0LmdldCgiZGVsaXZlcmFibGUiKSBvciAiIiwKICAgICAgICAgICAgImZpbmlzaGVkX2F0Ijogbm93X2lzbygpLAogICAgICAgIH0pCiAgICAgICAgaWYgc3RhdHVzICE9ICJkb25lIjoKICAgICAgICAgICAgdGFza1siZXJyb3IiXSA9IChsYXN0LmdldCgiZXJyb3IiKSBvciBzdGF0dXMpWzozMDBdCiAgICB3cml0ZV9qc29uKFRBU0tTLCB0YXNrcykKCiAgICBzdGF0ZSA9IHBheWxvYWQoY2ZnLCBzdG9yZSwgZGIpCiAgICB3cml0ZV9qc29uKFNUQVRFLCBzdGF0ZSkKICAgIHdyaXRlX2pzb24oTE9HLCBtZXJnZWRfbG9nKHN0YXRlLCBkYikpCiAgICBwcmludChmItiu2YTYtdiqOiB7c3RhdHVzfSDigJQge3Rhc2suZ2V0KCdyZXF1ZXN0JywgJycpWzo2MF19IikKICAgIGlmIHRhc2suZ2V0KCJkZWxpdmVyYWJsZSIpOgogICAgICAgIHByaW50KCLYp9mE2KrYs9mE2YrZhToiLCB0YXNrWyJkZWxpdmVyYWJsZSJdKQogICAgcmV0dXJuIDAKCgppZiBfX25hbWVfXyA9PSAiX19tYWluX18iOgogICAgdHJ5OgogICAgICAgIHJhaXNlIFN5c3RlbUV4aXQobWFpbigpKQogICAgZXhjZXB0IFN5c3RlbUV4aXQ6CiAgICAgICAgcmFpc2UKICAgIGV4Y2VwdCBFeGNlcHRpb246ICAjIG5vcWE6IEJMRTAwMSAtINij2Yog2LnYt9mEINio2LHZhdis2Yog2YTYp9iy2YUg2YrYqNin2YYg2KPYrdmF2LEg2YHZiiDYp9mE2KPZg9i02YbYsgogICAgICAgIHRyYWNlYmFjay5wcmludF9leGMoKQogICAgICAgIHJhaXNlIFN5c3RlbUV4aXQoMSkK
+#!/usr/bin/env python3
+"""تشغيل الشركة مرة واحدة — ده اللي جيت هب أكشنز بينده عليه كل ٥ دقايق.
+
+بياخد أول مهمة حالتها pending من tasks.json، بيشغّل الشركة عليها، وبعدين بيكتب
+state.json وlog.json اللي صفحة المكتب بتقراهم. لو مفيش مفتاح، أو مفيش مهمة،
+أو الكوتة اليومية خلصت، بيقفل من غير ما يغيّر حاجة.
+
+    python3 publish.py            # اللي الأكشنز بتعمله
+    DEMO=1 python3 publish.py     # تجربة من غير مفتاح (بتعمل حالة عرض)
+"""
+from __future__ import annotations
+
+import json
+import os
+import sys
+import time
+import traceback
+from datetime import datetime
+from pathlib import Path
+
+BASE = Path(__file__).resolve().parent
+sys.path.insert(0, str(BASE))
+
+from company.config import Config  # noqa: E402
+from company.db import DB  # noqa: E402
+from company.llm import LLM  # noqa: E402
+from company.pipeline import Company  # noqa: E402
+from company.review import DailyReview  # noqa: E402
+from company.state import StateStore  # noqa: E402
+from company import settings as settings_mod  # noqa: E402
+
+STATE = BASE / "state.json"
+LOG = BASE / "log.json"
+TASKS = BASE / "tasks.json"
+DB_PATH = BASE / "data" / "company.db"
+OUTPUTS = BASE / "outputs"
+
+RUNS_PER_DAY = int(os.environ.get("RUNS_PER_DAY", "48") or "48")
+RUN_TIMEOUT = int(os.environ.get("RUN_TIMEOUT", "240") or "240")
+LOG_KEEP = 200
+SETTINGS = BASE / "settings.json"
+
+def load_settings() -> dict:
+    """الإعدادات اللي لوحة التحكم بتكتبها. أي قيمة ناقصة بترجع للافتراضي."""
+    return settings_mod.load(SETTINGS)
+
+def settings_caps(data: dict) -> dict:
+    return settings_mod.caps(data)
+
+def apply_settings(cfg: Config, data: dict) -> None:
+    """الموديل والحدود وعدد المرشحين بيتطبقوا على الإعدادات قبل أي شغل."""
+    settings_mod.apply(cfg, data)
+
+
+def now_iso() -> str:
+    return datetime.now().astimezone().replace(microsecond=0).isoformat()
+
+
+def today() -> str:
+    return datetime.now().astimezone().date().isoformat()
+
+
+def load_json(path: Path, default):
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return default
+
+
+def write_json(path: Path, data) -> None:
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    tmp.replace(path)
+
+
+def payload(cfg: Config, store: StateStore, db: DB) -> dict:
+    """نفس الشكل اللي السيرفر المحلي بيبعته، عشان الصفحة تبقى واحدة في الحالتين."""
+    state = store.snapshot()
+    by_seat = db.tokens_by_seat_today()
+    for seat in state.get("seats", []):
+        seat["tokens_today"] = by_seat.get(seat["id"], 0)
+        seat["model"] = cfg.model_for(seat["id"]) if seat.get("kind") == "agent" else ""
+    totals = state.setdefault("totals", {})
+    totals["tokens_today"] = db.tokens_today()
+    totals["running"] = False
+    state["server_time"] = now_iso()
+    state["settings"] = load_settings()
+    state["candidates"] = int(getattr(cfg, "candidates", 3) or 3)
+    return state
+
+
+CANDIDATE_KEEP = 60
+CANDIDATE_TEXT = 4000
+
+
+def trim_candidates(items: list[dict]) -> list[dict]:
+    out = []
+    for item in items:
+        row = dict(item)
+        row["output"] = (row.get("output") or "")[:CANDIDATE_TEXT]
+        out.append(row)
+    return out
+
+
+def merged_log(state: dict, db: DB) -> dict:
+    """السجل بيكمل من تشغيل للتشغيل، لأن قاعدة البيانات نفسها مش بترفع مع الريبو."""
+    fresh = db.recent_steps(LOG_KEEP)
+    known = {step.get("id") for step in fresh}
+    old = load_json(LOG, {}) or {}
+    steps = fresh + [s for s in (old.get("steps") or []) if s.get("id") not in known]
+    fresh_cands = db.recent_candidates(CANDIDATE_KEEP)
+    known_cands = {c.get("id") for c in fresh_cands}
+    old_cands = [c for c in (old.get("candidates") or []) if c.get("id") not in known_cands]
+    return {
+        "steps": steps[:LOG_KEEP],
+        "candidates": trim_candidates(fresh_cands + old_cands)[:CANDIDATE_KEEP],
+        "proposals": (state.get("proposals") or [])[:20],
+        "reviews": (state.get("reviews") or [])[:10],
+    }
+
+
+def run_one(cfg: Config, store: StateStore, db: DB, request: str,
+            candidates: int | None = None) -> dict:
+    company = Company(cfg, store, db, LLM(cfg), OUTPUTS)
+    company.start(request, candidates)
+    deadline = time.time() + RUN_TIMEOUT
+    while company.busy() and time.time() < deadline:
+        time.sleep(1)
+    return store.data.get("last_run") or {}
+
+
+def main() -> int:
+    cfg = Config()
+    settings = load_settings()
+    apply_settings(cfg, settings)
+    demo = os.environ.get("DEMO", "").strip() in ("1", "true", "yes")
+    mode = os.environ.get("MODE", "").strip().lower() or "run"
+
+    if not cfg.api_key and not demo:
+        print("مفيش GEMINI_API_KEY في سيكرتس الريبو، فمفيش شغل حقيقي.")
+        print("الصفحة هتفضل على آخر حالة محفوظة، وده اللي باين فيها.")
+        return 0
+
+    if mode == "review":
+        # زرار «راجع النهاردة» في اللوحة بيوصل هنا: مراجعة بدري بدل تشغيل مهمة.
+        store = StateStore(STATE, cfg.mode, cfg.model)
+        db = DB(DB_PATH)
+        reviewer = DailyReview(cfg, store, db, LLM(cfg), BASE / "data")
+        result = reviewer.run(manual=True)
+        state = payload(cfg, store, db)
+        write_json(STATE, state)
+        write_json(LOG, merged_log(state, db))
+        print(f"مراجعة: {result.get('status')} — {result.get('message', '')}")
+        return 0
+
+    tasks = load_json(TASKS, [])
+    if not isinstance(tasks, list):
+        print("tasks.json مش قايمة. مش هعمل حاجة.")
+        return 0
+    pending = [t for t in tasks if isinstance(t, dict) and t.get("status") == "pending"]
+    if not pending:
+        print("مفيش مهام مستنية في tasks.json.")
+        return 0
+    task = pending[0]
+
+    store = StateStore(STATE, cfg.mode, cfg.model)
+    company_state = store.data.setdefault("company", {})
+    usage = company_state.get("usage") or {}
+    if usage.get("date") != today():
+        usage = {"date": today(), "runs": 0}
+    if int(usage.get("runs", 0)) >= RUNS_PER_DAY:
+        print(f"الكوتة اليومية خلصت ({usage.get('runs')}/{RUNS_PER_DAY}). الشركة ترجع بكرة.")
+        return 0
+
+    db = DB(DB_PATH)
+    day_cap = settings_caps(settings)["per_day"]
+    if day_cap and db.tokens_today() >= day_cap:
+        print(f"حد التوكن اليومي خلص ({db.tokens_today()}/{day_cap}). الشركة ترجع بكرة.")
+        return 0
+    last = run_one(cfg, store, db, str(task.get("request") or ""), task.get("candidates"))
+
+    usage["runs"] = int(usage.get("runs", 0)) + 1
+    store.update(lambda st: st["company"].__setitem__("usage", usage))
+
+    status = last.get("status") or "unknown"
+    if status == "running":
+        # التشغيل لسه مكمّلش في الوقت المسموح: المهمة ترجع مستنية زي ما كانت
+        print("التشغيل لسه شغّال وخلص الوقت المسموح، المهمة رجعت مستنية.")
+        task.update({"status": "pending", "run_id": last.get("id") or ""})
+    elif status == "blocked":
+        # الكوتة اليومية: مش غلطة المهمة، فبترجع مستنية بكرة
+        task.update({"status": "pending", "run_id": last.get("id") or "",
+                     "note": (last.get("error") or "الكوتة خلصت")[:200]})
+    else:
+        task.update({
+            "status": "done" if status == "done" else "failed",
+            "run_id": last.get("id") or "",
+            "deliverable": last.get("deliverable") or "",
+            "finished_at": now_iso(),
+        })
+        if status != "done":
+            task["error"] = (last.get("error") or status)[:300]
+    write_json(TASKS, tasks)
+
+    state = payload(cfg, store, db)
+    write_json(STATE, state)
+    write_json(LOG, merged_log(state, db))
+    print(f"خلصت: {status} — {task.get('request', '')[:60]}")
+    if task.get("deliverable"):
+        print("التسليم:", task["deliverable"])
+    return 0
+
+
+if __name__ == "__main__":
+    try:
+        raise SystemExit(main())
+    except SystemExit:
+        raise
+    except Exception:  # noqa: BLE001 - أي عطل برمجي لازم يبان أحمر في الأكشنز
+        traceback.print_exc()
+        raise SystemExit(1)
