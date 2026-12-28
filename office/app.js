@@ -262,13 +262,17 @@ function renderPlan() {
         deskIndex.set(dept.manager.id, node);
       }
       const staff = dept.staff;
-      const dw = 78, dh = 44, gapX = 18;
+      /* عدد الأعمدة بيتحسب من عدد الكراسي: لحد ٤ اتنين، وأكتر من كده تلاتة،
+         عشان الكرسي الخامس ما ينزلش فوق اللي قبله */
+      const cols = Math.max(1, Math.min(staff.length <= 4 ? 2 : 3, staff.length));
+      const rows = Math.max(1, Math.ceil(staff.length / cols));
+      const dw = cols >= 3 ? 70 : 78, dh = 44, gapX = cols >= 3 ? 12 : 18;
       staff.forEach((seat, i) => {
-        const row = Math.floor(i / 2);
-        const col = i % 2;
-        const inRow = Math.min(2, staff.length - row * 2);
+        const row = Math.floor(i / cols);
+        const col = i % cols;
+        const inRow = Math.min(cols, staff.length - row * cols);
         const x = zone.x + zone.w / 2 + (col - (inRow - 1) / 2) * (dw + gapX);
-        const y = zone.y + zone.h * (row === 0 ? 0.58 : 0.85);
+        const y = zone.y + zone.h * (0.58 + (rows > 1 ? row * (0.27 / (rows - 1)) : 0));
         const node = deskGroup(seat, x, y, dw, dh);
         g.appendChild(node);
         deskIndex.set(seat.id, node);
@@ -333,7 +337,8 @@ function seatRow(seat) {
   btn.setAttribute("data-seat", seat.id);
   btn.innerHTML =
     '<span class="p-dot" style="background:' + seat.statusColor + '"></span>' +
-    "<span class=\"p-main\"><b>" + D.esc(seat.name) + "</b><small>" + D.esc(seat.role) + "</small></span>" +
+    "<span class=\"p-main\"><b>" + D.esc(seat.name) + "</b><small>" + D.esc(seat.role) + "</small>" +
+      (seat.providerLabel ? '<small class="p-prov">' + D.esc(seat.providerLabel) + "</small>" : "") + "</span>" +
     '<span class="p-meta"><em>' + D.esc(seat.statusLabel) + "</em>" +
       (seat.tokens ? D.num(seat.tokens) + " توكن" : "—") + "</span>";
   row.appendChild(btn);
@@ -346,6 +351,10 @@ function seatRow(seat) {
         "<div><small>توكن</small><b>" + D.num(seat.tokens || 0) + "</b></div>" +
         "<div><small>المستوى</small><b>" + (seat.isManager ? "مدير" : seat.isHuman ? "مالك" : "موظف") + "</b></div>" +
         '<div class="wide"><small>الموديل</small><b>' + D.esc(seat.model || "—") + "</b></div>" +
+        (seat.providerLabel
+          ? "<div><small>المزود</small><b>" + D.esc(seat.providerLabel) + "</b></div>" +
+            "<div><small>حالة المزود</small><b>" + D.esc(seat.providerStatusLabel || "—") + "</b></div>"
+          : "") +
       "</div>" +
       '<div class="p-actions">' +
         '<button class="ask-btn" type="button" data-ask="' + D.esc(seat.id) + '">اسأله</button>' +

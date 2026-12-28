@@ -82,11 +82,18 @@
 
     const depts = (state.departments || []).map((d) => Object.assign({}, d));
     const byId = new Map(depts.map((d) => [d.id, d]));
+    /* اسم المزود بالعربي وحالته: الكارت لازم يقول مزوّده وموديله وحالته */
+    const provNames = new Map(((state.providers || []) || []).map((p) => [p.id, p.name_ar || p.name || p.id]));
     const seats = (state.seats || []).map((s) => {
       const dept = byId.get(s.dept) || { name: "", color: "#79838f" };
       const status = s.hired === false ? "unhired" : (s.status || "idle");
       const meta = STATUS[status] || STATUS.idle;
+      const provName = s.provider ? (provNames.get(s.provider) || s.provider) : "";
+      const provStatus = s.provider_status === "ready" ? "جاهز"
+        : s.provider_status === "needs_key" ? "محتاج مفتاح" : (s.provider_status || "");
       return Object.assign({}, s, {
+        providerLabel: provName ? provName + (provStatus ? " · " + provStatus : "") : "",
+        providerStatusLabel: provStatus,
         deptName: dept.name,
         deptColor: dept.color,
         isManager: s.manager === true,

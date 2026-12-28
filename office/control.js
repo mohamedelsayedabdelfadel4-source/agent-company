@@ -350,6 +350,11 @@ const SETTING_ROWS = [
   { key: "candidates", label: "عدد الموظفين في التشغيل", hint: "كام موظف بيشتغلوا على المهمة الواحدة (١–٤).", type: "number" },
   { key: "daily_review", label: "المراجعة اليومية", hint: "مدير المنتج يراجع النهاردة ويقترح حاجة واحدة.", type: "bool" },
   { key: "dry_run", label: "وضع التجربة", hint: "ردود من قوالب محلية من غير أي مفتاح — للتجربة بس.", type: "bool" },
+  { key: "autohire.enabled", label: "التوظيف التلقائي", hint: "الشركة توظّف كرسي لوحدها لو لقيت فجوة حقيقية ومزوّد مجاني جاهز.", type: "bool" },
+  { key: "autohire.per_run", label: "كراسي في التشغيل", hint: "أقصى عدد كراسي تتوظف في التشغيل الواحد (١–٣).", type: "number" },
+  { key: "autohire.max_total", label: "أقصى عدد كراسي", hint: "سقف التوظيف التلقائي كله. صفر = مفيش توظيف تلقائي.", type: "number" },
+  { key: "autohire.free_only", label: "مجاني بس", hint: "يوظّف على المزوّدين المجانيين بس، مش المدفوع.", type: "bool" },
+  { key: "autohire.min_score", label: "أقل درجة فجوة", hint: "الفجوة لازم تاخد الدرجة دي على ١٠٠ عشان تستاهل كرسي جديد.", type: "number" },
 ];
 
 function getPath(obj, path) {
@@ -418,7 +423,7 @@ async function renderCtl() {
     }
   });
   const extra = Object.keys(settings).filter((k) =>
-    ["model", "model_ladder", "caps", "candidates", "daily_review", "dry_run", "updated_at", "updated_by"].indexOf(k) < 0);
+    ["model", "model_ladder", "caps", "candidates", "daily_review", "dry_run", "autohire", "updated_at", "updated_by"].indexOf(k) < 0);
   if (extra.length) {
     html += '<div class="ctl-note">باقي المفاتيح في الملف: ' + D.esc(extra.join("، ")) + "</div>";
   }
@@ -519,6 +524,7 @@ async function renderCtl() {
     const payload = { action: "settings", caps: {} };
     box.querySelectorAll("[data-set]").forEach((input) => {
       const key = input.getAttribute("data-set");
+      if (key.indexOf("autohire.") === 0) return; /* بيتجمع تحت مفتاح autohire */
       if (key === "caps.per_day" || key === "caps.per_agent" || key === "caps.per_request") {
         payload.caps[key.split(".")[1]] = input.value;
       } else if (key === "model_ladder") {
@@ -528,8 +534,21 @@ async function renderCtl() {
       }
     });
     box.querySelectorAll("[data-bool]").forEach((node) => {
-      payload[node.getAttribute("data-bool")] = node.getAttribute("aria-pressed") === "true";
+      const key = node.getAttribute("data-bool");
+      if (key.indexOf("autohire.") === 0) return;
+      payload[key] = node.getAttribute("aria-pressed") === "true";
     });
+    /* التوظيف التلقائي: خمس قيم تحت مفتاح واحد في settings.json */
+    const auto = {};
+    ["enabled", "free_only"].forEach((k) => {
+      const node = box.querySelector('[data-bool="autohire.' + k + '"]');
+      if (node) auto[k] = node.getAttribute("aria-pressed") === "true";
+    });
+    ["per_run", "max_total", "min_score"].forEach((k) => {
+      const node = box.querySelector('[data-set="autohire.' + k + '"]');
+      if (node) auto[k] = node.value;
+    });
+    if (Object.keys(auto).length) payload.autohire = auto;
     const provPayload = {};
     box.querySelectorAll("[data-provider]").forEach((node) => {
       provPayload[node.getAttribute("data-provider")] = { model: node.value };

@@ -30,7 +30,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 6
     steps:
+      # التشغيل بياخد آخر كوميت على main وقت ما يبدأ فعلًا: تشغيل مستني في الطابور
+      # ما يشتغلش بإعدادات قديمة، والنتيجة ما تتضربش بالمهمة اللي بعده.
       - uses: actions/checkout@v4
+        with:
+          ref: main
 
       - uses: actions/setup-python@v5
         with:
@@ -89,4 +93,4 @@ jobs:
           git add -A
           git commit -m "company: run $(date -u +%Y-%m-%dT%H:%MZ) [skip ci]"
           # ممكن حد تاني يكون دفع في نفس اللحظة: نعيد المحاولة فوق أحدث كوميت
-          git push || (git pull --rebase --autostash && git push)
+          git push || (git pull --no-rebase -X ours --no-edit && git push)
