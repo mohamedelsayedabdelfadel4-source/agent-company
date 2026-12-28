@@ -517,6 +517,7 @@ function mdLite(text) {
   return safe
     .replace(/^#{1,4}\s*(.+)$/gm, "<b>$1</b>")
     .replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>")
+    .replace(/(^|\s)\*([^*\n]+)\*/g, "$1$2")
     .replace(/^-\s+/gm, "• ")
     .replace(/\n{2,}/g, "<br><br>")
     .replace(/\n/g, "<br>");
