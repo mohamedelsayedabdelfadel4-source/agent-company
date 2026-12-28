@@ -8,6 +8,11 @@
   },
   "daily_review": true,
   "dry_run": false,
-  "updated_at": "2026-12-28T16:34:00+02:00",
-  "updated_by": "محمد — الحد اليومي اتزود لـ 100,000 بعد ما 20,000 قفل الشركة قبل نص اليوم (الرقم بيتغير من هنا في أي وقت)"
+  "updated_at": "2026-12-28T15:09:27+00:00",
+  "updated_by": "محمد — من صفحة المكتب (٢٨‏/١٢‏/٢٠٢٦، ٥:٠٩:٢٧ م)",
+  "model_ladder": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.1-flash-lite",
+    "gemini-flash-lite-latest"
+  ]
 }
