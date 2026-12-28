@@ -347,9 +347,12 @@ function seatRow(seat) {
         "<div><small>المستوى</small><b>" + (seat.isManager ? "مدير" : seat.isHuman ? "مالك" : "موظف") + "</b></div>" +
         '<div class="wide"><small>الموديل</small><b>' + D.esc(seat.model || "—") + "</b></div>" +
       "</div>" +
-      (typeof canFire === "function" && canFire(seat)
-        ? '<div class="p-actions"><button class="fire-btn" type="button" data-fire="' + D.esc(seat.id) + '">شيل الكرسي</button></div>'
-        : "");
+      '<div class="p-actions">' +
+        '<button class="ask-btn" type="button" data-ask="' + D.esc(seat.id) + '">اسأله</button>' +
+        (typeof canFire === "function" && canFire(seat)
+          ? '<button class="fire-btn" type="button" data-fire="' + D.esc(seat.id) + '">شيل الكرسي</button>'
+          : "") +
+      "</div>";
     row.appendChild(det);
   }
   return row;
@@ -629,6 +632,13 @@ function wire() {
   });
 
   document.getElementById("team").addEventListener("click", (ev) => {
+    const ask = ev.target.closest("[data-ask]");
+    if (ask) {
+      ev.stopPropagation();
+      const seat = seatById(ask.getAttribute("data-ask"));
+      if (seat && typeof window.askSeat === "function") window.askSeat(seat);
+      return;
+    }
     const fire = ev.target.closest("[data-fire]");
     if (fire) {
       ev.stopPropagation();

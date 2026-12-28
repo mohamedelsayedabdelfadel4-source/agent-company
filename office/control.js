@@ -492,6 +492,163 @@ async function runAction(btn, action, label) {
   toast(out.msg, out.ok ? "ok" : "bad");
 }
 
+
+/* ---------- المحادثة مع الشركة ---------- */
+const CHAT = { asks: [], busy: false, open: false, seat: "" };
+
+async function loadAsks() {
+  try {
+    const res = await fetch("../asks.json?t=" + Date.now(), { cache: "no-store" });
+    if (res.ok) {
+      const data = await res.json();
+      CHAT.asks = Array.isArray(data) ? data : [];
+    }
+  } catch (e) { /* لسه */ }
+}
+
+function mdLite(text) {
+  const safe = D.esc(String(text || ""));
+  return safe
+    .replace(/^#{1,4}\s*(.+)$/gm, "<b>$1</b>")
+    .replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>")
+    .replace(/^-\s+/gm, "• ")
+    .replace(/\n{2,}/g, "<br><br>")
+    .replace(/\n/g, "<br>");
+}
+
+function chatOpen(open, seat) {
+  CHAT.open = open;
+  if (seat !== undefined) CHAT.seat = seat || "";
+  document.getElementById("chat").hidden = !open;
+  document.body.classList.toggle("chat-open", open);
+  if (open) renderChat();
+}
+
+function askMeta(a) {
+  const dept = a.dept ? ((DATA.byId.get(a.dept) || {}).name || a.dept) : "";
+  const seat = a.seat ? ((DATA.bySeat.get(a.seat) || {}).name || a.seat) : "";
+  return a.route === "manager" ? "المدير وزّع" : a.route === "dept" ? ("قسم " + dept) : ("كرسي " + seat);
+}
+
+function askStatus(a) {
+  if (a.status === "queued") return '<span class="chat-status">في الطابور…</span>';
+  if (a.status === "running") return '<span class="chat-status">بيتكتب…</span>';
+  if (a.status === "failed") return '<span class="chat-status">فشل</span>';
+  return "";
+}
+
+function renderAsk(a) {
+  const tasks = a.tasks || [];
+  const gaps = a.gaps || [];
+  const rows = tasks.map((t) => {
+    const who = t.seat_name || t.seat_id || "";
+    const dept = t.dept_name || t.dept || "";
+    return '<div class="dist">' + D.esc(dept) + (who ? " ← " + D.esc(who) : "") + "</div>";
+  }).join("");
+  const gapRows = gaps.map((g) =>
+    '<div class="gap">الجزء «' + D.esc(g.title || "") + "» مفيش له كرسي: " + D.esc(g.reason || "") + "</div>").join("");
+  return '<div class="msg me"><div class="bubble">' + D.esc(a.question) + '</div><div class="meta">' +
+      D.esc(askMeta(a)) + " · " + D.relTime(a.asked_at) + "</div></div>" +
+    '<div class="msg them"><div class="bubble">' +
+      (a.answer ? mdLite(a.answer) : (a.error ? "حصل خطأ: " + D.esc(a.error) : "لسه بيرد…")) +
+      "</div>" + rows + gapRows +
+      '<div class="meta">' + askStatus(a) + (a.tokens ? D.num(a.tokens) + " توكن" : "") + "</div></div>";
+}
+
+function renderChat() {
+  const body = document.getElementById("chat-body");
+  const title = document.getElementById("chat-title");
+  if (CHAT.seat) {
+    const seat = DATA.bySeat.get(CHAT.seat);
+    title.textContent = "شات " + ((seat && seat.name) || CHAT.seat);
+    const history = ((DATA.raw && DATA.raw.seat_chats) || {})[CHAT.seat] || [];
+    const asks = CHAT.asks.filter((a) => a.route === "seat" && a.seat === CHAT.seat);
+    const items = history.map((h) => ({
+      question: h.question, answer: h.answer, status: "done", asked_at: h.at || h.asked_at,
+      route: "seat", seat: CHAT.seat, tasks: [], gaps: [], tokens: 0,
+    })).concat(asks);
+    if (!items.length) {
+      body.innerHTML = '<div class="empty">مفيش كلام بينك وبين «' + D.esc((seat && seat.name) || "") +
+        "» لسه. اكتب سؤالك تحت.</div>";
+      return;
+    }
+    body.innerHTML = items.map(renderAsk).join("");
+    body.scrollTop = body.scrollHeight;
+    return;
+  }
+  title.textContent = "المحادثة";
+  if (!CHAT.asks.length) {
+    body.innerHTML = '<div class="empty">مفيش أسئلة لسه. اكتب سؤالك تحت واختار الوجهة.</div>';
+    return;
+  }
+  body.innerHTML = CHAT.asks.slice(-6).map(renderAsk).join("");
+  body.scrollTop = body.scrollHeight;
+}
+
+async function sendAsk(question, route, seat, dept) {
+  if (CHAT.busy) return;
+  const text = String(question || "").trim();
+  if (!text) { toast("اكتب السؤال الأول.", "bad"); return; }
+  if (route === "seat" && !seat) { toast("اختار كرسي من المخطط الأول.", "bad"); return; }
+  CHAT.busy = true;
+  chatOpen(true, route === "seat" ? seat : "");
+  const out = await api("ask", { question: text, route, seat, dept });
+  CHAT.busy = false;
+  if (!out.ok) { toast(out.msg, "bad"); return; }
+  toast(out.msg, "ok");
+  const before = CHAT.asks.length;
+  const started = Date.now();
+  const tick = async () => {
+    await loadAsks();
+    renderChat();
+    const fresh = CHAT.asks.slice(before);
+    const done = fresh.some((a) => a.status === "done");
+    if (done) { CHAT.busy = false; return; }
+    if (Date.now() - started < 480000) setTimeout(tick, 6000);
+    else toast("السؤال لسه بيتنفّذ — الرد هيظهر هنا أول ما يخلص.", "bad");
+  };
+  setTimeout(tick, 7000);
+}
+
+function wireChat() {
+  document.getElementById("chat-close").addEventListener("click", () => chatOpen(false));
+  const routeNode = document.getElementById("route");
+  const deptNode = document.getElementById("route-dept");
+  deptNode.innerHTML = DATA.depts.map((d) => '<option value="' + d.id + '">' + D.esc(d.name) + "</option>").join("");
+  routeNode.addEventListener("change", () => {
+    deptNode.hidden = routeNode.value !== "dept";
+  });
+  const submit = () => {
+    const route = routeNode.value;
+    const input = document.getElementById("req");
+    const question = input.value.trim();
+    if (!question) { input.focus(); return; }
+    const seat = route === "seat" ? selected : "";
+    if (route === "seat" && !seat) { toast("دوس على كرسي في المخطط الأول.", "bad"); return; }
+    input.value = "";
+    sendAsk(question, route, seat, route === "dept" ? deptNode.value : "");
+  };
+  document.getElementById("go").addEventListener("click", submit);
+  document.getElementById("req").addEventListener("keydown", (ev) => { if (ev.key === "Enter") submit(); });
+  document.getElementById("chat-send").addEventListener("click", () => {
+    const node = document.getElementById("chat-in");
+    const q = node.value.trim();
+    if (!q) return;
+    node.value = "";
+    sendAsk(q, routeNode.value, routeNode.value === "seat" ? selected : "", routeNode.value === "dept" ? deptNode.value : "");
+  });
+  loadAsks().then(renderChat);
+}
+
+function askSeat(seat) {
+  if (!seat) return;
+  document.getElementById("route").value = "seat";
+  document.getElementById("route-dept").hidden = true;
+  chatOpen(true, seat.id);
+  const node = document.getElementById("chat-in");
+  if (node) { node.value = ""; node.focus(); }
+}
+
 /* ---------- ربط ---------- */
 function initControl() {
   document.getElementById("add-btn").addEventListener("click", openHire);
@@ -516,6 +673,7 @@ function initControl() {
   });
   if (!document.getElementById("pane-ctl").hidden) renderCtl();
   loadExtra();
+  wireChat();
   fetch("../company/providers.json?t=" + Date.now(), { cache: "no-store" })
     .then((r) => (r.ok ? r.json() : null))
     .then((data) => { CTL.catalog = data; })

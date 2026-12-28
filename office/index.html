@@ -102,10 +102,28 @@
   </main>
 
   <footer class="composer">
-    <input id="req" type="text" placeholder="اكتب طلبك للشركة…" autocomplete="off" enterkeyhint="send">
-    <button class="go" id="go" type="button">شغّل</button>
-    <span class="note" id="note">وضع تجربة — الردود بتتكتب من قوالب محلية، من غير أي مفتاح.</span>
+    <select id="route" aria-label="الوجهة">
+      <option value="manager">المدير يوزّع</option>
+      <option value="dept">قسم</option>
+      <option value="seat">الكرسي المحدد</option>
+    </select>
+    <select id="route-dept" aria-label="القسم" hidden></select>
+    <input id="req" type="text" placeholder="اسأل الشركة…" autocomplete="off" enterkeyhint="send">
+    <button class="go" id="go" type="button">اسأل</button>
+    <span class="note" id="note">الأسئلة بتروح للمدير وهو يوزّع، أو لقسم، أو لكرسي واحد.</span>
   </footer>
+
+  <section class="chat" id="chat" hidden>
+    <div class="chat-head">
+      <b id="chat-title">المحادثة</b>
+      <button class="chat-close" id="chat-close" type="button" aria-label="قفل">×</button>
+    </div>
+    <div class="chat-body" id="chat-body"></div>
+    <div class="chat-foot">
+      <input id="chat-in" type="text" placeholder="اكمل السؤال…" autocomplete="off" enterkeyhint="send">
+      <button class="go" id="chat-send" type="button">ابعت</button>
+    </div>
+  </section>
 </div>
 <div class="modal" id="modal" hidden>
   <div class="modal-card" role="dialog" aria-modal="true">
