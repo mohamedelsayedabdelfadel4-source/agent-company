@@ -238,9 +238,20 @@ async function writeAction(btn, opts) {
     btn.classList.remove("busy");
     btn.textContent = label;
   }
+  /* حد المعدل: بنعدّ الثواني بدل ما نقول «استنى شوية» ونرمي المستخدم */
+  if (out && !out.ok && out.status === 429 && out.retry_after) {
+    let left = Math.max(1, Math.round(out.retry_after));
+    const tick = () => {
+      if (left <= 0) { toast("جرّب تاني دلوقتي.", "ok"); return; }
+      toast("فاضل " + left + " ثانية — جرّب تاني بعدها.", "bad");
+      left -= 1;
+      setTimeout(tick, 1000);
+    };
+    tick();
+  }
   if (out && out.ok) {
     if (o.onOk) o.onOk(out, secs);
-  } else if (o.onFail) {
+  } else if (o.onFail && !(out && out.status === 429)) {
     o.onFail(out, secs);
   }
   return out;
