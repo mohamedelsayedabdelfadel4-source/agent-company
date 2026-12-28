@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-28T18:05:00+00:00",
+  "checked_at": "2026-12-28T18:53:00+00:00",
   "run_id": "52353933424",
   "note": "نداء حقيقي صغير لكل مزوّد من ووركفلو providers (provider=all). اللي فشل بيخرج من التوزيع.",
   "providers": {
@@ -35,6 +35,13 @@
       "model": "deepseek-v4.1-flash",
       "reason": "429 Free requests are at capacity right now",
       "kind": "busy"
+    },
+    "openrouter": {
+      "ok": true,
+      "kind": "ok",
+      "model": "openrouter/free",
+      "checked_at": "2026-12-28T18:53:00+00:00",
+      "reason": "نداء حقيقي على مسار التحقق /api/v1/auth/key رجع 200 — المفتاح شغال واتحفظ في OPENROUTER_API_KEY"
     }
   }
 }
