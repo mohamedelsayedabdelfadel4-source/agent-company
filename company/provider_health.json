@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-28T18:54:00+00:00",
+  "checked_at": "2026-12-28T19:04:00+00:00",
   "run_id": "52353933424",
   "note": "نداء حقيقي صغير لكل مزوّد من ووركفلو providers (provider=all). اللي فشل بيخرج من التوزيع.",
   "providers": {
@@ -49,6 +49,13 @@
       "model": "llama-3.3-70b-versatile",
       "checked_at": "2026-12-28T18:54:00+00:00",
       "reason": "GET https://api.groq.com/openai/v1/models رجع 200 — المفتاح شغال واتحفظ في GROQ_API_KEY"
+    },
+    "deepseek": {
+      "ok": true,
+      "kind": "ok",
+      "model": "deepseek-flash",
+      "checked_at": "2026-12-28T19:04:00+00:00",
+      "reason": "GET https://api.deepseek.com/models رجع 200 — المفتاح شغال واتحفظ في DEEPSEEK_API_KEY"
     }
   }
 }
