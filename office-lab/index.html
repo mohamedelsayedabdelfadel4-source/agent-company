@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#08090c">
+<meta name="build" content="20261229-1219">
+<title>شركة محمد — المكتب</title>
+<link rel="stylesheet" href="fonts/fonts.css?v=20261229-1219">
+<link rel="stylesheet" href="style.css?v=20261229-1219">
+<link rel="stylesheet" href="control.css?v=20261229-1219">
+</head>
+<body>
+<div class="shell">
+  <header class="top">
+    <div class="brand">
+      <span class="mark">م</span>
+      <span class="brand-txt">
+        <b>شركة محمد</b>
+        <i>المكتب · الطابق الواحد</i>
+        <i class="build" id="build-line">نسخة 20261229-1219</i>
+      </span>
+    </div>
+
+    <div class="metrics" id="metrics"></div>
+
+    <div class="meta">
+      <button class="act" id="add-btn" type="button">＋ موظف</button>
+      <span class="chip" id="mode">…</span>
+      <span class="stamp" id="stamp"></span>
+    </div>
+  </header>
+
+  <div class="statusbar" id="statusbar" hidden>
+    <span class="sb-tag">آخر خطأ</span>
+    <span class="sb-txt" id="sb-txt"></span>
+    <button class="sb-x" id="sb-x" type="button" aria-label="قفل">×</button>
+  </div>
+
+  <main class="main">
+    <section class="stage" id="stage">
+      <svg id="plan" preserveAspectRatio="xMidYMin meet" aria-label="مخطط المكتب" role="img"></svg>
+      <div class="tip" id="tip" hidden></div>
+      <button class="panel-btn" id="panel-btn" type="button">الفريق والسجل</button>
+      <div class="stage-foot">
+        <div class="legend">
+          <span><i style="background:#4fbf8f"></i>شغّال</span>
+          <span><i style="background:#d8a447"></i>مستني</span>
+          <span><i style="background:#6a9bd8"></i>خلّص</span>
+          <span><i style="background:#79838f"></i>واقف</span>
+        </div>
+        <div class="sheet" id="sheet"></div>
+      </div>
+    </section>
+
+    <aside class="rail" id="rail">
+      <div class="sheet-head"><span>المكتب</span><button class="sheet-close" id="sheet-close" type="button" aria-label="قفل">×</button></div>
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-tab="team" type="button" role="tab">الفريق</button>
+        <button class="tab" data-tab="log" type="button" role="tab">السجل</button>
+        <button class="tab" data-tab="props" type="button" role="tab">المقترحات</button>
+        <button class="tab" data-tab="cands" type="button" role="tab">الترشيحات</button>
+        <button class="tab" data-tab="hr" type="button" role="tab">الموارد البشرية</button>
+        <button class="tab" data-tab="ctl" type="button" role="tab">التحكم</button>
+      </div>
+
+      <div class="pane" id="pane-team">
+        <div class="rail-head">
+          <div class="eyebrow">القسم</div>
+          <h2 id="dept-name"><span class="dot" id="dept-dot"></span><span id="dept-label">—</span></h2>
+          <p id="dept-sub"></p>
+        </div>
+        <div class="dept-sum" id="dept-sum"></div>
+        <div class="team" id="team"></div>
+      </div>
+
+      <div class="pane" id="pane-log" hidden>
+        <div class="rail-head">
+          <div class="eyebrow">آخر الحركة بين الكراسي</div>
+          <h2>السجل</h2>
+          <p id="log-sub">تسليمات وأحكام وطلبات، من غير تكرار.</p>
+        </div>
+        <div class="log" id="flow"></div>
+      </div>
+
+      <div class="pane" id="pane-props" hidden>
+        <div class="rail-head">
+          <div class="eyebrow">المراجعة اليومية والمحدّث</div>
+          <h2>المقترحات</h2>
+          <p id="props-sub">أي اقتراح بيتوقف لحد ما محمد يوافق.</p>
+        </div>
+        <div class="cards" id="props"></div>
+      </div>
+
+      <div class="pane" id="pane-cands" hidden>
+        <div class="rail-head">
+          <div class="eyebrow">مسؤول التوظيف</div>
+          <h2>الترشيحات</h2>
+          <p id="cands-sub">المرشحين اللي بيسدّوا فجوة في الكراسي.</p>
+        </div>
+        <div class="cards" id="cands"></div>
+      </div>
+      <div class="pane" id="pane-hr" hidden>
+        <div class="rail-head">
+          <div class="eyebrow">تقييم ومكافأة وعقاب وإجازات ومشاعر وتصعيد</div>
+          <h2>الموارد البشرية</h2>
+          <p id="hr-sub">درجة ومزاج ومرتب وحضور كل موظف، والتصعيدات المفتوحة ولائحة الشركة.</p>
+        </div>
+        <div class="cards" id="hr"></div>
+      </div>
+      <div class="pane" id="pane-ctl" hidden>
+        <div class="rail-head">
+          <div class="eyebrow">كل حاجة ليها خيار — والخيار هنا</div>
+          <h2>التحكم</h2>
+          <p id="ctl-sub">التشغيل والإعدادات، من غير ما تفتح جيت هب.</p>
+        </div>
+        <div class="ctl" id="ctl"></div>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="composer">
+    <select id="route" aria-label="الوجهة">
+      <option value="manager">المدير يوزّع</option>
+      <option value="dept">قسم</option>
+      <option value="seat">الكرسي المحدد</option>
+      <option value="task">مهمة للطابور</option>
+    </select>
+    <select id="route-dept" aria-label="القسم" hidden></select>
+    <input id="req" type="text" placeholder="اسأل الشركة…" autocomplete="off" enterkeyhint="send">
+    <button class="go" id="go" type="button">اسأل</button>
+    <span class="note" id="note">الأسئلة بتروح للمدير وهو يوزّع، أو لقسم، أو لكرسي واحد.</span>
+  </footer>
+
+  <section class="chat" id="chat" hidden>
+    <div class="chat-head">
+      <b id="chat-title">المحادثة</b>
+      <button class="chat-close" id="chat-close" type="button" aria-label="قفل">×</button>
+    </div>
+    <div class="chat-body" id="chat-body"></div>
+    <div class="chat-foot">
+      <input id="chat-in" type="text" placeholder="اكمل السؤال…" autocomplete="off" enterkeyhint="send">
+      <button class="go" id="chat-send" type="button">ابعت</button>
+    </div>
+  </section>
+</div>
+<div class="modal" id="modal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true">
+    <div class="modal-head"><b id="modal-title">—</b><button class="modal-close" id="modal-close" type="button" aria-label="قفل">×</button></div>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+<div class="toast" id="toast" hidden></div>
+<div class="build-pill" id="build-pill" hidden>
+  <span>فيه نسخة أحدث من الصفحة.</span>
+  <button id="build-go" type="button">اعمل ريفريش</button>
+  <button id="build-later" type="button" aria-label="بعدين">×</button>
+</div>
+
+<!-- API واحد في مكان واحد: بروكسي pages.dev اللي بيوصل من مصر (workers.dev محجوب على شبكات مصرية) -->
+<script>window.OFFICE_API = "https://agent-company-api.pages.dev/api";</script>
+<script src="data.js?v=20261229-1219"></script>
+<script src="app.js?v=20261229-1219"></script>
+<script src="control.js?v=20261229-1219"></script>
+</body>
+</html>
