@@ -342,18 +342,20 @@ class Company:
         def mutate(state: dict) -> None:
             totals = state.setdefault("totals", {})
             totals["running"] = False
-            # اللفة اللي وقفها سقف التوكن مش مهمة فاشلة: بتتحسب «واقفة» عشان
-            # العدّاد ما يقولش ٤٩ فشل والطابور كله واقف على السقف.
-            totals["tasks_blocked"] = int(totals.get("tasks_blocked", 0)) + 1
+            # اللفة اللي وقفها سقف التوكن مش مهمة: مفيش مهمة اتلمست أصلًا.
+            # فبتتحسب «وقفة» في عدّاد اللفات (runs_capped)، ومش بتزوّد عدّاد
+            # المهام المتوقفة — قبل كده كل وقفة سقف كانت بتزيد «مهام blocked»
+            # والمكتب يقول ٢٦ مهمة متوقفة والطابور مفيهوش غير ٥.
+            totals["runs_capped"] = int(totals.get("runs_capped", 0)) + 1
             state["company"]["blocked_until"] = "غدًا"
             state["company"]["blocked_reason"] = message
-            state["last_run"] = {"id": run_id, "request": request, "status": "blocked",
+            state["last_run"] = {"id": run_id, "request": request, "status": "capped",
                                  "error": message, "at": now_iso(), "deliverable": ""}
         self.store.update(mutate)
         self.store.reset_statuses()
         self._escalate("orchestrator", message, run_id=run_id,
                        task=request[:80])
-        self.db.finish_run(run_id, "blocked", 0, message)
+        self.db.finish_run(run_id, "capped", 0, message)
         print(f"[سقف] {message}")
 
     def _guarded_scan(self, run_id: str) -> None:

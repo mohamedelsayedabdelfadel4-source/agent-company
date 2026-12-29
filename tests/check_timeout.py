@@ -144,13 +144,18 @@ def check_force_bypasses_gap() -> None:
     print("force من المكتب بيتخطى الفاصل")
 
 
-def check_blocked_run_not_counted() -> None:
-    """اللفة اللي وقفها السقف مش بتتحسب في كوتة اليوم."""
+def check_capped_run_not_counted() -> None:
+    """اللفة اللي وقفها السقف (capped) مش بتتحسب في كوتة اليوم.
+
+    اللفة اللي البوابة منعتها (blocked) لفة حقيقية: موديلات اشتغلت وتوكن
+    اتصرف، فبتتحسب — وإلا الدفعة كانت هتلف على المهام مجانًا.
+    """
     assert publish.counts_as_run("done") is True
     assert publish.counts_as_run("needs_human") is True
     assert publish.counts_as_run("timeout") is True
-    assert publish.counts_as_run("blocked") is False
-    print("اللفة الواقفة على السقف مش بتاكل من كوتة اليوم")
+    assert publish.counts_as_run("blocked") is True
+    assert publish.counts_as_run("capped") is False
+    print("اللفة الواقفة على السقف مش بتاكل من كوتة اليوم، والموقوفة على البوابة بتاكل")
 
 
 def check_log_keeps_a_full_day() -> None:
@@ -165,7 +170,7 @@ def main() -> int:
     check_batch_budget_guard()
     check_min_run_gap()
     check_force_bypasses_gap()
-    check_blocked_run_not_counted()
+    check_capped_run_not_counted()
     check_log_keeps_a_full_day()
     print("التشغيل اللي بيخلص وقته بيتقفل بحقيقته، والمهمة بتاخد قرارها.")
     return 0

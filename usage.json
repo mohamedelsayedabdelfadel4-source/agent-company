@@ -6,7 +6,7 @@
   "runs_per_day": 48,
   "tasks": {
     "tasks_done": 9,
-    "tasks_blocked": 26,
+    "tasks_blocked": 4,
     "tasks_failed": 49
   },
   "seats": {
@@ -68,5 +68,6 @@
     "a11y": 2161,
     "legal": 0,
     "custom": 3999
-  }
+  },
+  "runs_capped": 22
 }

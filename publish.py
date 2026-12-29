@@ -194,6 +194,9 @@ def usage_payload(state: dict, db: DB) -> dict:
         "runs_per_day": RUNS_PER_DAY,
         "tasks": {k: int(totals.get(k) or 0)
                   for k in ("tasks_done", "tasks_blocked", "tasks_failed")},
+        # وقفات سقف التوكن لفات، مش مهام: بتتحسب لوحدها عشان العدّاد ما يقولش
+        # «٢٦ مهمة متوقفة» والطابور مفيهوش غير ٥.
+        "runs_capped": int(totals.get("runs_capped") or 0),
         "seats": seats,
     }
 
@@ -324,6 +327,16 @@ def task_outcome(last: dict) -> tuple[str, dict]:
             "gate_error": str((last or {}).get("blocked_reason")
                               or "بوابة الملفات ما اشتغلتش")[:300],
         }
+    if gate == "deferred":
+        # «مؤجل» مش رفض: الملف ما اتقيمش أصلًا لأن كراسي الجودة كانت على سقف
+        # التوكن. دي وقفة شركة، مش فشل مهمة — المهمة ترجع الطابور زي ما هي
+        # من غير ما تحرق محاولة، بدل ما تتقفل blocked وهي ما اتلمستش.
+        return "capped", {
+            "run_id": (last or {}).get("id") or "",
+            "deliverable": (last or {}).get("deliverable") or "",
+            "capped_reason": str((last or {}).get("blocked_reason")
+                                 or "مراجعة الجودة مؤجلة — كراسي الجودة على سقف التوكن")[:300],
+        }
     reason = str((last or {}).get("blocked_reason") or "").strip()
     if not reason:
         security_ = project.get("security")
@@ -354,10 +367,11 @@ def task_outcome(last: dict) -> tuple[str, dict]:
 def counts_as_run(status: str) -> bool:
     """هل اللفة دي تتحسب في كوتة اليوم؟
 
-    اللفة اللي وقفها سقف التوكن مش لفة: مفيش موديل اشتغل. لو اتحسبت، الدفعة
-    الواحدة بتحرق ٦ أرقام من الكوتة وهي واقفة مكانها.
+    اللفة اللي وقفها سقف التوكن (`capped`) مش لفة: مفيش موديل اشتغل. لو اتحسبت،
+    الدفعة الواحدة بتحرق ٦ أرقام من الكوتة وهي واقفة مكانها. اللفة اللي البوابة
+    منعتها (`blocked`) لفة حقيقية — موديلات اشتغلت وتوكن اتصرف — فبتتحسب.
     """
-    return status != "blocked"
+    return status != "capped"
 
 
 def batch_time_left(started: float, now: float | None = None,
@@ -482,7 +496,13 @@ def apply_outcome(task: dict, last: dict) -> str:
     """بيقفل مهمة واحدة على نتيجة تشغيلها ويرجع حالتها."""
     status = last.get("status") or "unknown"
     outcome, fields = task_outcome(last)
-    if outcome == "gate_error":
+    if outcome == "capped":
+        # وقفة سقف توكن عند البوابة: المهمة ترجع الطابور بنفس حالتها، ومفيش
+        # محاولة بتتحرق — المحاولات محسوبة على غلط المهمة، والسقف مش غلطتها.
+        print("مراجعة الجودة مؤجلة (سقف توكن) — المهمة رجعت الطابور.")
+        task.update({"status": "pending", "run_id": fields.get("run_id") or "",
+                     "note": str(fields.get("capped_reason") or "")[:200]})
+    elif outcome == "gate_error":
         tries = int(task.get("retries") or 0) + 1
         if tries <= 2:
             task.update({"status": "pending", "retries": tries, **fields,
@@ -511,8 +531,9 @@ def apply_outcome(task: dict, last: dict) -> str:
         # تشغيل لسه شغّال فعلًا (سيرفر محلي): المهمة ترجع مستنية زي ما كانت
         print("التشغيل لسه شغّال وخلص الوقت المسموح، المهمة رجعت مستنية.")
         task.update({"status": "pending", "run_id": last.get("id") or ""})
-    elif status == "blocked":
-        # الكوتة اليومية: مش غلطة المهمة، فبترجع مستنية بكرة
+    elif status in ("blocked", "capped"):
+        # وقفة سقف التوكن (على مستوى الشركة): مش غلطة المهمة، فبترجع مستنية
+        # بكرة زي ما هي. الحالة اللي البوابة منعتها بتتاخد فوق، مش هنا.
         task.update({"status": "pending", "run_id": last.get("id") or "",
                      "note": (last.get("error") or "الكوتة خلصت")[:200]})
     else:
@@ -666,13 +687,13 @@ def main() -> int:
         if counts_as_run(status):
             usage["runs"] = int(usage.get("runs", 0)) + 1
             store.update(lambda st: st["company"].__setitem__("usage", usage))
-        else:
-            # اللفة وقفت على السقف: مش لفة حقيقية، ومفيش فايدة نجرّب باقي
-            # الدفعة — كل محاولة كانت بتحرق رقم من كوتة اليوم على الفاضي.
-            write_json(TASKS, tasks)
-            print("الشركة وقفت على السقف — باقي الدفعة يستنى بكرة.")
-            break
         write_json(TASKS, tasks)
+        if status == "capped":
+            # اللفة وقفت على سقف التوكن: مش لفة حقيقية، ومفيش فايدة نجرّب باقي
+            # الدفعة — كل محاولة كانت بتحرق رقم من كوتة اليوم على الفاضي،
+            # والمهمة اللي بعدها هتوقف على نفس السقف. الدفعة تقف هنا.
+            print("الشركة وقفت على سقف الكرسي — باقي الدفعة يستنى.")
+            break
         # الحالة والسجل بيتكتبوا بعد كل مهمة، مش في آخر اللفة بس: لو الجوب
         # اتقتل (سقف الوقت) الشغل اللي خلص لازم يفضل مسجّل، والتوكن ما يضيعش.
         state_now = payload(cfg, store, db)

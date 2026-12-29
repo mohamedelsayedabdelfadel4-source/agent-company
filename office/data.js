@@ -197,6 +197,7 @@
       if (t.tasks_done != null) totals.tasks_done = t.tasks_done;
       if (t.tasks_blocked != null) totals.tasks_blocked = t.tasks_blocked;
       if (t.tasks_failed != null) totals.tasks_failed = t.tasks_failed;
+      if (t.runs_capped != null) totals.runs_capped = t.runs_capped;
     }
 
     return {

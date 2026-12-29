@@ -502,6 +502,17 @@ function renderTeam() {
   seats.forEach((seat) => team.appendChild(seatRow(seat)));
 }
 
+/* حالة آخر تشغيل بالعربي: الأسماء الخام (blocked/capped) ما تظهرش للمكتب */
+const RUN_LABEL = {
+  done: "خلّص",
+  blocked: "موقوف على البوابة",
+  capped: "واقف على سقف الكرسي",
+  needs_human: "محتاج قرار",
+  failed: "فشل",
+  timeout: "خلص وقته",
+  running: "شغّال",
+};
+
 function renderLog() {
   const flow = document.getElementById("flow");
   const list = dedupHandoffs().slice(0, 8);
@@ -510,7 +521,7 @@ function renderLog() {
   if (run) {
     html += '<div class="run-card">' +
       '<div class="run-top"><b>آخر تشغيل</b><span class="chip ' + (run.status === "done" ? "ok" : "") + '">' +
-        D.esc(run.status === "done" ? "خلّص" : run.status) + "</span></div>" +
+        D.esc(RUN_LABEL[run.status] || run.status) + "</span></div>" +
       '<p class="run-req">' + D.esc(run.request || "") + "</p>" +
       '<div class="run-nums"><span>' + D.num(run.tokens || 0) + " توكن</span><span>" +
         D.clock(run.at) + "</span></div>" +
