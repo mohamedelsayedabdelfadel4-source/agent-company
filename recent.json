@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-29T12:19:58+00:00",
+  "at": "2026-12-29T13:00:54+00:00",
   "steps": [
     {
       "id": "step-f2d9d37259",
@@ -128,20 +128,6 @@
       "ended_at": "2026-12-29T07:54:38+00:00"
     },
     {
-      "id": "step-fbc6f44f76",
-      "run_id": "run-20261229-075023-d581",
-      "seat_id": "security",
-      "seat_name": "مسؤول أمان",
-      "role": "أمن وسايبر سيكيورتي",
-      "task": "مراجعة ملفات: اقتراحات تبسيط من غير تغيير ظهور القوالب",
-      "tokens": 8512,
-      "mode": "live",
-      "model": "claude-haiku-5.5",
-      "status": "done",
-      "started_at": "2026-12-29T07:53:19+00:00",
-      "ended_at": "2026-12-29T07:54:12+00:00"
-    },
-    {
       "id": "step-f722ced15c",
       "run_id": "run-20261229-075023-d581",
       "seat_id": "product",
@@ -156,32 +142,18 @@
       "ended_at": "2026-12-29T07:53:52+00:00"
     },
     {
-      "id": "step-a63c40cbd7",
+      "id": "step-fbc6f44f76",
       "run_id": "run-20261229-075023-d581",
-      "seat_id": "custom",
-      "seat_name": "مهندس اختبار آلي",
-      "role": "فحص بيتكرر لوحده",
-      "task": "مرشح 1: فحص الاقتراحات على الموقع الرسمي ضد القواعد",
-      "tokens": 2058,
+      "seat_id": "security",
+      "seat_name": "مسؤول أمان",
+      "role": "أمن وسايبر سيكيورتي",
+      "task": "مراجعة ملفات: اقتراحات تبسيط من غير تغيير ظهور القوالب",
+      "tokens": 8512,
       "mode": "live",
-      "model": "gemini-3.5-flash-lite",
+      "model": "claude-haiku-5.5",
       "status": "done",
-      "started_at": "2026-12-29T07:51:33+00:00",
-      "ended_at": "2026-12-29T07:51:34+00:00"
-    },
-    {
-      "id": "step-2df6478a1d",
-      "run_id": "run-20261229-075023-d581",
-      "seat_id": "sources",
-      "seat_name": "باحث مصادر",
-      "role": "مصادر وحقوق",
-      "task": "مرشح 1: تتبّع مسار الطلب خطوة بخطوة",
-      "tokens": 2531,
-      "mode": "live",
-      "model": "gemini-3.5-flash-lite",
-      "status": "done",
-      "started_at": "2026-12-29T07:51:33+00:00",
-      "ended_at": "2026-12-29T07:52:54+00:00"
+      "started_at": "2026-12-29T07:53:19+00:00",
+      "ended_at": "2026-12-29T07:54:12+00:00"
     },
     {
       "id": "step-710fad880b",
@@ -198,6 +170,34 @@
       "ended_at": "2026-12-29T07:53:19+00:00"
     },
     {
+      "id": "step-2df6478a1d",
+      "run_id": "run-20261229-075023-d581",
+      "seat_id": "sources",
+      "seat_name": "باحث مصادر",
+      "role": "مصادر وحقوق",
+      "task": "مرشح 1: تتبّع مسار الطلب خطوة بخطوة",
+      "tokens": 2531,
+      "mode": "live",
+      "model": "gemini-3.5-flash-lite",
+      "status": "done",
+      "started_at": "2026-12-29T07:51:33+00:00",
+      "ended_at": "2026-12-29T07:52:54+00:00"
+    },
+    {
+      "id": "step-a63c40cbd7",
+      "run_id": "run-20261229-075023-d581",
+      "seat_id": "custom",
+      "seat_name": "مهندس اختبار آلي",
+      "role": "فحص بيتكرر لوحده",
+      "task": "مرشح 1: فحص الاقتراحات على الموقع الرسمي ضد القواعد",
+      "tokens": 2058,
+      "mode": "live",
+      "model": "gemini-3.5-flash-lite",
+      "status": "done",
+      "started_at": "2026-12-29T07:51:33+00:00",
+      "ended_at": "2026-12-29T07:51:34+00:00"
+    },
+    {
       "id": "step-1a85194ae7",
       "run_id": "run-20261229-075023-d581",
       "seat_id": "orchestrator",
@@ -212,20 +212,6 @@
       "ended_at": "2026-12-29T07:51:33+00:00"
     },
     {
-      "id": "step-48160ff202",
-      "run_id": "run-20261229-070032-2ee5",
-      "seat_id": "product",
-      "seat_name": "مدير المنتج",
-      "role": "المراجعة اليومية",
-      "task": "مراجعة ملفات: مطابقة محتوى القوالب للقواعد الثابتة",
-      "tokens": 0,
-      "mode": "",
-      "model": "",
-      "status": "working",
-      "started_at": "2026-12-29T07:24:56+00:00",
-      "ended_at": ""
-    },
-    {
       "id": "step-0f8cb8f890",
       "run_id": "run-20261229-070032-2ee5",
       "seat_id": "security",
@@ -238,6 +224,20 @@
       "status": "done",
       "started_at": "2026-12-29T07:24:56+00:00",
       "ended_at": "2026-12-29T07:25:32+00:00"
+    },
+    {
+      "id": "step-48160ff202",
+      "run_id": "run-20261229-070032-2ee5",
+      "seat_id": "product",
+      "seat_name": "مدير المنتج",
+      "role": "المراجعة اليومية",
+      "task": "مراجعة ملفات: مطابقة محتوى القوالب للقواعد الثابتة",
+      "tokens": 0,
+      "mode": "",
+      "model": "",
+      "status": "working",
+      "started_at": "2026-12-29T07:24:56+00:00",
+      "ended_at": ""
     },
     {
       "id": "step-0e04f04162",
