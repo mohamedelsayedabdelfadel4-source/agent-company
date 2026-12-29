@@ -42,7 +42,10 @@ RUN_TIMEOUT = int(os.environ.get("RUN_TIMEOUT", "240") or "240")
 # واحدة كل ساعة و٥ كراسي بس اللي يشتغلوا. السقف اليومي والوقت بيوقفوا الدفعة.
 TASKS_PER_RUN = max(1, int(os.environ.get("TASKS_PER_RUN", "6") or "6"))
 BATCH_TOKEN_FLOOR = 12000  # أقل باقي يومي يستاهل نبدأ مهمة جديدة
-LOG_KEEP = 200
+# السجل اللي بيتبني عليه عدّاد التوكن اليومي: قاعدة البيانات بتتولد من
+# log.json كل تشغيل، فلو السجل قصّ على ٢٠٠ خطوة عدّاد اليوم بيقلّ
+# والحساب بيسمح بتوكن زيادة على السقف. ٢٠٠٠ خطوة = يوم شغل كامل.
+LOG_KEEP = 2000
 SETTINGS = BASE / "settings.json"
 
 # الشغل الافتراضي لما محمد يدوس «شغّل الشركة» والطابور فاضي ومفيش مراجعة مستحقة:
@@ -277,6 +280,62 @@ def task_outcome(last: dict) -> tuple[str, dict]:
     }
 
 
+def read_review(run_id: str) -> dict:
+    """بوابة الملفات بتكتب REVIEW.json جوه المشروع قبل التسليم."""
+    return load_json(OUTPUTS / "projects" / run_id / "REVIEW.json", {}) or {}
+
+
+def timeout_last_run(store: StateStore, db, run_id: str, request: str,
+                     seconds: int, review: dict | None = None) -> dict:
+    """يقفل تشغيل خلص وقته بحالة حقيقية بدل ما يفضل «running» للأبد.
+
+    لو البوابة كانت رفضت التسليم قبل ما الوقت يخلص، الرفض بيتنقل للمهمة
+    (needs_human) — التسليم المرفوض ما بيتقفلش done ولا يفضل معلّق.
+    """
+    review = read_review(run_id) if review is None else (review or {})
+    gate = str(review.get("status") or "")
+    integration = review.get("integration") or {}
+    reason = f"التشغيل خلص وقته ({seconds} ثانية) قبل ما المهمة تقفل"
+    if gate:
+        first = str((integration.get("gaps") or [""])[0] or integration.get("notes") or "")
+        reason += f"، والبوابة لسه رافضة ({gate})"
+        if first:
+            reason += f": {first}"
+    prev = store.data.get("last_run") or {}
+    record = {
+        "id": run_id, "request": request, "status": "timeout",
+        "at": prev.get("at") or now_iso(), "deliverable": "",
+        "error": reason[:300],
+        "tokens": int(db.tokens_today()) if db is not None else 0,
+    }
+    if gate in ("block", "revise", "error", "deferred"):
+        record["project"] = {
+            "gate": gate,
+            "security": (review.get("security") or {}).get("verdict"),
+            "integration": integration.get("verdict"),
+            "files_block": review.get("files_block"),
+            "files_revise": review.get("files_revise"),
+            "deferred": review.get("deferred"),
+        }
+        record["blocked_kind"] = "needs_human"
+        record["blocked_reason"] = reason[:300]
+        record["revise_rounds"] = 0
+
+    def mutate(state: dict) -> None:
+        totals = state.setdefault("totals", {})
+        totals["running"] = False
+        state["last_run"] = record
+
+    store.update(mutate)
+    if db is not None:
+        try:
+            db.finish_run(run_id, "timeout", int(db.tokens_today()))
+        except Exception:  # noqa: BLE001
+            pass
+    print(f"[وقت] {reason[:160]}")
+    return record
+
+
 def run_one(cfg: Config, store: StateStore, db: DB, request: str,
             candidates: int | None = None) -> dict:
     company = Company(cfg, store, db, LLM(cfg), OUTPUTS)
@@ -285,7 +344,8 @@ def run_one(cfg: Config, store: StateStore, db: DB, request: str,
     while company.busy() and time.time() < deadline:
         time.sleep(1)
     if company.busy():
-        return {"id": run_id, "status": "running", "deliverable": ""}
+        # الحالة بتتقفل timeout: ممنوع «running» يفضل معلّق من غير تشغيل شغال.
+        return timeout_last_run(store, db, run_id, request, RUN_TIMEOUT)
     return store.data.get("last_run") or {}
 
 
@@ -300,8 +360,14 @@ def apply_outcome(task: dict, last: dict) -> str:
         task.update({"status": outcome, "finished_at": now_iso(), **fields})
         task.pop("retries", None)
         print(f"تسليم موقوف: {fields['blocked_reason']}")
+    elif status == "timeout":
+        # التشغيل خلص وقته قبل ما يوصل لقرار بوابة: المهمة ترجع مستنية بنوتة،
+        # والحالة نفسها اتقفلت timeout — مفيش «running» بلا تشغيل شغال.
+        print("التشغيل خلص وقته قبل قرار البوابة، المهمة رجعت مستنية.")
+        task.update({"status": "pending", "run_id": last.get("id") or "",
+                     "note": str(last.get("error") or "")[:200]})
     elif status == "running":
-        # التشغيل لسه مكمّلش في الوقت المسموح: المهمة ترجع مستنية زي ما كانت
+        # تشغيل لسه شغّال فعلًا (سيرفر محلي): المهمة ترجع مستنية زي ما كانت
         print("التشغيل لسه شغّال وخلص الوقت المسموح، المهمة رجعت مستنية.")
         task.update({"status": "pending", "run_id": last.get("id") or ""})
     elif status == "blocked":

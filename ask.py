@@ -41,7 +41,7 @@ OUTPUTS = BASE / "outputs"
 
 RUN_TIMEOUT = int(os.environ.get("ASK_TIMEOUT", "300") or "300")
 ASK_KEEP = 50
-LOG_KEEP = 200
+LOG_KEEP = 2000  # زي publish.py: عدّاد اليوم مبني على السجل
 
 
 def now_iso() -> str:

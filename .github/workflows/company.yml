@@ -61,6 +61,8 @@ jobs:
           python3 tests/check_gate.py
           # عدادات اليوم: بتتصفّر لما اليوم يتغير، وما بتتصفّرش في نفس اليوم
           python3 tests/check_day_reset.py
+          # تشغيل خلص وقته: الحالة بتتقفل timeout مش «running» للأبد
+          python3 tests/check_timeout.py
           # مسؤول الأمان: أسرار/حقن/صلاحيات + فحص كود الشركة نفسه
           python3 tests/check_security.py
 
