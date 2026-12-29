@@ -1,8 +1,8 @@
 {
   "date": "2026-12-29",
-  "at": "2026-12-29T06:25:31+00:00",
-  "tokens_today": 169167,
-  "runs": 27,
+  "at": "2026-12-29T07:25:33+00:00",
+  "tokens_today": 261555,
+  "runs": 28,
   "runs_per_day": 48,
   "tasks": {
     "tasks_done": 9,
@@ -10,8 +10,8 @@
     "tasks_failed": 49
   },
   "seats": {
-    "orchestrator": 17560,
-    "product": 1723,
+    "orchestrator": 26485,
+    "product": 26654,
     "hr": 3812,
     "ui": 2360,
     "brand": 1890,
@@ -23,8 +23,8 @@
     "automation": 0,
     "reviewer": 32211,
     "qa_mobile": 36761,
-    "qa_arabic": 4324,
-    "security": 0,
+    "qa_arabic": 30644,
+    "security": 8705,
     "copywriter": 0,
     "social": 0,
     "ads": 0,
@@ -44,12 +44,12 @@
     "accountant": 0,
     "unit_econ": 0,
     "billing": 0,
-    "feedback": 10313,
+    "feedback": 20120,
     "priorities": 0,
     "first_run": 3937,
     "mgr_design": 0,
     "mgr_engineering": 0,
-    "mgr_qa": 26326,
+    "mgr_qa": 35924,
     "mgr_marketing": 0,
     "mgr_media": 0,
     "mgr_research": 0,
@@ -65,8 +65,8 @@
     "seo": 0,
     "analytics": 0,
     "partners": 0,
-    "a11y": 0,
+    "a11y": 2161,
     "legal": 0,
-    "custom": 0
+    "custom": 1941
   }
 }
