@@ -1,20 +1,15 @@
 {
-  "generated_at": "2026-12-28T17:46:42+00:00",
-  "seats_total": 55,
+  "generated_at": "2026-12-29T15:15:45+00:00",
+  "seats_total": 61,
   "gaps": {
     "qa": [
-      "إتاحة",
       "أداء"
     ],
     "marketing": [
       "شراكات"
     ],
     "research": [
-      "تحقق",
-      "بيانات"
-    ],
-    "sales": [
-      "شراكات"
+      "تحقق"
     ],
     "product": [
       "بيانات"
@@ -24,11 +19,11 @@
     "management": 3,
     "design": 5,
     "engineering": 6,
-    "qa": 5,
+    "qa": 7,
     "marketing": 8,
     "media": 5,
-    "research": 4,
-    "sales": 4,
+    "research": 6,
+    "sales": 5,
     "support": 4,
     "finance": 5,
     "product": 4
