@@ -212,15 +212,18 @@ class DB:
         return total
 
     def tokens_today(self, seat_id: str | None = None) -> int:
-        """التوكن اللي بيتحسب على السقوف، من نص ليل القاهرة.
+        """التوكن اللي بيتحسب على السقوف، من نص ليل UTC.
+
+        مرجع اليوم بقى UTC — نفس مرجع كوتة اللفات في publish.RUNS_PER_DAY — عشان
+        اليوم ما يتقفلش في مكان ويتفتحش في مكان تاني، والعدادات تتصفّر مرة واحدة.
 
         خطوات وضع التجربة مش بتتحسب: مفيش موديل اشتغل ولا توكن حقيقي اتصرف.
         """
-        start = datetime.now(CAIRO).replace(hour=0, minute=0, second=0, microsecond=0)
+        start = datetime.now(timezone.utc).replace(hour=0, minute=0, second=0, microsecond=0)
         return self._tokens_since(start, seat_id)
 
     def tokens_by_seat_today(self) -> dict[str, int]:
-        start = datetime.now(CAIRO).replace(hour=0, minute=0, second=0, microsecond=0)
+        start = datetime.now(timezone.utc).replace(hour=0, minute=0, second=0, microsecond=0)
         floor = (start - timedelta(days=2)).astimezone(timezone.utc).isoformat()
         rows = self._exec(
             "SELECT seat_id, started_at, tokens FROM steps WHERE started_at>=? "

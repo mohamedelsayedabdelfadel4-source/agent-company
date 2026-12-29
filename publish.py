@@ -91,6 +91,60 @@ def write_json(path: Path, data) -> None:
     tmp.replace(path)
 
 
+def start_new_day(store: StateStore, day: str | None = None) -> dict:
+    """يرجّع usage بتاع النهاردة، ويصفّر عدادات اليوم لو اليوم اتغير.
+
+    مرجع اليوم UTC — نفس مرجع كوتة اللفات (RUNS_PER_DAY) — عشان اليوم ما يتقفلش
+    في مكان ويتفتحش في مكان تاني. نفس اليوم: مفيش تصفير، والعدادات زي ما هي.
+    """
+    day = day or today()
+    company_state = store.data.setdefault("company", {})
+    usage = company_state.get("usage") or {}
+    if usage.get("date") == day:
+        return usage
+    usage = {"date": day, "runs": 0}
+    reset_day_counters(store)
+    store.update(lambda st: st["company"].__setitem__("usage", usage))
+    return usage
+
+
+def reset_day_counters(store: StateStore) -> None:
+    """تصفير عدادات اليوم لما اليوم يتغير: توكن الشركة وتوكن كل كرسي.
+
+    اللي مش بيتأثر: عدّاد اللفات (company.usage.runs) بيتصفّر في مكانه،
+    وعدادات الطابور (totals.tasks_*) تراكمية مش يومية، فمش بتتمسح.
+    """
+    def mutate(state: dict) -> None:
+        totals = state.setdefault("totals", {})
+        totals["tokens_today"] = 0
+        for seat in state.get("seats", []):
+            if seat.get("kind") == "human":
+                continue
+            seat["tokens_today"] = 0
+
+    store.update(mutate)
+    print("يوم جديد: عدادات التوكن اليومية اتصفّرت.")
+
+
+def sync_day_counters(store: StateStore, db: DB) -> None:
+    """يخلي عدادات الحالة = عدادات قاعدة البيانات (يوم UTC) قبل أي تشغيل."""
+    per_seat = db.tokens_by_seat_today()
+    total = db.tokens_today()
+
+    def mutate(state: dict) -> None:
+        totals = state.setdefault("totals", {})
+        if totals.get("tokens_today") != total:
+            totals["tokens_today"] = total
+        for seat in state.get("seats", []):
+            if seat.get("kind") == "human":
+                continue
+            value = int(per_seat.get(seat.get("id"), 0))
+            if seat.get("tokens_today") != value:
+                seat["tokens_today"] = value
+
+    store.update(mutate)
+
+
 def payload(cfg: Config, store: StateStore, db: DB) -> dict:
     """نفس الشكل اللي السيرفر المحلي بيبعته، عشان الصفحة تبقى واحدة في الحالتين."""
     state = store.snapshot()
@@ -352,16 +406,17 @@ def main() -> int:
             write_json(STATE, state)
             write_json(LOG, merged_log(state, rev_db))
         return 0
-    company_state = store.data.setdefault("company", {})
-    usage = company_state.get("usage") or {}
-    if usage.get("date") != today():
-        usage = {"date": today(), "runs": 0}
+    usage = start_new_day(store)
     if int(usage.get("runs", 0)) >= RUNS_PER_DAY:
         print(f"الكوتة اليومية خلصت ({usage.get('runs')}/{RUNS_PER_DAY}). الشركة ترجع بكرة.")
         return 0
 
     db = DB(DB_PATH)
     db.seed_from_log(load_json(LOG, {}) or {}, store.snapshot().get("reviews"))
+    # الحالة بتتزامن مع قاعدة البيانات في أول كل تشغيل: لو الأرقام اللي في
+    # state.json من يوم فات (تشغيل وقف قبل ما يكتب)، بتتصحّح هنا بدل ما الصفحة
+    # تفضل شايفة عدّاد مليان والشركة شغالة عادي.
+    sync_day_counters(store, db)
     day_cap = settings_caps(settings)["per_day"]
     # دفعة مهام في لفة واحدة: كل مهمة بتتقسم على أقسام وموظفين بالتوازي،
     # والدفعة بتقف بصراحة عند سقف التوكن اليومي أو سقف اللفات أو الوقت.

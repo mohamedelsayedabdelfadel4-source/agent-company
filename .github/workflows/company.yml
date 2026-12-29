@@ -59,6 +59,8 @@ jobs:
           python3 tests/check_parts.py
           # بوابة الملفات: قرار لكل ملف + مراجعة تكاملية بعد الربط
           python3 tests/check_gate.py
+          # عدادات اليوم: بتتصفّر لما اليوم يتغير، وما بتتصفّرش في نفس اليوم
+          python3 tests/check_day_reset.py
           # مسؤول الأمان: أسرار/حقن/صلاحيات + فحص كود الشركة نفسه
           python3 tests/check_security.py
 
