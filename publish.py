@@ -15,7 +15,7 @@ import os
 import sys
 import time
 import traceback
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
 
 BASE = Path(__file__).resolve().parent
@@ -49,6 +49,9 @@ BATCH_TOKEN_FLOOR = 12000  # أقل باقي يومي يستاهل نبدأ مه
 # والشغل كله بيضيع (الحالة والسجل بيتكتبوا في الآخر). الدفعة ما تبدأش
 # مهمة مش فاضل لها وقت، والافتراضي أقل من سقف الجوب بـ٢ دقايق.
 JOB_BUDGET = int(os.environ.get("JOB_BUDGET", "0") or "0") or (RUN_TIMEOUT + 420)
+# أقل فاصل بين لفتين بالدقايق. 0 = مفيش حد (السلوك الحالي). بيتحط لما
+# يكون المطلوب مهمة كل ساعتين بدل كل ساعة، من غير ما نلمس وركر الكرون.
+MIN_RUN_GAP = int(os.environ.get("MIN_RUN_GAP", "0") or "0")
 WRITE_MARGIN = 120  # ثواني محجوزة لكتابة الحالة والسجل والكوميت
 # السجل اللي بيتبني عليه عدّاد التوكن اليومي: قاعدة البيانات بتتولد من
 # log.json كل تشغيل، فلو السجل قصّ على ٢٠٠ خطوة عدّاد اليوم بيقلّ
@@ -347,6 +350,35 @@ def can_start_task(left: float, run_timeout: int | None = None) -> bool:
     return left >= (run_timeout or RUN_TIMEOUT) + WRITE_MARGIN
 
 
+def run_gap_minutes(state: dict, now: datetime | None = None) -> float | None:
+    """كام دقيقة عدت من بداية آخر تشغيل؟ None لو مفيش تاريخ مفهوم."""
+    stamp = str((state.get("last_run") or {}).get("at") or "")
+    if not stamp:
+        return None
+    try:
+        at = datetime.fromisoformat(stamp)
+    except ValueError:
+        return None
+    if at.tzinfo is None:
+        at = at.replace(tzinfo=timezone.utc)
+    now = now or datetime.now(timezone.utc)
+    return (now - at).total_seconds() / 60.0
+
+
+def too_soon(state: dict, minutes: int, now: datetime | None = None) -> int:
+    """بيرجع عدد الدقايق لو اللفة بدري، و-1 لو مسموح.
+
+    الهدف: مهمة كل ساعتين بدل كل ساعة — الحد بيتحسب من آخر تشغيل في
+    state.json، فالوركر والجدولة الاتنين بيتوقفوا عند نفس الحد.
+    """
+    if minutes <= 0:
+        return -1
+    gap = run_gap_minutes(state, now)
+    if gap is None or gap >= minutes:
+        return -1
+    return int(gap)
+
+
 def read_review(run_id: str) -> dict:
     """بوابة الملفات بتكتب REVIEW.json جوه المشروع قبل التسليم."""
     return load_json(OUTPUTS / "projects" / run_id / "REVIEW.json", {}) or {}
@@ -501,6 +533,12 @@ def main() -> int:
         write_json(LOG, merged_log(state, db))
         write_page_files(state, db)
         print(f"مراجعة: {result.get('status')} — {result.get('message', '')}")
+        return 0
+
+    gap = too_soon(store.snapshot(), MIN_RUN_GAP)
+    if gap >= 0:
+        print(f"آخر تشغيل بدأ قبل {gap} دقيقة (الحد {MIN_RUN_GAP}) — "
+              "اللفة دي تتخطى، والشركة بترجع في معادها.")
         return 0
 
     # المقترحات اللي محمد وافق عليها من المكتب بتتحول مهام فعلية قبل اختيار المهمة،

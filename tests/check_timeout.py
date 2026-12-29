@@ -121,6 +121,20 @@ def check_batch_budget_guard() -> None:
     print("وقت اللفة محسوب: مفيش مهمة بتبدأ من غير وقت يكفيها ✅")
 
 
+def check_min_run_gap() -> None:
+    """مهمة كل ساعتين: اللفة اللي بدري بتتخطى، واللي بعد الفاصل بتعدي."""
+    from datetime import datetime, timedelta, timezone
+    now = datetime(2026, 12, 29, 10, 0, tzinfo=timezone.utc)
+    fresh = {"last_run": {"at": (now - timedelta(minutes=20)).isoformat()}}
+    older = {"last_run": {"at": (now - timedelta(minutes=150)).isoformat()}}
+    assert publish.too_soon(fresh, 110, now=now) == 20, publish.too_soon(fresh, 110, now=now)
+    assert publish.too_soon(older, 110, now=now) == -1, publish.too_soon(older, 110, now=now)
+    assert publish.too_soon(fresh, 0, now=now) == -1
+    yday = {"last_run": {"at": (now - timedelta(days=1)).isoformat()}}
+    assert publish.too_soon(yday, 110, now=now) == -1
+    print("فاصل اللفات محسوب: بدري تتخطى، وبعد الفاصل تعدي ✅")
+
+
 def check_log_keeps_a_full_day() -> None:
     assert publish.LOG_KEEP >= 2000, publish.LOG_KEEP
     print(f"السجل بيحتفظ بـ{ publish.LOG_KEEP} خطوة — يوم شغل كامل ✅")
@@ -131,6 +145,7 @@ def main() -> int:
     check_rejected_gate_reaches_task()
     check_no_verdict_returns_to_queue()
     check_batch_budget_guard()
+    check_min_run_gap()
     check_log_keeps_a_full_day()
     print("التشغيل اللي بيخلص وقته بيتقفل بحقيقته، والمهمة بتاخد قرارها.")
     return 0
