@@ -544,6 +544,11 @@ def main() -> int:
         print(f"مراجعة: {result.get('status')} — {result.get('message', '')}")
         return 0
 
+    # المقترحات اللي محمد وافق عليها من المكتب بتتحول مهام فعلية قبل اختيار المهمة،
+    # واللي رفضه بيتقفل ومش بيتنفذ. كل مقترح بيتعالج مرة واحدة بس.
+    store = StateStore(STATE, cfg.mode, cfg.model)
+    # فاصل اللفات بيتقاس من الحالة، فلازم بعد ما الـstore يتعمل — قبل كده
+    # كان بيقع بـUnboundLocalError وكل لفة تفشل في 8 ثواني.
     gap = too_soon(store.snapshot(), MIN_RUN_GAP)
     if gap >= 0 and not FORCE_RUN:
         print(f"آخر تشغيل بدأ قبل {gap} دقيقة (الحد {MIN_RUN_GAP}) — "
@@ -552,10 +557,6 @@ def main() -> int:
     if gap >= 0:
         print(f"تشغيل من المكتب (force) — الشركة بتشتغل رغم إن آخر لفة "
               f"بدأت قبل {gap} دقيقة.")
-
-    # المقترحات اللي محمد وافق عليها من المكتب بتتحول مهام فعلية قبل اختيار المهمة،
-    # واللي رفضه بيتقفل ومش بيتنفذ. كل مقترح بيتعالج مرة واحدة بس.
-    store = StateStore(STATE, cfg.mode, cfg.model)
     drained = proposals_mod.drain(store, TASKS)
     for item in drained["tasks"]:
         print(f"مقترح معتمد {item['proposal']} → مهمة {item['task']} في قسم {item['dept']}: {item['title']}")

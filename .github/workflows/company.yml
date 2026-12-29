@@ -70,6 +70,8 @@ jobs:
           python3 tests/check_llm_retry.py
           # مراجعة الملفات بالتوازي (وقت اللفة)
           python3 tests/check_gate_parallel.py
+          # مسار main() نفسه: مفيش store قبل ما يتعرّف
+          python3 tests/check_main_paths.py
           # مسؤول الأمان: أسرار/حقن/صلاحيات + فحص كود الشركة نفسه
           python3 tests/check_security.py
 
