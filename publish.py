@@ -342,6 +342,15 @@ def task_outcome(last: dict) -> tuple[str, dict]:
     }
 
 
+def counts_as_run(status: str) -> bool:
+    """هل اللفة دي تتحسب في كوتة اليوم؟
+
+    اللفة اللي وقفها سقف التوكن مش لفة: مفيش موديل اشتغل. لو اتحسبت، الدفعة
+    الواحدة بتحرق ٦ أرقام من الكوتة وهي واقفة مكانها.
+    """
+    return status != "blocked"
+
+
 def batch_time_left(started: float, now: float | None = None,
                     budget: int | None = None) -> float:
     """ثواني اللفة الباقية قبل سقف الجوب."""
@@ -632,9 +641,16 @@ def main() -> int:
             break
         last = run_one(cfg, store, db, str(task.get("request") or ""),
                        task.get("candidates"))
-        usage["runs"] = int(usage.get("runs", 0)) + 1
-        store.update(lambda st: st["company"].__setitem__("usage", usage))
         status = apply_outcome(task, last)
+        if counts_as_run(status):
+            usage["runs"] = int(usage.get("runs", 0)) + 1
+            store.update(lambda st: st["company"].__setitem__("usage", usage))
+        else:
+            # اللفة وقفت على السقف: مش لفة حقيقية، ومفيش فايدة نجرّب باقي
+            # الدفعة — كل محاولة كانت بتحرق رقم من كوتة اليوم على الفاضي.
+            write_json(TASKS, tasks)
+            print("الشركة وقفت على السقف — باقي الدفعة يستنى بكرة.")
+            break
         write_json(TASKS, tasks)
         # الحالة والسجل بيتكتبوا بعد كل مهمة، مش في آخر اللفة بس: لو الجوب
         # اتقتل (سقف الوقت) الشغل اللي خلص لازم يفضل مسجّل، والتوكن ما يضيعش.
