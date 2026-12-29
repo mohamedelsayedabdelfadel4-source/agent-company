@@ -22,6 +22,7 @@
 from __future__ import annotations
 
 import json
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 from pathlib import Path
 
@@ -156,46 +157,72 @@ class FileGate:
     # -------------------------------------------------------------- ٢) ملف ملف
     def _file_reviews(self, project: dict, request: str, step_fn, run_id: str,
                       rows: list[dict]) -> dict:
-        """مراجعة الملفات بعينين. بيرجع قرار لكل ملف: {path: {reality, evidence}}."""
+        """مراجعة الملفات بعينين. بيرجع قرار لكل ملف: {path: {reality, evidence}}.
+
+        الملفات مستقلة عن بعضها، فبتتراجع بالتوازي — التتابع كان بياخد ٩
+        دقايق في الجولة (٣ ملفات × ٣ دقايق) وده اللي كان بيخلّي المهمة ما
+        توصلش لآخرها في وقت اللفة. كل مراجعة بتاخد كرسيين مختلفين من البول،
+        فمفيش كرسي بيتحجز مرتين.
+        """
         if step_fn is None or self.llm is None:
             return {}
         blocked = {row["path"] for row in rows if row["security"] == "block"}
-        out: dict[str, dict] = {}
+        jobs: list[tuple[dict, list]] = []
         for part in project["parts"]:
             todo = [f for f in part["files"] if f["path"] not in blocked]
             for batch in _batches(todo, BATCH_FILES):
-                files = []
-                for item in batch:
-                    try:
-                        body = Path(item["abs"]).read_text(encoding="utf-8")
-                    except OSError:
-                        body = ""
-                    files.append({"name": item["name"], "lines": item["lines"],
-                                  "content": body})
-                label = f"مراجعة ملفات: {part['title']}"
+                jobs.append((part, batch))
+        if not jobs:
+            return {}
+
+        def review(index: int, part: dict, batch: list) -> dict:
+            files = []
+            for item in batch:
                 try:
-                    result = _unwrap(step_fn(
-                        REVIEW_POOL, label,
-                        lambda seat_id: (lambda: agents.file_review(
-                            self.llm, request, files, part["title"])),
-                        part["id"]))
-                except GateSkipped:
-                    for item in batch:
-                        out[item["path"]] = {}
+                    body = Path(item["abs"]).read_text(encoding="utf-8")
+                except OSError:
+                    body = ""
+                files.append({"name": item["name"], "lines": item["lines"],
+                              "content": body})
+            label = f"مراجعة ملفات: {part['title']}"
+            size = len(REVIEW_POOL)
+            pool = [REVIEW_POOL[(index * 2) % size], REVIEW_POOL[(index * 2 + 1) % size]]
+            try:
+                result = _unwrap(step_fn(
+                    pool, label,
+                    lambda seat_id: (lambda: agents.file_review(
+                        self.llm, request, files, part["title"])),
+                    part["id"]))
+            except GateSkipped:
+                return {item["path"]: {} for item in batch}
+            except Exception as exc:  # noqa: BLE001 - مراجعة الملف ما تسقطش المشروع
+                print(f"[بوابة] مراجعة ملفات {part['id']} وقفت: {exc}")
+                return {item["path"]: {} for item in batch}
+            data = (result or {}).get("data") or {}
+            found: dict[str, dict] = {}
+            for row in data.get("files") or []:
+                name = str(row.get("name") or "")
+                item = next((f for f in batch if f["name"] == name), None)
+                if item is None:
                     continue
-                except Exception as exc:  # noqa: BLE001 - مراجعة الملف ما تسقطش المشروع
-                    print(f"[بوابة] مراجعة ملفات {part['id']} وقفت: {exc}")
-                    for item in batch:
-                        out[item["path"]] = {}
-                    continue
-                data = (result or {}).get("data") or {}
-                for row in data.get("files") or []:
-                    name = str(row.get("name") or "")
-                    item = next((f for f in batch if f["name"] == name), None)
-                    if item is None:
-                        continue
-                    out[item["path"]] = {"reality": row.get("reality") or {},
-                                         "evidence": row.get("evidence") or {}}
+                found[item["path"]] = {"reality": row.get("reality") or {},
+                                       "evidence": row.get("evidence") or {}}
+            return found
+
+        out: dict[str, dict] = {}
+        workers = max(1, min(3, len(jobs)))
+        if workers == 1:
+            for index, (part, batch) in enumerate(jobs):
+                out.update(review(index, part, batch))
+            return out
+        with ThreadPoolExecutor(max_workers=workers) as pool_exec:
+            futures = [pool_exec.submit(review, i, part, batch)
+                       for i, (part, batch) in enumerate(jobs)]
+            for future in futures:
+                try:
+                    out.update(future.result())
+                except Exception as exc:  # noqa: BLE001
+                    print(f"[بوابة] مراجعة متوازية وقفت: {exc}")
         return out
 
     def _decide(self, row: dict, lens: dict | None) -> str:

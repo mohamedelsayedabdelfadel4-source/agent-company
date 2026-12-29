@@ -65,6 +65,8 @@ jobs:
           python3 tests/check_timeout.py
           # اختلاف باراميتر المزوّد (max_tokens) ما يسقّطش الخطوة
           python3 tests/check_llm_retry.py
+          # مراجعة الملفات بالتوازي (وقت اللفة)
+          python3 tests/check_gate_parallel.py
           # مسؤول الأمان: أسرار/حقن/صلاحيات + فحص كود الشركة نفسه
           python3 tests/check_security.py
 
