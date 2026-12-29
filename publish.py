@@ -42,6 +42,11 @@ RUN_TIMEOUT = int(os.environ.get("RUN_TIMEOUT", "240") or "240")
 # واحدة كل ساعة و٥ كراسي بس اللي يشتغلوا. السقف اليومي والوقت بيوقفوا الدفعة.
 TASKS_PER_RUN = max(1, int(os.environ.get("TASKS_PER_RUN", "6") or "6"))
 BATCH_TOKEN_FLOOR = 12000  # أقل باقي يومي يستاهل نبدأ مهمة جديدة
+# وقت اللفة الواحدة: الجوب على جيت هب مسقوف ٢٢ دقيقة، ولو عدّاه بيتقتل
+# والشغل كله بيضيع (الحالة والسجل بيتكتبوا في الآخر). الدفعة ما تبدأش
+# مهمة مش فاضل لها وقت، والافتراضي أقل من سقف الجوب بـ٢ دقايق.
+JOB_BUDGET = int(os.environ.get("JOB_BUDGET", "0") or "0") or (RUN_TIMEOUT + 420)
+WRITE_MARGIN = 120  # ثواني محجوزة لكتابة الحالة والسجل والكوميت
 # السجل اللي بيتبني عليه عدّاد التوكن اليومي: قاعدة البيانات بتتولد من
 # log.json كل تشغيل، فلو السجل قصّ على ٢٠٠ خطوة عدّاد اليوم بيقلّ
 # والحساب بيسمح بتوكن زيادة على السقف. ٢٠٠٠ خطوة = يوم شغل كامل.
@@ -322,6 +327,23 @@ def task_outcome(last: dict) -> tuple[str, dict]:
     }
 
 
+def batch_time_left(started: float, now: float | None = None,
+                    budget: int | None = None) -> float:
+    """ثواني اللفة الباقية قبل سقف الجوب."""
+    budget = JOB_BUDGET if budget is None else budget
+    now = time.time() if now is None else now
+    return float(budget) - (now - started)
+
+
+def can_start_task(left: float, run_timeout: int | None = None) -> bool:
+    """هل فاضل في اللفة وقت يكفي مهمة كاملة + كتابة الحالة والكوميت؟
+
+    من غير الحاجز ده: مهمة تاخد الـRUN_TIMEOUT كله، وبعدها تبدأ مهمة تانية
+    والجوب يتقتل عند سقفه — والشغل كله يضيع لأن الكتابة في الآخر.
+    """
+    return left >= (run_timeout or RUN_TIMEOUT) + WRITE_MARGIN
+
+
 def read_review(run_id: str) -> dict:
     """بوابة الملفات بتكتب REVIEW.json جوه المشروع قبل التسليم."""
     return load_json(OUTPUTS / "projects" / run_id / "REVIEW.json", {}) or {}
@@ -535,10 +557,16 @@ def main() -> int:
           f"(المستني كله {len(pending)})، توكن النهاردة {db.tokens_today()}/{day_cap}.")
     task = batch[0]
     status = "unknown"
+    started = time.time()
     for task in batch:
         if int(usage.get("runs", 0)) >= RUNS_PER_DAY:
             print(f"سقف لفات اليوم خلص ({usage.get('runs')}/{RUNS_PER_DAY}) — "
                   "باقي الدفعة يستنى.")
+            break
+        left = batch_time_left(started)
+        if not can_start_task(left):
+            print(f"باقي وقت اللفة {int(left)} ثانية — مش كافي لمهمة كاملة "
+                  f"({RUN_TIMEOUT}+{WRITE_MARGIN}). الدفعة وقفت وباقي الطابور يستنى.")
             break
         spent = db.tokens_today()
         if day_cap and day_cap - spent < BATCH_TOKEN_FLOOR:
@@ -551,6 +579,12 @@ def main() -> int:
         store.update(lambda st: st["company"].__setitem__("usage", usage))
         status = apply_outcome(task, last)
         write_json(TASKS, tasks)
+        # الحالة والسجل بيتكتبوا بعد كل مهمة، مش في آخر اللفة بس: لو الجوب
+        # اتقتل (سقف الوقت) الشغل اللي خلص لازم يفضل مسجّل، والتوكن ما يضيعش.
+        state_now = payload(cfg, store, db)
+        write_json(STATE, state_now)
+        write_json(LOG, merged_log(state_now, db))
+        write_page_files(state_now, db)
         print(f"مهمة {task.get('id')}: {status} — توكن النهاردة "
               f"{db.tokens_today()}/{day_cap}.")
         if status == "running":

@@ -99,6 +99,17 @@ def check_no_verdict_returns_to_queue() -> None:
     print("من غير قرار بوابة: المهمة رجعت مستنية بنوتة، مش failed ✅")
 
 
+def check_batch_budget_guard() -> None:
+    """الدفعة ما تبدأش مهمة مش فاضل لها وقت: الجوب بيتقتل والشغل يضيع."""
+    # لسه في الأول: ١٢٠٠ ثانية متاحة و٩٠٠ للمهمة + ١٢٠ كتابة → مسموح
+    assert publish.can_start_task(publish.batch_time_left(0, now=0, budget=1200)), "بداية اللفة"
+    # بعد مهمة كاملة: ٣٠٠ ثانية بس → ممنوع تبدأ مهمة تانية
+    assert not publish.can_start_task(publish.batch_time_left(0, now=900, budget=1200)), "بعد مهمة"
+    # الافتراضي أوسع من سقف الجوب (٢٢ دقيقة) بمساحة كتابة
+    assert publish.JOB_BUDGET >= publish.RUN_TIMEOUT + publish.WRITE_MARGIN, publish.JOB_BUDGET
+    print("وقت اللفة محسوب: مفيش مهمة بتبدأ من غير وقت يكفيها ✅")
+
+
 def check_log_keeps_a_full_day() -> None:
     assert publish.LOG_KEEP >= 2000, publish.LOG_KEEP
     print(f"السجل بيحتفظ بـ{ publish.LOG_KEEP} خطوة — يوم شغل كامل ✅")
@@ -108,6 +119,7 @@ def main() -> int:
     check_timeout_closes_state()
     check_rejected_gate_reaches_task()
     check_no_verdict_returns_to_queue()
+    check_batch_budget_guard()
     check_log_keeps_a_full_day()
     print("التشغيل اللي بيخلص وقته بيتقفل بحقيقته، والمهمة بتاخد قرارها.")
     return 0
