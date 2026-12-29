@@ -1,0 +1,89 @@
+{
+  "deferred_paths": [
+    "01-تتبّع-مسار-الطلب-خطوة-بخطوة/01-المحتوى.md",
+    "02-اقتراحات-تبسيط-من-غير-تغيير-ظهور-القوالب/01-المحتوى.md",
+    "03-فحص-الاقتراحات-على-الموقع-الرسمي-ضد-القو/01-المحتوى.md"
+  ],
+  "project": "run-20261229-075023-d581",
+  "run_id": "run-20261229-075023-d581",
+  "at": "2026-12-29T08:00:07+00:00",
+  "status": "revise",
+  "files_total": 3,
+  "files_pass": 2,
+  "files_revise": 1,
+  "files_block": 0,
+  "deferred": 3,
+  "structure": [],
+  "integration": {
+    "verdict": "deferred",
+    "score": 0,
+    "gaps": [],
+    "notes": "المراجعة التكاملية مؤجلة: سقف الموظف اليومي (30000 توكن) خلص للكرسي security."
+  },
+  "security": {
+    "verdict": "pass",
+    "counts": {
+      "files": 3,
+      "block": 0,
+      "warn": 0,
+      "files_block": 0,
+      "files_warn": 0
+    },
+    "decision": {
+      "verdict": "pass",
+      "note": "مسؤول الأمان: 3 ملف اتفحصوا على 31 قاعدة، مفيش مخالفة."
+    }
+  },
+  "files": [
+    {
+      "part": "01-تتبّع-مسار-الطلب-خطوة-بخطوة",
+      "path": "01-تتبّع-مسار-الطلب-خطوة-بخطوة/01-المحتوى.md",
+      "name": "01-المحتوى.md",
+      "title": "المحتوى",
+      "lines": 3,
+      "numbers": 0,
+      "claims": 0,
+      "removed": [],
+      "rewritten": false,
+      "security": "pass",
+      "findings": [],
+      "lenses": {},
+      "verdict": "pass",
+      "deferred": true
+    },
+    {
+      "part": "02-اقتراحات-تبسيط-من-غير-تغيير-ظهور-القوالب",
+      "path": "02-اقتراحات-تبسيط-من-غير-تغيير-ظهور-القوالب/01-المحتوى.md",
+      "name": "01-المحتوى.md",
+      "title": "المحتوى",
+      "lines": 3,
+      "numbers": 1,
+      "claims": 0,
+      "removed": [
+        "333333"
+      ],
+      "rewritten": true,
+      "security": "pass",
+      "findings": [],
+      "lenses": {},
+      "verdict": "revise",
+      "deferred": true
+    },
+    {
+      "part": "03-فحص-الاقتراحات-على-الموقع-الرسمي-ضد-القو",
+      "path": "03-فحص-الاقتراحات-على-الموقع-الرسمي-ضد-القو/01-المحتوى.md",
+      "name": "01-المحتوى.md",
+      "title": "المحتوى",
+      "lines": 6,
+      "numbers": 0,
+      "claims": 0,
+      "removed": [],
+      "rewritten": false,
+      "security": "pass",
+      "findings": [],
+      "lenses": {},
+      "verdict": "pass",
+      "deferred": true
+    }
+  ]
+}
