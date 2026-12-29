@@ -186,7 +186,7 @@ def check_blocked_run_is_not_done() -> None:
     from company.state import StateStore
 
     class BlockingGate:
-        def run(self, project, request, goal="", step_fn=None, run_id=""):
+        def run(self, project, request, goal="", step_fn=None, run_id="", integrate=True):
             return {
                 "status": "block", "files_total": 1, "files_pass": 0, "files_revise": 0,
                 "files_block": 1, "deferred": 0, "structure": [],
@@ -200,6 +200,9 @@ def check_blocked_run_is_not_done() -> None:
                              "decision": {"verdict": "block",
                                           "note": "مسؤول الأمان رفض: مفتاح مكشوف في ملف"}},
             }
+
+        def apply_integration(self, gate, project, request, goal="", step_fn=None, run_id=""):
+            return gate
 
     import os
     os.environ.setdefault("DRY_STEP_DELAY", "0")

@@ -710,7 +710,10 @@ class Company:
             return project, self._gate_error("الشجرة", exc)
 
         try:
-            gate = self.gate.run(project, request, goal, self._gate_step(run_id), run_id=run_id)
+            # المراجعة التكاملية بتتخطى هنا وبتتعمل مرة واحدة بعد آخر جولة تعديل:
+            # كانت بتتنادى مع كل جولة، فبتاكل توكن كرسي كامل على نفس الملفات.
+            gate = self.gate.run(project, request, goal, self._gate_step(run_id),
+                                 run_id=run_id, integrate=False)
         except Exception as exc:  # noqa: BLE001
             return project, self._gate_error("بوابة الملفات", exc)
 
@@ -725,6 +728,8 @@ class Company:
             print(f"[بوابة] حلقة التعديل وقفت: {exc}")
             gate = dict(gate)
             gate["revise_error"] = f"{type(exc).__name__}: {exc}"[:300]
+        # آخر خطوة دايمًا: مراجعة تكاملية واحدة على الملفات النهائية بعد كل الجولات.
+        gate = self._final_integration(run_id, request, goal, project, gate)
         return project, gate
 
     def _gate_error(self, stage: str, exc: Exception) -> dict:
@@ -773,7 +778,7 @@ class Company:
                 print(f"[بوابة] جولة {rounds}: مفيش مرفوض — إعادة مراجعة "
                       f"{int(gate.get('deferred') or 0)} ملف مؤجل")
                 gate = self.gate.run(project, request, goal, self._gate_step(run_id),
-                                     run_id=run_id)
+                                     run_id=run_id, integrate=False)
                 print(f"[بوابة] بعد الجولة {rounds}: {gate['status']} — pass "
                       f"{gate['files_pass']} · revise {gate['files_revise']} · "
                       f"مؤجل {int(gate.get('deferred') or 0)}")
@@ -787,12 +792,30 @@ class Company:
             if not fixed:
                 break
             parts.refresh(project)
-            gate = self.gate.run(project, request, goal, self._gate_step(run_id), run_id=run_id)
+            gate = self.gate.run(project, request, goal, self._gate_step(run_id),
+                                 run_id=run_id, integrate=False)
             print(f"[بوابة] بعد الجولة {rounds}: {gate['status']} — pass {gate['files_pass']}"
                   f" · revise {gate['files_revise']} · block {gate['files_block']}")
         gate["revise_rounds"] = rounds
         gate["revise_log"] = log
         return project, gate
+
+    def _final_integration(self, run_id: str, request: str, goal: str,
+                           project: dict | None, gate: dict) -> dict:
+        """المراجعة التكاملية مرة واحدة على الملفات بعد آخر جولة تعديل."""
+        if not project or str((gate or {}).get("status") or "") == "error":
+            return gate
+        try:
+            return self.gate.apply_integration(gate, project, request, goal,
+                                               self._gate_step(run_id), run_id=run_id)
+        except Exception as exc:  # noqa: BLE001 - المراجعة ما تسقّطش الشركة
+            traceback.print_exc()
+            gate = dict(gate or {})
+            gate["integration"] = {"verdict": "deferred", "score": 0, "gaps": [],
+                                   "notes": f"المراجعة التكاملية وقفت: {exc}"[:300]}
+            gate["integration_error"] = f"{type(exc).__name__}: {exc}"[:300]
+            print(f"[بوابة] المراجعة التكاملية وقفت: {exc}")
+            return gate
 
     def _rewrite_files(self, run_id: str, project: dict, rejected: list[dict],
                        request: str, round_no: int) -> tuple[int, list[str]]:

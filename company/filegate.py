@@ -65,8 +65,13 @@ class FileGate:
 
     # -------------------------------------------------------------- التشغيل
     def run(self, project: dict, request: str, goal: str = "",
-            step_fn=None, run_id: str = "") -> dict:
-        """بتراجع المشروع كله: كل ملف لوحده، وبعده المجموع بعد الربط."""
+            step_fn=None, run_id: str = "", integrate: bool = True) -> dict:
+        """بتراجع المشروع كله: كل ملف لوحده، وبعده المجموع بعد الربط.
+
+        integrate=False: المراجعة التكاملية بتتخطى في الجولة دي وبتتعمل مرة واحدة
+        في آخر اللفة على الملفات النهائية — بدل ما تتكرر مع كل جولة تعديل وتاكل
+        توكن كرسي كامل على نفس الملفات (٦٢ ألف توكن في يوم واحد).
+        """
         structure = parts.check_tree(project)
         rows = [self._mechanical(part, item, request, goal)
                 for part in project["parts"] for item in part["files"]]
@@ -80,7 +85,11 @@ class FileGate:
             row["deferred"] = bool(not lens and row["security"] != "block")
 
         security_report = self._security(project)
-        integration = self._integration(project, request, goal, rows, step_fn, run_id)
+        if integrate:
+            integration = self._integration(project, request, goal, rows, step_fn, run_id)
+        else:
+            integration = {"verdict": "deferred", "score": 0, "gaps": [],
+                           "notes": "المراجعة التكاملية بتتعمل مرة واحدة في آخر اللفة."}
 
         counts = {"pass": 0, "revise": 0, "block": 0}
         for row in rows:
@@ -275,6 +284,30 @@ class FileGate:
                     "notes": f"المراجعة التكاملية وقفت: {exc}"}
         return (result or {}).get("data") or {"verdict": "revise", "score": 0, "gaps": [],
                                               "notes": "مفيش قرار من المراجعة."}
+
+    # -------------------------------------------------------------- التكامل مرة واحدة
+    def apply_integration(self, gate: dict, project: dict, request: str, goal: str = "",
+                          step_fn=None, run_id: str = "") -> dict:
+        """المراجعة التكاملية مرة واحدة على الملفات النهائية، وبعدها القرار العام.
+
+        بتتنادى بعد آخر جولة تعديل، فبتشوف الملفات بعد كل التعديلات. القرار العام
+        بيتحسب من جديد بنفس قواعد run(): رفض التكامل بيمنع التسليم، و«محتاج شغل»
+        بيخليه revise.
+        """
+        gate = dict(gate or {})
+        rows = list(gate.get("files") or [])
+        integration = self._integration(project, request, goal, rows, step_fn, run_id)
+        gate["integration"] = integration
+        verdict = str((integration or {}).get("verdict") or "")
+        status = str(gate.get("status") or "")
+        if status not in ("block", "error"):
+            if verdict == "block":
+                status = "block"
+            elif verdict == "revise" or status == "revise":
+                status = "revise"
+        gate["status"] = status
+        print(f"[بوابة] المراجعة التكاملية (آخر اللفة): {verdict or '—'} — القرار {status}")
+        return gate
 
     # -------------------------------------------------------------- الكتابة
     def _write(self, project: dict, result: dict, security_report: dict) -> None:

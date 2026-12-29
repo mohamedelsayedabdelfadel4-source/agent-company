@@ -74,6 +74,8 @@ jobs:
           python3 tests/check_main_paths.py
           # سقف التوكن ما يقفلش مهمة، والدفعة بتقف عنده من أول مرة
           python3 tests/check_cap.py
+          # المراجعة التكاملية مرة واحدة في آخر اللفة، على الملفات النهائية
+          python3 tests/check_integration_once.py
           # مسؤول الأمان: أسرار/حقن/صلاحيات + فحص كود الشركة نفسه
           python3 tests/check_security.py
 
