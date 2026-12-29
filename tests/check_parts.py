@@ -3,6 +3,7 @@
 
     python3 tests/check_parts.py
 """
+import inspect
 import json
 import sys
 import tempfile
@@ -153,11 +154,26 @@ def check_empty_part() -> None:
     assert any("من غير أي ملف" in item for item in problems), problems
 
 
+def check_writer_is_told_to_split() -> None:
+    """قاعدة التقسيم لازم تكون في برومبت الكاتب نفسه، مش في دماغنا بس.
+
+    اتمسحت مرة في كوميت تاني ورجعت الأجزاء ملف واحد ضخم، فالاختبار بيحرسها.
+    """
+    from company import agents  # noqa: E402
+
+    assert "##" in agents.PARTS_RULE, agents.PARTS_RULE
+    assert "[[file:" in agents.PARTS_RULE, agents.PARTS_RULE
+    assert agents.PARTS_RULE in agents.WRITER_SYSTEM, "قاعدة التقسيم مش في برومبت الكاتب"
+    assert "PARTS_RULE" in inspect.getsource(agents.specialist), \
+        "قاعدة التقسيم مش في برومبت الموظف المتخصص"
+
+
 def main() -> int:
     check_split_by_headings()
     check_big_section_splits()
     check_fences_ignored()
     check_inline_responsibilities()
+    check_writer_is_told_to_split()
     check_explicit_files()
     check_project_tree()
     check_tree_rejects_big_file()
