@@ -13,7 +13,7 @@
 html,body{height:100%}
 body{
   margin:0;background:var(--bg);color:var(--ink);
-  font-family:"IBM Plex Sans Arabic","Segoe UI",system-ui,sans-serif;
+  font-family:Alexandria,"Segoe UI",system-ui,sans-serif;
   font-size:13px;line-height:1.7;
   -webkit-font-smoothing:antialiased;
 }
