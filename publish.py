@@ -394,6 +394,9 @@ def timeout_last_run(store: StateStore, db, run_id: str, request: str,
         state["last_run"] = record
 
     store.update(mutate)
+    # الكراسي اللي كانت «شغالة» وقت القطع بترجع فاضية، وإلا الصفحة تفضل
+    # تقول شغّال على تشغيل ميت.
+    store.reset_statuses()
     if db is not None:
         try:
             db.finish_run(run_id, "timeout", int(db.tokens_today()))

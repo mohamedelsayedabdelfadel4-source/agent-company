@@ -28,6 +28,12 @@ class FakeStore:
         fn(self.data)
         return self.data
 
+    def reset_statuses(self) -> None:
+        for seat in self.data.get("seats", []):
+            if seat.get("status") in ("working", "waiting"):
+                seat["status"] = "idle"
+                seat["task"] = ""
+
 
 class FakeDB:
     def __init__(self, tokens: int = 98880) -> None:
@@ -45,7 +51,8 @@ def state() -> dict:
     return {"company": {"usage": {"date": "2026-12-29", "runs": 25}},
             "totals": {"tokens_today": 98880, "tasks_done": 9, "tasks_blocked": 17,
                        "running": True},
-            "seats": [{"id": "product", "kind": "agent", "tokens_today": 0}],
+            "seats": [{"id": "product", "kind": "agent", "tokens_today": 0,
+                       "status": "working", "task": "تعديل ملف"}],
             "last_run": {"id": "run-old", "request": "طلب", "status": "running",
                          "at": "2026-12-29T03:07:31+00:00", "deliverable": ""}}
 
@@ -69,6 +76,8 @@ def check_timeout_closes_state() -> None:
     assert data["totals"]["running"] is False, data["totals"]
     assert data["last_run"]["at"] == "2026-12-29T03:07:31+00:00", data["last_run"]
     assert db.finished and db.finished[-1][1] == "timeout", db.finished
+    # الكراسي اللي كانت شغالة بترجع فاضية — مفيش «شغّال» على تشغيل ميت
+    assert all(s.get("status") != "working" for s in data.get("seats", [])), data.get("seats")
     print("تشغيل خلص وقته: الحالة بقت timeout مش running ✅")
 
 
