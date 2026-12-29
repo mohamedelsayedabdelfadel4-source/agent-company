@@ -69,6 +69,21 @@ def check_fences_ignored() -> None:
     assert [f["name"] for f in files] == ["01-كود.md"], [f["name"] for f in files]
 
 
+def check_inline_responsibilities() -> None:
+    """نص واحد طويل من غير عناوين بيتقسم على ترتيب المسؤوليات."""
+    text = ("مسار الطلب في الموقع: أولاً: اختيار القالب: العميل بيختار القالب من المعرض، "
+            "ونقطة اللبس إن الأسماء بتبقى جوّه الدعوة مش على الوش. ثانياً: إدخال البيانات: "
+            "اسم أول وتاريخ وقاعة، ومفيش أي ادعاء لـ RSVP. ثالثاً: إرسال الطلب: زر الإرسال، "
+            "والسعر مجانًا لحد أول يناير وبعدها برسوم. رابعاً: استلام الدعوة: لينك على واتساب.")
+    files = parts.part_files(text)
+    assert len(files) >= 3, [f["name"] for f in files]
+    for item in files:
+        assert parts.count_lines(item["content"]) <= parts.MAX_FILE_LINES, item["name"]
+    # النص القصير ما بيتقسمش: قسم واحد كفاية
+    short = "أولاً: كلمتين. ثانياً: كلمتين."
+    assert len(parts.part_files(short)) == 1, parts.part_files(short)
+
+
 def check_explicit_files() -> None:
     files = parts.part_files(CODE)
     names = [f["name"] for f in files]
@@ -142,6 +157,7 @@ def main() -> int:
     check_split_by_headings()
     check_big_section_splits()
     check_fences_ignored()
+    check_inline_responsibilities()
     check_explicit_files()
     check_project_tree()
     check_tree_rejects_big_file()

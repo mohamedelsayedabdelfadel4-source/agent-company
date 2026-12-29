@@ -315,6 +315,15 @@ def task_outcome(last: dict) -> tuple[str, dict]:
     gate = str(project.get("gate") or "")
     if gate not in ("block", "error", "revise", "deferred"):
         return "", {}
+    if gate == "error":
+        # البوابة نفسها وقعت (عطل برمجي)، مش إن المحتوى وحش: المهمة ترجع للطابور
+        # بمحاولات محدودة بدل ما تتقفل blocked بسبب عطل في الشركة.
+        return "gate_error", {
+            "run_id": (last or {}).get("id") or "",
+            "deliverable": (last or {}).get("deliverable") or "",
+            "gate_error": str((last or {}).get("blocked_reason")
+                              or "بوابة الملفات ما اشتغلتش")[:300],
+        }
     reason = str((last or {}).get("blocked_reason") or "").strip()
     if not reason:
         security_ = project.get("security")
@@ -473,7 +482,19 @@ def apply_outcome(task: dict, last: dict) -> str:
     """بيقفل مهمة واحدة على نتيجة تشغيلها ويرجع حالتها."""
     status = last.get("status") or "unknown"
     outcome, fields = task_outcome(last)
-    if outcome in ("blocked", "needs_human"):
+    if outcome == "gate_error":
+        tries = int(task.get("retries") or 0) + 1
+        if tries <= 2:
+            task.update({"status": "pending", "retries": tries, **fields,
+                         "error": fields.get("gate_error")})
+            print(f"بوابة الملفات وقعت — المهمة رجعت للطابور (محاولة {tries}): "
+                  f"{fields.get('gate_error')}")
+        else:
+            task.update({"status": "needs_human", "retries": tries, **fields,
+                         "error": fields.get("gate_error")})
+            print(f"بوابة الملفات وقعت ٣ مرات — المهمة اتقفلت needs_human: "
+                  f"{fields.get('gate_error')}")
+    elif outcome in ("blocked", "needs_human"):
         # التسليم اللي البوابة منعته ما بيتقفلش done، ولا بيرجع للطابور لوحده:
         # بيتقفل blocked — أو needs_human لو جولات التعديل خلصت — بسببه،
         # ومحمد بيشوفه في الطابور وفي سطر الحركة.

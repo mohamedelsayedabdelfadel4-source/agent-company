@@ -34,6 +34,10 @@ MAX_PARTS = 8               # أقصى أجزاء في المشروع الواح
 MIN_FILE_CHARS = 20         # أقل من كده = ملف فاضي، والبواية بترفضه
 
 FILE_BLOCK = re.compile(r"\[\[file:\s*([^\]\n]+?)\s*\]\](.*?)\[\[/file\]\]", re.S)
+# ترتيب المسؤوليات جوّه نص واحد (مفيش عناوين): «أولاً: … ثانياً: …»
+INLINE_MARK = re.compile(
+    r"(أول[اً]*|ثاني[اً]*|ثالث[اً]*|رابع[اً]*|خامس[اً]*|سادس[اً]*|سابع[اً]*|ثامن[اً]*|"
+    r"تاسع[اً]*|عاشر[اً]*)\s*[:：]")
 HEADING1 = re.compile(r"^#\s+(.+?)\s*$")
 HEADING2 = re.compile(r"^##\s+(.+?)\s*$")
 HEADING3 = re.compile(r"^###\s+(.+?)\s*$")
@@ -174,6 +178,28 @@ def chunk(lines: list[str], max_lines: int = MAX_FILE_LINES) -> list[str]:
     return ["\n".join(c).strip("\n") for c in chunks if any(line.strip() for line in c)]
 
 
+def _inline_sections(text: str) -> list[tuple[str, list[str]]]:
+    """نص طويل من غير عناوين: بيتقسم على ترتيب المسؤوليات (أولاً/ثانياً/…).
+
+    الكاتب الحقيقي بيكتب أحيانًا فقرة واحدة فيها كل حاجة؛ من غير ده الجزء بيطلع
+    ملف واحد ضخم، وده اللي محمد قال عليه «ممنوع». التقسيم هنا على علامات
+    المسؤولية اللي هو كتبها، مش على طول السطور.
+    """
+    marks = [(m.start(), m.group(1)) for m in INLINE_MARK.finditer(text or "")]
+    if len(marks) < 2:
+        return []
+    out: list[tuple[str, list[str]]] = []
+    head = (text[:marks[0][0]]).strip()
+    if len(head) > 40:
+        out.append(("مقدمة", head.splitlines()))
+    for i, (pos, label) in enumerate(marks):
+        end = marks[i + 1][0] if i + 1 < len(marks) else len(text)
+        body = text[pos:end].strip()
+        title = f"{label} " + " ".join(body[len(label):].lstrip(" :：").split()[:6])
+        out.append((title.strip(" :："), body.splitlines()))
+    return out
+
+
 def part_files(text: str) -> list[dict]:
     """ملفات الجزء: بلوكات صريحة لو موجودة، وإلا عناوين مقصوصة عند السقف."""
     text = (text or "").strip("\n")
@@ -204,9 +230,16 @@ def part_files(text: str) -> list[dict]:
             files[0]["overflow"] = True   # الباقي اتشال — البوابة لازم تشوفه وتوقف
         return files
 
+    sections_list = sections(text)
+    if (len(sections_list) == 1 and sections_list[0][0] == "المحتوى"
+            and len(text) > 200):
+        inline = _inline_sections(text)
+        if len(inline) >= 2:
+            sections_list = inline
+
     files: list[dict] = []
     counter = 0
-    for index, (title, lines) in enumerate(sections(text), 1):
+    for index, (title, lines) in enumerate(sections_list, 1):
         if not any(line.strip() for line in lines):
             continue
         # المقدمة بتاخد 00، وبعدها الترقيم بيكمل 01، 02…

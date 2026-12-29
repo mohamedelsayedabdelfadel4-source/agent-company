@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import hashlib
 import threading
+import traceback
 import time
 import uuid
 from collections import deque
@@ -695,31 +696,50 @@ class Company:
                         results: list[dict]) -> tuple[dict | None, dict]:
         """شجرة الفولدرات + بوابة الملفات. عطل في البوابة يظهر في التسليم، ميسقطش الشركة."""
         project: dict | None = None
+        # كل مرحلة لوحدها: عطل في الشجرة أو في البوابة بيتكتب بمرحلته وبـtraceback،
+        # وعطل في حلقة التعديل ما بيرميش نتيجة البوابة اللي اشتغلت فعلًا.
         try:
             project = parts.build_project(
                 self.projects_dir, run_id, request, goal,
                 [{"title": r["title"], "dept": r["dept"],
                   "owner": SEAT_BY_ID.get(r.get("manager") or "", {}).get("name", ""),
                   "text": r["text"]} for r in results])
+        except Exception as exc:  # noqa: BLE001
+            return project, self._gate_error("الشجرة", exc)
+
+        try:
             gate = self.gate.run(project, request, goal, self._gate_step(run_id), run_id=run_id)
-            print(f"[بوابة] {gate['status']}: {gate['files_total']} ملف، أمن "
-                  f"{gate['security']['verdict']}، تكامل {(gate.get('integration') or {}).get('verdict')}")
-            # لو البوابة رفضت: الفريق يعدّل الملفات المرفوضة بس ويعيد المراجعة،
-            # لحد REVISE_ROUNDS جولات. مفيش تعديل للتسليم كله من الأول.
+        except Exception as exc:  # noqa: BLE001
+            return project, self._gate_error("بوابة الملفات", exc)
+
+        print(f"[بوابة] {gate['status']}: {gate['files_total']} ملف، أمن "
+              f"{gate['security']['verdict']}، تكامل {(gate.get('integration') or {}).get('verdict')}")
+        # لو البوابة رفضت: الفريق يعدّل الملفات المرفوضة بس ويعيد المراجعة،
+        # لحد REVISE_ROUNDS جولات. مفيش تعديل للتسليم كله من الأول.
+        try:
             project, gate = self._revise_loop(run_id, request, goal, project, gate)
-            return project, gate
-        except Exception as exc:  # noqa: BLE001 - البوابة ما تسقطش التسليم، بس بتقول إنها وقعت
-            print(f"[بوابة] ما اشتغلتش: {exc}")
-            return project, {
-                "status": "error", "message": str(exc), "files_total": 0, "files_pass": 0,
-                "files_revise": 0, "files_block": 0, "deferred": 0, "structure": [],
-                "files": [],
-                "integration": {"verdict": "deferred", "score": 0, "gaps": [],
-                                "notes": f"بوابة الملفات ما اشتغلتش: {exc}"},
-                "security": {"verdict": "unknown", "counts": {},
-                             "decision": {"verdict": "unknown",
-                                          "note": f"مسؤول الأمان ما فحصش: {exc}"}},
-            }
+        except Exception as exc:  # noqa: BLE001
+            traceback.print_exc()
+            print(f"[بوابة] حلقة التعديل وقفت: {exc}")
+            gate = dict(gate)
+            gate["revise_error"] = f"{type(exc).__name__}: {exc}"[:300]
+        return project, gate
+
+    def _gate_error(self, stage: str, exc: Exception) -> dict:
+        """بوابة ما اشتغلتش: السبب بيتكتب بمرحلته، والتسليم بيتعلّم إنه غير مفحوص."""
+        traceback.print_exc()
+        message = f"{stage}: {type(exc).__name__}: {exc}"[:400]
+        print(f"[بوابة] ما اشتغلتش — {message}")
+        return {
+            "status": "error", "message": message, "files_total": 0, "files_pass": 0,
+            "files_revise": 0, "files_block": 0, "deferred": 0, "structure": [],
+            "files": [],
+            "integration": {"verdict": "deferred", "score": 0, "gaps": [],
+                            "notes": f"بوابة الملفات ما اشتغلتش — {message}"},
+            "security": {"verdict": "unknown", "counts": {},
+                         "decision": {"verdict": "unknown",
+                                      "note": f"مسؤول الأمان ما فحصش — {message}"}},
+        }
 
     # ------------------------------------------------------------------ حلقة التعديل
     def _revise_loop(self, run_id: str, request: str, goal: str,

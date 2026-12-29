@@ -162,9 +162,20 @@ def check_blocked_task_status() -> None:
 
     # تسليم عدّى البوابة: مفيش تغيير في سلوك التشغيل
     assert publish.task_outcome({"status": "done", "project": {"gate": "pass"}}) == ("", {})
-    # بوابة وقعت: كمان ما يتقفلش done
+    # بوابة وقعت (عطل برمجي): المهمة ترجع للطابور بمحاولات محدودة، مش blocked
     outcome, fields = publish.task_outcome({"status": "done", "project": {"gate": "error"}})
-    assert outcome == "blocked" and fields["blocked_reason"], fields
+    assert outcome == "gate_error", (outcome, fields)
+    assert fields["gate_error"], fields
+    task = {"id": "t-x", "status": "pending"}
+    publish.apply_outcome(task, {"id": "run-x", "status": "blocked",
+                                 "blocked_reason": "بوابة الملفات: TypeError",
+                                 "project": {"gate": "error"}})
+    assert task["status"] == "pending" and task["retries"] == 1, task
+    task["retries"] = 2
+    publish.apply_outcome(task, {"id": "run-x", "status": "blocked",
+                                 "blocked_reason": "بوابة الملفات: TypeError",
+                                 "project": {"gate": "error"}})
+    assert task["status"] == "needs_human", task
 
 
 def check_blocked_run_is_not_done() -> None:
