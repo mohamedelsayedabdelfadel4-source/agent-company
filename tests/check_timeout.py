@@ -102,9 +102,11 @@ def check_no_verdict_returns_to_queue() -> None:
 def check_batch_budget_guard() -> None:
     """الدفعة ما تبدأش مهمة مش فاضل لها وقت: الجوب بيتقتل والشغل يضيع."""
     # لسه في الأول: ١٢٠٠ ثانية متاحة و٩٠٠ للمهمة + ١٢٠ كتابة → مسموح
-    assert publish.can_start_task(publish.batch_time_left(0, now=0, budget=1200)), "بداية اللفة"
+    assert publish.can_start_task(1200, run_timeout=900), "بداية اللفة"
     # بعد مهمة كاملة: ٣٠٠ ثانية بس → ممنوع تبدأ مهمة تانية
-    assert not publish.can_start_task(publish.batch_time_left(0, now=900, budget=1200)), "بعد مهمة"
+    assert not publish.can_start_task(300, run_timeout=900), "بعد مهمة"
+    # والحساب بيمشي على الساعة: ٦٠٠ ثانية عدّت من ١٨٦٠ → ١٢٦٠ فاضلة
+    assert abs(publish.batch_time_left(0, now=600, budget=1860) - 1260) < 0.001, "الحساب"
     # الافتراضي أوسع من سقف الجوب (٢٢ دقيقة) بمساحة كتابة
     assert publish.JOB_BUDGET >= publish.RUN_TIMEOUT + publish.WRITE_MARGIN, publish.JOB_BUDGET
     print("وقت اللفة محسوب: مفيش مهمة بتبدأ من غير وقت يكفيها ✅")

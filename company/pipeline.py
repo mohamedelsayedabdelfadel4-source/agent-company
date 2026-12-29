@@ -341,7 +341,9 @@ class Company:
         def mutate(state: dict) -> None:
             totals = state.setdefault("totals", {})
             totals["running"] = False
-            totals["tasks_failed"] = int(totals.get("tasks_failed", 0)) + 1
+            # اللفة اللي وقفها سقف التوكن مش مهمة فاشلة: بتتحسب «واقفة» عشان
+            # العدّاد ما يقولش ٤٩ فشل والطابور كله واقف على السقف.
+            totals["tasks_blocked"] = int(totals.get("tasks_blocked", 0)) + 1
             state["company"]["blocked_until"] = "غدًا"
             state["company"]["blocked_reason"] = message
             state["last_run"] = {"id": run_id, "request": request, "status": "blocked",

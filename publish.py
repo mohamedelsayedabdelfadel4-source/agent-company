@@ -37,7 +37,10 @@ DB_PATH = BASE / "data" / "company.db"
 OUTPUTS = BASE / "outputs"
 
 RUNS_PER_DAY = int(os.environ.get("RUNS_PER_DAY", "48") or "48")
-RUN_TIMEOUT = int(os.environ.get("RUN_TIMEOUT", "240") or "240")
+# مهمة واحدة في الشركة دي بتاخد ١٥-٢٥ دقيقة (تخطيط + مرشحين + مراجعة كل
+# ملف + ٣ جولات تعديل). بـ٢٤٠ أو ٩٠٠ ثانية المهمة عمرها ما بتخلص وترجع
+# تستنى كل مرة. الافتراضي ١٥٠٠، والوركفلو بيحطه ٢٥ دقيقة.
+RUN_TIMEOUT = int(os.environ.get("RUN_TIMEOUT", "1500") or "1500")
 # محمد: «56 دول يشتغلو» — لفة واحدة تشغّل كذا مهمة من الطابور، مش مهمة
 # واحدة كل ساعة و٥ كراسي بس اللي يشتغلوا. السقف اليومي والوقت بيوقفوا الدفعة.
 TASKS_PER_RUN = max(1, int(os.environ.get("TASKS_PER_RUN", "6") or "6"))

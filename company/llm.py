@@ -1173,11 +1173,22 @@ def _openai_call(base: str, key: str, model: str, system: str, prompt: str,
         try:
             data = _http_json(url, payload, headers, provider=provider)
         except LLMError as exc:
+            msg = str(exc)
             # بوابات متوافقة مع OpenAI بترفض response_format أحيانًا (400):
             # نعيد من غيره مرة واحدة، والـJSON بيستخرج من النص نفسه.
             if schema and "response_format" in payload and (
-                    "400" in str(exc) or "response_format" in str(exc)):
+                    "400" in msg or "response_format" in msg):
                 payload.pop("response_format", None)
+                data = _http_json(url, payload, headers, provider=provider)
+            elif "max_tokens" in msg and "max_completion_tokens" in msg:
+                # موديلات OpenAI الجديدة بترفض max_tokens وبتحتاج
+                # max_completion_tokens. من غير كده الخطوة بتفشل بـ0 توكن في
+                # كل جولة، والتعديل بيضيع والبوابة ما بتعديش.
+                payload.pop("max_tokens", None)
+                payload["max_completion_tokens"] = tokens
+                data = _http_json(url, payload, headers, provider=provider)
+            elif "400" in msg and "temperature" in msg:
+                payload.pop("temperature", None)
                 data = _http_json(url, payload, headers, provider=provider)
             else:
                 raise
