@@ -1,19 +1,19 @@
 {
   "date": "2026-12-29",
-  "at": "2026-12-29T07:25:33+00:00",
-  "tokens_today": 261555,
-  "runs": 28,
+  "at": "2026-12-29T08:00:08+00:00",
+  "tokens_today": 327346,
+  "runs": 29,
   "runs_per_day": 48,
   "tasks": {
     "tasks_done": 9,
-    "tasks_blocked": 17,
+    "tasks_blocked": 18,
     "tasks_failed": 49
   },
   "seats": {
-    "orchestrator": 26485,
-    "product": 26654,
+    "orchestrator": 36630,
+    "product": 33977,
     "hr": 3812,
-    "ui": 2360,
+    "ui": 12331,
     "brand": 1890,
     "motion": 0,
     "art": 0,
@@ -24,7 +24,7 @@
     "reviewer": 32211,
     "qa_mobile": 36761,
     "qa_arabic": 30644,
-    "security": 8705,
+    "security": 38042,
     "copywriter": 0,
     "social": 0,
     "ads": 0,
@@ -32,8 +32,8 @@
     "video": 23290,
     "audio": 0,
     "photo": 0,
-    "market": 2567,
-    "sources": 0,
+    "market": 6993,
+    "sources": 2531,
     "updater": 0,
     "sales_lead": 0,
     "offer": 0,
@@ -67,6 +67,6 @@
     "partners": 0,
     "a11y": 2161,
     "legal": 0,
-    "custom": 1941
+    "custom": 3999
   }
 }
