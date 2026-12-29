@@ -78,18 +78,49 @@
     return getJSON("../" + name + "?t=" + Date.now());
   }
 
+  /* ملفات صغيرة من نفس الموقع: العدادات (usage.json) وآخر ٢٠ خطوة (recent.json).
+     الوركر مش بيسمح بالاسمين دول، والملفين على جيت هب بيدج، فبنقراهم من
+     نفس أصل الصفحة — والكاش بيتكسر بـ?t= زي باقي الملفات. */
+  async function getStatic(name) {
+    if (/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) {
+      if (name === "recent.json") return getJSON("/api/log?limit=20");
+      throw new Error("مفيش نسخة محلية");
+    }
+    return getJSON("../" + name + "?t=" + Date.now());
+  }
+
+  /* نسخة الاحتياط (data-snapshot.js) بتتحمّل بس لما الشبكة تفشل — مش مع كل فتح */
+  async function loadSnapshot() {
+    if (window.__SNAPSHOT__) return window.__SNAPSHOT__;
+    await new Promise((done) => {
+      const s = document.createElement("script");
+      s.src = "data-snapshot.js?v=" + (document.querySelector('meta[name="build"]') || {}).content;
+      s.onload = done;
+      s.onerror = done;
+      document.head.appendChild(s);
+    });
+    return window.__SNAPSHOT__ || {};
+  }
+
   async function load() {
-    let state = null;
-    let log = null;
     /* ?t= عشان كاش جيت هب بيدّي نسخة قديمة دقيقة أو أكتر بعد أي كوميت */
-    try { state = await getFile("state.json"); } catch (e) { state = null; }
-    try { log = await getFile("log.json"); } catch (e) { log = null; }
+    const [stateRes, usageRes, recentRes, healthRes] = await Promise.allSettled([
+      getFile("state.json"),
+      getStatic("usage.json"),
+      getStatic("recent.json"),
+      getFile("company/provider_health.json"),
+    ]);
+    let state = stateRes.status === "fulfilled" ? stateRes.value : null;
+    const usage = usageRes.status === "fulfilled" ? usageRes.value : null;
+    let log = recentRes.status === "fulfilled" ? recentRes.value : null;
     /* فحص حقيقي لكل مزوّد (company/provider_health.json): مين شغال ومين واقف وليه */
-    let health = {};
-    try { health = await getFile("company/provider_health.json"); } catch (e) { health = {}; }
+    let health = healthRes.status === "fulfilled" ? healthRes.value : {};
     if (!health || !health.providers) health = { providers: {} };
-    if (!state) state = (window.__SNAPSHOT__ || {}).state || null;
-    if (!log) log = (window.__SNAPSHOT__ || {}).log || {};
+    if (!state || !log) {
+      const snap = await loadSnapshot();
+      if (!state) state = snap.state || null;
+      if (!log) log = snap.log || {};
+    }
     if (!state) throw new Error("مفيش بيانات");
 
     const depts = (state.departments || []).map((d) => Object.assign({}, d));
@@ -157,9 +188,19 @@
     const totals = Object.assign({
       tasks_done: 0, tasks_failed: 0, running: false, tokens_today: 0,
     }, state.totals || {});
+    /* العدادات من usage.json (ملف صغير مستقل): نفس أرقام state بالحرف،
+       ومصدرها واحد — قاعدة البيانات من نص ليل UTC. */
+    if (usage && usage.tokens_today != null) {
+      totals.tokens_today = Number(usage.tokens_today) || 0;
+      totals.tokens_date = usage.date || "";
+      const t = usage.tasks || {};
+      if (t.tasks_done != null) totals.tasks_done = t.tasks_done;
+      if (t.tasks_blocked != null) totals.tasks_blocked = t.tasks_blocked;
+      if (t.tasks_failed != null) totals.tasks_failed = t.tasks_failed;
+    }
 
     return {
-      raw: state, log, health, depts, seats, bySeat, byId, handoffs, totals,
+      raw: state, log, health, usage, depts, seats, bySeat, byId, handoffs, totals,
       hr: state.hr || {}, payroll: state.payroll || {},
       attendance: state.attendance || {},
       escalations: state.escalations || [], notices: state.notices || [],

@@ -47,6 +47,11 @@ BATCH_TOKEN_FLOOR = 12000  # أقل باقي يومي يستاهل نبدأ مه
 # والحساب بيسمح بتوكن زيادة على السقف. ٢٠٠٠ خطوة = يوم شغل كامل.
 LOG_KEEP = 2000
 SETTINGS = BASE / "settings.json"
+# ملفات صغيرة للصفحة: العدادات والسجل القصير. الصفحة مش محتاجة تنزّل
+# السجل الكامل (ميجا) عشان تعرض عدّاد أو آخر ٢٠ خطوة.
+USAGE = BASE / "usage.json"
+RECENT = BASE / "recent.json"
+RECENT_STEPS = 20
 
 # الشغل الافتراضي لما محمد يدوس «شغّل الشركة» والطابور فاضي ومفيش مراجعة مستحقة:
 # خطوة تحسين واحدة بيسلّمها الشركة زي أي مهمة، بدل ما التشغيل يرجع من غير أي أثر.
@@ -146,6 +151,43 @@ def sync_day_counters(store: StateStore, db: DB) -> None:
                 seat["tokens_today"] = value
 
     store.update(mutate)
+
+
+def usage_payload(state: dict, db: DB) -> dict:
+    """عدّاد اليوم في ملف صغير: التاريخ + توكن كل كرسي + إجمالي اليوم.
+
+    نفس أرقام state.json بالحرف — الصفحة بتقراه للعدادات بس، مش محتاجة
+    تنزّل الحالة الكبيرة عشان تعرف توكن النهاردة.
+    """
+    totals = state.get("totals") or {}
+    usage = (state.get("company") or {}).get("usage") or {}
+    seats = {}
+    for seat in state.get("seats") or []:
+        if seat.get("kind") == "human":
+            continue
+        seats[str(seat.get("id"))] = int(seat.get("tokens_today") or 0)
+    return {
+        "date": usage.get("date") or today(),
+        "at": state.get("server_time") or now_iso(),
+        "tokens_today": int(totals.get("tokens_today") or 0),
+        "runs": int(usage.get("runs") or 0),
+        "runs_per_day": RUNS_PER_DAY,
+        "tasks": {k: int(totals.get(k) or 0)
+                  for k in ("tasks_done", "tasks_blocked", "tasks_failed")},
+        "seats": seats,
+    }
+
+
+def recent_payload(db: DB, limit: int = RECENT_STEPS) -> dict:
+    """آخر الخطوات اللي الصفحة بتعرضها في تبويب السجل — مش السجل كله."""
+    return {"at": now_iso(), "steps": db.recent_steps(limit),
+            "candidates": db.recent_candidates(20)}
+
+
+def write_page_files(state: dict, db: DB) -> None:
+    """بيكتب ملفات الصفحة الصغيرة بعد كل تشغيل: العدادات + السجل القصير."""
+    write_json(USAGE, usage_payload(state, db))
+    write_json(RECENT, recent_payload(db))
 
 
 def payload(cfg: Config, store: StateStore, db: DB) -> dict:
@@ -429,6 +471,7 @@ def main() -> int:
         state = payload(cfg, store, db)
         write_json(STATE, state)
         write_json(LOG, merged_log(state, db))
+        write_page_files(state, db)
         print(f"مراجعة: {result.get('status')} — {result.get('message', '')}")
         return 0
 
@@ -471,6 +514,7 @@ def main() -> int:
             state = payload(cfg, store, rev_db)
             write_json(STATE, state)
             write_json(LOG, merged_log(state, rev_db))
+            write_page_files(state, rev_db)
         return 0
     usage = start_new_day(store)
     if int(usage.get("runs", 0)) >= RUNS_PER_DAY:
@@ -524,6 +568,7 @@ def main() -> int:
     state = payload(cfg, store, db)
     write_json(STATE, state)
     write_json(LOG, merged_log(state, db))
+    write_page_files(state, db)
     print(f"خلصت: {status} — {task.get('request', '')[:60]}")
     if task.get("deliverable"):
         print("التسليم:", task["deliverable"])
