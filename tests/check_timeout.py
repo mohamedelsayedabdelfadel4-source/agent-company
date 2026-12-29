@@ -135,6 +135,15 @@ def check_min_run_gap() -> None:
     print("فاصل اللفات محسوب: بدري تتخطى، وبعد الفاصل تعدي ✅")
 
 
+def check_force_bypasses_gap() -> None:
+    """دوسة المكتب (force) بتتخطى فاصل اللفات."""
+    assert publish.force_run("1") is True
+    assert publish.force_run("yes") is True
+    assert publish.force_run("") is False
+    assert publish.force_run("0") is False
+    print("force من المكتب بيتخطى الفاصل")
+
+
 def check_log_keeps_a_full_day() -> None:
     assert publish.LOG_KEEP >= 2000, publish.LOG_KEEP
     print(f"السجل بيحتفظ بـ{ publish.LOG_KEEP} خطوة — يوم شغل كامل ✅")
@@ -146,6 +155,7 @@ def main() -> int:
     check_no_verdict_returns_to_queue()
     check_batch_budget_guard()
     check_min_run_gap()
+    check_force_bypasses_gap()
     check_log_keeps_a_full_day()
     print("التشغيل اللي بيخلص وقته بيتقفل بحقيقته، والمهمة بتاخد قرارها.")
     return 0

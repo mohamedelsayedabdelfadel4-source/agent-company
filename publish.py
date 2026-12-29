@@ -52,6 +52,15 @@ JOB_BUDGET = int(os.environ.get("JOB_BUDGET", "0") or "0") or (RUN_TIMEOUT + 420
 # أقل فاصل بين لفتين بالدقايق. 0 = مفيش حد (السلوك الحالي). بيتحط لما
 # يكون المطلوب مهمة كل ساعتين بدل كل ساعة، من غير ما نلمس وركر الكرون.
 MIN_RUN_GAP = int(os.environ.get("MIN_RUN_GAP", "0") or "0")
+# دوسة محمد من المكتب (زرار «شغّل الشركة») بتبعت force=1: معناها إنه عايز
+# شغل دلوقتي، فما ينفعش فاصل اللفات يمنعها.
+def force_run(value: str | None = None) -> bool:
+    """دوسة المكتب بتبعت force=1: تتخطى فاصل اللفات."""
+    value = os.environ.get("FORCE", "") if value is None else value
+    return str(value).strip().lower() in ("1", "true", "yes")
+
+
+FORCE_RUN = force_run()
 WRITE_MARGIN = 120  # ثواني محجوزة لكتابة الحالة والسجل والكوميت
 # السجل اللي بيتبني عليه عدّاد التوكن اليومي: قاعدة البيانات بتتولد من
 # log.json كل تشغيل، فلو السجل قصّ على ٢٠٠ خطوة عدّاد اليوم بيقلّ
@@ -536,10 +545,13 @@ def main() -> int:
         return 0
 
     gap = too_soon(store.snapshot(), MIN_RUN_GAP)
-    if gap >= 0:
+    if gap >= 0 and not FORCE_RUN:
         print(f"آخر تشغيل بدأ قبل {gap} دقيقة (الحد {MIN_RUN_GAP}) — "
               "اللفة دي تتخطى، والشركة بترجع في معادها.")
         return 0
+    if gap >= 0:
+        print(f"تشغيل من المكتب (force) — الشركة بتشتغل رغم إن آخر لفة "
+              f"بدأت قبل {gap} دقيقة.")
 
     # المقترحات اللي محمد وافق عليها من المكتب بتتحول مهام فعلية قبل اختيار المهمة،
     # واللي رفضه بيتقفل ومش بيتنفذ. كل مقترح بيتعالج مرة واحدة بس.

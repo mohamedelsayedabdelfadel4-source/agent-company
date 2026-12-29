@@ -4,10 +4,9 @@ name: company
 # مفيش push ولا pull_request ولا pull_request_target، لأن الشغل بيمسك
 # GEMINI_API_KEY من السيكرتس، وأي تريجر من برّه الريبو ممكن يعرّضه.
 on:
-  # كل ساعة، زي وركر كلاودفلير بالظبط: السقف الحقيقي هو الفري تير
-  # (٥٠٠ طلب في اليوم)، والـguard في الوركر بيمنع التشغيل المزدوج.
-  schedule:
-    - cron: '0 * * * *'
+  # مصدر واحد للتشغيل التلقائي: وركر الكرون على كلاودفلير (agent-company-cron)
+  # بينده workflow_dispatch كل ساعة. جدولة جيت هب اتشالت لأنها كانت بتتأخر
+  # وتعمل لفة تانية في نفس الساعة (اتنين في الساعة = الرصيد يخلص في نص اليوم).
   workflow_dispatch:
     inputs:
       mode:
@@ -23,6 +22,10 @@ on:
         description: "مصدر التشغيل: manual بإيد حد، cron من وركر كلاودفلير"
         type: string
         default: manual
+      force:
+        description: "1 = دوسة من المكتب: تتخطى فاصل اللفات (MIN_RUN_GAP)"
+        type: string
+        default: ''
 
 permissions:
   contents: write
@@ -95,6 +98,7 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: 'f1df10033ad3065d1e9828ad2687c335'
           VOWLY_D1_DATABASE_ID: '07265d61-c614-4575-8e61-2a4f6840a30b'
           MODE: ${{ inputs.mode || 'run' }}
+          FORCE: ${{ inputs.force }}
           # سلّم الموديلات المجانية: لو 3.5 مشغول أو واقع، الكود بيجرب اللي بعده
           MODEL_LADDER: 'gemini-3.5-flash-lite,gemini-3.1-flash-lite,gemini-flash-lite-latest'
           RUNS_PER_DAY: '48'
