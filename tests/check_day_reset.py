@@ -107,11 +107,26 @@ def check_run_allowed_after_reset() -> None:
     print(f"الكرسي اللي كان {before} بقى {after} — التشغيل مسموح ✅")
 
 
+def check_step_tokens_move_today() -> None:
+    """كل خطوة بتزيد «توكن النهاردة» فورًا، مش بعد لفة كاملة."""
+    tmp = Path(tempfile.mkdtemp())
+    store = make_store(tmp, "2026-12-29")
+    store.update(lambda st: st["totals"].__setitem__("tokens_today", 1000))
+    store.update(lambda st: st["seats"][0].__setitem__("tokens_today", 500))
+    store.add_tokens("product", 200)
+    data = store.snapshot()
+    assert data["totals"]["tokens_today"] == 1200, data["totals"]
+    assert data["seats"][0]["tokens_today"] == 700, data["seats"][0]
+    assert data["seats"][0]["tokens"] == 200, data["seats"][0]
+    print("توكن النهاردة بيتحرك مع كل خطوة ✅")
+
+
 def main() -> int:
     check_new_day_resets()
     check_same_day_keeps()
     check_db_counts_from_utc_midnight()
     check_run_allowed_after_reset()
+    check_step_tokens_move_today()
     print("عدادات اليوم تمام: بتتصفّر مع اليوم، وبتفضل في نفس اليوم.")
     return 0
 

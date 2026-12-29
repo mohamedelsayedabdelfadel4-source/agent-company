@@ -171,10 +171,20 @@ class StateStore:
         self.update(mutate)
 
     def add_tokens(self, seat_id: str, tokens: int) -> None:
+        """بيزوّد توكن الكرسي (الكل) وتوكن النهاردة كمان.
+
+        قبل كده كان بيزوّد عدّاد الكرسي الكلي بس، فـ«توكن النهاردة» في
+        الصفحة يفضل واقف على رقم بداية اللفة لحد اللفة اللي بعدها.
+        """
+        tokens = int(tokens)
         def mutate(state: dict) -> None:
+            totals = state.setdefault("totals", {})
+            totals["tokens_today"] = int(totals.get("tokens_today", 0)) + tokens
             for seat in state.get("seats", []):
                 if seat["id"] == seat_id:
-                    seat["tokens"] = int(seat.get("tokens", 0)) + int(tokens)
+                    seat["tokens"] = int(seat.get("tokens", 0)) + tokens
+                    if seat.get("kind") != "human":
+                        seat["tokens_today"] = int(seat.get("tokens_today", 0)) + tokens
                     seat["updated_at"] = now_iso()
                     return
         self.update(mutate)
