@@ -1,0 +1,91 @@
+{
+  "deferred_paths": [
+    "01-تحميل-موديل-Llama-3.3-محلياً/scripts/test_llama.py"
+  ],
+  "project": "run-20261230-010658-6483",
+  "run_id": "run-20261230-010658-6483",
+  "at": "2026-12-30T01:08:02+00:00",
+  "status": "revise",
+  "files_total": 2,
+  "files_pass": 0,
+  "files_revise": 2,
+  "files_block": 0,
+  "deferred": 1,
+  "structure": [],
+  "integration": {
+    "verdict": "deferred",
+    "score": 0,
+    "gaps": [],
+    "notes": "المراجعة التكاملية بتتعمل مرة واحدة في آخر اللفة."
+  },
+  "security": {
+    "verdict": "pass",
+    "counts": {
+      "files": 2,
+      "block": 0,
+      "warn": 0,
+      "files_block": 0,
+      "files_warn": 0
+    },
+    "decision": {
+      "verdict": "pass",
+      "note": "مسؤول الأمان: 2 ملف اتفحصوا على 31 قاعدة، مفيش مخالفة."
+    }
+  },
+  "files": [
+    {
+      "part": "01-تحميل-موديل-Llama-3.3-محلياً",
+      "path": "01-تحميل-موديل-Llama-3.3-محلياً/scripts/test_llama.py",
+      "name": "scripts/test_llama.py",
+      "title": "test_llama",
+      "lines": 32,
+      "numbers": 2,
+      "claims": 3,
+      "removed": [
+        "01",
+        "1",
+        "توثيق",
+        "توثيق",
+        "توثيق"
+      ],
+      "rewritten": true,
+      "security": "pass",
+      "findings": [],
+      "lenses": {},
+      "verdict": "revise",
+      "deferred": true
+    },
+    {
+      "part": "02-اختبار-الموديل-وقارن-الأداء",
+      "path": "02-اختبار-الموديل-وقارن-الأداء/scripts/test_llama.py",
+      "name": "scripts/test_llama.py",
+      "title": "test_llama",
+      "lines": 26,
+      "numbers": 4,
+      "claims": 0,
+      "removed": [
+        "02",
+        "02",
+        "0",
+        "0"
+      ],
+      "rewritten": true,
+      "security": "pass",
+      "findings": [],
+      "lenses": {
+        "reality": {
+          "verdict": "revise",
+          "score": 2,
+          "notes": "مانع: السطر الأخير مقطوع ومتوقف عند elapsed_time = time.ti ولم يتم إتمام دالة القياس ولا يوجد دليل على اكتمال الاختبار أو مقارنة الجودة"
+        },
+        "evidence": {
+          "verdict": "revise",
+          "items": [],
+          "missing": "مفقود نتيجة تشغيل فعلية وسطر السجل أو رقم المقارنة الزمني"
+        }
+      },
+      "verdict": "revise",
+      "deferred": false
+    }
+  ]
+}

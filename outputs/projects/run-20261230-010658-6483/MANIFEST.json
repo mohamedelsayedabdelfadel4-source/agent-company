@@ -1,0 +1,46 @@
+{
+  "project": "run-20261230-010658-6483",
+  "created_at": "2026-12-30T01:07:13+00:00",
+  "caps": {
+    "file_lines": 80,
+    "file_bytes": 6000,
+    "files_per_part": 24,
+    "parts": 8
+  },
+  "parts": [
+    {
+      "id": "01-تحميل-موديل-Llama-3.3-محلياً",
+      "title": "تحميل موديل Llama 3.3 محلياً",
+      "dept": "qa",
+      "owner": "مدير قسم الجودة",
+      "files": [
+        {
+          "name": "scripts/test_llama.py",
+          "lines": 32,
+          "bytes": 1405,
+          "sha256": "a3f1e969a4064df7"
+        }
+      ]
+    },
+    {
+      "id": "02-اختبار-الموديل-وقارن-الأداء",
+      "title": "اختبار الموديل وقارن الأداء",
+      "dept": "qa",
+      "owner": "مدير قسم الجودة",
+      "files": [
+        {
+          "name": "scripts/test_llama.py",
+          "lines": 26,
+          "bytes": 1447,
+          "sha256": "515991a0fa822817"
+        }
+      ]
+    }
+  ],
+  "totals": {
+    "parts": 2,
+    "files": 2,
+    "lines": 58,
+    "bytes": 2852
+  }
+}

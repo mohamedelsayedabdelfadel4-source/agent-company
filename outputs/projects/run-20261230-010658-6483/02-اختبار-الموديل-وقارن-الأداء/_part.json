@@ -1,0 +1,21 @@
+{
+  "id": "02-اختبار-الموديل-وقارن-الأداء",
+  "title": "اختبار الموديل وقارن الأداء",
+  "dept": "qa",
+  "owner": "مدير قسم الجودة",
+  "purpose": "اختبار الموديل وقارن الأداء",
+  "files": [
+    {
+      "name": "scripts/test_llama.py",
+      "lines": 20,
+      "bytes": 868
+    }
+  ],
+  "depends_on": [
+    "01-تحميل-موديل-Llama-3.3-محلياً"
+  ],
+  "provides": [
+    "test_llama"
+  ],
+  "overflow": false
+}

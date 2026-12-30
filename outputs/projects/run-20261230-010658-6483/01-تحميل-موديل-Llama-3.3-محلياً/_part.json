@@ -1,0 +1,19 @@
+{
+  "id": "01-تحميل-موديل-Llama-3.3-محلياً",
+  "title": "تحميل موديل Llama 3.3 محلياً",
+  "dept": "qa",
+  "owner": "مدير قسم الجودة",
+  "purpose": "تحميل موديل Llama 3.3 محلياً",
+  "files": [
+    {
+      "name": "scripts/test_llama.py",
+      "lines": 18,
+      "bytes": 622
+    }
+  ],
+  "depends_on": [],
+  "provides": [
+    "test_llama"
+  ],
+  "overflow": false
+}

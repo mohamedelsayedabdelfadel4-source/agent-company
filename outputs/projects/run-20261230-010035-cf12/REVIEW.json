@@ -1,0 +1,326 @@
+{
+  "deferred_paths": [
+    "03-خطة-خطوات-مرتبة-للظهور/01-الناتج-المطلوب-وشرط-القبول.md",
+    "03-خطة-خطوات-مرتبة-للظهور/02-الكلمة-المفتاحية-وحجم-البحث.md",
+    "03-خطة-خطوات-مرتبة-للظهور/03-قياس-الترتيب-والزيارات.md",
+    "03-خطة-خطوات-مرتبة-للظهور/04-الخطوات-العملية-المرتبة.md",
+    "03-خطة-خطوات-مرتبة-للظهور/05-اللي-محتاج-قرار-محمد.md"
+  ],
+  "project": "run-20261230-010035-cf12",
+  "run_id": "run-20261230-010035-cf12",
+  "at": "2026-12-30T01:01:57+00:00",
+  "status": "revise",
+  "files_total": 12,
+  "files_pass": 6,
+  "files_revise": 6,
+  "files_block": 0,
+  "deferred": 5,
+  "structure": [],
+  "integration": {
+    "verdict": "deferred",
+    "score": 0,
+    "gaps": [],
+    "notes": "المراجعة التكاملية بتتعمل مرة واحدة في آخر اللفة."
+  },
+  "security": {
+    "verdict": "pass",
+    "counts": {
+      "files": 12,
+      "block": 0,
+      "warn": 0,
+      "files_block": 0,
+      "files_warn": 0
+    },
+    "decision": {
+      "verdict": "pass",
+      "note": "مسؤول الأمان: 12 ملف اتفحصوا على 31 قاعدة، مفيش مخالفة."
+    }
+  },
+  "files": [
+    {
+      "part": "01-فحص-فهرسة-الموقعين-في-جوجل",
+      "path": "01-فحص-فهرسة-الموقعين-في-جوجل/01-الصفحات-المفهرسة-والعنوان-والوصف.md",
+      "name": "01-الصفحات-المفهرسة-والعنوان-والوصف.md",
+      "title": "الصفحات المفهرسة والعنوان والوصف",
+      "lines": 3,
+      "numbers": 0,
+      "claims": 0,
+      "removed": [],
+      "rewritten": false,
+      "security": "pass",
+      "findings": [],
+      "lenses": {
+        "reality": {
+          "verdict": "pass",
+          "score": 9,
+          "notes": "موافقة: تم ذكر عنوان ووصف الموقع vowly-9gb.pages.dev مع الدليل المكتوب في السطور."
+        },
+        "evidence": {
+          "verdict": "pass",
+          "items": [
+            "الصفحة الرئيسية لـ vowly-9gb.pages.dev مفهرسة بعنوان 'ڤاولي | دعوات فرح إلكترونية' ووصف 'دعوات فرح إلكترونية تفاعلية بالعربي للموبايل في مصر'"
+          ],
+          "missing": ""
+        }
+      },
+      "verdict": "pass",
+      "deferred": false
+    },
+    {
+      "part": "01-فحص-فهرسة-الموقعين-في-جوجل",
+      "path": "01-فحص-فهرسة-الموقعين-في-جوجل/02-روبوتس-وخريطة-الموقع-والبيانات-المنظمة.md",
+      "name": "02-روبوتس-وخريطة-الموقع-والبيانات-المنظمة.md",
+      "title": "روبوتس وخريطة الموقع والبيانات المنظمة",
+      "lines": 3,
+      "numbers": 3,
+      "claims": 0,
+      "removed": [
+        "2026",
+        "12",
+        "30"
+      ],
+      "rewritten": true,
+      "security": "pass",
+      "findings": [],
+      "lenses": {
+        "reality": {
+          "verdict": "revise",
+          "score": 4,
+          "notes": "مانع: تاريخ خريطة الموقع sitemap.xml مذكور بصيغة «غير معروف-غير معروف-غير معروف» بدون مصدر مقروء."
+        },
+        "evidence": {
+          "verdict": "revise",
+          "items": [
+            "ملف robots.txt في vowly-9gb.pages.dev يسمح بالوصول"
+          ],
+          "missing": "تاريخ تحديث خريطة الموقع بمصدر مقروء وصحيح"
+        }
+      },
+      "verdict": "revise",
+      "deferred": false
+    },
+    {
+      "part": "01-فحص-فهرسة-الموقعين-في-جوجل",
+      "path": "01-فحص-فهرسة-الموقعين-في-جوجل/03-سرعة-الصفحة-والأداة-المجانية.md",
+      "name": "03-سرعة-الصفحة-والأداة-المجانية.md",
+      "title": "سرعة الصفحة والأداة المجانية",
+      "lines": 7,
+      "numbers": 1,
+      "claims": 2,
+      "removed": [
+        "2",
+        "اعتماد",
+        "ترخيص"
+      ],
+      "rewritten": true,
+      "security": "pass",
+      "findings": [],
+      "lenses": {
+        "reality": {
+          "verdict": "revise",
+          "score": 3,
+          "notes": "مانع: وجود أرقام وقياسات بلا مصدر مقروء أو سكرين ش็وت مثل «حد مجاني غير معروف دقيقة/شهر» و «أقل من ثانيتين»."
+        },
+        "evidence": {
+          "verdict": "revise",
+          "items": [],
+          "missing": "رابط أداة القياس أو سكرين شوت للسرعة والدليل المكتوب"
+        }
+      },
+      "verdict": "revise",
+      "deferred": false
+    },
+    {
+      "part": "02-جرد-الحضور-على-السوشيال",
+      "path": "02-جرد-الحضور-على-السوشيال/01-هدف-المهمة-وشرط-القبول.md",
+      "name": "01-هدف-المهمة-وشرط-القبول.md",
+      "title": "هدف المهمة وشرط القبول",
+      "lines": 3,
+      "numbers": 0,
+      "claims": 0,
+      "removed": [],
+      "rewritten": false,
+      "security": "pass",
+      "findings": [],
+      "lenses": {
+        "reality": {
+          "verdict": "revise",
+          "score": 3,
+          "notes": "مانع: السطر 3 يحتوي على عبارة «ادعاء بلا مصدر» وهي غير مفهومة ولا توجد أدلة أو أرقام قياسية مرفقة، والملف يخلط بين أهداف متعددة."
+        },
+        "evidence": {
+          "verdict": "revise",
+          "items": [],
+          "missing": "رقم سطر أو رابط يثبت شرط القبول ومصدر رسمي للدعم."
+        }
+      },
+      "verdict": "revise",
+      "deferred": false
+    },
+    {
+      "part": "02-جرد-الحضور-على-السوشيال",
+      "path": "02-جرد-الحضور-على-السوشيال/02-جدول-التراخيص-والمصادر.md",
+      "name": "02-جدول-التراخيص-والمصادر.md",
+      "title": "جدول التراخيص والمصادر",
+      "lines": 6,
+      "numbers": 0,
+      "claims": 0,
+      "removed": [],
+      "rewritten": false,
+      "security": "pass",
+      "findings": [],
+      "lenses": {
+        "reality": {
+          "verdict": "revise",
+          "score": 2,
+          "notes": "مانع: الجدول في السطر 3 و4 يحتوي على مصطلح «ادعاء بلا مصدر» بدون أي مصدر مقروء أو روابط حقيقية للتحقق."
+        },
+        "evidence": {
+          "verdict": "revise",
+          "items": [],
+          "missing": "مصدر مقروء أو رابط رسمي يثبت بيانات الجدول والتراخيص."
+        }
+      },
+      "verdict": "revise",
+      "deferred": false
+    },
+    {
+      "part": "02-جرد-الحضور-على-السوشيال",
+      "path": "02-جرد-الحضور-على-السوشيال/03-الشروط-والأحكام-الخاصة-بنا.md",
+      "name": "03-الشروط-والأحكام-الخاصة-بنا.md",
+      "title": "الشروط والأحكام الخاصة بنا",
+      "lines": 3,
+      "numbers": 0,
+      "claims": 1,
+      "removed": [
+        "اعتماد"
+      ],
+      "rewritten": true,
+      "security": "pass",
+      "findings": [],
+      "lenses": {
+        "reality": {
+          "verdict": "revise",
+          "score": 2,
+          "notes": "مانع: السطر 3 يحتوي على «رقم بلا مصدر» وجمل غير واضحة مثل «والثطبيقات الرسمية» (خطأ إملائي) وتكرار عبارة «ادعاء بلا مصدر»."
+        },
+        "evidence": {
+          "verdict": "revise",
+          "items": [],
+          "missing": "دليل مكتوب أو سطر من السجل يثبت هذه الشروط."
+        }
+      },
+      "verdict": "revise",
+      "deferred": false
+    },
+    {
+      "part": "02-جرد-الحضور-على-السوشيال",
+      "path": "02-جرد-الحضور-على-السوشيال/04-البديل-والقرار-المطلوب.md",
+      "name": "04-البديل-والقرار-المطلوب.md",
+      "title": "البديل والقرار المطلوب",
+      "lines": 5,
+      "numbers": 0,
+      "claims": 1,
+      "removed": [
+        "ترخيص"
+      ],
+      "rewritten": true,
+      "security": "pass",
+      "findings": [],
+      "lenses": {
+        "reality": {
+          "verdict": "revise",
+          "score": 2,
+          "notes": "مانع: السطر 3 و5 يحتوي على «ادعاء بلا مصدر» والإشارة إلى ملف خارجي (manual-metrics.json) غير مرفق ولا يوجد له رقم أو دليل مالي."
+        },
+        "evidence": {
+          "verdict": "revise",
+          "items": [],
+          "missing": "ملف manual-metrics.json ومصدر الميزانية الفعلية."
+        }
+      },
+      "verdict": "revise",
+      "deferred": false
+    },
+    {
+      "part": "03-خطة-خطوات-مرتبة-للظهور",
+      "path": "03-خطة-خطوات-مرتبة-للظهور/01-الناتج-المطلوب-وشرط-القبول.md",
+      "name": "01-الناتج-المطلوب-وشرط-القبول.md",
+      "title": "الناتج المطلوب وشرط القبول",
+      "lines": 3,
+      "numbers": 0,
+      "claims": 0,
+      "removed": [],
+      "rewritten": false,
+      "security": "pass",
+      "findings": [],
+      "lenses": {},
+      "verdict": "pass",
+      "deferred": true
+    },
+    {
+      "part": "03-خطة-خطوات-مرتبة-للظهور",
+      "path": "03-خطة-خطوات-مرتبة-للظهور/02-الكلمة-المفتاحية-وحجم-البحث.md",
+      "name": "02-الكلمة-المفتاحية-وحجم-البحث.md",
+      "title": "الكلمة المفتاحية وحجم البحث",
+      "lines": 3,
+      "numbers": 0,
+      "claims": 0,
+      "removed": [],
+      "rewritten": false,
+      "security": "pass",
+      "findings": [],
+      "lenses": {},
+      "verdict": "pass",
+      "deferred": true
+    },
+    {
+      "part": "03-خطة-خطوات-مرتبة-للظهور",
+      "path": "03-خطة-خطوات-مرتبة-للظهور/03-قياس-الترتيب-والزيارات.md",
+      "name": "03-قياس-الترتيب-والزيارات.md",
+      "title": "قياس الترتيب والزيارات",
+      "lines": 3,
+      "numbers": 0,
+      "claims": 0,
+      "removed": [],
+      "rewritten": false,
+      "security": "pass",
+      "findings": [],
+      "lenses": {},
+      "verdict": "pass",
+      "deferred": true
+    },
+    {
+      "part": "03-خطة-خطوات-مرتبة-للظهور",
+      "path": "03-خطة-خطوات-مرتبة-للظهور/04-الخطوات-العملية-المرتبة.md",
+      "name": "04-الخطوات-العملية-المرتبة.md",
+      "title": "الخطوات العملية المرتبة",
+      "lines": 3,
+      "numbers": 0,
+      "claims": 0,
+      "removed": [],
+      "rewritten": false,
+      "security": "pass",
+      "findings": [],
+      "lenses": {},
+      "verdict": "pass",
+      "deferred": true
+    },
+    {
+      "part": "03-خطة-خطوات-مرتبة-للظهور",
+      "path": "03-خطة-خطوات-مرتبة-للظهور/05-اللي-محتاج-قرار-محمد.md",
+      "name": "05-اللي-محتاج-قرار-محمد.md",
+      "title": "اللي محتاج قرار محمد",
+      "lines": 3,
+      "numbers": 0,
+      "claims": 0,
+      "removed": [],
+      "rewritten": false,
+      "security": "pass",
+      "findings": [],
+      "lenses": {},
+      "verdict": "pass",
+      "deferred": true
+    }
+  ]
+}
