@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-30T21:00:40+00:00",
+  "at": "2026-12-30T22:00:34+00:00",
   "steps": [
     {
       "id": "step-ce1b4bb524",
@@ -16,20 +16,6 @@
       "ended_at": "2026-12-30T02:02:13+00:00"
     },
     {
-      "id": "step-d73639b5a1",
-      "run_id": "run-20261230-020117-b5bf",
-      "seat_id": "security",
-      "seat_name": "مسؤول أمان",
-      "role": "أمن وسايبر سيكيورتي",
-      "task": "مراجعة ملفات: فحص أداء الموديل على عينة بيانات",
-      "tokens": 1947,
-      "mode": "live",
-      "model": "gemini-3.1-flash-lite",
-      "status": "done",
-      "started_at": "2026-12-30T02:01:50+00:00",
-      "ended_at": "2026-12-30T02:02:08+00:00"
-    },
-    {
       "id": "step-068eb8abfb",
       "run_id": "run-20261230-020117-b5bf",
       "seat_id": "mgr_qa",
@@ -44,18 +30,32 @@
       "ended_at": "2026-12-30T02:01:58+00:00"
     },
     {
-      "id": "step-a5a5cd5eac",
+      "id": "step-d73639b5a1",
       "run_id": "run-20261230-020117-b5bf",
-      "seat_id": "analytics",
-      "seat_name": "محلل بيانات",
-      "role": "أرقام وقرار",
-      "task": "مرشح 1: مراجعة قيود الاستخدام الرسمية",
-      "tokens": 2576,
+      "seat_id": "security",
+      "seat_name": "مسؤول أمان",
+      "role": "أمن وسايبر سيكيورتي",
+      "task": "مراجعة ملفات: فحص أداء الموديل على عينة بيانات",
+      "tokens": 1947,
+      "mode": "live",
+      "model": "gemini-3.1-flash-lite",
+      "status": "done",
+      "started_at": "2026-12-30T02:01:50+00:00",
+      "ended_at": "2026-12-30T02:02:08+00:00"
+    },
+    {
+      "id": "step-5ba1750af9",
+      "run_id": "run-20261230-020117-b5bf",
+      "seat_id": "custom",
+      "seat_name": "مهندس اختبار آلي",
+      "role": "فحص بيتكرر لوحده",
+      "task": "مرشح 1: مراجعة ناتج الفحص والأداء",
+      "tokens": 2331,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2026-12-30T02:01:28+00:00",
-      "ended_at": "2026-12-30T02:01:39+00:00"
+      "ended_at": "2026-12-30T02:01:49+00:00"
     },
     {
       "id": "step-c16162e8bf",
@@ -72,18 +72,18 @@
       "ended_at": "2026-12-30T02:01:44+00:00"
     },
     {
-      "id": "step-5ba1750af9",
+      "id": "step-a5a5cd5eac",
       "run_id": "run-20261230-020117-b5bf",
-      "seat_id": "custom",
-      "seat_name": "مهندس اختبار آلي",
-      "role": "فحص بيتكرر لوحده",
-      "task": "مرشح 1: مراجعة ناتج الفحص والأداء",
-      "tokens": 2331,
+      "seat_id": "analytics",
+      "seat_name": "محلل بيانات",
+      "role": "أرقام وقرار",
+      "task": "مرشح 1: مراجعة قيود الاستخدام الرسمية",
+      "tokens": 2576,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2026-12-30T02:01:28+00:00",
-      "ended_at": "2026-12-30T02:01:49+00:00"
+      "ended_at": "2026-12-30T02:01:39+00:00"
     },
     {
       "id": "step-1c0438b8d8",
@@ -128,18 +128,18 @@
       "ended_at": "2026-12-30T02:01:12+00:00"
     },
     {
-      "id": "step-3091183e6a",
+      "id": "step-11c2e5991c",
       "run_id": "run-20261230-020035-78af",
-      "seat_id": "sources",
-      "seat_name": "باحث مصادر",
-      "role": "مصادر وحقوق",
-      "task": "مرشح 1: ١) كتابة السكربت التجريبي",
-      "tokens": 2649,
+      "seat_id": "a11y",
+      "seat_name": "مدقق إتاحة",
+      "role": "استخدام لكل الناس",
+      "task": "مرشح 1: ٣) تقييم الأداء والتوافق التقني",
+      "tokens": 1997,
       "mode": "live",
-      "model": "gemini-3.5-flash-lite",
+      "model": "gemini-3.1-flash-lite",
       "status": "done",
       "started_at": "2026-12-30T02:00:39+00:00",
-      "ended_at": "2026-12-30T02:00:50+00:00"
+      "ended_at": "2026-12-30T02:01:10+00:00"
     },
     {
       "id": "step-2ab9bba52c",
@@ -156,18 +156,18 @@
       "ended_at": "2026-12-30T02:00:55+00:00"
     },
     {
-      "id": "step-11c2e5991c",
+      "id": "step-3091183e6a",
       "run_id": "run-20261230-020035-78af",
-      "seat_id": "a11y",
-      "seat_name": "مدقق إتاحة",
-      "role": "استخدام لكل الناس",
-      "task": "مرشح 1: ٣) تقييم الأداء والتوافق التقني",
-      "tokens": 1997,
+      "seat_id": "sources",
+      "seat_name": "باحث مصادر",
+      "role": "مصادر وحقوق",
+      "task": "مرشح 1: ١) كتابة السكربت التجريبي",
+      "tokens": 2649,
       "mode": "live",
-      "model": "gemini-3.1-flash-lite",
+      "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2026-12-30T02:00:39+00:00",
-      "ended_at": "2026-12-30T02:01:10+00:00"
+      "ended_at": "2026-12-30T02:00:50+00:00"
     },
     {
       "id": "step-09566d3de1",
