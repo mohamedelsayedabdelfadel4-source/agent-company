@@ -1,0 +1,21 @@
+{
+  "id": "02-كتابة-سطر-بيع-لكل-قالب-بالمصري",
+  "title": "كتابة سطر بيع لكل قالب بالمصري",
+  "dept": "marketing",
+  "owner": "مدير قسم التسويق",
+  "purpose": "كتابة سطر بيع لكل قالب بالمصري",
+  "files": [
+    {
+      "name": "templates-ar.md",
+      "lines": 3,
+      "bytes": 457
+    }
+  ],
+  "depends_on": [
+    "01-حصر-القوالب-وفكرة-كل-قالب"
+  ],
+  "provides": [
+    "templates-ar"
+  ],
+  "overflow": false
+}

@@ -1,0 +1,125 @@
+{
+  "deferred_paths": [],
+  "project": "run-20261230-000036-3534",
+  "run_id": "run-20261230-000036-3534",
+  "at": "2026-12-30T00:03:40+00:00",
+  "status": "revise",
+  "files_total": 3,
+  "files_pass": 0,
+  "files_revise": 3,
+  "files_block": 0,
+  "deferred": 0,
+  "structure": [],
+  "integration": {
+    "verdict": "deferred",
+    "score": 0,
+    "gaps": [],
+    "notes": "المراجعة التكاملية بتتعمل مرة واحدة في آخر اللفة."
+  },
+  "security": {
+    "verdict": "pass",
+    "counts": {
+      "files": 3,
+      "block": 0,
+      "warn": 0,
+      "files_block": 0,
+      "files_warn": 0
+    },
+    "decision": {
+      "verdict": "pass",
+      "note": "مسؤول الأمان: 3 ملف اتفحصوا على 31 قاعدة، مفيش مخالفة."
+    }
+  },
+  "files": [
+    {
+      "part": "01-حصر-القوالب-وفكرة-كل-قالب",
+      "path": "01-حصر-القوالب-وفكرة-كل-قالب/01-قائمة-القوالب-على-موقع-ڤاولي-الرسمي-والت.md",
+      "name": "01-قائمة-القوالب-على-موقع-ڤاولي-الرسمي-والت.md",
+      "title": "قائمة القوالب على موقع ڤاولي الرسمي والتجريبي",
+      "lines": 20,
+      "numbers": 3,
+      "claims": 0,
+      "removed": [
+        "01",
+        "01",
+        "01"
+      ],
+      "rewritten": true,
+      "security": "pass",
+      "findings": [],
+      "lenses": {
+        "reality": {
+          "verdict": "revise",
+          "score": 3,
+          "notes": "مانع: الملف مقطوع في جدول المقارنة ولا يرد على الطلب بالكامل، والأرقام والتواريخ مثل 28 ديسمبر 2026 تعد رقم بلا مصدر لعدم وجود رابط سطر أو سكرين واضحة."
+        },
+        "evidence": {
+          "verdict": "revise",
+          "items": [],
+          "missing": "الدليل المكتوب لكل قالب بشكل كامل بدون تقصير، مع مصدر مقروء لكل سعر وتاريخ."
+        }
+      },
+      "verdict": "revise",
+      "deferred": false
+    },
+    {
+      "part": "02-كتابة-سطر-بيع-لكل-قالب-بالمصري",
+      "path": "02-كتابة-سطر-بيع-لكل-قالب-بالمصري/templates-ar.md",
+      "name": "templates-ar.md",
+      "title": "templates-ar",
+      "lines": 3,
+      "numbers": 1,
+      "claims": 0,
+      "removed": [
+        "02"
+      ],
+      "rewritten": true,
+      "security": "pass",
+      "findings": [],
+      "lenses": {
+        "reality": {
+          "verdict": "revise",
+          "score": 4,
+          "notes": "مانع: السعر أو الموعد 1/1/2027 غير مذكور في الوصف مع إنها قاعدة ثابتة — رقم بلا مصدر."
+        },
+        "evidence": {
+          "verdict": "revise",
+          "items": [],
+          "missing": "دليل مطابقة السعر والموعد المذكورين في قواعد الطلب داخل السطور"
+        }
+      },
+      "verdict": "revise",
+      "deferred": false
+    },
+    {
+      "part": "03-مراجعة-الأسطر-على-قواعد-المالك",
+      "path": "03-مراجعة-الأسطر-على-قواعد-المالك/01-حالة-قوالب-ڤاولي-وتطابقها-مع-القواعد.md",
+      "name": "01-حالة-قوالب-ڤاولي-وتطابقها-مع-القواعد.md",
+      "title": "حالة قوالب ڤاولي وتطابقها مع القواعد",
+      "lines": 21,
+      "numbers": 2,
+      "claims": 0,
+      "removed": [
+        "03",
+        "01"
+      ],
+      "rewritten": true,
+      "security": "pass",
+      "findings": [],
+      "lenses": {
+        "reality": {
+          "verdict": "revise",
+          "score": 4,
+          "notes": "مانع: السطور التسويقية للقوالب بدون سكرين شّت ٣٦٠×٧٤٠ وسطر سجل من vowly-lab.pages.dev. السطر التسويقي غير مكتمل."
+        },
+        "evidence": {
+          "verdict": "revise",
+          "items": [],
+          "missing": "سكري شّت ٣٦٠×٧٤٠ لكل قالب وسطر السجل الفعلي من vowly-lab.pages.dev"
+        }
+      },
+      "verdict": "revise",
+      "deferred": false
+    }
+  ]
+}
