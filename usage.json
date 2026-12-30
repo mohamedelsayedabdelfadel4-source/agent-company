@@ -1,6 +1,6 @@
 {
   "date": "2026-12-30",
-  "at": "2026-12-30T13:00:52+00:00",
+  "at": "2026-12-30T14:00:38+00:00",
   "tokens_today": 307374,
   "runs": 7,
   "runs_per_day": 48,
@@ -9,7 +9,7 @@
     "tasks_blocked": 11,
     "tasks_failed": 49
   },
-  "runs_capped": 47,
+  "runs_capped": 48,
   "seats": {
     "orchestrator": 36603,
     "product": 31232,
