@@ -1,0 +1,53 @@
+{
+  "project": "run-20261230-020035-78af",
+  "created_at": "2026-12-30T02:01:11+00:00",
+  "caps": {
+    "file_lines": 80,
+    "file_bytes": 6000,
+    "files_per_part": 24,
+    "parts": 8
+  },
+  "parts": [
+    {
+      "id": "01-١-كتابة-السكربت-التجريبي",
+      "title": "١) كتابة السكربت التجريبي",
+      "dept": "research",
+      "owner": "مدير قسم البحث",
+      "files": [
+        {
+          "name": "test_transformers.py",
+          "lines": 4,
+          "bytes": 204,
+          "sha256": "32b2d39a3e1718b3"
+        }
+      ]
+    },
+    {
+      "id": "02-٢-إعداد-البيانات-الوهمية",
+      "title": "٢) إعداد البيانات الوهمية",
+      "dept": "research",
+      "owner": "مدير قسم البحث",
+      "files": [
+        {
+          "name": "test_script.py",
+          "lines": 12,
+          "bytes": 409,
+          "sha256": "8e88f8d317ff7d4f"
+        }
+      ]
+    },
+    {
+      "id": "03-٣-تقييم-الأداء-والتوافق-التقني",
+      "title": "٣) تقييم الأداء والتوافق التقني",
+      "dept": "qa",
+      "owner": "مدير قسم الجودة",
+      "files": []
+    }
+  ],
+  "totals": {
+    "parts": 3,
+    "files": 2,
+    "lines": 16,
+    "bytes": 613
+  }
+}

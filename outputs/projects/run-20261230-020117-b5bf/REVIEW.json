@@ -1,0 +1,259 @@
+{
+  "deferred_paths": [
+    "01-مراجعة-قيود-الاستخدام-الرسمية/01-فهم-المهمة-والناتج-المطلوب.md",
+    "01-مراجعة-قيود-الاستخدام-الرسمية/02-لوحة-الأرقام-الأساسية.md",
+    "01-مراجعة-قيود-الاستخدام-الرسمية/03-تفسير-الأرقام.md",
+    "01-مراجعة-قيود-الاستخدام-الرسمية/04-سؤال-التجربة.md"
+  ],
+  "project": "run-20261230-020117-b5bf",
+  "run_id": "run-20261230-020117-b5bf",
+  "at": "2026-12-30T02:02:08+00:00",
+  "status": "revise",
+  "files_total": 9,
+  "files_pass": 2,
+  "files_revise": 7,
+  "files_block": 0,
+  "deferred": 4,
+  "structure": [],
+  "integration": {
+    "verdict": "deferred",
+    "score": 0,
+    "gaps": [],
+    "notes": "المراجعة التكاملية بتتعمل مرة واحدة في آخر اللفة."
+  },
+  "security": {
+    "verdict": "pass",
+    "counts": {
+      "files": 9,
+      "block": 0,
+      "warn": 0,
+      "files_block": 0,
+      "files_warn": 0
+    },
+    "decision": {
+      "verdict": "pass",
+      "note": "مسؤول الأمان: 9 ملف اتفحصوا على 31 قاعدة، مفيش مخالفة."
+    }
+  },
+  "files": [
+    {
+      "part": "01-مراجعة-قيود-الاستخدام-الرسمية",
+      "path": "01-مراجعة-قيود-الاستخدام-الرسمية/01-فهم-المهمة-والناتج-المطلوب.md",
+      "name": "01-فهم-المهمة-والناتج-المطلوب.md",
+      "title": "فهم المهمة والناتج المطلوب",
+      "lines": 3,
+      "numbers": 0,
+      "claims": 0,
+      "removed": [],
+      "rewritten": false,
+      "security": "pass",
+      "findings": [],
+      "lenses": {},
+      "verdict": "pass",
+      "deferred": true
+    },
+    {
+      "part": "01-مراجعة-قيود-الاستخدام-الرسمية",
+      "path": "01-مراجعة-قيود-الاستخدام-الرسمية/02-لوحة-الأرقام-الأساسية.md",
+      "name": "02-لوحة-الأرقام-الأساسية.md",
+      "title": "لوحة الأرقام الأساسية",
+      "lines": 7,
+      "numbers": 25,
+      "claims": 0,
+      "removed": [
+        "3",
+        "1",
+        "2026",
+        "12",
+        "30"
+      ],
+      "rewritten": true,
+      "security": "pass",
+      "findings": [],
+      "lenses": {},
+      "verdict": "revise",
+      "deferred": true
+    },
+    {
+      "part": "01-مراجعة-قيود-الاستخدام-الرسمية",
+      "path": "01-مراجعة-قيود-الاستخدام-الرسمية/03-تفسير-الأرقام.md",
+      "name": "03-تفسير-الأرقام.md",
+      "title": "تفسير الأرقام",
+      "lines": 7,
+      "numbers": 5,
+      "claims": 0,
+      "removed": [
+        "3",
+        "7",
+        "68",
+        "1226",
+        "1"
+      ],
+      "rewritten": true,
+      "security": "pass",
+      "findings": [],
+      "lenses": {},
+      "verdict": "revise",
+      "deferred": true
+    },
+    {
+      "part": "01-مراجعة-قيود-الاستخدام-الرسمية",
+      "path": "01-مراجعة-قيود-الاستخدام-الرسمية/04-سؤال-التجربة.md",
+      "name": "04-سؤال-التجربة.md",
+      "title": "سؤال التجربة",
+      "lines": 3,
+      "numbers": 2,
+      "claims": 0,
+      "removed": [
+        "100",
+        "68"
+      ],
+      "rewritten": true,
+      "security": "pass",
+      "findings": [],
+      "lenses": {},
+      "verdict": "revise",
+      "deferred": true
+    },
+    {
+      "part": "02-فحص-أداء-الموديل-على-عينة-بيانات",
+      "path": "02-فحص-أداء-الموديل-على-عينة-بيانات/01-الهدف-وشرط-القبول.md",
+      "name": "01-الهدف-وشرط-القبول.md",
+      "title": "الهدف وشرط القبول",
+      "lines": 3,
+      "numbers": 0,
+      "claims": 0,
+      "removed": [],
+      "rewritten": false,
+      "security": "pass",
+      "findings": [],
+      "lenses": {
+        "reality": {
+          "verdict": "pass",
+          "score": 10,
+          "notes": "الملف يحدد الهدف بوضوح ويتوافق مع متطلبات المالك."
+        },
+        "evidence": {
+          "verdict": "pass",
+          "items": [
+            "شرط القبول: تقديم الأرقام بمصادرها"
+          ],
+          "missing": ""
+        }
+      },
+      "verdict": "pass",
+      "deferred": false
+    },
+    {
+      "part": "02-فحص-أداء-الموديل-على-عينة-بيانات",
+      "path": "02-فحص-أداء-الموديل-على-عينة-بيانات/02-القياس-والتحليل.md",
+      "name": "02-القياس-والتحليل.md",
+      "title": "القياس والتحليل",
+      "lines": 3,
+      "numbers": 0,
+      "claims": 0,
+      "removed": [],
+      "rewritten": false,
+      "security": "pass",
+      "findings": [],
+      "lenses": {
+        "reality": {
+          "verdict": "revise",
+          "score": 0,
+          "notes": "مانع: الأرقام المذكورة «غير معروف» هي أرقام بلا مصدر. لا يمكن قبول تقرير أداء بدون أرقام قياس فعلية."
+        },
+        "evidence": {
+          "verdict": "revise",
+          "items": [],
+          "missing": "أرقام قياس الأداء (زمن الاستجابة) مع رابط أو سكرين شوت من PageSpeed Insights."
+        }
+      },
+      "verdict": "revise",
+      "deferred": false
+    },
+    {
+      "part": "02-فحص-أداء-الموديل-على-عينة-بيانات",
+      "path": "02-فحص-أداء-الموديل-على-عينة-بيانات/03-قائمة-المحذوفات-والمؤجلات.md",
+      "name": "03-قائمة-المحذوفات-والمؤجلات.md",
+      "title": "قائمة المحذوفات والمؤجلات",
+      "lines": 3,
+      "numbers": 0,
+      "claims": 0,
+      "removed": [],
+      "rewritten": false,
+      "security": "pass",
+      "findings": [],
+      "lenses": {
+        "reality": {
+          "verdict": "revise",
+          "score": 3,
+          "notes": "مانع: الملف يخلط بين مهام التصميم (السكربتات) ومهام الأداء (الصور). يجب فصل المهام."
+        },
+        "evidence": {
+          "verdict": "revise",
+          "items": [],
+          "missing": "دليل على تنفيذ إزالة السكربتات (سطر من السجل أو صورة)."
+        }
+      },
+      "verdict": "revise",
+      "deferred": false
+    },
+    {
+      "part": "02-فحص-أداء-الموديل-على-عينة-بيانات",
+      "path": "02-فحص-أداء-الموديل-على-عينة-بيانات/04-الميزانية-والقرارات.md",
+      "name": "04-الميزانية-والقرارات.md",
+      "title": "الميزانية والقرارات",
+      "lines": 5,
+      "numbers": 0,
+      "claims": 0,
+      "removed": [],
+      "rewritten": false,
+      "security": "pass",
+      "findings": [],
+      "lenses": {
+        "reality": {
+          "verdict": "revise",
+          "score": 0,
+          "notes": "مانع: ذكر «غير معروف» للميزانية غير مقبول. يجب توضيح التكلفة أو الحصول على رقم معتمد."
+        },
+        "evidence": {
+          "verdict": "revise",
+          "items": [],
+          "missing": "رقم الميزانية المعتمد أو إثبات عدم وجود تكلفة (رقم بلا مصدر)."
+        }
+      },
+      "verdict": "revise",
+      "deferred": false
+    },
+    {
+      "part": "03-مراجعة-ناتج-الفحص-والأداء",
+      "path": "03-مراجعة-ناتج-الفحص-والأداء/scripts/test_gemma2.py",
+      "name": "scripts/test_gemma2.py",
+      "title": "test_gemma2",
+      "lines": 18,
+      "numbers": 2,
+      "claims": 0,
+      "removed": [
+        "0",
+        "1"
+      ],
+      "rewritten": true,
+      "security": "pass",
+      "findings": [],
+      "lenses": {
+        "reality": {
+          "verdict": "revise",
+          "score": 0,
+          "notes": "مانع: الملف يحتوي على قيم غير معرفة مثل «غير معروف» في أسطر 9 و13 و15، وجميع الأرقام هنا بلا مصدر ولا تنفذ كود حقيقي. أعد كتابة السكريبت برقم قياس أو نتيجة اختبار حقيقية مع سطر السجل."
+        },
+        "evidence": {
+          "verdict": "revise",
+          "items": [],
+          "missing": "رقم قياس الأداء أو سطر السجل أو صورة ناتج الفحص."
+        }
+      },
+      "verdict": "revise",
+      "deferred": false
+    }
+  ]
+}

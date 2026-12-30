@@ -1,0 +1,88 @@
+{
+  "deferred_paths": [
+    "01-١-كتابة-السكربت-التجريبي/test_transformers.py"
+  ],
+  "project": "run-20261230-020035-78af",
+  "run_id": "run-20261230-020035-78af",
+  "at": "2026-12-30T02:01:12+00:00",
+  "status": "block",
+  "files_total": 2,
+  "files_pass": 0,
+  "files_revise": 2,
+  "files_block": 0,
+  "deferred": 1,
+  "structure": [
+    "الجزء `03-٣-تقييم-الأداء-والتوافق-التقني` من غير أي ملف."
+  ],
+  "integration": {
+    "verdict": "deferred",
+    "score": 0,
+    "gaps": [],
+    "notes": "المراجعة التكاملية بتتعمل مرة واحدة في آخر اللفة."
+  },
+  "security": {
+    "verdict": "pass",
+    "counts": {
+      "files": 2,
+      "block": 0,
+      "warn": 0,
+      "files_block": 0,
+      "files_warn": 0
+    },
+    "decision": {
+      "verdict": "pass",
+      "note": "مسؤول الأمان: 2 ملف اتفحصوا على 31 قاعدة، مفيش مخالفة."
+    }
+  },
+  "files": [
+    {
+      "part": "01-١-كتابة-السكربت-التجريبي",
+      "path": "01-١-كتابة-السكربت-التجريبي/test_transformers.py",
+      "name": "test_transformers.py",
+      "title": "test_transformers",
+      "lines": 4,
+      "numbers": 1,
+      "claims": 0,
+      "removed": [
+        "2"
+      ],
+      "rewritten": true,
+      "security": "pass",
+      "findings": [],
+      "lenses": {},
+      "verdict": "revise",
+      "deferred": true
+    },
+    {
+      "part": "02-٢-إعداد-البيانات-الوهمية",
+      "path": "02-٢-إعداد-البيانات-الوهمية/test_script.py",
+      "name": "test_script.py",
+      "title": "مجموعة بيانات وهمية لاختبار التوافق",
+      "lines": 12,
+      "numbers": 1,
+      "claims": 0,
+      "removed": [
+        "2"
+      ],
+      "rewritten": true,
+      "security": "pass",
+      "findings": [],
+      "lenses": {
+        "reality": {
+          "verdict": "revise",
+          "score": 3,
+          "notes": "مانع: السطر ١٠ يحتوي على اسم موديل غير مكتمل أو وهمي (distilbert-base-uncased-finetuned-sst-غير معروف-english) ولم يتم جلب رقم أو مصدر معتمد له من وثائق Hugging Face الرسمية المطلوبة في الطلب."
+        },
+        "evidence": {
+          "verdict": "revise",
+          "items": [
+            "سطر ٥: dummy_data"
+          ],
+          "missing": "رقم بلا مصدر: نموذج التحليل المستخدم في السطر ١٠ غير موثق رسمياً ويحتوي على نص «غير معروف»."
+        }
+      },
+      "verdict": "revise",
+      "deferred": false
+    }
+  ]
+}
