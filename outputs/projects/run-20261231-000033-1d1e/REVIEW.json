@@ -1,0 +1,400 @@
+{
+  "deferred_paths": [],
+  "project": "run-20261231-000033-1d1e",
+  "run_id": "run-20261231-000033-1d1e",
+  "at": "2026-12-31T00:06:18+00:00",
+  "status": "revise",
+  "files_total": 12,
+  "files_pass": 0,
+  "files_revise": 12,
+  "files_block": 0,
+  "deferred": 0,
+  "structure": [],
+  "integration": {
+    "verdict": "deferred",
+    "score": 0,
+    "gaps": [],
+    "notes": "المراجعة التكاملية بتتعمل مرة واحدة في آخر اللفة."
+  },
+  "security": {
+    "verdict": "pass",
+    "counts": {
+      "files": 12,
+      "block": 0,
+      "warn": 0,
+      "files_block": 0,
+      "files_warn": 0
+    },
+    "decision": {
+      "verdict": "pass",
+      "note": "مسؤول الأمان: 12 ملف اتفحصوا على 31 قاعدة، مفيش مخالفة."
+    }
+  },
+  "files": [
+    {
+      "part": "01-١-مراجعة-شروط-الترخيص",
+      "path": "01-١-مراجعة-شروط-الترخيص/01-قراءة-المهمة-وشرط-القبول.md",
+      "name": "01-قراءة-المهمة-وشرط-القبول.md",
+      "title": "قراءة المهمة وشرط القبول",
+      "lines": 9,
+      "numbers": 3,
+      "claims": 0,
+      "removed": [
+        "01",
+        "١",
+        "01"
+      ],
+      "rewritten": true,
+      "security": "pass",
+      "findings": [],
+      "lenses": {
+        "reality": {
+          "verdict": "pass",
+          "score": 9,
+          "notes": "موافقة: الرابط الرسمي مذكور في النص https://github.com/meta-llama/llama-models/blob/main/models/llama3_1/LICENSE"
+        },
+        "evidence": {
+          "verdict": "pass",
+          "items": [
+            "https://github.com/meta-llama/llama-models/blob/main/models/llama3_1/LICENSE"
+          ],
+          "missing": ""
+        }
+      },
+      "verdict": "revise",
+      "deferred": false
+    },
+    {
+      "part": "01-١-مراجعة-شروط-الترخيص",
+      "path": "01-١-مراجعة-شروط-الترخيص/02-قائمة-المخالفات-والتباين.md",
+      "name": "02-قائمة-المخالفات-والتباين.md",
+      "title": "قائمة المخالفات والتباين",
+      "lines": 8,
+      "numbers": 0,
+      "claims": 0,
+      "removed": [],
+      "rewritten": false,
+      "security": "pass",
+      "findings": [],
+      "lenses": {
+        "reality": {
+          "verdict": "revise",
+          "score": 4,
+          "notes": "مانع: ذكر قياس (360x740 باللمس) على موديل لغوي نصي هو رقم بلا مصدر ولا يناسب طبيعة اختبار النصوص."
+        },
+        "evidence": {
+          "verdict": "revise",
+          "items": [],
+          "missing": "سجل النظام الحقيقي لاختبار المهمة النصية للموديل"
+        }
+      },
+      "verdict": "revise",
+      "deferred": false
+    },
+    {
+      "part": "01-١-مراجعة-شروط-الترخيص",
+      "path": "01-١-مراجعة-شروط-الترخيص/03-خطوات-تجربة-قارئ-الشاشة.md",
+      "name": "03-خطوات-تجربة-قارئ-الشاشة.md",
+      "title": "خطوات تجربة قارئ الشاشة",
+      "lines": 9,
+      "numbers": 5,
+      "claims": 0,
+      "removed": [
+        "01",
+        "١",
+        "03",
+        "1.2",
+        "01"
+      ],
+      "rewritten": true,
+      "security": "pass",
+      "findings": [],
+      "lenses": {
+        "reality": {
+          "verdict": "revise",
+          "score": 3,
+          "notes": "مانع: وجود عبارة قياس غير معروف ثانية حسب السجل [sys_log_غير معروف] يعني وجود رقم بلا مصدر أو ناقص."
+        },
+        "evidence": {
+          "verdict": "revise",
+          "items": [],
+          "missing": "رقم قياس ثواني الاستجابة الفعلي في سجل النظام"
+        }
+      },
+      "verdict": "revise",
+      "deferred": false
+    },
+    {
+      "part": "01-١-مراجعة-شروط-الترخيص",
+      "path": "01-١-مراجعة-شروط-الترخيص/04-اللي-محتاج-قرار-محمد.md",
+      "name": "04-اللي-محتاج-قرار-محمد.md",
+      "title": "اللي محتاج قرار محمد",
+      "lines": 11,
+      "numbers": 0,
+      "claims": 0,
+      "removed": [],
+      "rewritten": false,
+      "security": "pass",
+      "findings": [],
+      "lenses": {
+        "reality": {
+          "verdict": "revise",
+          "score": 4,
+          "notes": "مانع: درجة القرار غير مكتوبة (غير معروف من غير معروف) ومطلوب إرفاق التكلفة والقياس الفعلي بدليل."
+        },
+        "evidence": {
+          "verdict": "revise",
+          "items": [],
+          "missing": "درجة التقييم العددية ورقم القياس الفعلي"
+        }
+      },
+      "verdict": "revise",
+      "deferred": false
+    },
+    {
+      "part": "02-٢-تحميل-الموديل",
+      "path": "02-٢-تحميل-الموديل/01-الناتج-المطلوب-وشرط-القبول.md",
+      "name": "01-الناتج-المطلوب-وشرط-القبول.md",
+      "title": "الناتج المطلوب وشرط القبول",
+      "lines": 13,
+      "numbers": 7,
+      "claims": 0,
+      "removed": [
+        "02",
+        "٢",
+        "01",
+        "1.5",
+        "1.8"
+      ],
+      "rewritten": true,
+      "security": "pass",
+      "findings": [],
+      "lenses": {
+        "reality": {
+          "verdict": "revise",
+          "score": 3,
+          "notes": "مانع: شرط القبول يحتوي على سرعة استجابة «غير معروف ثانية» وسطر السجل غير موجود. أرفق سطر السجل الحقيقي."
+        },
+        "evidence": {
+          "verdict": "revise",
+          "items": [],
+          "missing": "رقم سرعة الاستجابة الحقيقي وسطر السجل الفعلي"
+        }
+      },
+      "verdict": "revise",
+      "deferred": false
+    },
+    {
+      "part": "02-٢-تحميل-الموديل",
+      "path": "02-٢-تحميل-الموديل/02-تقرير-الأداء-قبل-وبعد.md",
+      "name": "02-تقرير-الأداء-قبل-وبعد.md",
+      "title": "تقرير الأداء قبل وبعد",
+      "lines": 2,
+      "numbers": 0,
+      "claims": 0,
+      "removed": [],
+      "rewritten": false,
+      "security": "pass",
+      "findings": [],
+      "lenses": {
+        "reality": {
+          "verdict": "revise",
+          "score": 1,
+          "notes": "مانع: الأرقام مكتوبة «غير معروف ثانية». رقم بلا مصدر. أرفق الأرقام الحقيقية للقياسات."
+        },
+        "evidence": {
+          "verdict": "revise",
+          "items": [],
+          "missing": "مقاييس الأداء الرقمية الفعلية قبل وبعد التحميل"
+        }
+      },
+      "verdict": "revise",
+      "deferred": false
+    },
+    {
+      "part": "02-٢-تحميل-الموديل",
+      "path": "02-٢-تحميل-الموديل/03-قائمة-اللي-اتشال-واللي-اتأجل.md",
+      "name": "03-قائمة-اللي-اتشال-واللي-اتأجل.md",
+      "title": "قائمة اللي اتشال واللي اتأجل",
+      "lines": 13,
+      "numbers": 6,
+      "claims": 0,
+      "removed": [
+        "02",
+        "٢",
+        "03",
+        "1.8",
+        "4"
+      ],
+      "rewritten": true,
+      "security": "pass",
+      "findings": [],
+      "lenses": {
+        "reality": {
+          "verdict": "revise",
+          "score": 2,
+          "notes": "مانع: الملف يخلط بين فصل المسؤوليات وقياس أداء الويب (LCP و Lighthouse) الخاص بالواجهات بينما المهمة تخص تحميل موديل ذكاء اصطناعي محلي. قم بتقسيم الملف ومواءمته مع المهمة."
+        },
+        "evidence": {
+          "verdict": "revise",
+          "items": [],
+          "missing": "دليل تحميل الموديل الفعلي وسجلات التشغيل المحلية بدلاً من قياسات Lighthouse"
+        }
+      },
+      "verdict": "revise",
+      "deferred": false
+    },
+    {
+      "part": "02-٢-تحميل-الموديل",
+      "path": "02-٢-تحميل-الموديل/04-الميزانية-والقرار.md",
+      "name": "04-الميزانية-والقرار.md",
+      "title": "الميزانية والقرار",
+      "lines": 3,
+      "numbers": 0,
+      "claims": 0,
+      "removed": [],
+      "rewritten": false,
+      "security": "pass",
+      "findings": [],
+      "lenses": {
+        "reality": {
+          "verdict": "revise",
+          "score": 2,
+          "notes": "مانع: الميزانية «غير متاح رقمياً» ورقم بلا مصدر. حدد التكلفة بالأرقام وبدون افتراضات."
+        },
+        "evidence": {
+          "verdict": "revise",
+          "items": [],
+          "missing": "أرقام وتكاليف تشغيل وتخزين الموديل محلياً"
+        }
+      },
+      "verdict": "revise",
+      "deferred": false
+    },
+    {
+      "part": "03-٣-اختبار-مهمة-نصية-واحدة",
+      "path": "03-٣-اختبار-مهمة-نصية-واحدة/01-اختبار-الموديل-محلياً.md",
+      "name": "01-اختبار-الموديل-محلياً.md",
+      "title": "اختبار الموديل محلياً",
+      "lines": 11,
+      "numbers": 4,
+      "claims": 0,
+      "removed": [
+        "03",
+        "٣",
+        "01",
+        "104"
+      ],
+      "rewritten": true,
+      "security": "pass",
+      "findings": [],
+      "lenses": {
+        "reality": {
+          "verdict": "revise",
+          "score": 3,
+          "notes": "مانع: رقم سطر السجل مذكور كـ (غير معروف) ومفيش رقم أو مصدر حقيقي."
+        },
+        "evidence": {
+          "verdict": "revise",
+          "items": [],
+          "missing": "رقم سطر السجل الحقيقي وصورة الإثبات الفعلية بدلاً من قيم غير معروف."
+        }
+      },
+      "verdict": "revise",
+      "deferred": false
+    },
+    {
+      "part": "03-٣-اختبار-مهمة-نصية-واحدة",
+      "path": "03-٣-اختبار-مهمة-نصية-واحدة/02-القياسات-والزمن.md",
+      "name": "02-القياسات-والزمن.md",
+      "title": "القياسات والزمن",
+      "lines": 7,
+      "numbers": 2,
+      "claims": 1,
+      "removed": [
+        "٢.٥",
+        "360",
+        "توثيق"
+      ],
+      "rewritten": true,
+      "security": "pass",
+      "findings": [],
+      "lenses": {
+        "reality": {
+          "verdict": "revise",
+          "score": 2,
+          "notes": "مانع: زمن التحميل بلغ (غير معروف ثانية) — رقم بلا مصدر وسجل قياس محلي وهمي."
+        },
+        "evidence": {
+          "verdict": "revise",
+          "items": [],
+          "missing": "رقم زمني دقيق بمصدره ورقم سكرين شاشة حقيقي بدلاً من test-غير معروف.png"
+        }
+      },
+      "verdict": "revise",
+      "deferred": false
+    },
+    {
+      "part": "03-٣-اختبار-مهمة-نصية-واحدة",
+      "path": "03-٣-اختبار-مهمة-نصية-واحدة/03-خطوات-التكرار.md",
+      "name": "03-خطوات-التكرار.md",
+      "title": "خطوات التكرار",
+      "lines": 17,
+      "numbers": 6,
+      "claims": 2,
+      "removed": [
+        "15",
+        "03",
+        "٣",
+        "03",
+        "360"
+      ],
+      "rewritten": true,
+      "security": "pass",
+      "findings": [],
+      "lenses": {
+        "reality": {
+          "verdict": "revise",
+          "score": 2,
+          "notes": "مانع: درجة الاختبار (غير معروف) والإحداثيات تحتوي على قيم مجهولة screen-input-غير معروف."
+        },
+        "evidence": {
+          "verdict": "revise",
+          "items": [],
+          "missing": "درجة اختبار رقمية صحيحة واسم سكرين حقيقي للإحداثيات."
+        }
+      },
+      "verdict": "revise",
+      "deferred": false
+    },
+    {
+      "part": "03-٣-اختبار-مهمة-نصية-واحدة",
+      "path": "03-٣-اختبار-مهمة-نصية-واحدة/04-البيانات-المالية.md",
+      "name": "04-البيانات-المالية.md",
+      "title": "البيانات المالية",
+      "lines": 8,
+      "numbers": 1,
+      "claims": 0,
+      "removed": [
+        "15"
+      ],
+      "rewritten": true,
+      "security": "pass",
+      "findings": [],
+      "lenses": {
+        "reality": {
+          "verdict": "revise",
+          "score": 1,
+          "notes": "مانع: درجة الاختبار (غير معروف) ويحتوي على عبارات غير معروف بلا أرقام مالية حقيقية ومصادرها."
+        },
+        "evidence": {
+          "verdict": "revise",
+          "items": [],
+          "missing": "الأرقام المالية الفعلية ومصادرها الرسمية الموثقة."
+        }
+      },
+      "verdict": "revise",
+      "deferred": false
+    }
+  ]
+}
