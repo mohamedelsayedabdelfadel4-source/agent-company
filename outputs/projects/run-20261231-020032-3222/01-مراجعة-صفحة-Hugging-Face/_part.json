@@ -1,0 +1,19 @@
+{
+  "id": "01-مراجعة-صفحة-Hugging-Face",
+  "title": "مراجعة صفحة Hugging Face",
+  "dept": "research",
+  "owner": "مدير قسم البحث",
+  "purpose": "مراجعة صفحة Hugging Face",
+  "files": [
+    {
+      "name": "01-مراجعة-صفحة-المصدر-الرسمي.md",
+      "lines": 11,
+      "bytes": 1390
+    }
+  ],
+  "depends_on": [],
+  "provides": [
+    "مراجعة صفحة المصدر الرسمي"
+  ],
+  "overflow": false
+}

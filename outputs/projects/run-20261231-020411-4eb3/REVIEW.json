@@ -1,0 +1,274 @@
+{
+  "deferred_paths": [
+    "01-١-اختيار-وتجربة-أداة-تقييم-النصوص/scripts/text_quality_check.py"
+  ],
+  "project": "run-20261231-020411-4eb3",
+  "run_id": "run-20261231-020411-4eb3",
+  "at": "2026-12-31T02:08:11+00:00",
+  "status": "revise",
+  "files_total": 8,
+  "files_pass": 1,
+  "files_revise": 7,
+  "files_block": 0,
+  "deferred": 1,
+  "structure": [],
+  "integration": {
+    "verdict": "deferred",
+    "score": 0,
+    "gaps": [],
+    "notes": "المراجعة التكاملية بتتعمل مرة واحدة في آخر اللفة."
+  },
+  "security": {
+    "verdict": "pass",
+    "counts": {
+      "files": 8,
+      "block": 0,
+      "warn": 0,
+      "files_block": 0,
+      "files_warn": 0
+    },
+    "decision": {
+      "verdict": "pass",
+      "note": "مسؤول الأمان: 8 ملف اتفحصوا على 31 قاعدة، مفيش مخالفة."
+    }
+  },
+  "files": [
+    {
+      "part": "01-١-اختيار-وتجربة-أداة-تقييم-النصوص",
+      "path": "01-١-اختيار-وتجربة-أداة-تقييم-النصوص/scripts/text_quality_check.py",
+      "name": "scripts/text_quality_check.py",
+      "title": "text_quality_check",
+      "lines": 36,
+      "numbers": 7,
+      "claims": 0,
+      "removed": [
+        "8",
+        "4",
+        "01",
+        "١",
+        "1"
+      ],
+      "rewritten": true,
+      "security": "pass",
+      "findings": [],
+      "lenses": {},
+      "verdict": "revise",
+      "deferred": true
+    },
+    {
+      "part": "02-٢-توثيق-معايير-القياس-والمخرجات",
+      "path": "02-٢-توثيق-معايير-القياس-والمخرجات/01-خطوات-الاستخدام-الدقيقة.md",
+      "name": "01-خطوات-الاستخدام-الدقيقة.md",
+      "title": "خطوات الاستخدام الدقيقة",
+      "lines": 9,
+      "numbers": 3,
+      "claims": 0,
+      "removed": [
+        "02",
+        "٢",
+        "01"
+      ],
+      "rewritten": true,
+      "security": "pass",
+      "findings": [],
+      "lenses": {
+        "reality": {
+          "verdict": "pass",
+          "score": 9,
+          "notes": "موافقة: خطوات الاستخدام محددة ومذكورة بوضوح."
+        },
+        "evidence": {
+          "verdict": "pass",
+          "items": [
+            "السطر ٣: اختر أداة فحص النصوص المجانية المحددة (LanguageTool عبر الويب).",
+            "السطر ٥: قم بتطبيق الأداة مباشرة على عدد خمسة تسليمات معروفة"
+          ],
+          "missing": ""
+        }
+      },
+      "verdict": "revise",
+      "deferred": false
+    },
+    {
+      "part": "02-٢-توثيق-معايير-القياس-والمخرجات",
+      "path": "02-٢-توثيق-معايير-القياس-والمخرجات/02-ربط-النتائج-بالأرقام-ادعاء-بلا-مصدر.md",
+      "name": "02-ربط-النتائج-بالأرقام-ادعاء-بلا-مصدر.md",
+      "title": "ربط النتائج بالأرقام ادعاء بلا مصدر",
+      "lines": 7,
+      "numbers": 3,
+      "claims": 0,
+      "removed": [
+        "02",
+        "٢",
+        "02"
+      ],
+      "rewritten": true,
+      "security": "pass",
+      "findings": [],
+      "lenses": {
+        "reality": {
+          "verdict": "revise",
+          "score": 4,
+          "notes": "مانع: ذكر سجل التسليمات رقم ٥ كاسم أو مرجع بدون سطر أو رقم قياس فعلي من السجل. أعد كتابة المصدر برقم دقيق أو سطر حقيقي."
+        },
+        "evidence": {
+          "verdict": "revise",
+          "items": [],
+          "missing": "رقم أو سطر السجل الحقيقي للتسليمات"
+        }
+      },
+      "verdict": "revise",
+      "deferred": false
+    },
+    {
+      "part": "02-٢-توثيق-معايير-القياس-والمخرجات",
+      "path": "02-٢-توثيق-معايير-القياس-والمخرجات/03-مقياس-الاتساق-والمعايير-الثابتة.md",
+      "name": "03-مقياس-الاتساق-والمعايير-الثابتة.md",
+      "title": "مقياس الاتساق والمعايير الثابتة",
+      "lines": 12,
+      "numbers": 8,
+      "claims": 0,
+      "removed": [
+        "02",
+        "٢",
+        "03",
+        "101",
+        "102"
+      ],
+      "rewritten": true,
+      "security": "pass",
+      "findings": [],
+      "lenses": {
+        "reality": {
+          "verdict": "revise",
+          "score": 2,
+          "notes": "مانع: التسليمات أرقام: غير معروف، غير معروف. أرقام غير صحيحة وتفتقر للدليل تماماً."
+        },
+        "evidence": {
+          "verdict": "revise",
+          "items": [],
+          "missing": "أرقام تسليمات حقيقية وموثقة من سجل القسم"
+        }
+      },
+      "verdict": "revise",
+      "deferred": false
+    },
+    {
+      "part": "02-٢-توثيق-معايير-القياس-والمخرجات",
+      "path": "02-٢-توثيق-معايير-القياس-والمخرجات/04-اللي-محتاج-قرار-محمد.md",
+      "name": "04-اللي-محتاج-قرار-محمد.md",
+      "title": "اللي محتاج قرار محمد",
+      "lines": 5,
+      "numbers": 0,
+      "claims": 0,
+      "removed": [],
+      "rewritten": false,
+      "security": "pass",
+      "findings": [],
+      "lenses": {
+        "reality": {
+          "verdict": "pass",
+          "score": 10,
+          "notes": "موافقة: طلب قرار واضح ومحدد ومقيد بالأدوات المجانية بلا ميزانية إضافية."
+        },
+        "evidence": {
+          "verdict": "pass",
+          "items": [
+            "السطر ٣: طلب اعتماد توجيه البحث نحو الأدوات المجانية بالكامل حسب المقترح المعتمد"
+          ],
+          "missing": ""
+        }
+      },
+      "verdict": "pass",
+      "deferred": false
+    },
+    {
+      "part": "03-٣-مراجعة-وتجهيز-تقرير-الجودة-النهائي",
+      "path": "03-٣-مراجعة-وتجهيز-تقرير-الجودة-النهائي/01-هدف-الطلب.md",
+      "name": "01-هدف-الطلب.md",
+      "title": "هدف الطلب",
+      "lines": 10,
+      "numbers": 0,
+      "claims": 0,
+      "removed": [],
+      "rewritten": false,
+      "security": "pass",
+      "findings": [],
+      "lenses": {
+        "reality": {
+          "verdict": "revise",
+          "score": 3,
+          "notes": "مانع: الملف يحتوي على طلب لتحديد أسعار وأرقام ومدد زمنية غير موجودة، ومسؤوليات متعددة تتطلب التقسيم."
+        },
+        "evidence": {
+          "verdict": "revise",
+          "items": [],
+          "missing": "رقم بلا مصدر: لا يوجد دليل على القياس أو نتائج التجربة على الـ 5 تسليمات."
+        }
+      },
+      "verdict": "revise",
+      "deferred": false
+    },
+    {
+      "part": "03-٣-مراجعة-وتجهيز-تقرير-الجودة-النهائي",
+      "path": "03-٣-مراجعة-وتجهيز-تقرير-الجودة-النهائي/02-قائمة-المهام.md",
+      "name": "02-قائمة-المهام.md",
+      "title": "قائمة المهام",
+      "lines": 1,
+      "numbers": 3,
+      "claims": 1,
+      "removed": [
+        "١",
+        "٢",
+        "٣",
+        "اعتماد"
+      ],
+      "rewritten": true,
+      "security": "pass",
+      "findings": [],
+      "lenses": {
+        "reality": {
+          "verdict": "revise",
+          "score": 2,
+          "notes": "مانع: المهام غير معروفة الأرقام، ويوجد ادعاء بلا مصدر للبدء في الاختبار."
+        },
+        "evidence": {
+          "verdict": "revise",
+          "items": [],
+          "missing": "رقم بلا مصدر: غياب جدول نتائج الفحص وقراءات الـ 5 تسليمات السابقة."
+        }
+      },
+      "verdict": "revise",
+      "deferred": false
+    },
+    {
+      "part": "03-٣-مراجعة-وتجهيز-تقرير-الجودة-النهائي",
+      "path": "03-٣-مراجعة-وتجهيز-تقرير-الجودة-النهائي/03-محتاج-قرار-محمد.md",
+      "name": "03-محتاج-قرار-محمد.md",
+      "title": "محتاج قرار محمد",
+      "lines": 4,
+      "numbers": 0,
+      "claims": 1,
+      "removed": [
+        "اعتماد"
+      ],
+      "rewritten": true,
+      "security": "pass",
+      "findings": [],
+      "lenses": {
+        "reality": {
+          "verdict": "revise",
+          "score": 2,
+          "notes": "مانع: يطالب بقرار بدون توفير الأداة المجانية المقترحة مع دليل التجربة."
+        },
+        "evidence": {
+          "verdict": "revise",
+          "items": [],
+          "missing": "رقم بلا مصدر: ذكر تكلفة صفرية أو أداة غير موثقة بسطر أو رابط سجل."
+        }
+      },
+      "verdict": "revise",
+      "deferred": false
+    }
+  ]
+}

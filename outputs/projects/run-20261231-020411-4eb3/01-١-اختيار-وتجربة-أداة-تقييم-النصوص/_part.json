@@ -1,0 +1,19 @@
+{
+  "id": "01-١-اختيار-وتجربة-أداة-تقييم-النصوص",
+  "title": "١) اختيار وتجربة أداة تقييم النصوص",
+  "dept": "qa",
+  "owner": "مدير قسم الجودة",
+  "purpose": "١) اختيار وتجربة أداة تقييم النصوص",
+  "files": [
+    {
+      "name": "scripts/text_quality_check.py",
+      "lines": 27,
+      "bytes": 907
+    }
+  ],
+  "depends_on": [],
+  "provides": [
+    "text_quality_check"
+  ],
+  "overflow": false
+}

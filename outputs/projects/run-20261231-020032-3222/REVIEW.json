@@ -1,0 +1,292 @@
+{
+  "deferred_paths": [
+    "01-مراجعة-صفحة-Hugging-Face/01-مراجعة-صفحة-المصدر-الرسمي.md",
+    "04-مراجعة-توافق-الدعم-الآلي/01-الأساسيات.md",
+    "04-مراجعة-توافق-الدعم-الآلي/02-اللي-محتاج-قرار-محمد.md"
+  ],
+  "project": "run-20261231-020032-3222",
+  "run_id": "run-20261231-020032-3222",
+  "at": "2026-12-31T02:04:09+00:00",
+  "status": "revise",
+  "files_total": 10,
+  "files_pass": 3,
+  "files_revise": 7,
+  "files_block": 0,
+  "deferred": 3,
+  "structure": [],
+  "integration": {
+    "verdict": "deferred",
+    "score": 0,
+    "gaps": [],
+    "notes": "المراجعة التكاملية بتتعمل مرة واحدة في آخر اللفة."
+  },
+  "security": {
+    "verdict": "pass",
+    "counts": {
+      "files": 10,
+      "block": 0,
+      "warn": 0,
+      "files_block": 0,
+      "files_warn": 0
+    },
+    "decision": {
+      "verdict": "pass",
+      "note": "مسؤول الأمان: 10 ملف اتفحصوا على 31 قاعدة، مفيش مخالفة."
+    }
+  },
+  "files": [
+    {
+      "part": "01-مراجعة-صفحة-Hugging-Face",
+      "path": "01-مراجعة-صفحة-Hugging-Face/01-مراجعة-صفحة-المصدر-الرسمي.md",
+      "name": "01-مراجعة-صفحة-المصدر-الرسمي.md",
+      "title": "مراجعة صفحة المصدر الرسمي",
+      "lines": 11,
+      "numbers": 0,
+      "claims": 0,
+      "removed": [],
+      "rewritten": false,
+      "security": "pass",
+      "findings": [],
+      "lenses": {},
+      "verdict": "pass",
+      "deferred": true
+    },
+    {
+      "part": "02-قراءة-شروط-الترخيص",
+      "path": "02-قراءة-شروط-الترخيص/01-ترخيص-المصدر-الرسمي.md",
+      "name": "01-ترخيص-المصدر-الرسمي.md",
+      "title": "ترخيص المصدر الرسمي",
+      "lines": 10,
+      "numbers": 3,
+      "claims": 0,
+      "removed": [
+        "02",
+        "01",
+        "2.0"
+      ],
+      "rewritten": true,
+      "security": "pass",
+      "findings": [],
+      "lenses": {
+        "reality": {
+          "verdict": "revise",
+          "score": 3,
+          "notes": "مانع: السطر 6 يذكر 'Apache غير معروف' بشكل متناقض وبدون رقم إصدار دقيق للرخصة، و'11 ديسمبر 2023' رقم بلا مصدر موثق."
+        },
+        "evidence": {
+          "verdict": "revise",
+          "items": [
+            "رابط Hugging Face مذكور في السطر 5"
+          ],
+          "missing": "رقم إصدار رخصة Apache الدقيق وصورة أو سطر سجل من الصفحة يثبت تاريخ 11 ديسمبر 2023."
+        }
+      },
+      "verdict": "revise",
+      "deferred": false
+    },
+    {
+      "part": "02-قراءة-شروط-الترخيص",
+      "path": "02-قراءة-شروط-الترخيص/02-شروط-الاستضافة-والتشغيل.md",
+      "name": "02-شروط-الاستضافة-والتشغيل.md",
+      "title": "شروط الاستضافة والتشغيل",
+      "lines": 10,
+      "numbers": 3,
+      "claims": 0,
+      "removed": [
+        "02",
+        "02",
+        "2.0"
+      ],
+      "rewritten": true,
+      "security": "pass",
+      "findings": [],
+      "lenses": {
+        "reality": {
+          "verdict": "revise",
+          "score": 4,
+          "notes": "مانع: الملف يدمج بين شروط الاستضافة والتشغيل وبين الترخيص في نفس الملف رغم أن الجزء مخصص لقراءة شروط الترخيص فقط، وتاريخ ١٥ ديسمبر ٢٠٢٣ رقم بلا مصدر."
+        },
+        "evidence": {
+          "verdict": "revise",
+          "items": [
+            "رابط Hugging Face مذكور في السطر 5"
+          ],
+          "missing": "دليل مكتوب أو سطر سجل يثبت تاريخ الزيارة ١٥ ديسمبر ٢٠٢٣ وشروط الاستضافة المجانية المحددة في الطلب."
+        }
+      },
+      "verdict": "revise",
+      "deferred": false
+    },
+    {
+      "part": "02-قراءة-شروط-الترخيص",
+      "path": "02-قراءة-شروط-الترخيص/03-نتيجة-التجربة-العملية-للأداة.md",
+      "name": "03-نتيجة-التجربة-العملية-للأداة.md",
+      "title": "نتيجة التجربة العملية للأداة",
+      "lines": 6,
+      "numbers": 1,
+      "claims": 0,
+      "removed": [
+        "2.0"
+      ],
+      "rewritten": true,
+      "security": "pass",
+      "findings": [],
+      "lenses": {
+        "reality": {
+          "verdict": "revise",
+          "score": 2,
+          "notes": "مانع: عبارة 'وقت الفحص الفعلي' في التاريخ هي موعد متخترع بلا رقم أو مصدر مقروء، والملف يخرج عن نطاق الجزء المحدد (قراءة شروط الترخيص) ليشمل تجربة عملية."
+        },
+        "evidence": {
+          "verdict": "revise",
+          "items": [
+            "رابط Hugging Face مذكور في السطر 3"
+          ],
+          "missing": "موعد محدد وموثق بالفحص ومصادر واضحة للتجربة العملية."
+        }
+      },
+      "verdict": "revise",
+      "deferred": false
+    },
+    {
+      "part": "03-فحص-تفاصيل-الاستضافة",
+      "path": "03-فحص-تفاصيل-الاستضافة/01-خريطة-المسار-وحالاته.md",
+      "name": "01-خريطة-المسار-وحالاته.md",
+      "title": "خريطة المسار وحالاته",
+      "lines": 3,
+      "numbers": 0,
+      "claims": 0,
+      "removed": [],
+      "rewritten": false,
+      "security": "pass",
+      "findings": [],
+      "lenses": {
+        "reality": {
+          "verdict": "revise",
+          "score": 3,
+          "notes": "مانع: الملف يحتوي على أكثر من مسؤولية (خريطة مسار وحالات فشل ومخرج) يجب فصلها، ولا يوجد رابط مباشر لموقع Hugging Face أو مصدر للخطوات."
+        },
+        "evidence": {
+          "verdict": "revise",
+          "items": [],
+          "missing": "رابط صفحة Hugging Face أو سطر مرجعي موثق."
+        }
+      },
+      "verdict": "revise",
+      "deferred": false
+    },
+    {
+      "part": "03-فحص-تفاصيل-الاستضافة",
+      "path": "03-فحص-تفاصيل-الاستضافة/02-قرار-واحد-والوقت-الموفر.md",
+      "name": "02-قرار-واحد-والوقت-الموفر.md",
+      "title": "قرار واحد والوقت الموفر",
+      "lines": 3,
+      "numbers": 0,
+      "claims": 0,
+      "removed": [],
+      "rewritten": false,
+      "security": "pass",
+      "findings": [],
+      "lenses": {
+        "reality": {
+          "verdict": "revise",
+          "score": 2,
+          "notes": "مانع: تم كتابة وقت موفر «غير معروف دقيقة أسبوعياً» وهو رقم بلا مصدر وغير منطقي."
+        },
+        "evidence": {
+          "verdict": "revise",
+          "items": [],
+          "missing": "رقم قياس دقيق موثق بدليل زمني من سجل التشغيل."
+        }
+      },
+      "verdict": "revise",
+      "deferred": false
+    },
+    {
+      "part": "03-فحص-تفاصيل-الاستضافة",
+      "path": "03-فحص-تفاصيل-الاستضافة/03-نقاط-التفتيش-البشرية.md",
+      "name": "03-نقاط-التفتيش-البشرية.md",
+      "title": "نقاط التفتيش البشرية",
+      "lines": 3,
+      "numbers": 0,
+      "claims": 0,
+      "removed": [],
+      "rewritten": false,
+      "security": "pass",
+      "findings": [],
+      "lenses": {
+        "reality": {
+          "verdict": "revise",
+          "score": 3,
+          "notes": "مانع: الموافقة مذكورة نصاً بلا أي دليل مكتوب أو رقم أو سطر سجل يثبت موافقة المدير."
+        },
+        "evidence": {
+          "verdict": "revise",
+          "items": [],
+          "missing": "صورة قرار أو سطر سجل يثبت موافقة مدير القسم."
+        }
+      },
+      "verdict": "revise",
+      "deferred": false
+    },
+    {
+      "part": "03-فحص-تفاصيل-الاستضافة",
+      "path": "03-فحص-تفاصيل-الاستضافة/04-خطة-مراقبة-وخطوة-رجوع.md",
+      "name": "04-خطة-مراقبة-وخطوة-رجوع.md",
+      "title": "خطة مراقبة وخطوة رجوع",
+      "lines": 3,
+      "numbers": 0,
+      "claims": 0,
+      "removed": [],
+      "rewritten": false,
+      "security": "pass",
+      "findings": [],
+      "lenses": {
+        "reality": {
+          "verdict": "revise",
+          "score": 4,
+          "notes": "مانع: خطة المراقبة لا تحتوي على أرقام أو قياسات موارد محددة (RAM/CPU) مدعومة بسكرين أو سطر سجل."
+        },
+        "evidence": {
+          "verdict": "revise",
+          "items": [],
+          "missing": "سكرين قياس الاستهلاك أو سطر سجل الأداء."
+        }
+      },
+      "verdict": "revise",
+      "deferred": false
+    },
+    {
+      "part": "04-مراجعة-توافق-الدعم-الآلي",
+      "path": "04-مراجعة-توافق-الدعم-الآلي/01-الأساسيات.md",
+      "name": "01-الأساسيات.md",
+      "title": "الأساسيات",
+      "lines": 5,
+      "numbers": 0,
+      "claims": 0,
+      "removed": [],
+      "rewritten": false,
+      "security": "pass",
+      "findings": [],
+      "lenses": {},
+      "verdict": "pass",
+      "deferred": true
+    },
+    {
+      "part": "04-مراجعة-توافق-الدعم-الآلي",
+      "path": "04-مراجعة-توافق-الدعم-الآلي/02-اللي-محتاج-قرار-محمد.md",
+      "name": "02-اللي-محتاج-قرار-محمد.md",
+      "title": "اللي محتاج قرار محمد",
+      "lines": 6,
+      "numbers": 0,
+      "claims": 0,
+      "removed": [],
+      "rewritten": false,
+      "security": "pass",
+      "findings": [],
+      "lenses": {},
+      "verdict": "pass",
+      "deferred": true
+    }
+  ]
+}
