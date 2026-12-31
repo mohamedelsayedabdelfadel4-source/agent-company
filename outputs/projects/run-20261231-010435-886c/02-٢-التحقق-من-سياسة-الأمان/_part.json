@@ -1,0 +1,21 @@
+{
+  "id": "02-٢-التحقق-من-سياسة-الأمان",
+  "title": "٢) التحقق من سياسة الأمان",
+  "dept": "qa",
+  "owner": "مدير قسم الجودة",
+  "purpose": "٢) التحقق من سياسة الأمان",
+  "files": [
+    {
+      "name": "scripts/security_check.sh",
+      "lines": 9,
+      "bytes": 325
+    }
+  ],
+  "depends_on": [
+    "01-١-مراجعة-المستندات-الرسمية"
+  ],
+  "provides": [
+    "!/bin/bash"
+  ],
+  "overflow": false
+}

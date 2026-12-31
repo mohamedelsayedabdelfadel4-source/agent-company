@@ -1,0 +1,204 @@
+{
+  "deferred_paths": [
+    "01-قراءة-التوثيق-الرسمي/01-سؤال-البحث-والهدف.md",
+    "01-قراءة-التوثيق-الرسمي/02-جدول-المقارنة-والتوثيق.md",
+    "01-قراءة-التوثيق-الرسمي/03-نقاط-الفرق-والتوصية.md"
+  ],
+  "project": "run-20261231-010033-cb1e",
+  "run_id": "run-20261231-010033-cb1e",
+  "at": "2026-12-31T01:04:30+00:00",
+  "status": "revise",
+  "files_total": 7,
+  "files_pass": 3,
+  "files_revise": 4,
+  "files_block": 0,
+  "deferred": 3,
+  "structure": [],
+  "integration": {
+    "verdict": "deferred",
+    "score": 0,
+    "gaps": [],
+    "notes": "المراجعة التكاملية بتتعمل مرة واحدة في آخر اللفة."
+  },
+  "security": {
+    "verdict": "pass",
+    "counts": {
+      "files": 7,
+      "block": 0,
+      "warn": 0,
+      "files_block": 0,
+      "files_warn": 0
+    },
+    "decision": {
+      "verdict": "pass",
+      "note": "مسؤول الأمان: 7 ملف اتفحصوا على 31 قاعدة، مفيش مخالفة."
+    }
+  },
+  "files": [
+    {
+      "part": "01-قراءة-التوثيق-الرسمي",
+      "path": "01-قراءة-التوثيق-الرسمي/01-سؤال-البحث-والهدف.md",
+      "name": "01-سؤال-البحث-والهدف.md",
+      "title": "سؤال البحث والهدف",
+      "lines": 3,
+      "numbers": 0,
+      "claims": 0,
+      "removed": [],
+      "rewritten": false,
+      "security": "pass",
+      "findings": [],
+      "lenses": {},
+      "verdict": "pass",
+      "deferred": true
+    },
+    {
+      "part": "01-قراءة-التوثيق-الرسمي",
+      "path": "01-قراءة-التوثيق-الرسمي/02-جدول-المقارنة-والتوثيق.md",
+      "name": "02-جدول-المقارنة-والتوثيق.md",
+      "title": "جدول المقارنة والتوثيق",
+      "lines": 15,
+      "numbers": 0,
+      "claims": 0,
+      "removed": [],
+      "rewritten": false,
+      "security": "pass",
+      "findings": [],
+      "lenses": {},
+      "verdict": "pass",
+      "deferred": true
+    },
+    {
+      "part": "01-قراءة-التوثيق-الرسمي",
+      "path": "01-قراءة-التوثيق-الرسمي/03-نقاط-الفرق-والتوصية.md",
+      "name": "03-نقاط-الفرق-والتوصية.md",
+      "title": "نقاط الفرق والتوصية",
+      "lines": 3,
+      "numbers": 0,
+      "claims": 0,
+      "removed": [],
+      "rewritten": false,
+      "security": "pass",
+      "findings": [],
+      "lenses": {},
+      "verdict": "pass",
+      "deferred": true
+    },
+    {
+      "part": "02-مراجعة-الترخيص",
+      "path": "02-مراجعة-الترخيص/check_license.py",
+      "name": "check_license.py",
+      "title": "check_license",
+      "lines": 19,
+      "numbers": 0,
+      "claims": 0,
+      "removed": [],
+      "rewritten": false,
+      "security": "pass",
+      "findings": [],
+      "lenses": {
+        "reality": {
+          "verdict": "revise",
+          "score": 3,
+          "notes": "مانع: السطر ١٩ يحتوي على كلمة غير معروف وهي غير صالحة في بايثون وتسبب خطأ نحوي، كما يوجد رقم بلا مصدر في الطلب أو الكود."
+        },
+        "evidence": {
+          "verdict": "revise",
+          "items": [],
+          "missing": "وجود استدعاء سليم لخرج البرنامج بدون كلمات غير معرفة، ودليل مكتوب لعدم وجود رسوم مخفية."
+        }
+      },
+      "verdict": "revise",
+      "deferred": false
+    },
+    {
+      "part": "03-تنفيذ-نموذج-أولي",
+      "path": "03-تنفيذ-نموذج-أولي/01-نسخة-ما-قبل-التغيير-والتجهيز.md",
+      "name": "01-نسخة-ما-قبل-التغيير-والتجهيز.md",
+      "title": "نسخة ما قبل التغيير والتجهيز",
+      "lines": 1,
+      "numbers": 2,
+      "claims": 0,
+      "removed": [
+        "03",
+        "01"
+      ],
+      "rewritten": true,
+      "security": "pass",
+      "findings": [],
+      "lenses": {
+        "reality": {
+          "verdict": "revise",
+          "score": 3,
+          "notes": "مانع: محتوى الملف يحتوي على قيم غير معروفة مثل `[COMMIT_HASH]` و `[TAG_NAME]` بدون رقم أو مرجع حقيقي."
+        },
+        "evidence": {
+          "verdict": "revise",
+          "items": [],
+          "missing": "رقم الـ commit الحقيقي ومصدر النسخة المخزنة"
+        }
+      },
+      "verdict": "revise",
+      "deferred": false
+    },
+    {
+      "part": "03-تنفيذ-نموذج-أولي",
+      "path": "03-تنفيذ-نموذج-أولي/02-خطوات-النشر-والنموذج-الأولي.md",
+      "name": "02-خطوات-النشر-والنموذج-الأولي.md",
+      "title": "خطوات النشر والنموذج الأولي",
+      "lines": 1,
+      "numbers": 0,
+      "claims": 0,
+      "removed": [],
+      "rewritten": false,
+      "security": "pass",
+      "findings": [],
+      "lenses": {
+        "reality": {
+          "verdict": "revise",
+          "score": 2,
+          "notes": "مانع: إصدارات الحزم مكتوبة كـ `غير معروف` في أمر التثبيت `pip install langchain==غير معروف`."
+        },
+        "evidence": {
+          "verdict": "revise",
+          "items": [],
+          "missing": "أرقام إصدارات الحزم المحددة ومصدر توافقها"
+        }
+      },
+      "verdict": "revise",
+      "deferred": false
+    },
+    {
+      "part": "03-تنفيذ-نموذج-أولي",
+      "path": "03-تنفيذ-نموذج-أولي/03-قياس-ما-بعد-النشر.md",
+      "name": "03-قياس-ما-بعد-النشر.md",
+      "title": "قياس ما بعد النشر",
+      "lines": 1,
+      "numbers": 14,
+      "claims": 0,
+      "removed": [
+        "03",
+        "03",
+        "5",
+        "8",
+        "4"
+      ],
+      "rewritten": true,
+      "security": "pass",
+      "findings": [],
+      "lenses": {
+        "reality": {
+          "verdict": "revise",
+          "score": 2,
+          "notes": "مانع: قياسات زمن الاستجابة وحالة HTTP خالية من أي أرقام أو قياسات فعلية ومصادرها مجرد وعود."
+        },
+        "evidence": {
+          "verdict": "revise",
+          "items": [],
+          "missing": "أرقام القياسات الفعلية وسكرين ش็وت أو سطر سجل من أدوات المراقبة"
+        }
+      },
+      "verdict": "revise",
+      "deferred": false
+    }
+  ]
+}

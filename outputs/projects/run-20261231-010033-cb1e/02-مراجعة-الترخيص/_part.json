@@ -1,0 +1,21 @@
+{
+  "id": "02-مراجعة-الترخيص",
+  "title": "مراجعة الترخيص",
+  "dept": "qa",
+  "owner": "مدير قسم الجودة",
+  "purpose": "مراجعة الترخيص",
+  "files": [
+    {
+      "name": "check_license.py",
+      "lines": 19,
+      "bytes": 566
+    }
+  ],
+  "depends_on": [
+    "01-قراءة-التوثيق-الرسمي"
+  ],
+  "provides": [
+    "check_license"
+  ],
+  "overflow": false
+}
