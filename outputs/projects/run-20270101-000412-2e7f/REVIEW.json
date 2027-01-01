@@ -1,0 +1,343 @@
+{
+  "deferred_paths": [],
+  "project": "run-20270101-000412-2e7f",
+  "run_id": "run-20270101-000412-2e7f",
+  "at": "2027-01-01T00:14:34+00:00",
+  "status": "revise",
+  "files_total": 11,
+  "files_pass": 0,
+  "files_revise": 11,
+  "files_block": 0,
+  "deferred": 0,
+  "structure": [],
+  "integration": {
+    "verdict": "deferred",
+    "score": 0,
+    "gaps": [],
+    "notes": "المراجعة التكاملية بتتعمل مرة واحدة في آخر اللفة."
+  },
+  "security": {
+    "verdict": "pass",
+    "counts": {
+      "files": 11,
+      "block": 0,
+      "warn": 0,
+      "files_block": 0,
+      "files_warn": 0
+    },
+    "decision": {
+      "verdict": "pass",
+      "note": "مسؤول الأمان: 11 ملف اتفحصوا على 31 قاعدة، مفيش مخالفة."
+    }
+  },
+  "files": [
+    {
+      "part": "01-١-إعداد-وصف-الوظيفة",
+      "path": "01-١-إعداد-وصف-الوظيفة/01-هدف-الطلب.md",
+      "name": "01-هدف-الطلب.md",
+      "title": "هدف الطلب",
+      "lines": 3,
+      "numbers": 0,
+      "claims": 0,
+      "removed": [],
+      "rewritten": false,
+      "security": "pass",
+      "findings": [],
+      "lenses": {
+        "reality": {
+          "verdict": "revise",
+          "score": 3,
+          "notes": "مانع: الملف بيحتوي على هدف الطلب فقط بدون تفاصيل الوصف الوظيفي المطلوب أو إرفاق أدلة رقمية من سجل التشغيل الرسمي."
+        },
+        "evidence": {
+          "verdict": "revise",
+          "items": [],
+          "missing": "رقم بلا مصدر، سطر سجل التشغيل الرسمي، وصف وظيفي تفصيلي"
+        }
+      },
+      "verdict": "revise",
+      "deferred": false
+    },
+    {
+      "part": "01-١-إعداد-وصف-الوظيفة",
+      "path": "01-١-إعداد-وصف-الوظيفة/02-خطة-العمل.md",
+      "name": "02-خطة-العمل.md",
+      "title": "خطة العمل",
+      "lines": 9,
+      "numbers": 0,
+      "claims": 0,
+      "removed": [],
+      "rewritten": false,
+      "security": "pass",
+      "findings": [],
+      "lenses": {
+        "reality": {
+          "verdict": "revise",
+          "score": 4,
+          "notes": "مانع: المهام تشمل أكثر من مسؤولية في ملف واحد (كتابة وصف وظيفي وتجميع سجلات تسليم)، ويفتقر الملف لرابط دليل أو سطر سجل فعلي."
+        },
+        "evidence": {
+          "verdict": "revise",
+          "items": [],
+          "missing": "رابط دليل أو سطر سجل فعلي لمتابعة التسليمات"
+        }
+      },
+      "verdict": "revise",
+      "deferred": false
+    },
+    {
+      "part": "01-١-إعداد-وصف-الوظيفة",
+      "path": "01-١-إعداد-وصف-الوظيفة/03-محتاج-قرار-محمد.md",
+      "name": "03-محتاج-قرار-محمد.md",
+      "title": "محتاج قرار محمد",
+      "lines": 7,
+      "numbers": 4,
+      "claims": 0,
+      "removed": [
+        "01",
+        "03",
+        "01",
+        "03"
+      ],
+      "rewritten": true,
+      "security": "pass",
+      "findings": [],
+      "lenses": {
+        "reality": {
+          "verdict": "revise",
+          "score": 2,
+          "notes": "مانع: مسار الملف يحتوي على 'غير معروف' وملف مكرر ذاتياً، ولا يوجد دليل مقروء على اعتماد استحداث الكرسي من محمد."
+        },
+        "evidence": {
+          "verdict": "revise",
+          "items": [],
+          "missing": "سطر السجل أو سكرين لاعتماد محمد"
+        }
+      },
+      "verdict": "revise",
+      "deferred": false
+    },
+    {
+      "part": "02-٢-تجهيز-خطة-مقاييس-الأداء",
+      "path": "02-٢-تجهيز-خطة-مقاييس-الأداء/01-هدف-المهمة-وشرط-القبول.md",
+      "name": "01-هدف-المهمة-وشرط-القبول.md",
+      "title": "هدف المهمة وشرط القبول",
+      "lines": 13,
+      "numbers": 5,
+      "claims": 2,
+      "removed": [
+        "02",
+        "٢",
+        "01",
+        "2023",
+        "03"
+      ],
+      "rewritten": true,
+      "security": "pass",
+      "findings": [],
+      "lenses": {
+        "reality": {
+          "verdict": "revise",
+          "score": 3,
+          "notes": "مانع: الملف يحتوي على جملة «ادعاء بلا مصدر من النظام» بدون رقم قياس أو سطر سجل واضح يثبت مصدر الوظيفة."
+        },
+        "evidence": {
+          "verdict": "revise",
+          "items": [],
+          "missing": "رقم السطر أو مرجع الدليل الرقمي الموثق من سجل التشغيل."
+        }
+      },
+      "verdict": "revise",
+      "deferred": false
+    },
+    {
+      "part": "02-٢-تجهيز-خطة-مقاييس-الأداء",
+      "path": "02-٢-تجهيز-خطة-مقاييس-الأداء/02-تباين-الألوان-وقائمة-المخالفات.md",
+      "name": "02-تباين-الألوان-وقائمة-المخالفات.md",
+      "title": "تباين الألوان وقائمة المخالفات",
+      "lines": 1,
+      "numbers": 0,
+      "claims": 0,
+      "removed": [],
+      "rewritten": false,
+      "security": "pass",
+      "findings": [],
+      "lenses": {
+        "reality": {
+          "verdict": "revise",
+          "score": 2,
+          "notes": "مانع: الأرقام ومقاييس التباين غير مدعومة بصورة فحص أو كود قياس للتباين، وهو رقم بلا مصدر."
+        },
+        "evidence": {
+          "verdict": "revise",
+          "items": [],
+          "missing": "سكرين شوت لأداة فحص التباين أو كود الـ CSS بالدرجات المطلوبة."
+        }
+      },
+      "verdict": "revise",
+      "deferred": false
+    },
+    {
+      "part": "02-٢-تجهيز-خطة-مقاييس-الأداء",
+      "path": "02-٢-تجهيز-خطة-مقاييس-الأداء/03-خطوات-تجربة-قارئ-الشاشة-بلمسة-واحدة.md",
+      "name": "03-خطوات-تجربة-قارئ-الشاشة-بلمسة-واحدة.md",
+      "title": "خطوات تجربة قارئ الشاشة بلمسة واحدة",
+      "lines": 17,
+      "numbers": 0,
+      "claims": 0,
+      "removed": [],
+      "rewritten": false,
+      "security": "pass",
+      "findings": [],
+      "lenses": {
+        "reality": {
+          "verdict": "revise",
+          "score": 3,
+          "notes": "مانع: السطر الثاني يحتوي على إشارة لرقم سجل التشغيل رقم 1 بدون إرفاق سكرين شوت أو مصدر مطابقة."
+        },
+        "evidence": {
+          "verdict": "revise",
+          "items": [],
+          "missing": "لقطة شاشة مطابقة لرقم سجل التشغيل 1."
+        }
+      },
+      "verdict": "revise",
+      "deferred": false
+    },
+    {
+      "part": "02-٢-تجهيز-خطة-مقاييس-الأداء",
+      "path": "02-٢-تجهيز-خطة-مقاييس-الأداء/04-اللي-محتاج-قرار-محمد.md",
+      "name": "04-اللي-محتاج-قرار-محمد.md",
+      "title": "اللي محتاج قرار محمد",
+      "lines": 23,
+      "numbers": 0,
+      "claims": 0,
+      "removed": [],
+      "rewritten": false,
+      "security": "pass",
+      "findings": [],
+      "lenses": {
+        "reality": {
+          "verdict": "revise",
+          "score": 4,
+          "notes": "مانع: الملف يجمع مهام متعددة ويحتاج تقسيم بالإضافة إلى غياب أرقام قياسية أو روابط مصادر حقيقية وموثقة من سجل التشغيل الحالي."
+        },
+        "evidence": {
+          "verdict": "revise",
+          "items": [],
+          "missing": "رقم سطر السجل أو لقطة شاشة للبيانات الفعلية المستخدمة في المقترح."
+        }
+      },
+      "verdict": "revise",
+      "deferred": false
+    },
+    {
+      "part": "03-٣-مراجعة-السجلات-المالية-والتشغيلية",
+      "path": "03-٣-مراجعة-السجلات-المالية-والتشغيلية/00-مقدمة.md",
+      "name": "00-مقدمة.md",
+      "title": "مقدمة",
+      "lines": 21,
+      "numbers": 0,
+      "claims": 0,
+      "removed": [],
+      "rewritten": false,
+      "security": "pass",
+      "findings": [],
+      "lenses": {
+        "reality": {
+          "verdict": "revise",
+          "score": 3,
+          "notes": "مانع: الملف مقطوع في النهاية، وتكرار غير مبرر للقسم. أعد تنسيق المقترح بدقة مع طلب المالك."
+        },
+        "evidence": {
+          "verdict": "revise",
+          "items": [],
+          "missing": "رقم سجل قرارات الإدارة أو سطر المصدر المكتوب"
+        }
+      },
+      "verdict": "revise",
+      "deferred": false
+    },
+    {
+      "part": "03-٣-مراجعة-السجلات-المالية-والتشغيلية",
+      "path": "03-٣-مراجعة-السجلات-المالية-والتشغيلية/01-جدول-الحركات-ومصادرها.md",
+      "name": "01-جدول-الحركات-ومصادرها.md",
+      "title": "جدول الحركات ومصادرها",
+      "lines": 3,
+      "numbers": 0,
+      "claims": 0,
+      "removed": [],
+      "rewritten": false,
+      "security": "pass",
+      "findings": [],
+      "lenses": {
+        "reality": {
+          "verdict": "revise",
+          "score": 1,
+          "notes": "مانع: جميع الأرقام مسجلة كـ 'غير معروف' بدون إيصال رسمي أو مصدر دقيق. رقم بلا مصدر."
+        },
+        "evidence": {
+          "verdict": "revise",
+          "items": [],
+          "missing": "إيصال أو سطر رسمي من قاعدة البيانات بدلاً من عبارة غير معروف"
+        }
+      },
+      "verdict": "revise",
+      "deferred": false
+    },
+    {
+      "part": "03-٣-مراجعة-السجلات-المالية-والتشغيلية",
+      "path": "03-٣-مراجعة-السجلات-المالية-والتشغيلية/02-إجمالي-إيراد-ومصروف-وصافي.md",
+      "name": "02-إجمالي-إيراد-ومصروف-وصافي.md",
+      "title": "إجمالي إيراد ومصروف وصافي",
+      "lines": 8,
+      "numbers": 0,
+      "claims": 0,
+      "removed": [],
+      "rewritten": false,
+      "security": "pass",
+      "findings": [],
+      "lenses": {
+        "reality": {
+          "verdict": "revise",
+          "score": 2,
+          "notes": "مانع: الملف يحتوي على مبالغ غير مؤكدة وغير معروفة بالكامل. رقم بلا مصدر."
+        },
+        "evidence": {
+          "verdict": "revise",
+          "items": [],
+          "missing": "مستندات الصرف والإيصالات الأصلية"
+        }
+      },
+      "verdict": "revise",
+      "deferred": false
+    },
+    {
+      "part": "03-٣-مراجعة-السجلات-المالية-والتشغيلية",
+      "path": "03-٣-مراجعة-السجلات-المالية-والتشغيلية/03-قائمة-المبالغ-غير-المطابقة.md",
+      "name": "03-قائمة-المبالغ-غير-المطابقة.md",
+      "title": "قائمة المبالغ غير المطابقة",
+      "lines": 11,
+      "numbers": 0,
+      "claims": 0,
+      "removed": [],
+      "rewritten": false,
+      "security": "pass",
+      "findings": [],
+      "lenses": {
+        "reality": {
+          "verdict": "revise",
+          "score": 4,
+          "notes": "مانع: الملف يطلب إيصالات من المدير بدلاً من تقديمها بالتسليم. رقم بلا مصدر."
+        },
+        "evidence": {
+          "verdict": "revise",
+          "items": [],
+          "missing": "جدول الحركات المدعوم بمصادر وإيصالات موثقة"
+        }
+      },
+      "verdict": "revise",
+      "deferred": false
+    }
+  ]
+}

@@ -1,0 +1,356 @@
+{
+  "deferred_paths": [
+    "01-١-فحص-صفحة-الموديلات-في-Google-AI-Studio/01-الناتج-المطلوب-وشرط-القبول.md",
+    "01-١-فحص-صفحة-الموديلات-في-Google-AI-Studio/02-تقرير-القياس-والأداء-قبل-وبعد.md",
+    "01-١-فحص-صفحة-الموديلات-في-Google-AI-Studio/03-قائمة-اللي-اتشال-واللي-اتأجل-وليه.md",
+    "01-١-فحص-صفحة-الموديلات-في-Google-AI-Studio/04-الميزانية-والحد-الأقصى.md",
+    "01-١-فحص-صفحة-الموديلات-في-Google-AI-Studio/05-اللي-محتاج-قرار-محمد.md",
+    "02-٢-تجربة-موديل-Flash-Lite-على-مهمة-تجريبي/01-الهدف-وشرط-القبول.md",
+    "02-٢-تجربة-موديل-Flash-Lite-على-مهمة-تجريبي/02-خطوات-القياس-والتحسين.md",
+    "02-٢-تجربة-موديل-Flash-Lite-على-مهمة-تجريبي/03-تقرير-الأداء-قبل-وبعد.md",
+    "02-٢-تجربة-موديل-Flash-Lite-على-مهمة-تجريبي/04-قائمة-اللي-اتشال-واللي-اتأجل.md",
+    "02-٢-تجربة-موديل-Flash-Lite-على-مهمة-تجريبي/05-ميزانية-النشر.md",
+    "02-٢-تجربة-موديل-Flash-Lite-على-مهمة-تجريبي/06-اللي-محتاج-قرار-محمد.md"
+  ],
+  "project": "run-20270101-000028-dd1c",
+  "run_id": "run-20270101-000028-dd1c",
+  "at": "2027-01-01T00:04:07+00:00",
+  "status": "revise",
+  "files_total": 15,
+  "files_pass": 11,
+  "files_revise": 4,
+  "files_block": 0,
+  "deferred": 11,
+  "structure": [],
+  "integration": {
+    "verdict": "deferred",
+    "score": 0,
+    "gaps": [],
+    "notes": "المراجعة التكاملية بتتعمل مرة واحدة في آخر اللفة."
+  },
+  "security": {
+    "verdict": "pass",
+    "counts": {
+      "files": 15,
+      "block": 0,
+      "warn": 0,
+      "files_block": 0,
+      "files_warn": 0
+    },
+    "decision": {
+      "verdict": "pass",
+      "note": "مسؤول الأمان: 15 ملف اتفحصوا على 31 قاعدة، مفيش مخالفة."
+    }
+  },
+  "files": [
+    {
+      "part": "01-١-فحص-صفحة-الموديلات-في-Google-AI-Studio",
+      "path": "01-١-فحص-صفحة-الموديلات-في-Google-AI-Studio/01-الناتج-المطلوب-وشرط-القبول.md",
+      "name": "01-الناتج-المطلوب-وشرط-القبول.md",
+      "title": "الناتج المطلوب وشرط القبول",
+      "lines": 4,
+      "numbers": 0,
+      "claims": 0,
+      "removed": [],
+      "rewritten": false,
+      "security": "pass",
+      "findings": [],
+      "lenses": {},
+      "verdict": "pass",
+      "deferred": true
+    },
+    {
+      "part": "01-١-فحص-صفحة-الموديلات-في-Google-AI-Studio",
+      "path": "01-١-فحص-صفحة-الموديلات-في-Google-AI-Studio/02-تقرير-القياس-والأداء-قبل-وبعد.md",
+      "name": "02-تقرير-القياس-والأداء-قبل-وبعد.md",
+      "title": "تقرير القياس والأداء (قبل وبعد)",
+      "lines": 5,
+      "numbers": 0,
+      "claims": 0,
+      "removed": [],
+      "rewritten": false,
+      "security": "pass",
+      "findings": [],
+      "lenses": {},
+      "verdict": "pass",
+      "deferred": true
+    },
+    {
+      "part": "01-١-فحص-صفحة-الموديلات-في-Google-AI-Studio",
+      "path": "01-١-فحص-صفحة-الموديلات-في-Google-AI-Studio/03-قائمة-اللي-اتشال-واللي-اتأجل-وليه.md",
+      "name": "03-قائمة-اللي-اتشال-واللي-اتأجل-وليه.md",
+      "title": "قائمة اللي اتشال واللي اتأجل وليه",
+      "lines": 5,
+      "numbers": 0,
+      "claims": 0,
+      "removed": [],
+      "rewritten": false,
+      "security": "pass",
+      "findings": [],
+      "lenses": {},
+      "verdict": "pass",
+      "deferred": true
+    },
+    {
+      "part": "01-١-فحص-صفحة-الموديلات-في-Google-AI-Studio",
+      "path": "01-١-فحص-صفحة-الموديلات-في-Google-AI-Studio/04-الميزانية-والحد-الأقصى.md",
+      "name": "04-الميزانية-والحد-الأقصى.md",
+      "title": "الميزانية والحد الأقصى",
+      "lines": 4,
+      "numbers": 0,
+      "claims": 0,
+      "removed": [],
+      "rewritten": false,
+      "security": "pass",
+      "findings": [],
+      "lenses": {},
+      "verdict": "pass",
+      "deferred": true
+    },
+    {
+      "part": "01-١-فحص-صفحة-الموديلات-في-Google-AI-Studio",
+      "path": "01-١-فحص-صفحة-الموديلات-في-Google-AI-Studio/05-اللي-محتاج-قرار-محمد.md",
+      "name": "05-اللي-محتاج-قرار-محمد.md",
+      "title": "اللي محتاج قرار محمد",
+      "lines": 7,
+      "numbers": 0,
+      "claims": 0,
+      "removed": [],
+      "rewritten": false,
+      "security": "pass",
+      "findings": [],
+      "lenses": {},
+      "verdict": "pass",
+      "deferred": true
+    },
+    {
+      "part": "02-٢-تجربة-موديل-Flash-Lite-على-مهمة-تجريبي",
+      "path": "02-٢-تجربة-موديل-Flash-Lite-على-مهمة-تجريبي/01-الهدف-وشرط-القبول.md",
+      "name": "01-الهدف-وشرط-القبول.md",
+      "title": "الهدف وشرط القبول",
+      "lines": 4,
+      "numbers": 0,
+      "claims": 0,
+      "removed": [],
+      "rewritten": false,
+      "security": "pass",
+      "findings": [],
+      "lenses": {},
+      "verdict": "pass",
+      "deferred": true
+    },
+    {
+      "part": "02-٢-تجربة-موديل-Flash-Lite-على-مهمة-تجريبي",
+      "path": "02-٢-تجربة-موديل-Flash-Lite-على-مهمة-تجريبي/02-خطوات-القياس-والتحسين.md",
+      "name": "02-خطوات-القياس-والتحسين.md",
+      "title": "خطوات القياس والتحسين",
+      "lines": 5,
+      "numbers": 0,
+      "claims": 0,
+      "removed": [],
+      "rewritten": false,
+      "security": "pass",
+      "findings": [],
+      "lenses": {},
+      "verdict": "pass",
+      "deferred": true
+    },
+    {
+      "part": "02-٢-تجربة-موديل-Flash-Lite-على-مهمة-تجريبي",
+      "path": "02-٢-تجربة-موديل-Flash-Lite-على-مهمة-تجريبي/03-تقرير-الأداء-قبل-وبعد.md",
+      "name": "03-تقرير-الأداء-قبل-وبعد.md",
+      "title": "تقرير الأداء قبل وبعد",
+      "lines": 4,
+      "numbers": 3,
+      "claims": 0,
+      "removed": [
+        "2400",
+        "1200",
+        "4"
+      ],
+      "rewritten": true,
+      "security": "pass",
+      "findings": [],
+      "lenses": {},
+      "verdict": "revise",
+      "deferred": true
+    },
+    {
+      "part": "02-٢-تجربة-موديل-Flash-Lite-على-مهمة-تجريبي",
+      "path": "02-٢-تجربة-موديل-Flash-Lite-على-مهمة-تجريبي/04-قائمة-اللي-اتشال-واللي-اتأجل.md",
+      "name": "04-قائمة-اللي-اتشال-واللي-اتأجل.md",
+      "title": "قائمة اللي اتشال واللي اتأجل",
+      "lines": 4,
+      "numbers": 0,
+      "claims": 0,
+      "removed": [],
+      "rewritten": false,
+      "security": "pass",
+      "findings": [],
+      "lenses": {},
+      "verdict": "pass",
+      "deferred": true
+    },
+    {
+      "part": "02-٢-تجربة-موديل-Flash-Lite-على-مهمة-تجريبي",
+      "path": "02-٢-تجربة-موديل-Flash-Lite-على-مهمة-تجريبي/05-ميزانية-النشر.md",
+      "name": "05-ميزانية-النشر.md",
+      "title": "ميزانية النشر",
+      "lines": 1,
+      "numbers": 4,
+      "claims": 0,
+      "removed": [
+        "02",
+        "٢",
+        "05",
+        "0"
+      ],
+      "rewritten": true,
+      "security": "pass",
+      "findings": [],
+      "lenses": {},
+      "verdict": "revise",
+      "deferred": true
+    },
+    {
+      "part": "02-٢-تجربة-موديل-Flash-Lite-على-مهمة-تجريبي",
+      "path": "02-٢-تجربة-موديل-Flash-Lite-على-مهمة-تجريبي/06-اللي-محتاج-قرار-محمد.md",
+      "name": "06-اللي-محتاج-قرار-محمد.md",
+      "title": "اللي محتاج قرار محمد",
+      "lines": 5,
+      "numbers": 0,
+      "claims": 0,
+      "removed": [],
+      "rewritten": false,
+      "security": "pass",
+      "findings": [],
+      "lenses": {},
+      "verdict": "pass",
+      "deferred": true
+    },
+    {
+      "part": "03-٣-تحديث-ملف-البيئة-وتوثيق-التغييرات",
+      "path": "03-٣-تحديث-ملف-البيئة-وتوثيق-التغييرات/01-هدف-المهمة-وشرط-القبول.md",
+      "name": "01-هدف-المهمة-وشرط-القبول.md",
+      "title": "هدف المهمة وشرط القبول",
+      "lines": 7,
+      "numbers": 9,
+      "claims": 0,
+      "removed": [
+        "2.0",
+        "4",
+        "2.5",
+        "03",
+        "٣"
+      ],
+      "rewritten": true,
+      "security": "pass",
+      "findings": [],
+      "lenses": {
+        "reality": {
+          "verdict": "revise",
+          "score": 2,
+          "notes": "مانع: السطر يحتوي على «gemini-غير معروف-flash-lite» وأرقام غير معروفة، ولا يوجد دليل سياقي سليم أو صورة قياس."
+        },
+        "evidence": {
+          "verdict": "revise",
+          "items": [],
+          "missing": "اسم الموديل الصحيح ورقم قياس الاتصال الموثق"
+        }
+      },
+      "verdict": "revise",
+      "deferred": false
+    },
+    {
+      "part": "03-٣-تحديث-ملف-البيئة-وتوثيق-التغييرات",
+      "path": "03-٣-تحديث-ملف-البيئة-وتوثيق-التغييرات/02-تقرير-الأداء-والقياس-قبل-وبعد.md",
+      "name": "02-تقرير-الأداء-والقياس-قبل-وبعد.md",
+      "title": "تقرير الأداء والقياس قبل وبعد",
+      "lines": 3,
+      "numbers": 0,
+      "claims": 0,
+      "removed": [],
+      "rewritten": false,
+      "security": "pass",
+      "findings": [],
+      "lenses": {
+        "reality": {
+          "verdict": "pass",
+          "score": 9,
+          "notes": "موافقة: 1200ms و 450ms مع رابط جلسة رسمي في سجلات Google AI Studio."
+        },
+        "evidence": {
+          "verdict": "pass",
+          "items": [
+            "رابط الجلسة: https://aistudio.google.com/app/prompts/sample_session_id",
+            "مقياس زمن الاستجابة قبل: 1200ms",
+            "مقياس زمن الاستجابة بعد: 450ms"
+          ],
+          "missing": ""
+        }
+      },
+      "verdict": "pass",
+      "deferred": false
+    },
+    {
+      "part": "03-٣-تحديث-ملف-البيئة-وتوثيق-التغييرات",
+      "path": "03-٣-تحديث-ملف-البيئة-وتوثيق-التغييرات/03-قائمة-المحذوفات-والمؤجلات-والميزانية.md",
+      "name": "03-قائمة-المحذوفات-والمؤجلات-والميزانية.md",
+      "title": "قائمة المحذوفات والمؤجلات والميزانية",
+      "lines": 3,
+      "numbers": 0,
+      "claims": 0,
+      "removed": [],
+      "rewritten": false,
+      "security": "pass",
+      "findings": [],
+      "lenses": {
+        "reality": {
+          "verdict": "pass",
+          "score": 10,
+          "notes": "موافقة: الميزانية صفر ومذكور مصدر خطة الطبقة المجانية الرسمي."
+        },
+        "evidence": {
+          "verdict": "pass",
+          "items": [
+            "مصدر خطة الطبقة المجانية: https://ai.google.dev/pricing"
+          ],
+          "missing": ""
+        }
+      },
+      "verdict": "pass",
+      "deferred": false
+    },
+    {
+      "part": "03-٣-تحديث-ملف-البيئة-وتوثيق-التغييرات",
+      "path": "03-٣-تحديث-ملف-البيئة-وتوثيق-التغييرات/04-اللي-محتاج-قرار-محمد.md",
+      "name": "04-اللي-محتاج-قرار-محمد.md",
+      "title": "اللي محتاج قرار محمد",
+      "lines": 4,
+      "numbers": 3,
+      "claims": 0,
+      "removed": [
+        "03",
+        "٣",
+        "04"
+      ],
+      "rewritten": true,
+      "security": "pass",
+      "findings": [],
+      "lenses": {
+        "reality": {
+          "verdict": "revise",
+          "score": 4,
+          "notes": "مانع: تناقض في إحالة تحديد التكلفة لقرار محمد رغم وجود مصدر رسمي يثبت أن الطبقة مجانية في الملف السابق."
+        },
+        "evidence": {
+          "verdict": "revise",
+          "items": [],
+          "missing": "إزالة التناقض حول التكلفة بما يطابق توثيق التسعير المجاني"
+        }
+      },
+      "verdict": "revise",
+      "deferred": false
+    }
+  ]
+}

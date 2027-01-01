@@ -6,13 +6,11 @@
     "mode": "live",
     "model": "gemini-3.5-flash-lite",
     "created_at": "2026-12-28T15:13:45+02:00",
-    "updated_at": "2026-12-31T23:00:32+00:00",
+    "updated_at": "2027-01-01T00:14:39+00:00",
     "usage": {
-      "date": "2026-12-31",
-      "runs": 7
-    },
-    "blocked_until": "غدًا",
-    "blocked_reason": "سقف الموظف اليومي (30000 توكن) خلص للكرسي product."
+      "date": "2027-01-01",
+      "runs": 2
+    }
   },
   "departments": [
     {
@@ -75,8 +73,8 @@
     "tasks_done": 9,
     "tasks_failed": 49,
     "running": false,
-    "tokens_today": 462914,
-    "tasks_blocked": 18,
+    "tokens_today": 144687,
+    "tasks_blocked": 20,
     "runs_capped": 78
   },
   "seats": [
@@ -211,14 +209,14 @@
       "duty": "بياخد طلب محمد، يفهمه، ويقسّمه لمهام صغيرة على القسم الصح ويشغّلهم مع بعض.",
       "manager": false,
       "hired": true,
-      "status": "idle",
-      "task": "",
-      "tokens": 179425,
-      "last_summary": "قسّم الطلب لـ 3 مهام",
-      "updated_at": "2026-12-31T03:05:04+00:00",
-      "tokens_today": 31335,
-      "model": "qwen/qwen4-35b-a3b-uncensored",
-      "provider": "inferway",
+      "status": "done",
+      "task": "خلّص",
+      "tokens": 204385,
+      "last_summary": "مدير المشاريع: عدّل الملف ده بس، مش التسليم كله. مسموح تغيّر اللي البوابة ر",
+      "updated_at": "2027-01-01T00:14:38+00:00",
+      "tokens_today": 24960,
+      "model": "gemini-3.5-flash-lite",
+      "provider": "gemini",
       "provider_status": "ready",
       "provider_reason": "",
       "gender": "male",
@@ -235,7 +233,7 @@
       "mood_label": "متضايق",
       "mood_priority": -1,
       "needs_support": false,
-      "mood_at": "2026-12-31T23:00:30+00:00",
+      "mood_at": "2027-01-01T00:04:12+00:00",
       "hr_status": "حالتك انت: درجتك 45 (watch)، صافي مرتبك الشهري الاسمي 9800 جنيه بعد خصم 2٪، حضورك النهارده: حاضر، مزاجك متضايق (39) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
       "permissions": [
         "assign_tasks",
@@ -254,14 +252,14 @@
       "duty": "بيبص على سجل الشركة كل يوم ويطلع منه اقتراح واحد بس للتغيير، بالأرقام. شغال بسقف توكن يومي صريح، وعمره ما بيطبّق حاجة لوحده — محمد اللي بيوافق أو يرفض.",
       "manager": false,
       "hired": true,
-      "status": "idle",
-      "task": "",
-      "tokens": 177690,
-      "last_summary": "مراجعة 3 ملف — 01-هدف-الطلب.md: revise, 02-قائمة-المهام.md: revise, 03-محتاج-قرار-محمد.md: revise",
-      "updated_at": "2026-12-31T02:08:13+00:00",
-      "tokens_today": 30915,
-      "model": "muse-ember-1.1",
-      "provider": "meta",
+      "status": "done",
+      "task": "خلّص",
+      "tokens": 193319,
+      "last_summary": "مراجعة 4 ملف — 00-مقدمة.md: revise, 01-جدول-الحركات-ومصادرها.md: revise, 02-إجمالي-إيراد-ومصروف-وصافي.md: revise, 03-قائمة-المبالغ-غير-",
+      "updated_at": "2027-01-01T00:14:38+00:00",
+      "tokens_today": 15629,
+      "model": "openrouter/free",
+      "provider": "openrouter",
       "provider_status": "ready",
       "provider_reason": "",
       "gender": "female",
@@ -278,7 +276,7 @@
       "mood_label": "محبط",
       "mood_priority": -2,
       "needs_support": true,
-      "mood_at": "2026-12-31T23:00:30+00:00",
+      "mood_at": "2027-01-01T00:04:12+00:00",
       "hr_status": "حالتك انت: درجتك 0 (probation)، صافي مرتبك الشهري الاسمي 8000 جنيه بعد خصم 20٪، حضورك النهارده: حاضر، مزاجك محبط (0) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
       "permissions": [
         "execute_task"
@@ -295,16 +293,16 @@
       "hired": true,
       "status": "idle",
       "task": "",
-      "tokens": 16761,
-      "last_summary": "اقترح: مختبر أداء",
-      "updated_at": "2026-12-31T00:06:41+00:00",
-      "tokens_today": 3413,
-      "model": "gemini-3.5-flash-lite",
-      "provider": "gemini",
+      "tokens": 20601,
+      "last_summary": "اقترح: مدقق عربي واتجاه",
+      "updated_at": "2027-01-01T00:04:26+00:00",
+      "tokens_today": 3840,
+      "model": "llama-3.3-70b-versatile",
+      "provider": "groq",
       "provider_status": "ready",
       "provider_reason": "",
       "gender": "male",
-      "hr_score": 53,
+      "hr_score": 54,
       "hr_tier": "watch",
       "hr_chosen": 0,
       "hr_rejected": 0,
@@ -313,12 +311,12 @@
       "pet": "",
       "partner": "",
       "on_leave_until": "",
-      "mood": 43,
+      "mood": 50,
       "mood_label": "عادي",
       "mood_priority": 0,
       "needs_support": false,
-      "mood_at": "2026-12-31T23:00:30+00:00",
-      "hr_status": "حالتك انت: درجتك 53 (watch)، صافي مرتبك الشهري الاسمي 9800 جنيه بعد خصم 2٪، حضورك النهارده: حاضر، مزاجك عادي (43) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
+      "mood_at": "2027-01-01T00:04:12+00:00",
+      "hr_status": "حالتك انت: درجتك 54 (watch)، صافي مرتبك الشهري الاسمي 10000 جنيه بعد خصم 0٪، حضورك النهارده: حاضر، مزاجك عادي (50) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
       "permissions": [
         "assign_tasks",
         "competitor_info",
@@ -342,8 +340,8 @@
       "last_summary": "مصمم واجهات: عدّل الملف ده بس، مش التسليم كله. مسموح تغيّر اللي البوابة ر",
       "updated_at": "2026-12-30T01:07:11+00:00",
       "tokens_today": 0,
-      "model": "gemini-3.5-flash-lite",
-      "provider": "gemini",
+      "model": "openrouter/free",
+      "provider": "openrouter",
       "provider_status": "ready",
       "provider_reason": "",
       "gender": "female",
@@ -360,7 +358,7 @@
       "mood_label": "عادي",
       "mood_priority": 0,
       "needs_support": false,
-      "mood_at": "2026-12-31T23:00:30+00:00",
+      "mood_at": "2027-01-01T00:04:12+00:00",
       "hr_status": "حالتك انت: درجتك 60 (good)، صافي مرتبك الشهري الاسمي 10890 جنيه بعد خصم 1٪، حضورك النهارده: غايب، مزاجك عادي (54) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
       "permissions": [
         "execute_task"
@@ -381,8 +379,8 @@
       "last_summary": "مصمم هوية: تحويل المفاهيم المعتمدة إلى واجهات تصميمية توضح مراحل تدرج ا",
       "updated_at": "2026-12-29T06:12:20+00:00",
       "tokens_today": 0,
-      "model": "openrouter/free",
-      "provider": "openrouter",
+      "model": "gpt-6-luna",
+      "provider": "openai",
       "provider_status": "ready",
       "provider_reason": "",
       "gender": "male",
@@ -395,12 +393,12 @@
       "pet": "",
       "partner": "",
       "on_leave_until": "",
-      "mood": 36,
-      "mood_label": "متضايق",
-      "mood_priority": -1,
+      "mood": 46,
+      "mood_label": "عادي",
+      "mood_priority": 0,
       "needs_support": false,
-      "mood_at": "2026-12-31T23:00:30+00:00",
-      "hr_status": "حالتك انت: درجتك 51 (watch)، صافي مرتبك الشهري الاسمي 9600 جنيه بعد خصم 4٪، حضورك النهارده: غايب، مزاجك متضايق (36) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
+      "mood_at": "2027-01-01T00:04:12+00:00",
+      "hr_status": "حالتك انت: درجتك 51 (watch)، صافي مرتبك الشهري الاسمي 9900 جنيه بعد خصم 1٪، حضورك النهارده: غايب، مزاجك عادي (46) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
       "permissions": [
         "execute_task"
       ]
@@ -420,8 +418,8 @@
       "last_summary": "مصمم حركة: مراجعة سلاسة التمرير وحركة الانتقالات لعناصر القوالب على مقا",
       "updated_at": "2026-12-28T14:08:51+00:00",
       "tokens_today": 0,
-      "model": "llama-3.3-70b-versatile",
-      "provider": "groq",
+      "model": "gemini-3.5-flash-lite",
+      "provider": "gemini",
       "provider_status": "ready",
       "provider_reason": "",
       "gender": "female",
@@ -434,12 +432,12 @@
       "pet": "",
       "partner": "",
       "on_leave_until": "",
-      "mood": 36,
-      "mood_label": "متضايق",
-      "mood_priority": -1,
+      "mood": 46,
+      "mood_label": "عادي",
+      "mood_priority": 0,
       "needs_support": false,
-      "mood_at": "2026-12-31T23:00:30+00:00",
-      "hr_status": "حالتك انت: صافي مرتبك الشهري الاسمي 9600 جنيه بعد خصم 4٪، حضورك النهارده: غايب، مزاجك متضايق (36) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
+      "mood_at": "2027-01-01T00:04:12+00:00",
+      "hr_status": "حالتك انت: صافي مرتبك الشهري الاسمي 9900 جنيه بعد خصم 1٪، حضورك النهارده: غايب، مزاجك عادي (46) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
       "permissions": [
         "execute_task"
       ]
@@ -459,8 +457,8 @@
       "last_summary": "مسؤول صور وخلفيات: طابق أسماء القوالب الخمسة زي ما هي معروضة على الموقع، واعمل ",
       "updated_at": "2026-12-28T21:05:38+00:00",
       "tokens_today": 0,
-      "model": "claude-haiku-5.5",
-      "provider": "freemodel",
+      "model": "qwen/qwen4-35b-a3b-uncensored",
+      "provider": "inferway",
       "provider_status": "ready",
       "provider_reason": "",
       "gender": "male",
@@ -473,12 +471,12 @@
       "pet": "",
       "partner": "",
       "on_leave_until": "",
-      "mood": 40,
+      "mood": 46,
       "mood_label": "عادي",
       "mood_priority": 0,
       "needs_support": false,
-      "mood_at": "2026-12-31T23:00:30+00:00",
-      "hr_status": "حالتك انت: درجتك 51 (watch)، صافي مرتبك الشهري الاسمي 9700 جنيه بعد خصم 3٪، حضورك النهارده: غايب، مزاجك عادي (40) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
+      "mood_at": "2027-01-01T00:04:12+00:00",
+      "hr_status": "حالتك انت: درجتك 51 (watch)، صافي مرتبك الشهري الاسمي 9900 جنيه بعد خصم 1٪، حضورك النهارده: غايب، مزاجك عادي (46) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
       "permissions": [
         "execute_task"
       ]
@@ -494,16 +492,16 @@
       "hired": true,
       "status": "idle",
       "task": "",
-      "tokens": 60759,
+      "tokens": 86345,
       "last_summary": "مهندس فرونت إند: عدّل الملف ده بس، مش التسليم كله. مسموح تغيّر اللي البوابة ر",
-      "updated_at": "2026-12-31T00:09:14+00:00",
-      "tokens_today": 30373,
-      "model": "llama-3.3-70b-versatile",
-      "provider": "groq",
+      "updated_at": "2027-01-01T00:04:26+00:00",
+      "tokens_today": 25586,
+      "model": "claude-haiku-5.5",
+      "provider": "freemodel",
       "provider_status": "ready",
       "provider_reason": "",
       "gender": "female",
-      "hr_score": 15,
+      "hr_score": 0,
       "hr_tier": "probation",
       "hr_chosen": 0,
       "hr_rejected": 0,
@@ -516,8 +514,8 @@
       "mood_label": "محبط",
       "mood_priority": -2,
       "needs_support": true,
-      "mood_at": "2026-12-31T23:00:30+00:00",
-      "hr_status": "حالتك انت: درجتك 15 (probation)، صافي مرتبك الشهري الاسمي 8300 جنيه بعد خصم 17٪، حضورك النهارده: حاضر، مزاجك محبط (0) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
+      "mood_at": "2027-01-01T00:04:12+00:00",
+      "hr_status": "حالتك انت: درجتك 0 (probation)، صافي مرتبك الشهري الاسمي 8000 جنيه بعد خصم 20٪، حضورك النهارده: حاضر، مزاجك محبط (0) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
       "permissions": [
         "execute_task"
       ]
@@ -536,9 +534,9 @@
       "tokens": 38967,
       "last_summary": "مهندس باك إند: عدّل الملف ده بس، مش التسليم كله. مسموح تغيّر اللي البوابة ر",
       "updated_at": "2026-12-31T01:08:03+00:00",
-      "tokens_today": 30590,
-      "model": "openrouter/free",
-      "provider": "openrouter",
+      "tokens_today": 0,
+      "model": "claude-haiku-5.5",
+      "provider": "freemodel",
       "provider_status": "ready",
       "provider_reason": "",
       "gender": "male",
@@ -555,8 +553,8 @@
       "mood_label": "محبط",
       "mood_priority": -2,
       "needs_support": true,
-      "mood_at": "2026-12-31T23:00:30+00:00",
-      "hr_status": "حالتك انت: درجتك 15 (probation)، صافي مرتبك الشهري الاسمي 8300 جنيه بعد خصم 17٪، حضورك النهارده: حاضر، مزاجك محبط (0) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
+      "mood_at": "2027-01-01T00:04:12+00:00",
+      "hr_status": "حالتك انت: درجتك 15 (probation)، صافي مرتبك الشهري الاسمي 8300 جنيه بعد خصم 17٪، حضورك النهارده: غايب، مزاجك محبط (0) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
       "permissions": [
         "execute_task"
       ]
@@ -575,9 +573,9 @@
       "tokens": 45162,
       "last_summary": "مهندس تشغيل: عدّل الملف ده بس، مش التسليم كله. مسموح تغيّر اللي البوابة ر",
       "updated_at": "2026-12-31T03:05:04+00:00",
-      "tokens_today": 30969,
-      "model": "deepseek-flash",
-      "provider": "deepseek",
+      "tokens_today": 0,
+      "model": "openrouter/free",
+      "provider": "openrouter",
       "provider_status": "ready",
       "provider_reason": "",
       "gender": "female",
@@ -594,8 +592,8 @@
       "mood_label": "محبط",
       "mood_priority": -2,
       "needs_support": true,
-      "mood_at": "2026-12-31T23:00:30+00:00",
-      "hr_status": "حالتك انت: درجتك 0 (probation)، صافي مرتبك الشهري الاسمي 7800 جنيه بعد خصم 22٪، حضورك النهارده: حاضر، مزاجك محبط (0) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
+      "mood_at": "2027-01-01T00:04:12+00:00",
+      "hr_status": "حالتك انت: درجتك 0 (probation)، صافي مرتبك الشهري الاسمي 7900 جنيه بعد خصم 21٪، حضورك النهارده: غايب، مزاجك محبط (0) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
       "permissions": [
         "execute_task"
       ]
@@ -614,9 +612,9 @@
       "tokens": 15995,
       "last_summary": "مهندس أتمتة: عدّل الملف ده بس، مش التسليم كله. مسموح تغيّر اللي البوابة ر",
       "updated_at": "2026-12-31T03:05:04+00:00",
-      "tokens_today": 8908,
-      "model": "gemini-3.5-flash-lite",
-      "provider": "gemini",
+      "tokens_today": 0,
+      "model": "claude-haiku-5.5",
+      "provider": "freemodel",
       "provider_status": "ready",
       "provider_reason": "",
       "gender": "male",
@@ -629,12 +627,12 @@
       "pet": "",
       "partner": "",
       "on_leave_until": "",
-      "mood": 51,
+      "mood": 54,
       "mood_label": "عادي",
       "mood_priority": 0,
       "needs_support": false,
-      "mood_at": "2026-12-31T23:00:30+00:00",
-      "hr_status": "حالتك انت: درجتك 55 (good)، صافي مرتبك الشهري الاسمي 10780 جنيه بعد خصم 2٪، حضورك النهارده: حاضر، مزاجك عادي (51) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
+      "mood_at": "2027-01-01T00:04:12+00:00",
+      "hr_status": "حالتك انت: درجتك 55 (good)، صافي مرتبك الشهري الاسمي 10890 جنيه بعد خصم 1٪، حضورك النهارده: غايب، مزاجك عادي (54) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
       "permissions": [
         "execute_task"
       ]
@@ -648,12 +646,12 @@
       "duty": "بتراجع كل نتيجة قبل ما توصل لمحمد، وترفض اللي مش جاهز مع ملاحظات محددة.",
       "manager": false,
       "hired": true,
-      "status": "idle",
-      "task": "",
-      "tokens": 177087,
-      "last_summary": "مراجعة 4 ملف — 01-قراءة-المهمة-وشرط-القبول.md: revise, 02-قائمة-المخالفات-والتباين.md: revise, 03-خطوات-تجربة-قارئ-الشاشة.md: revise, 0",
-      "updated_at": "2026-12-31T00:06:41+00:00",
-      "tokens_today": 32431,
+      "status": "done",
+      "task": "خلّص",
+      "tokens": 208116,
+      "last_summary": "مراجعة 3 ملف — 01-هدف-الطلب.md: revise, 02-خطة-العمل.md: revise, 03-محتاج-قرار-محمد.md: revise",
+      "updated_at": "2027-01-01T00:14:38+00:00",
+      "tokens_today": 31029,
       "model": "openrouter/free",
       "provider": "openrouter",
       "provider_status": "ready",
@@ -672,8 +670,8 @@
       "mood_label": "محبط",
       "mood_priority": -2,
       "needs_support": true,
-      "mood_at": "2026-12-31T23:00:30+00:00",
-      "hr_status": "حالتك انت: درجتك 0 (probation)، صافي مرتبك الشهري الاسمي 8100 جنيه بعد خصم 19٪، حضورك النهارده: حاضر، مزاجك محبط (0) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
+      "mood_at": "2027-01-01T00:04:12+00:00",
+      "hr_status": "حالتك انت: درجتك 0 (probation)، صافي مرتبك الشهري الاسمي 8000 جنيه بعد خصم 20٪، حضورك النهارده: حاضر، مزاجك محبط (0) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
       "permissions": [
         "execute_task",
         "review_deliverable"
@@ -691,11 +689,11 @@
       "status": "idle",
       "task": "",
       "tokens": 167291,
-      "last_summary": "مراجعة 5 ملف — 01-هدف-المهمة-وشرط-القبول.md: revise, 02-خطوات-التنفيذ-والأداء.md: revise, 03-تقرير-الأداء-قبل-وبعد.md: revise, 04-القائ",
-      "updated_at": "2026-12-31T00:09:14+00:00",
-      "tokens_today": 31662,
-      "model": "openrouter/free",
-      "provider": "openrouter",
+      "last_summary": "وقف: رد الموديل اتقطع قبل ما الـJSON يكتمل (MAX_TOKENS). زوّد max_output_tokens أو قصّر المطلوب. بداية الرد: {   \"files\"",
+      "updated_at": "2027-01-01T00:04:26+00:00",
+      "tokens_today": 0,
+      "model": "deepseek-flash",
+      "provider": "deepseek",
       "provider_status": "ready",
       "provider_reason": "",
       "gender": "male",
@@ -712,8 +710,8 @@
       "mood_label": "محبط",
       "mood_priority": -2,
       "needs_support": true,
-      "mood_at": "2026-12-31T23:00:30+00:00",
-      "hr_status": "حالتك انت: درجتك 0 (probation)، صافي مرتبك الشهري الاسمي 7900 جنيه بعد خصم 21٪، حضورك النهارده: حاضر، مزاجك محبط (0) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
+      "mood_at": "2027-01-01T00:04:12+00:00",
+      "hr_status": "حالتك انت: درجتك 0 (probation)، صافي مرتبك الشهري الاسمي 8000 جنيه بعد خصم 20٪، حضورك النهارده: حاضر، مزاجك محبط (0) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
       "permissions": [
         "execute_task",
         "review_deliverable"
@@ -728,14 +726,14 @@
       "duty": "يدقق النص العربي واتجاه السطر: الأرقام والشرطة والأسماء والمسافات في RTL.",
       "manager": false,
       "hired": true,
-      "status": "idle",
-      "task": "",
-      "tokens": 155916,
-      "last_summary": "مدقق عربي واتجاه: عدّل الملف ده بس، مش التسليم كله. مسموح تغيّر اللي البوابة ر",
-      "updated_at": "2026-12-31T01:08:03+00:00",
-      "tokens_today": 30850,
-      "model": "gemini-3.5-flash-lite",
-      "provider": "gemini",
+      "status": "done",
+      "task": "خلّص",
+      "tokens": 165316,
+      "last_summary": "مراجعة 4 ملف — 01-هدف-المهمة-وشرط-القبول.md: revise, 02-تباين-الألوان-وقائمة-المخالفات.md: revise, 03-خطوات-تجربة-قارئ-الشاشة-بلمسة-واح",
+      "updated_at": "2027-01-01T00:14:38+00:00",
+      "tokens_today": 9400,
+      "model": "openrouter/free",
+      "provider": "openrouter",
       "provider_status": "ready",
       "provider_reason": "",
       "gender": "female",
@@ -752,8 +750,8 @@
       "mood_label": "محبط",
       "mood_priority": -2,
       "needs_support": true,
-      "mood_at": "2026-12-31T23:00:30+00:00",
-      "hr_status": "حالتك انت: درجتك 0 (probation)، صافي مرتبك الشهري الاسمي 7900 جنيه بعد خصم 21٪، حضورك النهارده: حاضر، مزاجك محبط (0) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
+      "mood_at": "2027-01-01T00:04:12+00:00",
+      "hr_status": "حالتك انت: درجتك 0 (probation)، صافي مرتبك الشهري الاسمي 8000 جنيه بعد خصم 20٪، حضورك النهارده: حاضر، مزاجك محبط (0) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
       "permissions": [
         "execute_task",
         "review_deliverable"
@@ -770,12 +768,12 @@
       "hired": true,
       "status": "idle",
       "task": "",
-      "tokens": 147893,
-      "last_summary": "مراجعة 4 ملف — 01-خطوات-تثبيت-وتشغيل-Ollama.md: revise, 02-تجربة-موديل-صغير-على-مهمة-كتابة.md: revise, 03-قياس-وقت-التنفيذ-والتوكن.md: ",
-      "updated_at": "2026-12-31T03:05:04+00:00",
-      "tokens_today": 31059,
-      "model": "claude-haiku-5.5",
-      "provider": "freemodel",
+      "tokens": 149940,
+      "last_summary": "وقف: رد الموديل اتقطع قبل ما الـJSON يكتمل (MAX_TOKENS). زوّد max_output_tokens أو قصّر المطلوب. بداية الرد: {   \"files\"",
+      "updated_at": "2027-01-01T00:04:26+00:00",
+      "tokens_today": 2047,
+      "model": "deepseek-flash",
+      "provider": "deepseek",
       "provider_status": "ready",
       "provider_reason": "",
       "gender": "male",
@@ -792,7 +790,7 @@
       "mood_label": "محبط",
       "mood_priority": -2,
       "needs_support": true,
-      "mood_at": "2026-12-31T23:00:30+00:00",
+      "mood_at": "2027-01-01T00:04:12+00:00",
       "hr_status": "حالتك انت: درجتك 0 (probation)، صافي مرتبك الشهري الاسمي 8000 جنيه بعد خصم 20٪، حضورك النهارده: حاضر، مزاجك محبط (0) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
       "permissions": [
         "execute_task",
@@ -814,8 +812,8 @@
       "last_summary": "كاتب محتوى: عدّل الملف ده بس، مش التسليم كله. مسموح تغيّر اللي البوابة ر",
       "updated_at": "2026-12-30T00:12:15+00:00",
       "tokens_today": 0,
-      "model": "gpt-6-luna",
-      "provider": "openai",
+      "model": "muse-ember-1.1",
+      "provider": "meta",
       "provider_status": "ready",
       "provider_reason": "",
       "gender": "female",
@@ -828,12 +826,12 @@
       "pet": "",
       "partner": "",
       "on_leave_until": "",
-      "mood": 32,
+      "mood": 36,
       "mood_label": "متضايق",
       "mood_priority": -1,
       "needs_support": false,
-      "mood_at": "2026-12-31T23:00:30+00:00",
-      "hr_status": "حالتك انت: درجتك 43 (watch)، صافي مرتبك الشهري الاسمي 9600 جنيه بعد خصم 4٪، حضورك النهارده: غايب، مزاجك متضايق (32) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
+      "mood_at": "2027-01-01T00:04:12+00:00",
+      "hr_status": "حالتك انت: درجتك 43 (watch)، صافي مرتبك الشهري الاسمي 9700 جنيه بعد خصم 3٪، حضورك النهارده: غايب، مزاجك متضايق (36) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
       "permissions": [
         "competitor_info",
         "execute_task",
@@ -855,8 +853,8 @@
       "last_summary": "مسؤول سوشيال: اكتب كابشن واحد لكل قالب بالترتيب: بدر، تاج وحرير، ليلة الحن",
       "updated_at": "2026-12-28T21:05:38+00:00",
       "tokens_today": 0,
-      "model": "gemini-3.5-flash-lite",
-      "provider": "gemini",
+      "model": "claude-haiku-5.5",
+      "provider": "freemodel",
       "provider_status": "ready",
       "provider_reason": "",
       "gender": "male",
@@ -869,12 +867,12 @@
       "pet": "",
       "partner": "",
       "on_leave_until": "",
-      "mood": 40,
+      "mood": 46,
       "mood_label": "عادي",
       "mood_priority": 0,
       "needs_support": false,
-      "mood_at": "2026-12-31T23:00:30+00:00",
-      "hr_status": "حالتك انت: درجتك 51 (watch)، صافي مرتبك الشهري الاسمي 9700 جنيه بعد خصم 3٪، حضورك النهارده: غايب، مزاجك عادي (40) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
+      "mood_at": "2027-01-01T00:04:12+00:00",
+      "hr_status": "حالتك انت: درجتك 51 (watch)، صافي مرتبك الشهري الاسمي 9900 جنيه بعد خصم 1٪، حضورك النهارده: غايب، مزاجك عادي (46) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
       "permissions": [
         "competitor_info",
         "execute_task",
@@ -896,8 +894,8 @@
       "last_summary": "مسؤول إعلانات: كمّل الجزء التاني من نفس الطلب، وسلّمه في نقاط قصيرة: اكتب ٣",
       "updated_at": "2026-12-28T15:13:50+02:00",
       "tokens_today": 0,
-      "model": "llama-3.3-70b-versatile",
-      "provider": "groq",
+      "model": "gemini-3.5-flash-lite",
+      "provider": "gemini",
       "provider_status": "ready",
       "provider_reason": "",
       "gender": "female",
@@ -910,12 +908,12 @@
       "pet": "",
       "partner": "",
       "on_leave_until": "",
-      "mood": 36,
-      "mood_label": "متضايق",
-      "mood_priority": -1,
+      "mood": 46,
+      "mood_label": "عادي",
+      "mood_priority": 0,
       "needs_support": false,
-      "mood_at": "2026-12-31T23:00:30+00:00",
-      "hr_status": "حالتك انت: صافي مرتبك الشهري الاسمي 9600 جنيه بعد خصم 4٪، حضورك النهارده: غايب، مزاجك متضايق (36) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
+      "mood_at": "2027-01-01T00:04:12+00:00",
+      "hr_status": "حالتك انت: صافي مرتبك الشهري الاسمي 9900 جنيه بعد خصم 1٪، حضورك النهارده: غايب، مزاجك عادي (46) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
       "permissions": [
         "competitor_info",
         "execute_task",
@@ -937,8 +935,8 @@
       "last_summary": "محلل نمو: تحقق من تطابق أي أرقام أو تفاصيل مالية مع البيانات المعتمدة ",
       "updated_at": "2026-12-28T15:44:03+00:00",
       "tokens_today": 0,
-      "model": "deepseek-flash",
-      "provider": "deepseek",
+      "model": "llama-3.3-70b-versatile",
+      "provider": "groq",
       "provider_status": "ready",
       "provider_reason": "",
       "gender": "male",
@@ -951,12 +949,12 @@
       "pet": "",
       "partner": "",
       "on_leave_until": "",
-      "mood": 36,
-      "mood_label": "متضايق",
-      "mood_priority": -1,
+      "mood": 46,
+      "mood_label": "عادي",
+      "mood_priority": 0,
       "needs_support": false,
-      "mood_at": "2026-12-31T23:00:30+00:00",
-      "hr_status": "حالتك انت: صافي مرتبك الشهري الاسمي 9600 جنيه بعد خصم 4٪، حضورك النهارده: غايب، مزاجك متضايق (36) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
+      "mood_at": "2027-01-01T00:04:12+00:00",
+      "hr_status": "حالتك انت: صافي مرتبك الشهري الاسمي 9900 جنيه بعد خصم 1٪، حضورك النهارده: غايب، مزاجك عادي (46) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
       "permissions": [
         "competitor_info",
         "execute_task",
@@ -978,8 +976,8 @@
       "last_summary": "منتج فيديو: عدّل الملف ده بس، مش التسليم كله. مسموح تغيّر اللي البوابة ر",
       "updated_at": "2026-12-29T03:21:12+00:00",
       "tokens_today": 0,
-      "model": "openrouter/free",
-      "provider": "openrouter",
+      "model": "gemini-3.5-flash-lite",
+      "provider": "gemini",
       "provider_status": "ready",
       "provider_reason": "",
       "gender": "female",
@@ -992,12 +990,12 @@
       "pet": "",
       "partner": "",
       "on_leave_until": "",
-      "mood": 36,
-      "mood_label": "متضايق",
-      "mood_priority": -1,
+      "mood": 46,
+      "mood_label": "عادي",
+      "mood_priority": 0,
       "needs_support": false,
-      "mood_at": "2026-12-31T23:00:30+00:00",
-      "hr_status": "حالتك انت: درجتك 54 (watch)، صافي مرتبك الشهري الاسمي 9600 جنيه بعد خصم 4٪، حضورك النهارده: غايب، مزاجك متضايق (36) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
+      "mood_at": "2027-01-01T00:04:12+00:00",
+      "hr_status": "حالتك انت: درجتك 54 (watch)، صافي مرتبك الشهري الاسمي 9900 جنيه بعد خصم 1٪، حضورك النهارده: غايب، مزاجك عادي (46) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
       "permissions": [
         "competitor_info",
         "execute_task",
@@ -1019,8 +1017,8 @@
       "last_summary": "",
       "updated_at": "2026-12-28T15:13:45+02:00",
       "tokens_today": 0,
-      "model": "gemini-3.5-flash-lite",
-      "provider": "gemini",
+      "model": "deepseek-flash",
+      "provider": "deepseek",
       "provider_status": "ready",
       "provider_reason": "",
       "gender": "male",
@@ -1033,12 +1031,12 @@
       "pet": "",
       "partner": "",
       "on_leave_until": "",
-      "mood": 36,
-      "mood_label": "متضايق",
-      "mood_priority": -1,
+      "mood": 46,
+      "mood_label": "عادي",
+      "mood_priority": 0,
       "needs_support": false,
-      "mood_at": "2026-12-31T23:00:30+00:00",
-      "hr_status": "حالتك انت: صافي مرتبك الشهري الاسمي 9600 جنيه بعد خصم 4٪، حضورك النهارده: غايب، مزاجك متضايق (36) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
+      "mood_at": "2027-01-01T00:04:12+00:00",
+      "hr_status": "حالتك انت: صافي مرتبك الشهري الاسمي 9900 جنيه بعد خصم 1٪، حضورك النهارده: غايب، مزاجك عادي (46) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
       "permissions": [
         "competitor_info",
         "execute_task",
@@ -1060,8 +1058,8 @@
       "last_summary": "محرر صور: قسم الميديا: سجّل أو صوّر من الموقع الحقيقي فقط: صفحة القوال",
       "updated_at": "2026-12-28T21:13:17+00:00",
       "tokens_today": 0,
-      "model": "muse-ember-1.1",
-      "provider": "meta",
+      "model": "openrouter/free",
+      "provider": "openrouter",
       "provider_status": "ready",
       "provider_reason": "",
       "gender": "female",
@@ -1074,12 +1072,12 @@
       "pet": "",
       "partner": "",
       "on_leave_until": "",
-      "mood": 40,
+      "mood": 46,
       "mood_label": "عادي",
       "mood_priority": 0,
       "needs_support": false,
-      "mood_at": "2026-12-31T23:00:30+00:00",
-      "hr_status": "حالتك انت: درجتك 51 (watch)، صافي مرتبك الشهري الاسمي 9700 جنيه بعد خصم 3٪، حضورك النهارده: غايب، مزاجك عادي (40) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
+      "mood_at": "2027-01-01T00:04:12+00:00",
+      "hr_status": "حالتك انت: درجتك 51 (watch)، صافي مرتبك الشهري الاسمي 9900 جنيه بعد خصم 1٪، حضورك النهارده: غايب، مزاجك عادي (46) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
       "permissions": [
         "competitor_info",
         "execute_task",
@@ -1100,7 +1098,7 @@
       "tokens": 86110,
       "last_summary": "باحث سوق: عدّل الملف ده بس، مش التسليم كله. مسموح تغيّر اللي البوابة ر",
       "updated_at": "2026-12-31T02:04:25+00:00",
-      "tokens_today": 30069,
+      "tokens_today": 0,
       "model": "gemini-3.5-flash-lite",
       "provider": "openrouter",
       "provider_status": "ready",
@@ -1115,12 +1113,12 @@
       "pet": "",
       "partner": "",
       "on_leave_until": "",
-      "mood": 58,
+      "mood": 54,
       "mood_label": "عادي",
       "mood_priority": 0,
       "needs_support": false,
-      "mood_at": "2026-12-31T23:00:30+00:00",
-      "hr_status": "حالتك انت: درجتك 60 (good)، صافي مرتبك الشهري الاسمي 11000 جنيه بعد خصم 0٪، حضورك النهارده: حاضر، مزاجك عادي (58) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
+      "mood_at": "2027-01-01T00:04:12+00:00",
+      "hr_status": "حالتك انت: درجتك 60 (good)، صافي مرتبك الشهري الاسمي 10890 جنيه بعد خصم 1٪، حضورك النهارده: غايب، مزاجك عادي (54) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
       "permissions": [
         "competitor_info",
         "execute_task"
@@ -1140,9 +1138,9 @@
       "tokens": 51916,
       "last_summary": "باحث مصادر: عدّل الملف ده بس، مش التسليم كله. مسموح تغيّر اللي البوابة ر",
       "updated_at": "2026-12-31T03:05:04+00:00",
-      "tokens_today": 30065,
+      "tokens_today": 0,
       "model": "gemini-3.5-flash-lite",
-      "provider": "openrouter",
+      "provider": "inferway",
       "provider_status": "ready",
       "provider_reason": "",
       "gender": "female",
@@ -1159,8 +1157,8 @@
       "mood_label": "عادي",
       "mood_priority": 0,
       "needs_support": false,
-      "mood_at": "2026-12-31T23:00:30+00:00",
-      "hr_status": "حالتك انت: درجتك 60 (good)، صافي مرتبك الشهري الاسمي 10890 جنيه بعد خصم 1٪، حضورك النهارده: حاضر، مزاجك عادي (54) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
+      "mood_at": "2027-01-01T00:04:12+00:00",
+      "hr_status": "حالتك انت: درجتك 60 (good)، صافي مرتبك الشهري الاسمي 10890 جنيه بعد خصم 1٪، حضورك النهارده: غايب، مزاجك عادي (54) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
       "permissions": [
         "competitor_info",
         "execute_task"
@@ -1180,9 +1178,9 @@
       "tokens": 21089,
       "last_summary": "المحدّث: عدّل الملف ده بس، مش التسليم كله. مسموح تغيّر اللي البوابة ر",
       "updated_at": "2026-12-31T03:05:04+00:00",
-      "tokens_today": 10808,
+      "tokens_today": 0,
       "model": "gemini-3.5-flash-lite",
-      "provider": "gemini",
+      "provider": "meta",
       "provider_status": "ready",
       "provider_reason": "",
       "gender": "male",
@@ -1195,12 +1193,12 @@
       "pet": "",
       "partner": "",
       "on_leave_until": "",
-      "mood": 48,
+      "mood": 54,
       "mood_label": "عادي",
       "mood_priority": 0,
       "needs_support": false,
-      "mood_at": "2026-12-31T23:00:30+00:00",
-      "hr_status": "حالتك انت: درجتك 55 (good)، صافي مرتبك الشهري الاسمي 10670 جنيه بعد خصم 3٪، حضورك النهارده: حاضر، مزاجك عادي (48) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
+      "mood_at": "2027-01-01T00:04:12+00:00",
+      "hr_status": "حالتك انت: درجتك 55 (good)، صافي مرتبك الشهري الاسمي 10890 جنيه بعد خصم 1٪، حضورك النهارده: غايب، مزاجك عادي (54) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
       "permissions": [
         "competitor_info",
         "execute_task"
@@ -1222,7 +1220,7 @@
       "updated_at": "2026-12-28T14:49:43+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite",
-      "provider": "deepseek",
+      "provider": "openai",
       "provider_status": "ready",
       "provider_reason": "",
       "gender": "female",
@@ -1235,12 +1233,12 @@
       "pet": "",
       "partner": "",
       "on_leave_until": "",
-      "mood": 36,
-      "mood_label": "متضايق",
-      "mood_priority": -1,
+      "mood": 46,
+      "mood_label": "عادي",
+      "mood_priority": 0,
       "needs_support": false,
-      "mood_at": "2026-12-31T23:00:30+00:00",
-      "hr_status": "حالتك انت: صافي مرتبك الشهري الاسمي 9600 جنيه بعد خصم 4٪، حضورك النهارده: غايب، مزاجك متضايق (36) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
+      "mood_at": "2027-01-01T00:04:12+00:00",
+      "hr_status": "حالتك انت: صافي مرتبك الشهري الاسمي 9900 جنيه بعد خصم 1٪، حضورك النهارده: غايب، مزاجك عادي (46) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
       "permissions": [
         "competitor_info",
         "customer_reply_draft",
@@ -1263,7 +1261,7 @@
       "updated_at": "2026-12-28T15:30:10+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite",
-      "provider": "openai",
+      "provider": "groq",
       "provider_status": "ready",
       "provider_reason": "",
       "gender": "male",
@@ -1276,12 +1274,12 @@
       "pet": "",
       "partner": "",
       "on_leave_until": "",
-      "mood": 36,
-      "mood_label": "متضايق",
-      "mood_priority": -1,
+      "mood": 46,
+      "mood_label": "عادي",
+      "mood_priority": 0,
       "needs_support": false,
-      "mood_at": "2026-12-31T23:00:30+00:00",
-      "hr_status": "حالتك انت: صافي مرتبك الشهري الاسمي 9600 جنيه بعد خصم 4٪، حضورك النهارده: غايب، مزاجك متضايق (36) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
+      "mood_at": "2027-01-01T00:04:12+00:00",
+      "hr_status": "حالتك انت: صافي مرتبك الشهري الاسمي 9900 جنيه بعد خصم 1٪، حضورك النهارده: غايب، مزاجك عادي (46) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
       "permissions": [
         "competitor_info",
         "customer_reply_draft",
@@ -1304,7 +1302,7 @@
       "updated_at": "2026-12-28T14:49:43+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite",
-      "provider": "inferway",
+      "provider": "openrouter",
       "provider_status": "ready",
       "provider_reason": "",
       "gender": "female",
@@ -1317,12 +1315,12 @@
       "pet": "",
       "partner": "",
       "on_leave_until": "",
-      "mood": 36,
-      "mood_label": "متضايق",
-      "mood_priority": -1,
+      "mood": 46,
+      "mood_label": "عادي",
+      "mood_priority": 0,
       "needs_support": false,
-      "mood_at": "2026-12-31T23:00:30+00:00",
-      "hr_status": "حالتك انت: صافي مرتبك الشهري الاسمي 9600 جنيه بعد خصم 4٪، حضورك النهارده: غايب، مزاجك متضايق (36) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
+      "mood_at": "2027-01-01T00:04:12+00:00",
+      "hr_status": "حالتك انت: صافي مرتبك الشهري الاسمي 9900 جنيه بعد خصم 1٪، حضورك النهارده: غايب، مزاجك عادي (46) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
       "permissions": [
         "competitor_info",
         "customer_reply_draft",
@@ -1345,7 +1343,7 @@
       "updated_at": "2026-12-28T15:13:45+02:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite",
-      "provider": "gemini",
+      "provider": "meta",
       "provider_status": "ready",
       "provider_reason": "",
       "gender": "male",
@@ -1358,12 +1356,12 @@
       "pet": "",
       "partner": "",
       "on_leave_until": "",
-      "mood": 36,
-      "mood_label": "متضايق",
-      "mood_priority": -1,
+      "mood": 46,
+      "mood_label": "عادي",
+      "mood_priority": 0,
       "needs_support": false,
-      "mood_at": "2026-12-31T23:00:30+00:00",
-      "hr_status": "حالتك انت: صافي مرتبك الشهري الاسمي 9600 جنيه بعد خصم 4٪، حضورك النهارده: غايب، مزاجك متضايق (36) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
+      "mood_at": "2027-01-01T00:04:12+00:00",
+      "hr_status": "حالتك انت: صافي مرتبك الشهري الاسمي 9900 جنيه بعد خصم 1٪، حضورك النهارده: غايب، مزاجك عادي (46) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
       "permissions": [
         "customer_reply_draft",
         "execute_task"
@@ -1383,9 +1381,9 @@
       "tokens": 4372,
       "last_summary": "كاتب إجابات جاهزة: تقييم مدى ملاءمة النموذج لمهام خدمة العملاء والرد الآلي وإعد",
       "updated_at": "2026-12-31T02:04:25+00:00",
-      "tokens_today": 2174,
+      "tokens_today": 0,
       "model": "gemini-3.5-flash-lite",
-      "provider": "deepseek",
+      "provider": "openai",
       "provider_status": "ready",
       "provider_reason": "",
       "gender": "female",
@@ -1398,12 +1396,12 @@
       "pet": "",
       "partner": "",
       "on_leave_until": "",
-      "mood": 43,
+      "mood": 46,
       "mood_label": "عادي",
       "mood_priority": 0,
       "needs_support": false,
-      "mood_at": "2026-12-31T23:00:30+00:00",
-      "hr_status": "حالتك انت: درجتك 52 (watch)، صافي مرتبك الشهري الاسمي 9800 جنيه بعد خصم 2٪، حضورك النهارده: حاضر، مزاجك عادي (43) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
+      "mood_at": "2027-01-01T00:04:12+00:00",
+      "hr_status": "حالتك انت: درجتك 52 (watch)، صافي مرتبك الشهري الاسمي 9900 جنيه بعد خصم 1٪، حضورك النهارده: غايب، مزاجك عادي (46) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
       "permissions": [
         "customer_reply_draft",
         "execute_task"
@@ -1423,7 +1421,7 @@
       "tokens": 16982,
       "last_summary": "باحث سوق: تجميع أرقام الزوار اليوم (٥ موقع + ٠ دعوات)، آخر ٧ أيام (٦٧ ",
       "updated_at": "2026-12-28T16:27:10+00:00",
-      "tokens_today": 30069,
+      "tokens_today": 0,
       "model": "openrouter/free",
       "provider": "openrouter",
       "provider_status": "ready",
@@ -1438,12 +1436,12 @@
       "pet": "",
       "partner": "",
       "on_leave_until": "",
-      "mood": 58,
+      "mood": 54,
       "mood_label": "عادي",
       "mood_priority": 0,
       "needs_support": false,
-      "mood_at": "2026-12-31T23:00:30+00:00",
-      "hr_status": "حالتك انت: درجتك 60 (good)، صافي مرتبك الشهري الاسمي 11000 جنيه بعد خصم 0٪، حضورك النهارده: حاضر، مزاجك عادي (58) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
+      "mood_at": "2027-01-01T00:04:12+00:00",
+      "hr_status": "حالتك انت: درجتك 60 (good)، صافي مرتبك الشهري الاسمي 10890 جنيه بعد خصم 1٪، حضورك النهارده: غايب، مزاجك عادي (54) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
       "permissions": [
         "competitor_info",
         "execute_task"
@@ -1463,9 +1461,9 @@
       "tokens": 8474,
       "last_summary": "باحث مصادر: التحقق من مصادر وتاريخ البيانات الخاصة بحركة الزوار والتهاني",
       "updated_at": "2026-12-28T16:27:10+00:00",
-      "tokens_today": 30065,
-      "model": "openrouter/free",
-      "provider": "openrouter",
+      "tokens_today": 0,
+      "model": "qwen/qwen4-35b-a3b-uncensored",
+      "provider": "inferway",
       "provider_status": "ready",
       "provider_reason": "",
       "gender": "female",
@@ -1482,8 +1480,8 @@
       "mood_label": "عادي",
       "mood_priority": 0,
       "needs_support": false,
-      "mood_at": "2026-12-31T23:00:30+00:00",
-      "hr_status": "حالتك انت: درجتك 60 (good)، صافي مرتبك الشهري الاسمي 10890 جنيه بعد خصم 1٪، حضورك النهارده: حاضر، مزاجك عادي (54) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
+      "mood_at": "2027-01-01T00:04:12+00:00",
+      "hr_status": "حالتك انت: درجتك 60 (good)، صافي مرتبك الشهري الاسمي 10890 جنيه بعد خصم 1٪، حضورك النهارده: غايب، مزاجك عادي (54) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
       "permissions": [
         "competitor_info",
         "execute_task"
@@ -1503,9 +1501,9 @@
       "tokens": 10281,
       "last_summary": "اقترح 3 حاجات (معتمد للمراجعة)",
       "updated_at": "2026-12-28T17:44:58+00:00",
-      "tokens_today": 10808,
-      "model": "gemini-3.5-flash-lite",
-      "provider": "gemini",
+      "tokens_today": 0,
+      "model": "muse-ember-1.1",
+      "provider": "meta",
       "provider_status": "ready",
       "provider_reason": "",
       "gender": "male",
@@ -1518,12 +1516,12 @@
       "pet": "",
       "partner": "",
       "on_leave_until": "",
-      "mood": 48,
+      "mood": 54,
       "mood_label": "عادي",
       "mood_priority": 0,
       "needs_support": false,
-      "mood_at": "2026-12-31T23:00:30+00:00",
-      "hr_status": "حالتك انت: درجتك 55 (good)، صافي مرتبك الشهري الاسمي 10670 جنيه بعد خصم 3٪، حضورك النهارده: حاضر، مزاجك عادي (48) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
+      "mood_at": "2027-01-01T00:04:12+00:00",
+      "hr_status": "حالتك انت: درجتك 55 (good)، صافي مرتبك الشهري الاسمي 10890 جنيه بعد خصم 1٪، حضورك النهارده: غايب، مزاجك عادي (54) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
       "permissions": [
         "competitor_info",
         "execute_task"
@@ -1544,8 +1542,8 @@
       "last_summary": "مسؤول مبيعات: راجع ردود ومتابعات العملاء للطلبات المكتملة هذا الشهر لضمان ",
       "updated_at": "2026-12-28T14:49:43+00:00",
       "tokens_today": 0,
-      "model": "deepseek-flash",
-      "provider": "deepseek",
+      "model": "gpt-6-luna",
+      "provider": "openai",
       "provider_status": "ready",
       "provider_reason": "",
       "gender": "female",
@@ -1558,12 +1556,12 @@
       "pet": "",
       "partner": "",
       "on_leave_until": "",
-      "mood": 36,
-      "mood_label": "متضايق",
-      "mood_priority": -1,
+      "mood": 46,
+      "mood_label": "عادي",
+      "mood_priority": 0,
       "needs_support": false,
-      "mood_at": "2026-12-31T23:00:30+00:00",
-      "hr_status": "حالتك انت: صافي مرتبك الشهري الاسمي 9600 جنيه بعد خصم 4٪، حضورك النهارده: غايب، مزاجك متضايق (36) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
+      "mood_at": "2027-01-01T00:04:12+00:00",
+      "hr_status": "حالتك انت: صافي مرتبك الشهري الاسمي 9900 جنيه بعد خصم 1٪، حضورك النهارده: غايب، مزاجك عادي (46) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
       "permissions": [
         "competitor_info",
         "customer_reply_draft",
@@ -1585,8 +1583,8 @@
       "last_summary": "مهندس العرض والسعر: إيه رأيك في سعر الدعوة؟",
       "updated_at": "2026-12-28T15:30:10+00:00",
       "tokens_today": 0,
-      "model": "gpt-6-luna",
-      "provider": "openai",
+      "model": "llama-3.3-70b-versatile",
+      "provider": "groq",
       "provider_status": "ready",
       "provider_reason": "",
       "gender": "male",
@@ -1599,12 +1597,12 @@
       "pet": "",
       "partner": "",
       "on_leave_until": "",
-      "mood": 36,
-      "mood_label": "متضايق",
-      "mood_priority": -1,
+      "mood": 46,
+      "mood_label": "عادي",
+      "mood_priority": 0,
       "needs_support": false,
-      "mood_at": "2026-12-31T23:00:30+00:00",
-      "hr_status": "حالتك انت: صافي مرتبك الشهري الاسمي 9600 جنيه بعد خصم 4٪، حضورك النهارده: غايب، مزاجك متضايق (36) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
+      "mood_at": "2027-01-01T00:04:12+00:00",
+      "hr_status": "حالتك انت: صافي مرتبك الشهري الاسمي 9900 جنيه بعد خصم 1٪، حضورك النهارده: غايب، مزاجك عادي (46) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
       "permissions": [
         "competitor_info",
         "customer_reply_draft",
@@ -1626,8 +1624,8 @@
       "last_summary": "محلل خط المبيعات: احصر إجمالي عدد طلبات دعوات الفرح الإلكترونية المنفذة والمكت",
       "updated_at": "2026-12-28T14:49:43+00:00",
       "tokens_today": 0,
-      "model": "qwen/qwen4-35b-a3b-uncensored",
-      "provider": "inferway",
+      "model": "openrouter/free",
+      "provider": "openrouter",
       "provider_status": "ready",
       "provider_reason": "",
       "gender": "female",
@@ -1640,12 +1638,12 @@
       "pet": "",
       "partner": "",
       "on_leave_until": "",
-      "mood": 36,
-      "mood_label": "متضايق",
-      "mood_priority": -1,
+      "mood": 46,
+      "mood_label": "عادي",
+      "mood_priority": 0,
       "needs_support": false,
-      "mood_at": "2026-12-31T23:00:30+00:00",
-      "hr_status": "حالتك انت: صافي مرتبك الشهري الاسمي 9600 جنيه بعد خصم 4٪، حضورك النهارده: غايب، مزاجك متضايق (36) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
+      "mood_at": "2027-01-01T00:04:12+00:00",
+      "hr_status": "حالتك انت: صافي مرتبك الشهري الاسمي 9900 جنيه بعد خصم 1٪، حضورك النهارده: غايب، مزاجك عادي (46) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
       "permissions": [
         "competitor_info",
         "customer_reply_draft",
@@ -1667,8 +1665,8 @@
       "last_summary": "",
       "updated_at": "2026-12-28T15:13:45+02:00",
       "tokens_today": 0,
-      "model": "gemini-3.5-flash-lite",
-      "provider": "gemini",
+      "model": "muse-ember-1.1",
+      "provider": "meta",
       "provider_status": "ready",
       "provider_reason": "",
       "gender": "male",
@@ -1681,12 +1679,12 @@
       "pet": "",
       "partner": "",
       "on_leave_until": "",
-      "mood": 36,
-      "mood_label": "متضايق",
-      "mood_priority": -1,
+      "mood": 46,
+      "mood_label": "عادي",
+      "mood_priority": 0,
       "needs_support": false,
-      "mood_at": "2026-12-31T23:00:30+00:00",
-      "hr_status": "حالتك انت: صافي مرتبك الشهري الاسمي 9600 جنيه بعد خصم 4٪، حضورك النهارده: غايب، مزاجك متضايق (36) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
+      "mood_at": "2027-01-01T00:04:12+00:00",
+      "hr_status": "حالتك انت: صافي مرتبك الشهري الاسمي 9900 جنيه بعد خصم 1٪، حضورك النهارده: غايب، مزاجك عادي (46) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
       "permissions": [
         "customer_reply_draft",
         "execute_task"
@@ -1706,9 +1704,9 @@
       "tokens": 0,
       "last_summary": "",
       "updated_at": "2026-12-28T15:13:45+02:00",
-      "tokens_today": 2174,
-      "model": "deepseek-flash",
-      "provider": "deepseek",
+      "tokens_today": 0,
+      "model": "gpt-6-luna",
+      "provider": "openai",
       "provider_status": "ready",
       "provider_reason": "",
       "gender": "female",
@@ -1721,12 +1719,12 @@
       "pet": "",
       "partner": "",
       "on_leave_until": "",
-      "mood": 43,
+      "mood": 46,
       "mood_label": "عادي",
       "mood_priority": 0,
       "needs_support": false,
-      "mood_at": "2026-12-31T23:00:30+00:00",
-      "hr_status": "حالتك انت: درجتك 52 (watch)، صافي مرتبك الشهري الاسمي 9800 جنيه بعد خصم 2٪، حضورك النهارده: حاضر، مزاجك عادي (43) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
+      "mood_at": "2027-01-01T00:04:12+00:00",
+      "hr_status": "حالتك انت: درجتك 52 (watch)، صافي مرتبك الشهري الاسمي 9900 جنيه بعد خصم 1٪، حضورك النهارده: غايب، مزاجك عادي (46) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
       "permissions": [
         "customer_reply_draft",
         "execute_task"
@@ -1747,8 +1745,8 @@
       "last_summary": "",
       "updated_at": "2026-12-28T15:13:45+02:00",
       "tokens_today": 0,
-      "model": "qwen/qwen4-35b-a3b-uncensored",
-      "provider": "inferway",
+      "model": "muse-ember-1.1",
+      "provider": "meta",
       "provider_status": "ready",
       "provider_reason": "",
       "gender": "male",
@@ -1761,12 +1759,12 @@
       "pet": "",
       "partner": "",
       "on_leave_until": "",
-      "mood": 36,
-      "mood_label": "متضايق",
-      "mood_priority": -1,
+      "mood": 46,
+      "mood_label": "عادي",
+      "mood_priority": 0,
       "needs_support": false,
-      "mood_at": "2026-12-31T23:00:30+00:00",
-      "hr_status": "حالتك انت: صافي مرتبك الشهري الاسمي 9600 جنيه بعد خصم 4٪، حضورك النهارده: غايب، مزاجك متضايق (36) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
+      "mood_at": "2027-01-01T00:04:12+00:00",
+      "hr_status": "حالتك انت: صافي مرتبك الشهري الاسمي 9900 جنيه بعد خصم 1٪، حضورك النهارده: غايب، مزاجك عادي (46) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
       "permissions": [
         "customer_reply_draft",
         "execute_task"
@@ -1781,14 +1779,14 @@
       "duty": "يسجّل كل إيراد ومصروف، ويقول الفلوس راحت فين، من غير أي رقم مش من مصدره.",
       "manager": false,
       "hired": true,
-      "status": "idle",
-      "task": "",
-      "tokens": 22389,
+      "status": "done",
+      "task": "خلّص",
+      "tokens": 42676,
       "last_summary": "محاسب ومتابع فلوس: عدّل الملف ده بس، مش التسليم كله. مسموح تغيّر اللي البوابة ر",
-      "updated_at": "2026-12-31T03:05:04+00:00",
-      "tokens_today": 18863,
-      "model": "gemini-3.5-flash-lite",
-      "provider": "gemini",
+      "updated_at": "2027-01-01T00:14:38+00:00",
+      "tokens_today": 20287,
+      "model": "openrouter/free",
+      "provider": "openrouter",
       "provider_status": "ready",
       "provider_reason": "",
       "gender": "female",
@@ -1801,12 +1799,12 @@
       "pet": "",
       "partner": "",
       "on_leave_until": "",
-      "mood": 48,
+      "mood": 54,
       "mood_label": "عادي",
       "mood_priority": 0,
       "needs_support": false,
-      "mood_at": "2026-12-31T23:00:30+00:00",
-      "hr_status": "حالتك انت: درجتك 60 (good)، صافي مرتبك الشهري الاسمي 10670 جنيه بعد خصم 3٪، حضورك النهارده: حاضر، مزاجك عادي (48) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
+      "mood_at": "2027-01-01T00:04:12+00:00",
+      "hr_status": "حالتك انت: درجتك 60 (good)، صافي مرتبك الشهري الاسمي 10890 جنيه بعد خصم 1٪، حضورك النهارده: غايب، مزاجك عادي (54) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
       "permissions": [
         "execute_task"
       ]
@@ -1840,12 +1838,12 @@
       "pet": "",
       "partner": "",
       "on_leave_until": "",
-      "mood": 36,
-      "mood_label": "متضايق",
-      "mood_priority": -1,
+      "mood": 46,
+      "mood_label": "عادي",
+      "mood_priority": 0,
       "needs_support": false,
-      "mood_at": "2026-12-31T23:00:30+00:00",
-      "hr_status": "حالتك انت: درجتك 51 (watch)، صافي مرتبك الشهري الاسمي 9600 جنيه بعد خصم 4٪، حضورك النهارده: غايب، مزاجك متضايق (36) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
+      "mood_at": "2027-01-01T00:04:12+00:00",
+      "hr_status": "حالتك انت: درجتك 51 (watch)، صافي مرتبك الشهري الاسمي 9900 جنيه بعد خصم 1٪، حضورك النهارده: غايب، مزاجك عادي (46) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
       "permissions": [
         "execute_task"
       ]
@@ -1865,8 +1863,8 @@
       "last_summary": "مسؤول فواتير ومدفوعات: مراجعة فواتير المدفوعات والتأكد من مطابقة الأرقام قبل تسليمه",
       "updated_at": "2026-12-28T14:49:43+00:00",
       "tokens_today": 0,
-      "model": "qwen/qwen4-35b-a3b-uncensored",
-      "provider": "inferway",
+      "model": "muse-ember-1.1",
+      "provider": "meta",
       "provider_status": "ready",
       "provider_reason": "",
       "gender": "female",
@@ -1879,12 +1877,12 @@
       "pet": "",
       "partner": "",
       "on_leave_until": "",
-      "mood": 36,
-      "mood_label": "متضايق",
-      "mood_priority": -1,
+      "mood": 46,
+      "mood_label": "عادي",
+      "mood_priority": 0,
       "needs_support": false,
-      "mood_at": "2026-12-31T23:00:30+00:00",
-      "hr_status": "حالتك انت: صافي مرتبك الشهري الاسمي 9600 جنيه بعد خصم 4٪، حضورك النهارده: غايب، مزاجك متضايق (36) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
+      "mood_at": "2027-01-01T00:04:12+00:00",
+      "hr_status": "حالتك انت: صافي مرتبك الشهري الاسمي 9900 جنيه بعد خصم 1٪، حضورك النهارده: غايب، مزاجك عادي (46) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
       "permissions": [
         "execute_task"
       ]
@@ -1903,9 +1901,9 @@
       "tokens": 57486,
       "last_summary": "مركّب ملاحظات العملاء: عدّل الملف ده بس، مش التسليم كله. مسموح تغيّر اللي البوابة ر",
       "updated_at": "2026-12-31T02:08:13+00:00",
-      "tokens_today": 25213,
-      "model": "llama-3.3-70b-versatile",
-      "provider": "groq",
+      "tokens_today": 0,
+      "model": "openrouter/free",
+      "provider": "openrouter",
       "provider_status": "ready",
       "provider_reason": "",
       "gender": "male",
@@ -1918,12 +1916,12 @@
       "pet": "",
       "partner": "",
       "on_leave_until": "",
-      "mood": 51,
+      "mood": 54,
       "mood_label": "عادي",
       "mood_priority": 0,
       "needs_support": false,
-      "mood_at": "2026-12-31T23:00:30+00:00",
-      "hr_status": "حالتك انت: درجتك 60 (good)، صافي مرتبك الشهري الاسمي 10780 جنيه بعد خصم 2٪، حضورك النهارده: حاضر، مزاجك عادي (51) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
+      "mood_at": "2027-01-01T00:04:12+00:00",
+      "hr_status": "حالتك انت: درجتك 60 (good)، صافي مرتبك الشهري الاسمي 10890 جنيه بعد خصم 1٪، حضورك النهارده: غايب، مزاجك عادي (54) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
       "permissions": [
         "competitor_info",
         "execute_task"
@@ -1944,8 +1942,8 @@
       "last_summary": "محدد أولويات: بناءً على التقرير والتكلفة والبيانات المتاحة فقط، حدد التوصي",
       "updated_at": "2026-12-28T15:22:58+00:00",
       "tokens_today": 0,
-      "model": "claude-haiku-5.5",
-      "provider": "freemodel",
+      "model": "qwen/qwen4-35b-a3b-uncensored",
+      "provider": "inferway",
       "provider_status": "ready",
       "provider_reason": "",
       "gender": "female",
@@ -1958,12 +1956,12 @@
       "pet": "",
       "partner": "",
       "on_leave_until": "",
-      "mood": 36,
-      "mood_label": "متضايق",
-      "mood_priority": -1,
+      "mood": 46,
+      "mood_label": "عادي",
+      "mood_priority": 0,
       "needs_support": false,
-      "mood_at": "2026-12-31T23:00:30+00:00",
-      "hr_status": "حالتك انت: صافي مرتبك الشهري الاسمي 9600 جنيه بعد خصم 4٪، حضورك النهارده: غايب، مزاجك متضايق (36) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
+      "mood_at": "2027-01-01T00:04:12+00:00",
+      "hr_status": "حالتك انت: صافي مرتبك الشهري الاسمي 9900 جنيه بعد خصم 1٪، حضورك النهارده: غايب، مزاجك عادي (46) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
       "permissions": [
         "competitor_info",
         "execute_task"
@@ -1984,8 +1982,8 @@
       "last_summary": "مهندس أول تجربة: تصميم ٣ أفكار قوالب بأسماء مصرية (مثلاً: فرحة العيلة، مشوارن",
       "updated_at": "2026-12-29T06:10:26+00:00",
       "tokens_today": 0,
-      "model": "gpt-6-luna",
-      "provider": "openai",
+      "model": "qwen/qwen4-35b-a3b-uncensored",
+      "provider": "inferway",
       "provider_status": "ready",
       "provider_reason": "",
       "gender": "male",
@@ -1998,12 +1996,12 @@
       "pet": "",
       "partner": "",
       "on_leave_until": "",
-      "mood": 40,
+      "mood": 46,
       "mood_label": "عادي",
       "mood_priority": 0,
       "needs_support": false,
-      "mood_at": "2026-12-31T23:00:30+00:00",
-      "hr_status": "حالتك انت: درجتك 53 (watch)، صافي مرتبك الشهري الاسمي 9700 جنيه بعد خصم 3٪، حضورك النهارده: غايب، مزاجك عادي (40) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
+      "mood_at": "2027-01-01T00:04:12+00:00",
+      "hr_status": "حالتك انت: درجتك 53 (watch)، صافي مرتبك الشهري الاسمي 9900 جنيه بعد خصم 1٪، حضورك النهارده: غايب، مزاجك عادي (46) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
       "permissions": [
         "competitor_info",
         "execute_task"
@@ -2024,8 +2022,8 @@
       "last_summary": "تم توزيع مهمة تحديد اللقطات البصرية على مسؤول الصور والخلفيات لضمان تسليم قائمة مقترحة ودقيقة لكل ريل.",
       "updated_at": "2026-12-28T15:38:04+00:00",
       "tokens_today": 0,
-      "model": "claude-haiku-5.5",
-      "provider": "freemodel",
+      "model": "gpt-6-luna",
+      "provider": "openai",
       "provider_status": "ready",
       "provider_reason": "",
       "gender": "female",
@@ -2038,12 +2036,12 @@
       "pet": "",
       "partner": "",
       "on_leave_until": "",
-      "mood": 36,
-      "mood_label": "متضايق",
-      "mood_priority": -1,
+      "mood": 46,
+      "mood_label": "عادي",
+      "mood_priority": 0,
       "needs_support": false,
-      "mood_at": "2026-12-31T23:00:30+00:00",
-      "hr_status": "حالتك انت: صافي مرتبك الشهري الاسمي 17280 جنيه بعد خصم 4٪، حضورك النهارده: غايب، مزاجك متضايق (36) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
+      "mood_at": "2027-01-01T00:04:12+00:00",
+      "hr_status": "حالتك انت: صافي مرتبك الشهري الاسمي 17820 جنيه بعد خصم 1٪، حضورك النهارده: غايب، مزاجك عادي (46) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
       "permissions": [
         "assign_tasks",
         "competitor_info",
@@ -2067,8 +2065,8 @@
       "last_summary": "المهمة كلها طابور وقواعد بيانات، فـ backend لوحده كفاية — من غير توزيع على باقي القسم.",
       "updated_at": "2026-12-28T20:01:29+00:00",
       "tokens_today": 0,
-      "model": "llama-3.3-70b-versatile",
-      "provider": "groq",
+      "model": "claude-haiku-5.5",
+      "provider": "freemodel",
       "provider_status": "ready",
       "provider_reason": "",
       "gender": "male",
@@ -2081,12 +2079,12 @@
       "pet": "",
       "partner": "",
       "on_leave_until": "",
-      "mood": 40,
+      "mood": 46,
       "mood_label": "عادي",
       "mood_priority": 0,
       "needs_support": false,
-      "mood_at": "2026-12-31T23:00:30+00:00",
-      "hr_status": "حالتك انت: درجتك 51 (watch)، صافي مرتبك الشهري الاسمي 17460 جنيه بعد خصم 3٪، حضورك النهارده: غايب، مزاجك عادي (40) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
+      "mood_at": "2027-01-01T00:04:12+00:00",
+      "hr_status": "حالتك انت: درجتك 51 (watch)، صافي مرتبك الشهري الاسمي 17820 جنيه بعد خصم 1٪، حضورك النهارده: غايب، مزاجك عادي (46) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
       "permissions": [
         "assign_tasks",
         "competitor_info",
@@ -2104,14 +2102,14 @@
       "duty": "يوزّع مهام الفحص على مختبر الموبايل والمدقق العربي والأمان، ويجمع النتايج في تسليم واحد بالأرقام.",
       "manager": true,
       "hired": true,
-      "status": "idle",
-      "task": "",
-      "tokens": 148430,
-      "last_summary": "مراجعة 3 ملف — 01-جدول-الحركات-بمصادرها.md: revise, 02-إجمالي-إيراد-ومصروف-وصافي.md: revise, 03-قائمة-المبالغ-غير-المطابقة.md: revise",
-      "updated_at": "2026-12-31T03:05:04+00:00",
-      "tokens_today": 31246,
-      "model": "claude-haiku-5.5",
-      "provider": "freemodel",
+      "status": "done",
+      "task": "خلّص",
+      "tokens": 151664,
+      "last_summary": "تكامل: revise — 0/10",
+      "updated_at": "2027-01-01T00:14:38+00:00",
+      "tokens_today": 3234,
+      "model": "deepseek-flash",
+      "provider": "deepseek",
       "provider_status": "ready",
       "provider_reason": "",
       "gender": "female",
@@ -2128,8 +2126,8 @@
       "mood_label": "محبط",
       "mood_priority": -2,
       "needs_support": true,
-      "mood_at": "2026-12-31T23:00:30+00:00",
-      "hr_status": "حالتك انت: درجتك 0 (probation)، صافي مرتبك الشهري الاسمي 14580 جنيه بعد خصم 19٪، حضورك النهارده: حاضر، مزاجك محبط (0) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
+      "mood_at": "2027-01-01T00:04:12+00:00",
+      "hr_status": "حالتك انت: درجتك 0 (probation)، صافي مرتبك الشهري الاسمي 14400 جنيه بعد خصم 20٪، حضورك النهارده: حاضر، مزاجك محبط (0) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
       "permissions": [
         "assign_tasks",
         "competitor_info",
@@ -2167,12 +2165,12 @@
       "pet": "",
       "partner": "",
       "on_leave_until": "",
-      "mood": 36,
-      "mood_label": "متضايق",
-      "mood_priority": -1,
+      "mood": 46,
+      "mood_label": "عادي",
+      "mood_priority": 0,
       "needs_support": false,
-      "mood_at": "2026-12-31T23:00:30+00:00",
-      "hr_status": "حالتك انت: صافي مرتبك الشهري الاسمي 17280 جنيه بعد خصم 4٪، حضورك النهارده: غايب، مزاجك متضايق (36) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
+      "mood_at": "2027-01-01T00:04:12+00:00",
+      "hr_status": "حالتك انت: صافي مرتبك الشهري الاسمي 17820 جنيه بعد خصم 1٪، حضورك النهارده: غايب، مزاجك عادي (46) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
       "permissions": [
         "assign_tasks",
         "competitor_info",
@@ -2197,8 +2195,8 @@
       "last_summary": "توزيع مهمة كتابة الريلز على منتج الفيديو مع الالتزام بالمقاسات وتراخيص المحتوى والمراجعة الكاملة قبل التسليم.",
       "updated_at": "2026-12-28T15:38:04+00:00",
       "tokens_today": 0,
-      "model": "claude-haiku-5.5",
-      "provider": "freemodel",
+      "model": "openrouter/free",
+      "provider": "openrouter",
       "provider_status": "ready",
       "provider_reason": "",
       "gender": "female",
@@ -2211,12 +2209,12 @@
       "pet": "",
       "partner": "",
       "on_leave_until": "",
-      "mood": 36,
-      "mood_label": "متضايق",
-      "mood_priority": -1,
+      "mood": 46,
+      "mood_label": "عادي",
+      "mood_priority": 0,
       "needs_support": false,
-      "mood_at": "2026-12-31T23:00:30+00:00",
-      "hr_status": "حالتك انت: صافي مرتبك الشهري الاسمي 17280 جنيه بعد خصم 4٪، حضورك النهارده: غايب، مزاجك متضايق (36) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
+      "mood_at": "2027-01-01T00:04:12+00:00",
+      "hr_status": "حالتك انت: صافي مرتبك الشهري الاسمي 17820 جنيه بعد خصم 1٪، حضورك النهارده: غايب، مزاجك عادي (46) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
       "permissions": [
         "assign_tasks",
         "competitor_info",
@@ -2241,8 +2239,8 @@
       "last_summary": "توزيع المهمة على باحث السوق وباحث المصادر مع مراجعة دقة المصادر والأرقام وعدم وجود أي استنتاجات غير مبررة.",
       "updated_at": "2026-12-28T16:27:10+00:00",
       "tokens_today": 0,
-      "model": "deepseek-flash",
-      "provider": "deepseek",
+      "model": "llama-3.3-70b-versatile",
+      "provider": "groq",
       "provider_status": "ready",
       "provider_reason": "",
       "gender": "male",
@@ -2255,12 +2253,12 @@
       "pet": "",
       "partner": "",
       "on_leave_until": "",
-      "mood": 36,
-      "mood_label": "متضايق",
-      "mood_priority": -1,
+      "mood": 46,
+      "mood_label": "عادي",
+      "mood_priority": 0,
       "needs_support": false,
-      "mood_at": "2026-12-31T23:00:30+00:00",
-      "hr_status": "حالتك انت: صافي مرتبك الشهري الاسمي 17280 جنيه بعد خصم 4٪، حضورك النهارده: غايب، مزاجك متضايق (36) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
+      "mood_at": "2027-01-01T00:04:12+00:00",
+      "hr_status": "حالتك انت: صافي مرتبك الشهري الاسمي 17820 جنيه بعد خصم 1٪، حضورك النهارده: غايب، مزاجك عادي (46) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
       "permissions": [
         "assign_tasks",
         "competitor_info",
@@ -2284,8 +2282,8 @@
       "last_summary": "تم توزيع مهمة حصر الطلبات بدقة على الفريق مع الالتزام بالمراجعة الكاملة قبل تسليمها.",
       "updated_at": "2026-12-28T14:49:43+00:00",
       "tokens_today": 0,
-      "model": "claude-haiku-5.5",
-      "provider": "freemodel",
+      "model": "muse-ember-1.1",
+      "provider": "meta",
       "provider_status": "ready",
       "provider_reason": "",
       "gender": "female",
@@ -2298,12 +2296,12 @@
       "pet": "",
       "partner": "",
       "on_leave_until": "",
-      "mood": 36,
-      "mood_label": "متضايق",
-      "mood_priority": -1,
+      "mood": 46,
+      "mood_label": "عادي",
+      "mood_priority": 0,
       "needs_support": false,
-      "mood_at": "2026-12-31T23:00:30+00:00",
-      "hr_status": "حالتك انت: صافي مرتبك الشهري الاسمي 17280 جنيه بعد خصم 4٪، حضورك النهارده: غايب، مزاجك متضايق (36) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
+      "mood_at": "2027-01-01T00:04:12+00:00",
+      "hr_status": "حالتك انت: صافي مرتبك الشهري الاسمي 17820 جنيه بعد خصم 1٪، حضورك النهارده: غايب، مزاجك عادي (46) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
       "permissions": [
         "assign_tasks",
         "competitor_info",
@@ -2328,8 +2326,8 @@
       "last_summary": "",
       "updated_at": "2026-12-28T15:13:45+02:00",
       "tokens_today": 0,
-      "model": "claude-haiku-5.5",
-      "provider": "freemodel",
+      "model": "gemini-3.5-flash-lite",
+      "provider": "gemini",
       "provider_status": "ready",
       "provider_reason": "",
       "gender": "male",
@@ -2342,12 +2340,12 @@
       "pet": "",
       "partner": "",
       "on_leave_until": "",
-      "mood": 36,
-      "mood_label": "متضايق",
-      "mood_priority": -1,
+      "mood": 46,
+      "mood_label": "عادي",
+      "mood_priority": 0,
       "needs_support": false,
-      "mood_at": "2026-12-31T23:00:30+00:00",
-      "hr_status": "حالتك انت: صافي مرتبك الشهري الاسمي 17280 جنيه بعد خصم 4٪، حضورك النهارده: غايب، مزاجك متضايق (36) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
+      "mood_at": "2027-01-01T00:04:12+00:00",
+      "hr_status": "حالتك انت: صافي مرتبك الشهري الاسمي 17820 جنيه بعد خصم 1٪، حضورك النهارده: غايب، مزاجك عادي (46) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
       "permissions": [
         "assign_tasks",
         "competitor_info",
@@ -2372,8 +2370,8 @@
       "last_summary": "تم توزيع المهام على محاسب ومحلل تكلفة لضمان دقة الأرقام المالية ومطابقتها للمصدر بدون أي افتراضات.",
       "updated_at": "2026-12-28T16:27:10+00:00",
       "tokens_today": 0,
-      "model": "muse-ember-1.1",
-      "provider": "meta",
+      "model": "gpt-6-luna",
+      "provider": "openai",
       "provider_status": "ready",
       "provider_reason": "",
       "gender": "female",
@@ -2386,12 +2384,12 @@
       "pet": "",
       "partner": "",
       "on_leave_until": "",
-      "mood": 36,
-      "mood_label": "متضايق",
-      "mood_priority": -1,
+      "mood": 46,
+      "mood_label": "عادي",
+      "mood_priority": 0,
       "needs_support": false,
-      "mood_at": "2026-12-31T23:00:30+00:00",
-      "hr_status": "حالتك انت: صافي مرتبك الشهري الاسمي 17280 جنيه بعد خصم 4٪، حضورك النهارده: غايب، مزاجك متضايق (36) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
+      "mood_at": "2027-01-01T00:04:12+00:00",
+      "hr_status": "حالتك انت: صافي مرتبك الشهري الاسمي 17820 جنيه بعد خصم 1٪، حضورك النهارده: غايب، مزاجك عادي (46) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
       "permissions": [
         "assign_tasks",
         "competitor_info",
@@ -2415,8 +2413,8 @@
       "last_summary": "توزيع المهمة على محدد الأولويات لتقديم التوصية السعرية بناءً على البيانات المتوفرة.",
       "updated_at": "2026-12-28T15:22:58+00:00",
       "tokens_today": 0,
-      "model": "llama-3.3-70b-versatile",
-      "provider": "groq",
+      "model": "openrouter/free",
+      "provider": "openrouter",
       "provider_status": "ready",
       "provider_reason": "",
       "gender": "male",
@@ -2429,12 +2427,12 @@
       "pet": "",
       "partner": "",
       "on_leave_until": "",
-      "mood": 36,
-      "mood_label": "متضايق",
-      "mood_priority": -1,
+      "mood": 46,
+      "mood_label": "عادي",
+      "mood_priority": 0,
       "needs_support": false,
-      "mood_at": "2026-12-31T23:00:30+00:00",
-      "hr_status": "حالتك انت: صافي مرتبك الشهري الاسمي 17280 جنيه بعد خصم 4٪، حضورك النهارده: غايب، مزاجك متضايق (36) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
+      "mood_at": "2027-01-01T00:04:12+00:00",
+      "hr_status": "حالتك انت: صافي مرتبك الشهري الاسمي 17820 جنيه بعد خصم 1٪، حضورك النهارده: غايب، مزاجك عادي (46) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
       "permissions": [
         "assign_tasks",
         "competitor_info",
@@ -2457,10 +2455,10 @@
       "tokens": 0,
       "last_summary": "",
       "updated_at": "2026-12-28T16:14:35+00:00",
-      "provider": "openrouter",
+      "provider": "groq",
       "provider_status": "ready",
       "provider_reason": "",
-      "model": "openrouter/free",
+      "model": "llama-3.3-70b-versatile",
       "tokens_today": 0,
       "gender": "female",
       "hr_score": null,
@@ -2472,12 +2470,12 @@
       "pet": "",
       "partner": "",
       "on_leave_until": "",
-      "mood": 36,
-      "mood_label": "متضايق",
-      "mood_priority": -1,
+      "mood": 46,
+      "mood_label": "عادي",
+      "mood_priority": 0,
       "needs_support": false,
-      "mood_at": "2026-12-31T23:00:30+00:00",
-      "hr_status": "حالتك انت: صافي مرتبك الشهري الاسمي 9600 جنيه بعد خصم 4٪، حضورك النهارده: غايب، مزاجك متضايق (36) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
+      "mood_at": "2027-01-01T00:04:12+00:00",
+      "hr_status": "حالتك انت: صافي مرتبك الشهري الاسمي 9900 جنيه بعد خصم 1٪، حضورك النهارده: غايب، مزاجك عادي (46) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
       "permissions": [
         "competitor_info",
         "execute_task",
@@ -2498,8 +2496,8 @@
       "tokens": 0,
       "last_summary": "",
       "updated_at": "2026-12-28T16:14:35+00:00",
-      "provider": "openrouter",
-      "model": "openrouter/free",
+      "provider": "groq",
+      "model": "llama-3.3-70b-versatile",
       "provider_status": "ready",
       "provider_reason": "",
       "tokens_today": 0,
@@ -2513,12 +2511,12 @@
       "pet": "",
       "partner": "",
       "on_leave_until": "",
-      "mood": 36,
-      "mood_label": "متضايق",
-      "mood_priority": -1,
+      "mood": 46,
+      "mood_label": "عادي",
+      "mood_priority": 0,
       "needs_support": false,
-      "mood_at": "2026-12-31T23:00:30+00:00",
-      "hr_status": "حالتك انت: صافي مرتبك الشهري الاسمي 9600 جنيه بعد خصم 4٪، حضورك النهارده: غايب، مزاجك متضايق (36) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
+      "mood_at": "2027-01-01T00:04:12+00:00",
+      "hr_status": "حالتك انت: صافي مرتبك الشهري الاسمي 9900 جنيه بعد خصم 1٪، حضورك النهارده: غايب، مزاجك عادي (46) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
       "permissions": [
         "competitor_info",
         "execute_task",
@@ -2536,30 +2534,30 @@
       "hired": true,
       "status": "idle",
       "task": "",
-      "tokens": 22390,
-      "last_summary": "مهندس أداء: تنزيل برنامج Ollama على اللاب توب المحلي وإعداده للتشغيل بدو",
-      "updated_at": "2026-12-31T03:05:04+00:00",
-      "provider": "openai",
-      "model": "gpt-6-luna",
+      "tokens": 28970,
+      "last_summary": "مهندس أداء: فتح صفحة الموديلات في Google AI Studio وتسجيل الموديلات المت",
+      "updated_at": "2027-01-01T00:04:26+00:00",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
       "provider_status": "ready",
       "provider_reason": "",
-      "tokens_today": 8779,
+      "tokens_today": 6580,
       "gender": "female",
-      "hr_score": 60,
-      "hr_tier": "good",
-      "hr_chosen": 0,
+      "hr_score": 100,
+      "hr_tier": "star",
+      "hr_chosen": 3,
       "hr_rejected": 0,
       "probation": false,
       "firing_candidate": false,
       "pet": "",
       "partner": "",
       "on_leave_until": "",
-      "mood": 54,
-      "mood_label": "عادي",
-      "mood_priority": 0,
+      "mood": 89,
+      "mood_label": "متحمس",
+      "mood_priority": 1,
       "needs_support": false,
-      "mood_at": "2026-12-31T23:00:30+00:00",
-      "hr_status": "حالتك انت: درجتك 60 (good)، صافي مرتبك الشهري الاسمي 10890 جنيه بعد خصم 1٪، حضورك النهارده: حاضر، مزاجك عادي (54) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
+      "mood_at": "2027-01-01T00:04:12+00:00",
+      "hr_status": "حالتك انت: درجتك 100 (star)، صافي مرتبك الشهري الاسمي 12000 جنيه بعد خصم 0٪، حضورك النهارده: حاضر، مزاجك متحمس (89) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
       "permissions": [
         "execute_task"
       ]
@@ -2579,10 +2577,10 @@
       "last_summary": "",
       "updated_at": "2026-12-28T16:38:23+00:00",
       "tokens_today": 0,
-      "provider": "meta",
+      "provider": "gemini",
       "provider_status": "ready",
       "provider_reason": "",
-      "model": "muse-ember-1.1",
+      "model": "gemini-3.5-flash-lite",
       "gender": "male",
       "hr_score": null,
       "hr_tier": "no_work",
@@ -2593,12 +2591,12 @@
       "pet": "",
       "partner": "",
       "on_leave_until": "",
-      "mood": 36,
-      "mood_label": "متضايق",
-      "mood_priority": -1,
+      "mood": 46,
+      "mood_label": "عادي",
+      "mood_priority": 0,
       "needs_support": false,
-      "mood_at": "2026-12-31T23:00:30+00:00",
-      "hr_status": "حالتك انت: صافي مرتبك الشهري الاسمي 9600 جنيه بعد خصم 4٪، حضورك النهارده: غايب، مزاجك متضايق (36) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
+      "mood_at": "2027-01-01T00:04:12+00:00",
+      "hr_status": "حالتك انت: صافي مرتبك الشهري الاسمي 9900 جنيه بعد خصم 1٪، حضورك النهارده: غايب، مزاجك عادي (46) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
       "permissions": [
         "execute_task"
       ]
@@ -2632,12 +2630,12 @@
       "pet": "",
       "partner": "",
       "on_leave_until": "",
-      "mood": 36,
-      "mood_label": "متضايق",
-      "mood_priority": -1,
+      "mood": 46,
+      "mood_label": "عادي",
+      "mood_priority": 0,
       "needs_support": false,
-      "mood_at": "2026-12-31T23:00:30+00:00",
-      "hr_status": "حالتك انت: صافي مرتبك الشهري الاسمي 9600 جنيه بعد خصم 4٪، حضورك النهارده: غايب، مزاجك متضايق (36) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
+      "mood_at": "2027-01-01T00:04:12+00:00",
+      "hr_status": "حالتك انت: صافي مرتبك الشهري الاسمي 9900 جنيه بعد خصم 1٪، حضورك النهارده: غايب، مزاجك عادي (46) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
       "permissions": [
         "competitor_info",
         "execute_task",
@@ -2659,10 +2657,10 @@
       "last_summary": "مسؤول سيو: تحويل تقريري الفحص لخطة تنفيذ مرتبة بالتبعية، كل خطوة مربوطة",
       "updated_at": "2026-12-30T01:02:15+00:00",
       "tokens_today": 0,
-      "provider": "openai",
+      "provider": "gemini",
       "provider_status": "ready",
       "provider_reason": "",
-      "model": "gpt-6-luna",
+      "model": "gemini-3.5-flash-lite",
       "gender": "male",
       "hr_score": 56,
       "hr_tier": "good",
@@ -2673,12 +2671,12 @@
       "pet": "",
       "partner": "",
       "on_leave_until": "",
-      "mood": 51,
+      "mood": 54,
       "mood_label": "عادي",
       "mood_priority": 0,
       "needs_support": false,
-      "mood_at": "2026-12-31T23:00:30+00:00",
-      "hr_status": "حالتك انت: درجتك 56 (good)، صافي مرتبك الشهري الاسمي 10780 جنيه بعد خصم 2٪، حضورك النهارده: غايب، مزاجك عادي (51) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
+      "mood_at": "2027-01-01T00:04:12+00:00",
+      "hr_status": "حالتك انت: درجتك 56 (good)، صافي مرتبك الشهري الاسمي 10890 جنيه بعد خصم 1٪، حضورك النهارده: غايب، مزاجك عادي (54) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
       "permissions": [
         "competitor_info",
         "execute_task",
@@ -2700,10 +2698,10 @@
       "last_summary": "محلل بيانات: اطّلع على شروط الاستخدام الرسمية لموديل Gemma 2 في موقع جوجل",
       "updated_at": "2026-12-30T02:02:13+00:00",
       "tokens_today": 0,
-      "provider": "openrouter",
+      "provider": "deepseek",
       "provider_status": "ready",
       "provider_reason": "",
-      "model": "openrouter/free",
+      "model": "deepseek-flash",
       "gender": "female",
       "hr_score": 38,
       "hr_tier": "watch",
@@ -2714,12 +2712,12 @@
       "pet": "",
       "partner": "",
       "on_leave_until": "",
-      "mood": 32,
+      "mood": 36,
       "mood_label": "متضايق",
       "mood_priority": -1,
       "needs_support": false,
-      "mood_at": "2026-12-31T23:00:30+00:00",
-      "hr_status": "حالتك انت: درجتك 38 (watch)، صافي مرتبك الشهري الاسمي 9600 جنيه بعد خصم 4٪، حضورك النهارده: غايب، مزاجك متضايق (32) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
+      "mood_at": "2027-01-01T00:04:12+00:00",
+      "hr_status": "حالتك انت: درجتك 38 (watch)، صافي مرتبك الشهري الاسمي 9700 جنيه بعد خصم 3٪، حضورك النهارده: غايب، مزاجك متضايق (36) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
       "permissions": [
         "competitor_info",
         "execute_task"
@@ -2740,10 +2738,10 @@
       "last_summary": "",
       "updated_at": "2026-12-28T17:09:14+00:00",
       "tokens_today": 0,
-      "provider": "freemodel",
+      "provider": "gemini",
       "provider_status": "ready",
       "provider_reason": "",
-      "model": "claude-haiku-5.5",
+      "model": "gemini-3.5-flash-lite",
       "gender": "male",
       "hr_score": null,
       "hr_tier": "no_work",
@@ -2754,12 +2752,12 @@
       "pet": "",
       "partner": "",
       "on_leave_until": "",
-      "mood": 36,
-      "mood_label": "متضايق",
-      "mood_priority": -1,
+      "mood": 46,
+      "mood_label": "عادي",
+      "mood_priority": 0,
       "needs_support": false,
-      "mood_at": "2026-12-31T23:00:30+00:00",
-      "hr_status": "حالتك انت: صافي مرتبك الشهري الاسمي 9600 جنيه بعد خصم 4٪، حضورك النهارده: غايب، مزاجك متضايق (36) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
+      "mood_at": "2027-01-01T00:04:12+00:00",
+      "hr_status": "حالتك انت: صافي مرتبك الشهري الاسمي 9900 جنيه بعد خصم 1٪، حضورك النهارده: غايب، مزاجك عادي (46) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
       "permissions": [
         "competitor_info",
         "customer_reply_draft",
@@ -2775,16 +2773,16 @@
       "duty": "يتأكد إن الموقع بيتقرا ويتستخدم بلمسة واحدة، وبتباين كافي، ومع قارئ شاشة.",
       "manager": false,
       "hired": true,
-      "status": "idle",
-      "task": "",
-      "tokens": 40154,
-      "last_summary": "مدقق إتاحة: مراجعة المستندات الرسمية على الموقع الرسمي للأداة Ollama.com",
-      "updated_at": "2026-12-31T01:08:03+00:00",
-      "tokens_today": 6316,
-      "provider": "gemini",
+      "status": "done",
+      "task": "خلّص",
+      "tokens": 42249,
+      "last_summary": "مدقق إتاحة: وضع معايير قياس نجاح المتابعة بعد أسبوعين بالأرقام - القبول:",
+      "updated_at": "2027-01-01T00:14:38+00:00",
+      "tokens_today": 2095,
+      "provider": "inferway",
       "provider_status": "ready",
       "provider_reason": "",
-      "model": "gemini-3.5-flash-lite",
+      "model": "qwen/qwen4-35b-a3b-uncensored",
       "gender": "female",
       "hr_score": 60,
       "hr_tier": "good",
@@ -2799,8 +2797,8 @@
       "mood_label": "عادي",
       "mood_priority": 0,
       "needs_support": false,
-      "mood_at": "2026-12-31T23:00:30+00:00",
-      "hr_status": "حالتك انت: درجتك 60 (good)، صافي مرتبك الشهري الاسمي 10890 جنيه بعد خصم 1٪، حضورك النهارده: حاضر، مزاجك عادي (54) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
+      "mood_at": "2027-01-01T00:04:12+00:00",
+      "hr_status": "حالتك انت: درجتك 60 (good)، صافي مرتبك الشهري الاسمي 10890 جنيه بعد خصم 1٪، حضورك النهارده: غايب، مزاجك عادي (54) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
       "permissions": [
         "execute_task",
         "review_deliverable"
@@ -2821,10 +2819,10 @@
       "last_summary": "مراجع تراخيص: حصر حسابات ڤاولي الحالية على منصات السوشيال: المنصة، آخر نشر",
       "updated_at": "2026-12-30T01:02:15+00:00",
       "tokens_today": 0,
-      "provider": "freemodel",
+      "provider": "gemini",
       "provider_status": "ready",
       "provider_reason": "",
-      "model": "claude-haiku-5.5",
+      "model": "gemini-3.5-flash-lite",
       "gender": "male",
       "hr_score": 51,
       "hr_tier": "watch",
@@ -2835,12 +2833,12 @@
       "pet": "",
       "partner": "",
       "on_leave_until": "",
-      "mood": 40,
+      "mood": 46,
       "mood_label": "عادي",
       "mood_priority": 0,
       "needs_support": false,
-      "mood_at": "2026-12-31T23:00:30+00:00",
-      "hr_status": "حالتك انت: درجتك 51 (watch)، صافي مرتبك الشهري الاسمي 9700 جنيه بعد خصم 3٪، حضورك النهارده: غايب، مزاجك عادي (40) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
+      "mood_at": "2027-01-01T00:04:12+00:00",
+      "hr_status": "حالتك انت: درجتك 51 (watch)، صافي مرتبك الشهري الاسمي 9900 جنيه بعد خصم 1٪، حضورك النهارده: غايب، مزاجك عادي (46) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
       "permissions": [
         "competitor_info",
         "execute_task"
@@ -2860,11 +2858,11 @@
       "tokens": 38264,
       "last_summary": "مهندس اختبار آلي: اختيار أداة مجانية لتقييم الجودة وتجربتها على ٥ تسليمات معرو",
       "updated_at": "2026-12-31T02:08:13+00:00",
-      "provider": "meta",
-      "model": "muse-ember-1.1",
+      "provider": "openai",
+      "model": "gpt-6-luna",
       "provider_status": "ready",
       "provider_reason": "",
-      "tokens_today": 6876,
+      "tokens_today": 0,
       "gender": "female",
       "hr_score": 60,
       "hr_tier": "good",
@@ -2875,12 +2873,12 @@
       "pet": "",
       "partner": "",
       "on_leave_until": "",
-      "mood": 58,
+      "mood": 54,
       "mood_label": "عادي",
       "mood_priority": 0,
       "needs_support": false,
-      "mood_at": "2026-12-31T23:00:30+00:00",
-      "hr_status": "حالتك انت: درجتك 60 (good)، صافي مرتبك الشهري الاسمي 11000 جنيه بعد خصم 0٪، حضورك النهارده: حاضر، مزاجك عادي (58) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
+      "mood_at": "2027-01-01T00:04:12+00:00",
+      "hr_status": "حالتك انت: درجتك 60 (good)، صافي مرتبك الشهري الاسمي 10890 جنيه بعد خصم 1٪، حضورك النهارده: غايب، مزاجك عادي (54) — خلي نبرة شغلك على قد مزاجك من غير ما الجودة تقل.",
       "permissions": [
         "execute_task",
         "review_deliverable"
@@ -2888,6 +2886,20 @@
     }
   ],
   "proposals": [
+    {
+      "id": "prop-4801c877",
+      "title": "مدقق عربي واتجاه",
+      "why": "الفجوة في قسم الجودة والأمان واضحة والدليل تسجيل ١٢ مهمة فاشلة للكرسي",
+      "body": "القسم: الجودة والأمان · الوظيفة: فحص اتجاه النصوص وتوافق اللغة العربية بدقة · إزاي نتأكد: انخفاض مهام الفشل في قسم الجودة إلى أقل من النصف خلال الشهر القادم",
+      "dept": "qa",
+      "duty": "فحص اتجاه النصوص وتوافق اللغة العربية بدقة",
+      "verify": "انخفاض مهام الفشل في قسم الجودة إلى أقل من النصف خلال الشهر القادم",
+      "status": "قيد المراجعة",
+      "by": "مسؤول التوظيف",
+      "kind": "new_seat",
+      "note": "محتاج موافقة محمد — مفيش كرسي بيتضاف لوحده",
+      "created_at": "2027-01-01T00:00:36+00:00"
+    },
     {
       "id": "prop-27e61403",
       "title": "مختبر أداء",
@@ -3436,318 +3448,411 @@
       "executed": true,
       "task_id": "t-041",
       "executed_at": "2026-12-28T21:00:29+00:00"
-    },
-    {
-      "id": "prop-4240ab4b",
-      "title": "منسّق متابعة بعد التسليم",
-      "why": "قسم الإدارة هو أقل قسم بعدد الموظفين (3 وكيل)، ومفيش كرسي متخصص في متابعة التسليم بعد خروجه. الأرقام من ملخص السجل: 1 تشغيل، 1 خطوة.",
-      "body": "القسم: الإدارة · الوظيفة: يتابع التسليمات اللي طلعت من الشركة ويشوف بتتستخدم ولا لأ، ويرجع بالأرقام. · إزاي نتأكد: بعد أسبوعين: هل فيه تسليمات اتاخد قرارها بناءً على متابعته؟ لو لأ، الكرسي يتشال.",
-      "status": "قيد المراجعة",
-      "by": "مسؤول التوظيف",
-      "kind": "new_seat",
-      "note": "محتاج موافقة محمد — مفيش كرسي بيتضاف لوحده",
-      "created_at": "2026-12-28T15:13:48+02:00",
-      "owner_decision": "approved",
-      "decided_at": "2026-12-28T19:45:18+02:00",
-      "decided_by": "محمد",
-      "outcome": "task",
-      "executed": true,
-      "task_id": "t-042",
-      "executed_at": "2026-12-28T21:00:29+00:00"
     }
   ],
   "reviews": [],
   "handoffs": [
     {
-      "id": "ho-093106ef83",
-      "from": "orchestrator",
-      "to": "mohamed",
-      "label": "تصعيد: سقف الموظف اليومي (30000 توكن) خلص للكرسي product.",
-      "at": "2026-12-31T23:00:32+00:00"
+      "id": "ho-35d3e470a0",
+      "from": "reviewer",
+      "to": "mgr_qa",
+      "label": "تصعيد: تسليم موقوف على البوابة: بوابة الملفات قالت محتاج شغل: 11 مل",
+      "at": "2027-01-01T00:14:38+00:00"
     },
     {
-      "id": "ho-93ece242d2",
+      "id": "ho-56a830bb8f",
+      "from": "reviewer",
+      "to": "mohamed",
+      "label": "تسليم موقوف: بوابة الملفات قالت محتاج شغل: 11 ملف محتاج تعديل أو التكامل محتاج شغل.",
+      "at": "2027-01-01T00:14:38+00:00"
+    },
+    {
+      "id": "ho-2096ae3cac",
+      "from": "reviewer",
+      "to": "orchestrator",
+      "label": "تم: ٢) تجهيز خطة مقاييس الأداء",
+      "at": "2027-01-01T00:04:32+00:00"
+    },
+    {
+      "id": "ho-10bc8067fc",
+      "from": "a11y",
+      "to": "reviewer",
+      "label": "حكم على: ٢) تجهيز خطة مقاييس الأداء",
+      "at": "2027-01-01T00:04:32+00:00"
+    },
+    {
+      "id": "ho-cd5e47aa24",
+      "from": "reviewer",
+      "to": "orchestrator",
+      "label": "تم: ١) إعداد وصف الوظيفة",
+      "at": "2027-01-01T00:04:27+00:00"
+    },
+    {
+      "id": "ho-18efbd752d",
+      "from": "orchestrator",
+      "to": "reviewer",
+      "label": "حكم على: ١) إعداد وصف الوظيفة",
+      "at": "2027-01-01T00:04:27+00:00"
+    },
+    {
+      "id": "ho-405dfc9bd5",
+      "from": "reviewer",
+      "to": "orchestrator",
+      "label": "تم: ٣) مراجعة السجلات المالية والتشغيلية",
+      "at": "2027-01-01T00:04:23+00:00"
+    },
+    {
+      "id": "ho-7d84badd85",
+      "from": "accountant",
+      "to": "reviewer",
+      "label": "حكم على: ٣) مراجعة السجلات المالية والتشغيلية",
+      "at": "2027-01-01T00:04:23+00:00"
+    },
+    {
+      "id": "ho-6f90be3279",
+      "from": "mgr_qa",
+      "to": "a11y",
+      "label": "٢) تجهيز خطة مقاييس الأداء",
+      "at": "2027-01-01T00:04:17+00:00"
+    },
+    {
+      "id": "ho-3eb3472d77",
+      "from": "mgr_finance",
+      "to": "accountant",
+      "label": "٣) مراجعة السجلات المالية والتشغيلية",
+      "at": "2027-01-01T00:04:17+00:00"
+    },
+    {
+      "id": "ho-b791c8f680",
+      "from": "orchestrator",
+      "to": "orchestrator",
+      "label": "١) إعداد وصف الوظيفة",
+      "at": "2027-01-01T00:04:17+00:00"
+    },
+    {
+      "id": "ho-0789a82747",
+      "from": "orchestrator",
+      "to": "mgr_qa",
+      "label": "٢) تجهيز خطة مقاييس الأداء",
+      "at": "2027-01-01T00:04:17+00:00"
+    },
+    {
+      "id": "ho-0ba608177b",
+      "from": "orchestrator",
+      "to": "mgr_finance",
+      "label": "٣) مراجعة السجلات المالية والتشغيلية",
+      "at": "2027-01-01T00:04:17+00:00"
+    },
+    {
+      "id": "ho-7ced6b5705",
+      "from": "orchestrator",
+      "to": "orchestrator",
+      "label": "١) إعداد وصف الوظيفة",
+      "at": "2027-01-01T00:04:17+00:00"
+    },
+    {
+      "id": "ho-b8b88a6141",
       "from": "mgr_qa",
       "to": "hr",
       "label": "تصعيد: مزاج محبط — محتاج دعم وتخفيف حمل (مشكلة موارد بشرية)",
-      "at": "2026-12-31T23:00:31+00:00"
+      "at": "2027-01-01T00:04:12+00:00"
     },
     {
-      "id": "ho-a2b3198783",
+      "id": "ho-debe61cd42",
       "from": "security",
       "to": "hr",
       "label": "تصعيد: مزاج محبط — محتاج دعم وتخفيف حمل (مشكلة موارد بشرية)",
-      "at": "2026-12-31T23:00:31+00:00"
+      "at": "2027-01-01T00:04:12+00:00"
     },
     {
-      "id": "ho-e2c74d26e7",
+      "id": "ho-887119d260",
       "from": "qa_arabic",
       "to": "hr",
       "label": "تصعيد: مزاج محبط — محتاج دعم وتخفيف حمل (مشكلة موارد بشرية)",
-      "at": "2026-12-31T23:00:31+00:00"
+      "at": "2027-01-01T00:04:12+00:00"
     },
     {
-      "id": "ho-eed2aa19f4",
+      "id": "ho-3c3e7fbc48",
       "from": "qa_mobile",
       "to": "hr",
       "label": "تصعيد: مزاج محبط — محتاج دعم وتخفيف حمل (مشكلة موارد بشرية)",
-      "at": "2026-12-31T23:00:31+00:00"
+      "at": "2027-01-01T00:04:12+00:00"
     },
     {
-      "id": "ho-2d0641ddd8",
+      "id": "ho-33720eb39d",
       "from": "reviewer",
       "to": "hr",
       "label": "تصعيد: مزاج محبط — محتاج دعم وتخفيف حمل (مشكلة موارد بشرية)",
-      "at": "2026-12-31T23:00:31+00:00"
+      "at": "2027-01-01T00:04:12+00:00"
     },
     {
-      "id": "ho-b7a23b42ff",
+      "id": "ho-7f673963be",
       "from": "devops",
       "to": "hr",
       "label": "تصعيد: مزاج محبط — محتاج دعم وتخفيف حمل (مشكلة موارد بشرية)",
-      "at": "2026-12-31T23:00:31+00:00"
+      "at": "2027-01-01T00:04:12+00:00"
     },
     {
-      "id": "ho-41970e5c02",
+      "id": "ho-386a1d36c6",
       "from": "backend",
       "to": "hr",
       "label": "تصعيد: مزاج محبط — محتاج دعم وتخفيف حمل (مشكلة موارد بشرية)",
-      "at": "2026-12-31T23:00:30+00:00"
+      "at": "2027-01-01T00:04:12+00:00"
     },
     {
-      "id": "ho-4cd4166a6d",
+      "id": "ho-aa81626ae6",
       "from": "frontend",
       "to": "hr",
       "label": "تصعيد: مزاج محبط — محتاج دعم وتخفيف حمل (مشكلة موارد بشرية)",
-      "at": "2026-12-31T23:00:30+00:00"
+      "at": "2027-01-01T00:04:12+00:00"
     },
     {
-      "id": "ho-1e1ff450c9",
+      "id": "ho-e88c96456f",
       "from": "product",
       "to": "hr",
       "label": "تصعيد: مزاج محبط — محتاج دعم وتخفيف حمل (مشكلة موارد بشرية)",
-      "at": "2026-12-31T23:00:30+00:00"
+      "at": "2027-01-01T00:04:12+00:00"
     },
     {
-      "id": "ho-38ce41edcd",
-      "from": "orchestrator",
+      "id": "ho-00a92de356",
+      "from": "reviewer",
+      "to": "mgr_qa",
+      "label": "تصعيد: تسليم موقوف على البوابة: بوابة الملفات قالت محتاج شغل: 4 ملف",
+      "at": "2027-01-01T00:04:12+00:00"
+    },
+    {
+      "id": "ho-22b9f4e6f4",
+      "from": "reviewer",
       "to": "mohamed",
-      "label": "تصعيد: سقف الموظف اليومي (30000 توكن) خلص للكرسي product.",
-      "at": "2026-12-31T22:00:36+00:00"
+      "label": "تسليم موقوف: بوابة الملفات قالت محتاج شغل: 4 ملف محتاج تعديل أو التكامل محتاج شغل.",
+      "at": "2027-01-01T00:04:12+00:00"
     },
     {
-      "id": "ho-6236be07fb",
-      "from": "mgr_qa",
-      "to": "hr",
-      "label": "تصعيد: مزاج محبط — محتاج دعم وتخفيف حمل (مشكلة موارد بشرية)",
-      "at": "2026-12-31T22:00:34+00:00"
-    },
-    {
-      "id": "ho-21d24d3120",
+      "id": "ho-f8c4460f40",
       "from": "security",
-      "to": "hr",
-      "label": "تصعيد: مزاج محبط — محتاج دعم وتخفيف حمل (مشكلة موارد بشرية)",
-      "at": "2026-12-31T22:00:34+00:00"
+      "to": "mgr_qa",
+      "label": "تصعيد: رد الموديل اتقطع قبل ما الـJSON يكتمل (MAX_TOKENS). زوّد max",
+      "at": "2027-01-01T00:04:07+00:00"
     },
     {
-      "id": "ho-6341b07f06",
-      "from": "qa_arabic",
-      "to": "hr",
-      "label": "تصعيد: مزاج محبط — محتاج دعم وتخفيف حمل (مشكلة موارد بشرية)",
-      "at": "2026-12-31T22:00:34+00:00"
-    },
-    {
-      "id": "ho-4cc7bb098e",
+      "id": "ho-c746f07ec1",
       "from": "qa_mobile",
-      "to": "hr",
-      "label": "تصعيد: مزاج محبط — محتاج دعم وتخفيف حمل (مشكلة موارد بشرية)",
-      "at": "2026-12-31T22:00:34+00:00"
+      "to": "mgr_qa",
+      "label": "تصعيد: رد الموديل اتقطع قبل ما الـJSON يكتمل (MAX_TOKENS). زوّد max",
+      "at": "2027-01-01T00:04:02+00:00"
     },
     {
-      "id": "ho-25343cacd7",
+      "id": "ho-0a59eccf5c",
+      "from": "qa_arabic",
+      "to": "mgr_qa",
+      "label": "تصعيد: رد الموديل اتقطع قبل ما الـJSON يكتمل (MAX_TOKENS). زوّد max",
+      "at": "2027-01-01T00:03:58+00:00"
+    },
+    {
+      "id": "ho-0b9f8bc830",
       "from": "reviewer",
-      "to": "hr",
-      "label": "تصعيد: مزاج محبط — محتاج دعم وتخفيف حمل (مشكلة موارد بشرية)",
-      "at": "2026-12-31T22:00:34+00:00"
+      "to": "mgr_qa",
+      "label": "تصعيد: رد الموديل اتقطع قبل ما الـJSON يكتمل (MAX_TOKENS). زوّد max",
+      "at": "2027-01-01T00:03:47+00:00"
     },
     {
-      "id": "ho-52625d7278",
-      "from": "devops",
-      "to": "hr",
-      "label": "تصعيد: مزاج محبط — محتاج دعم وتخفيف حمل (مشكلة موارد بشرية)",
-      "at": "2026-12-31T22:00:34+00:00"
-    },
-    {
-      "id": "ho-25f17af7f2",
-      "from": "backend",
-      "to": "hr",
-      "label": "تصعيد: مزاج محبط — محتاج دعم وتخفيف حمل (مشكلة موارد بشرية)",
-      "at": "2026-12-31T22:00:34+00:00"
-    },
-    {
-      "id": "ho-36809c002d",
-      "from": "frontend",
-      "to": "hr",
-      "label": "تصعيد: مزاج محبط — محتاج دعم وتخفيف حمل (مشكلة موارد بشرية)",
-      "at": "2026-12-31T22:00:34+00:00"
-    },
-    {
-      "id": "ho-466848ff32",
-      "from": "product",
-      "to": "hr",
-      "label": "تصعيد: مزاج محبط — محتاج دعم وتخفيف حمل (مشكلة موارد بشرية)",
-      "at": "2026-12-31T22:00:34+00:00"
-    },
-    {
-      "id": "ho-6b51010e76",
-      "from": "orchestrator",
-      "to": "mohamed",
-      "label": "تصعيد: سقف الموظف اليومي (30000 توكن) خلص للكرسي product.",
-      "at": "2026-12-31T21:00:30+00:00"
-    },
-    {
-      "id": "ho-4d878e4bc5",
-      "from": "mgr_qa",
-      "to": "hr",
-      "label": "تصعيد: مزاج محبط — محتاج دعم وتخفيف حمل (مشكلة موارد بشرية)",
-      "at": "2026-12-31T21:00:29+00:00"
-    },
-    {
-      "id": "ho-68bc1e5c85",
+      "id": "ho-0f0cfdd494",
       "from": "security",
-      "to": "hr",
-      "label": "تصعيد: مزاج محبط — محتاج دعم وتخفيف حمل (مشكلة موارد بشرية)",
-      "at": "2026-12-31T21:00:29+00:00"
+      "to": "mgr_qa",
+      "label": "تصعيد: رد الموديل اتقطع قبل ما الـJSON يكتمل (MAX_TOKENS). زوّد max",
+      "at": "2027-01-01T00:03:22+00:00"
     },
     {
-      "id": "ho-8886725e0a",
-      "from": "qa_arabic",
-      "to": "hr",
-      "label": "تصعيد: مزاج محبط — محتاج دعم وتخفيف حمل (مشكلة موارد بشرية)",
-      "at": "2026-12-31T21:00:29+00:00"
-    },
-    {
-      "id": "ho-3f73e1386f",
-      "from": "qa_mobile",
-      "to": "hr",
-      "label": "تصعيد: مزاج محبط — محتاج دعم وتخفيف حمل (مشكلة موارد بشرية)",
-      "at": "2026-12-31T21:00:29+00:00"
-    },
-    {
-      "id": "ho-736405eebd",
-      "from": "reviewer",
-      "to": "hr",
-      "label": "تصعيد: مزاج محبط — محتاج دعم وتخفيف حمل (مشكلة موارد بشرية)",
-      "at": "2026-12-31T21:00:29+00:00"
-    },
-    {
-      "id": "ho-3f4a643d7f",
-      "from": "devops",
-      "to": "hr",
-      "label": "تصعيد: مزاج محبط — محتاج دعم وتخفيف حمل (مشكلة موارد بشرية)",
-      "at": "2026-12-31T21:00:29+00:00"
-    },
-    {
-      "id": "ho-9042606c9d",
-      "from": "backend",
-      "to": "hr",
-      "label": "تصعيد: مزاج محبط — محتاج دعم وتخفيف حمل (مشكلة موارد بشرية)",
-      "at": "2026-12-31T21:00:29+00:00"
-    },
-    {
-      "id": "ho-0cafd8d116",
-      "from": "frontend",
-      "to": "hr",
-      "label": "تصعيد: مزاج محبط — محتاج دعم وتخفيف حمل (مشكلة موارد بشرية)",
-      "at": "2026-12-31T21:00:29+00:00"
-    },
-    {
-      "id": "ho-3ef0bf007d",
-      "from": "product",
-      "to": "hr",
-      "label": "تصعيد: مزاج محبط — محتاج دعم وتخفيف حمل (مشكلة موارد بشرية)",
-      "at": "2026-12-31T21:00:29+00:00"
-    },
-    {
-      "id": "ho-5599ad0926",
-      "from": "orchestrator",
-      "to": "mohamed",
-      "label": "تصعيد: سقف الموظف اليومي (30000 توكن) خلص للكرسي product.",
-      "at": "2026-12-31T20:00:42+00:00"
-    },
-    {
-      "id": "ho-1f35a8ce68",
+      "id": "ho-7108ebf34f",
       "from": "mgr_qa",
-      "to": "hr",
-      "label": "تصعيد: مزاج محبط — محتاج دعم وتخفيف حمل (مشكلة موارد بشرية)",
-      "at": "2026-12-31T20:00:41+00:00"
+      "to": "orchestrator",
+      "label": "تصعيد: رد الموديل اتقطع قبل ما الـJSON يكتمل (MAX_TOKENS). زوّد max",
+      "at": "2027-01-01T00:03:18+00:00"
     },
     {
-      "id": "ho-05fedd565f",
-      "from": "security",
-      "to": "hr",
-      "label": "تصعيد: مزاج محبط — محتاج دعم وتخفيف حمل (مشكلة موارد بشرية)",
-      "at": "2026-12-31T20:00:40+00:00"
-    },
-    {
-      "id": "ho-6d08f76b17",
-      "from": "qa_arabic",
-      "to": "hr",
-      "label": "تصعيد: مزاج محبط — محتاج دعم وتخفيف حمل (مشكلة موارد بشرية)",
-      "at": "2026-12-31T20:00:40+00:00"
-    },
-    {
-      "id": "ho-3840d8f0fd",
+      "id": "ho-ae300ed3ba",
       "from": "qa_mobile",
-      "to": "hr",
-      "label": "تصعيد: مزاج محبط — محتاج دعم وتخفيف حمل (مشكلة موارد بشرية)",
-      "at": "2026-12-31T20:00:40+00:00"
+      "to": "mgr_qa",
+      "label": "تصعيد: رد الموديل اتقطع قبل ما الـJSON يكتمل (MAX_TOKENS). زوّد max",
+      "at": "2027-01-01T00:03:13+00:00"
     },
     {
-      "id": "ho-9d2c17ba51",
-      "from": "reviewer",
-      "to": "hr",
-      "label": "تصعيد: مزاج محبط — محتاج دعم وتخفيف حمل (مشكلة موارد بشرية)",
-      "at": "2026-12-31T20:00:40+00:00"
+      "id": "ho-7f1b66a2f1",
+      "from": "qa_arabic",
+      "to": "mgr_qa",
+      "label": "تصعيد: رد الموديل اتقطع قبل ما الـJSON يكتمل (MAX_TOKENS). زوّد max",
+      "at": "2027-01-01T00:03:07+00:00"
     },
     {
-      "id": "ho-fb962997fc",
-      "from": "devops",
-      "to": "hr",
-      "label": "تصعيد: مزاج محبط — محتاج دعم وتخفيف حمل (مشكلة موارد بشرية)",
-      "at": "2026-12-31T20:00:40+00:00"
-    },
-    {
-      "id": "ho-c02f4194ef",
-      "from": "backend",
-      "to": "hr",
-      "label": "تصعيد: مزاج محبط — محتاج دعم وتخفيف حمل (مشكلة موارد بشرية)",
-      "at": "2026-12-31T20:00:40+00:00"
-    },
-    {
-      "id": "ho-bde93eada6",
-      "from": "frontend",
-      "to": "hr",
-      "label": "تصعيد: مزاج محبط — محتاج دعم وتخفيف حمل (مشكلة موارد بشرية)",
-      "at": "2026-12-31T20:00:40+00:00"
-    },
-    {
-      "id": "ho-a9fe7e33c4",
+      "id": "ho-1cf9de690a",
       "from": "product",
-      "to": "hr",
-      "label": "تصعيد: مزاج محبط — محتاج دعم وتخفيف حمل (مشكلة موارد بشرية)",
-      "at": "2026-12-31T20:00:40+00:00"
+      "to": "orchestrator",
+      "label": "تصعيد: رد الموديل اتقطع قبل ما الـJSON يكتمل (MAX_TOKENS). زوّد max",
+      "at": "2027-01-01T00:03:03+00:00"
+    },
+    {
+      "id": "ho-1ab487e19a",
+      "from": "reviewer",
+      "to": "mgr_qa",
+      "label": "تصعيد: رد الموديل اتقطع قبل ما الـJSON يكتمل (MAX_TOKENS). زوّد max",
+      "at": "2027-01-01T00:02:58+00:00"
+    },
+    {
+      "id": "ho-d810e78c9b",
+      "from": "frontend",
+      "to": "backend",
+      "label": "تصعيد: شات جي بي تي رجّع خطأ (400). {\n  \"error\": {\n    \"message\": \"",
+      "at": "2027-01-01T00:02:24+00:00"
+    },
+    {
+      "id": "ho-da3a57d2f9",
+      "from": "frontend",
+      "to": "backend",
+      "label": "تصعيد: شات جي بي تي رجّع خطأ (400). {\n  \"error\": {\n    \"message\": \"",
+      "at": "2027-01-01T00:02:19+00:00"
+    },
+    {
+      "id": "ho-b8c51cb622",
+      "from": "qa_mobile",
+      "to": "mgr_qa",
+      "label": "تصعيد: رد الموديل اتقطع قبل ما الـJSON يكتمل (MAX_TOKENS). زوّد max",
+      "at": "2027-01-01T00:02:13+00:00"
+    },
+    {
+      "id": "ho-7191aac1e5",
+      "from": "qa_arabic",
+      "to": "mgr_qa",
+      "label": "تصعيد: رد الموديل اتقطع قبل ما الـJSON يكتمل (MAX_TOKENS). زوّد max",
+      "at": "2027-01-01T00:02:07+00:00"
+    },
+    {
+      "id": "ho-e3b1330389",
+      "from": "reviewer",
+      "to": "mgr_qa",
+      "label": "تصعيد: رد الموديل اتقطع قبل ما الـJSON يكتمل (MAX_TOKENS). زوّد max",
+      "at": "2027-01-01T00:01:57+00:00"
     }
   ],
   "last_run": {
-    "id": "run-20261231-230030-9a86",
-    "request": "نفّذ المقترح المعتمد: موديلات Flash-Lite المجانية من Google. ليه: أرخص وأسرع فئة في عيلة Gemini، مناسبة لمهام الوكلاء القصيرة. التفاصيل والتحقق: التحقق: افتح صفحة الموديلات في Google AI Studio، شوف الموديلات المتاحة في الطبقة المجانية، وجرّب واحد منهم على مهمة تجريبية قبل ما يتحط في .env. القسم: الهندسة. سلّم خطوات قابلة للتنفيذ، وأي رقم معاه مصدره.",
-    "status": "capped",
-    "error": "سقف الموظف اليومي (30000 توكن) خلص للكرسي product.",
-    "at": "2026-12-31T23:00:32+00:00",
-    "deliverable": ""
+    "id": "run-20270101-000412-2e7f",
+    "request": "نفّذ المقترح المعتمد: منسّق متابعة بعد التسليم. ليه: قسم الإدارة هو أقل قسم بعدد الموظفين (3 وكيل)، ومفيش كرسي متخصص في متابعة التسليم بعد خروجه. الأرقام من ملخص السجل: 1 تشغيل، 1 خطوة. التفاصيل والتحقق: القسم: الإدارة · الوظيفة: يتابع التسليمات اللي طلعت من الشركة ويشوف بتتستخدم ولا لأ، ويرجع بالأرقام. · إزاي نتأكد: بعد أسبوعين: هل فيه تسليمات اتاخد قرارها بناءً على متابعته؟ لو لأ، الكرسي يتشال. القسم: التصميم. سلّم خطوات قابلة للتنفيذ، وأي رقم معاه مصدره.",
+    "goal": "استحداث وتفعيل دور منسق متابعة بعد التسليم في قسم الإدارة وقياس جدواه.",
+    "status": "needs_human",
+    "at": "2027-01-01T00:14:38+00:00",
+    "deliverable": "run-20270101-000412-2e7f.md",
+    "tokens": 94840,
+    "candidates": 1,
+    "plan": [
+      {
+        "title": "١) إعداد وصف الوظيفة",
+        "brief": "تحديد مهام كرسي منسق المتابعة بعد التسليم لقسم الإدارة وتجهيزه للتنفيذ - القبول: مستند وصف وظيفي جاهز ومعتمد.",
+        "dept": "management"
+      },
+      {
+        "title": "٢) تجهيز خطة مقاييس الأداء",
+        "brief": "وضع معايير قياس نجاح المتابعة بعد أسبوعين بالأرقام - القبول: تقرير مقاييس نجاح واضح.",
+        "dept": "qa"
+      },
+      {
+        "title": "٣) مراجعة السجلات المالية والتشغيلية",
+        "brief": "مراجعة إجماليات الطلبات (٣ طلبات مدفوعة) وتجهيز تقرير الحالة - القبول: تقرير معتمد بالأرقام المذكورة في الداتابيز.",
+        "dept": "finance"
+      }
+    ],
+    "project": {
+      "dir": "projects/run-20270101-000412-2e7f",
+      "parts": 3,
+      "files": 11,
+      "gate": "revise",
+      "files_pass": 0,
+      "files_revise": 11,
+      "files_block": 0,
+      "deferred": 0,
+      "security": "pass",
+      "integration": "revise"
+    },
+    "tasks": [
+      {
+        "title": "١) إعداد وصف الوظيفة",
+        "dept": "management",
+        "verdict": "pass",
+        "score": 8,
+        "decision": "pick",
+        "winner": 1,
+        "reason": "مرشح واحد — المراجعة على التسليم الأخير بس.",
+        "manager": "orchestrator",
+        "unsourced": 0,
+        "count": 1,
+        "candidates": [
+          {
+            "seat_id": "orchestrator",
+            "seat_name": "مدير المشاريع",
+            "role": "يستلم الطلب ويقسّمه",
+            "score": 8,
+            "chosen": true
+          }
+        ]
+      },
+      {
+        "title": "٢) تجهيز خطة مقاييس الأداء",
+        "dept": "qa",
+        "verdict": "pass",
+        "score": 8,
+        "decision": "pick",
+        "winner": 1,
+        "reason": "مرشح واحد — المراجعة على التسليم الأخير بس.",
+        "manager": "mgr_qa",
+        "unsourced": 0,
+        "count": 1,
+        "candidates": [
+          {
+            "seat_id": "a11y",
+            "seat_name": "مدقق إتاحة",
+            "role": "استخدام لكل الناس",
+            "score": 8,
+            "chosen": true
+          }
+        ]
+      },
+      {
+        "title": "٣) مراجعة السجلات المالية والتشغيلية",
+        "dept": "finance",
+        "verdict": "pass",
+        "score": 8,
+        "decision": "pick",
+        "winner": 1,
+        "reason": "مرشح واحد — المراجعة على التسليم الأخير بس.",
+        "manager": "mgr_finance",
+        "unsourced": 0,
+        "count": 1,
+        "candidates": [
+          {
+            "seat_id": "accountant",
+            "seat_name": "محاسب ومتابع فلوس",
+            "role": "إيراد ومصروف",
+            "score": 8,
+            "chosen": true
+          }
+        ]
+      }
+    ],
+    "blocked_kind": "needs_human",
+    "revise_rounds": 3,
+    "blocked_reason": "بوابة الملفات قالت محتاج شغل: 11 ملف محتاج تعديل أو التكامل محتاج شغل.",
+    "gate": {
+      "dir": "projects/run-20270101-000412-2e7f",
+      "parts": 3,
+      "files": 11,
+      "gate": "revise",
+      "files_pass": 0,
+      "files_revise": 11,
+      "files_block": 0,
+      "deferred": 0,
+      "security": "pass",
+      "integration": "revise"
+    }
   },
-  "server_time": "2026-12-31T23:00:32+00:00",
+  "server_time": "2027-01-01T00:14:39+00:00",
   "settings": {
     "model": "gemini-3.5-flash-lite",
     "candidates": 1,
@@ -4967,69 +5072,88 @@
     ]
   },
   "provider_plan": {
-    "mgr_research": "deepseek",
-    "mgr_sales": "freemodel",
-    "a11y": "gemini",
-    "mgr_engineering": "groq",
+    "analytics": "deepseek",
+    "mgr_engineering": "freemodel",
+    "partners": "gemini",
+    "growth": "groq",
     "mgr_marketing": "inferway",
-    "pricing": "meta",
-    "seo": "openai",
-    "video": "openrouter",
-    "mgr_design": "freemodel",
-    "market": "openrouter",
-    "hr": "gemini",
-    "faq": "deepseek",
-    "partners": "freemodel",
-    "mgr_product": "groq",
-    "billing": "inferway",
-    "product": "meta",
-    "copywriter": "openai",
-    "qa_mobile": "openrouter",
-    "accountant": "gemini",
-    "priorities": "freemodel",
-    "email": "openrouter",
-    "automation": "gemini",
-    "sales_lead": "deepseek",
+    "billing": "meta",
+    "brand": "openai",
+    "mgr_product": "openrouter",
+    "pipeline": "openrouter",
+    "ads": "gemini",
+    "audio": "deepseek",
     "unit_econ": "freemodel",
-    "motion": "groq",
-    "pipeline": "inferway",
-    "photo": "meta",
-    "perf": "openai",
-    "live": "openrouter",
-    "ui": "gemini",
-    "art": "freemodel",
-    "reviewer": "openrouter",
-    "audio": "gemini",
+    "email": "groq",
+    "priorities": "inferway",
+    "mgr_sales": "meta",
+    "sales_lead": "openai",
+    "photo": "openrouter",
+    "mgr_support": "gemini",
+    "ui": "openrouter",
+    "orchestrator": "gemini",
+    "security": "deepseek",
+    "frontend": "freemodel",
+    "mgr_research": "groq",
+    "sources": "inferway",
+    "returns": "meta",
+    "mgr_design": "openai",
+    "devops": "openrouter",
+    "pricing": "gemini",
+    "accountant": "openrouter",
+    "motion": "gemini",
     "community": "deepseek",
-    "mgr_support": "freemodel",
-    "feedback": "groq",
-    "orchestrator": "inferway",
-    "mgr_finance": "meta",
-    "first_run": "openai",
-    "brand": "openrouter",
-    "social": "gemini",
-    "security": "freemodel",
-    "sources": "openrouter",
-    "support_agent": "gemini",
-    "devops": "deepseek",
-    "mgr_qa": "freemodel",
-    "frontend": "groq",
-    "returns": "inferway",
-    "custom": "meta",
-    "offer": "openai",
-    "analytics": "openrouter",
-    "updater": "gemini",
-    "legal": "freemodel",
-    "backend": "openrouter",
-    "qa_arabic": "gemini",
-    "growth": "deepseek",
-    "mgr_media": "freemodel",
-    "ads": "groq"
+    "automation": "freemodel",
+    "offer": "groq",
+    "a11y": "inferway",
+    "updater": "meta",
+    "custom": "openai",
+    "reviewer": "openrouter",
+    "video": "gemini",
+    "feedback": "openrouter",
+    "seo": "gemini",
+    "mgr_qa": "deepseek",
+    "backend": "freemodel",
+    "live": "groq",
+    "art": "inferway",
+    "support_agent": "meta",
+    "faq": "openai",
+    "product": "openrouter",
+    "legal": "gemini",
+    "mgr_media": "openrouter",
+    "qa_mobile": "deepseek",
+    "social": "freemodel",
+    "hr": "groq",
+    "first_run": "inferway",
+    "copywriter": "meta",
+    "mgr_finance": "openai",
+    "market": "openrouter",
+    "perf": "gemini",
+    "qa_arabic": "openrouter"
   },
-  "provider_plan_at": "2026-12-31T23:00:32+00:00",
+  "provider_plan_at": "2027-01-01T00:04:13+00:00",
   "hr": {
-    "stars": [],
+    "stars": [
+      {
+        "seat_id": "perf",
+        "name": "مهندس أداء",
+        "dept": "engineering",
+        "score": 100,
+        "chosen": 3,
+        "rejected": 0,
+        "steps_failed": 0
+      }
+    ],
     "top": [
+      {
+        "seat_id": "perf",
+        "name": "مهندس أداء",
+        "dept": "engineering",
+        "score": 100,
+        "chosen": 3,
+        "rejected": 0,
+        "steps_failed": 0
+      },
       {
         "seat_id": "market",
         "name": "باحث سوق",
@@ -5065,18 +5189,18 @@
         "chosen": 0,
         "rejected": 0,
         "steps_failed": 0
-      },
-      {
-        "seat_id": "feedback",
-        "name": "مركّب ملاحظات العملاء",
-        "dept": "product",
-        "score": 60,
-        "chosen": 0,
-        "rejected": 0,
-        "steps_failed": 0
       }
     ],
     "bottom": [
+      {
+        "seat_id": "frontend",
+        "name": "مهندس فرونت إند",
+        "dept": "engineering",
+        "score": 0,
+        "chosen": 0,
+        "rejected": 0,
+        "steps_failed": 10
+      },
       {
         "seat_id": "devops",
         "name": "مهندس تشغيل",
@@ -5093,7 +5217,7 @@
         "score": 0,
         "chosen": 0,
         "rejected": 0,
-        "steps_failed": 6
+        "steps_failed": 9
       },
       {
         "seat_id": "mgr_qa",
@@ -5102,7 +5226,7 @@
         "score": 0,
         "chosen": 0,
         "rejected": 0,
-        "steps_failed": 4
+        "steps_failed": 5
       },
       {
         "seat_id": "product",
@@ -5111,16 +5235,7 @@
         "score": 0,
         "chosen": 0,
         "rejected": 0,
-        "steps_failed": 5
-      },
-      {
-        "seat_id": "qa_arabic",
-        "name": "مدقق عربي واتجاه",
-        "dept": "qa",
-        "score": 0,
-        "chosen": 0,
-        "rejected": 0,
-        "steps_failed": 12
+        "steps_failed": 6
       }
     ],
     "probation": [
@@ -5134,22 +5249,13 @@
         "steps_failed": 3
       },
       {
-        "seat_id": "frontend",
-        "name": "مهندس فرونت إند",
-        "dept": "engineering",
-        "score": 15,
-        "chosen": 0,
-        "rejected": 0,
-        "steps_failed": 3
-      },
-      {
         "seat_id": "reviewer",
         "name": "بوابة الجودة",
         "dept": "qa",
         "score": 0,
         "chosen": 0,
         "rejected": 0,
-        "steps_failed": 4
+        "steps_failed": 8
       },
       {
         "seat_id": "qa_mobile",
@@ -5158,7 +5264,7 @@
         "score": 0,
         "chosen": 0,
         "rejected": 0,
-        "steps_failed": 5
+        "steps_failed": 9
       },
       {
         "seat_id": "qa_arabic",
@@ -5167,7 +5273,7 @@
         "score": 0,
         "chosen": 0,
         "rejected": 0,
-        "steps_failed": 12
+        "steps_failed": 16
       },
       {
         "seat_id": "product",
@@ -5176,7 +5282,7 @@
         "score": 0,
         "chosen": 0,
         "rejected": 0,
-        "steps_failed": 5
+        "steps_failed": 6
       },
       {
         "seat_id": "mgr_qa",
@@ -5185,7 +5291,7 @@
         "score": 0,
         "chosen": 0,
         "rejected": 0,
-        "steps_failed": 4
+        "steps_failed": 5
       },
       {
         "seat_id": "security",
@@ -5194,7 +5300,7 @@
         "score": 0,
         "chosen": 0,
         "rejected": 0,
-        "steps_failed": 6
+        "steps_failed": 9
       },
       {
         "seat_id": "devops",
@@ -5204,6 +5310,15 @@
         "chosen": 0,
         "rejected": 0,
         "steps_failed": 8
+      },
+      {
+        "seat_id": "frontend",
+        "name": "مهندس فرونت إند",
+        "dept": "engineering",
+        "score": 0,
+        "chosen": 0,
+        "rejected": 0,
+        "steps_failed": 10
       }
     ],
     "firing_candidates": [
@@ -5217,22 +5332,13 @@
         "steps_failed": 3
       },
       {
-        "seat_id": "frontend",
-        "name": "مهندس فرونت إند",
-        "dept": "engineering",
-        "score": 15,
-        "chosen": 0,
-        "rejected": 0,
-        "steps_failed": 3
-      },
-      {
         "seat_id": "reviewer",
         "name": "بوابة الجودة",
         "dept": "qa",
         "score": 0,
         "chosen": 0,
         "rejected": 0,
-        "steps_failed": 4
+        "steps_failed": 8
       },
       {
         "seat_id": "qa_mobile",
@@ -5241,7 +5347,7 @@
         "score": 0,
         "chosen": 0,
         "rejected": 0,
-        "steps_failed": 5
+        "steps_failed": 9
       },
       {
         "seat_id": "qa_arabic",
@@ -5250,7 +5356,7 @@
         "score": 0,
         "chosen": 0,
         "rejected": 0,
-        "steps_failed": 12
+        "steps_failed": 16
       },
       {
         "seat_id": "product",
@@ -5259,7 +5365,7 @@
         "score": 0,
         "chosen": 0,
         "rejected": 0,
-        "steps_failed": 5
+        "steps_failed": 6
       },
       {
         "seat_id": "security",
@@ -5268,7 +5374,7 @@
         "score": 0,
         "chosen": 0,
         "rejected": 0,
-        "steps_failed": 6
+        "steps_failed": 9
       },
       {
         "seat_id": "devops",
@@ -5278,6 +5384,15 @@
         "chosen": 0,
         "rejected": 0,
         "steps_failed": 8
+      },
+      {
+        "seat_id": "frontend",
+        "name": "مهندس فرونت إند",
+        "dept": "engineering",
+        "score": 0,
+        "chosen": 0,
+        "rejected": 0,
+        "steps_failed": 10
       }
     ],
     "no_work": [
@@ -5315,18 +5430,92 @@
     },
     "escalations_open": [
       {
-        "id": "esc-e6d148b2",
-        "at": "2026-12-31T03:05:07+00:00",
-        "run_id": "run-20261231-030504-e832",
+        "id": "esc-899462f2",
+        "at": "2027-01-01T00:04:12+00:00",
+        "run_id": "run-20270101-000028-dd1c",
         "task": "نفّذ المقترح المعتمد: موديلات Flash-Lite المجانية من Google. ليه: أرخص وأسرع فئة",
-        "seat_id": "orchestrator",
-        "seat_name": "مدير المشاريع",
-        "dept": "management",
-        "problem": "سقف الموظف اليومي (30000 توكن) خلص للكرسي product.",
-        "problem_type": "provider",
-        "escalated_to": "mohamed",
-        "escalated_to_name": "محمد",
+        "seat_id": "reviewer",
+        "seat_name": "بوابة الجودة",
+        "dept": "qa",
+        "problem": "تسليم موقوف على البوابة: بوابة الملفات قالت محتاج شغل: 4 ملف محتاج تعديل أو التكامل محتاج شغل.",
+        "problem_type": "blocked",
+        "escalated_to": "mgr_qa",
+        "escalated_to_name": "مدير قسم الجودة",
+        "status": "resolved",
+        "resolved_at": "2027-01-01T00:04:42+00:00"
+      },
+      {
+        "id": "esc-76b11c36",
+        "at": "2027-01-01T00:03:22+00:00",
+        "run_id": "run-20270101-000028-dd1c",
+        "task": "مراجعة ملفات: ٢) تجربة موديل Flash-Lite على مهمة تجريبية",
+        "seat_id": "security",
+        "seat_name": "مسؤول أمان",
+        "dept": "qa",
+        "problem": "رد الموديل اتقطع قبل ما الـJSON يكتمل (MAX_TOKENS). زوّد max_output_tokens أو قصّر المطلوب. بداية الرد: {   \"files\": [     {       \"name\": \"01-الهدف-وشرط-القبول.md\",       \"reality\": {         \"verdict\": \"revise\",         \"n",
+        "problem_type": "blocked",
+        "escalated_to": "mgr_qa",
+        "escalated_to_name": "مدير قسم الجودة",
         "status": "open"
+      },
+      {
+        "id": "esc-0048bb61",
+        "at": "2027-01-01T00:03:18+00:00",
+        "run_id": "run-20270101-000028-dd1c",
+        "task": "مراجعة ملفات: ٣) تحديث ملف البيئة وتوثيق التغييرات",
+        "seat_id": "mgr_qa",
+        "seat_name": "مدير قسم الجودة",
+        "dept": "qa",
+        "problem": "رد الموديل اتقطع قبل ما الـJSON يكتمل (MAX_TOKENS). زوّد max_output_tokens أو قصّر المطلوب. بداية الرد: {   \"files\": [     {       \"name\": \"01-هدف-المهمة-وشرط-القبول.md\",       \"reality\": {         \"verdict\": \"revise\",      ",
+        "problem_type": "blocked",
+        "escalated_to": "orchestrator",
+        "escalated_to_name": "مدير المشاريع",
+        "status": "resolved",
+        "resolved_at": "2027-01-01T00:14:38+00:00"
+      },
+      {
+        "id": "esc-92626550",
+        "at": "2027-01-01T00:03:07+00:00",
+        "run_id": "run-20270101-000028-dd1c",
+        "task": "مراجعة ملفات: ٢) تجربة موديل Flash-Lite على مهمة تجريبية",
+        "seat_id": "qa_arabic",
+        "seat_name": "مدقق عربي واتجاه",
+        "dept": "qa",
+        "problem": "رد الموديل اتقطع قبل ما الـJSON يكتمل (MAX_TOKENS). زوّد max_output_tokens أو قصّر المطلوب. بداية الرد: {   \"files\": [     {       \"name\": \"01-الهدف-وشرط-القبول.md\",       \"reality\": {         \"verdict\": \"revise\",         \"n",
+        "problem_type": "blocked",
+        "escalated_to": "mgr_qa",
+        "escalated_to_name": "مدير قسم الجودة",
+        "status": "resolved",
+        "resolved_at": "2027-01-01T00:04:37+00:00"
+      },
+      {
+        "id": "esc-81e546d4",
+        "at": "2027-01-01T00:01:19+00:00",
+        "run_id": "run-20270101-000028-dd1c",
+        "task": "مراجعة ملفات: ١) فحص صفحة الموديلات في Google AI Studio",
+        "seat_id": "qa_mobile",
+        "seat_name": "مختبر موبايل",
+        "dept": "qa",
+        "problem": "رد الموديل اتقطع قبل ما الـJSON يكتمل (MAX_TOKENS). زوّد max_output_tokens أو قصّر المطلوب. بداية الرد: {   \"files\": [     {       \"name\": \"01-الناتج-المطلوب-شرط-القبول.md\",       \"reality\": {         \"verdict\": \"revise\",   ",
+        "problem_type": "blocked",
+        "escalated_to": "mgr_qa",
+        "escalated_to_name": "مدير قسم الجودة",
+        "status": "open"
+      },
+      {
+        "id": "esc-6cc5ccb6",
+        "at": "2027-01-01T00:01:13+00:00",
+        "run_id": "run-20270101-000028-dd1c",
+        "task": "مراجعة ملفات: ٢) تجربة موديل Flash-Lite على مهمة تجريبية",
+        "seat_id": "qa_arabic",
+        "seat_name": "مدقق عربي واتجاه",
+        "dept": "qa",
+        "problem": "رد الموديل اتقطع قبل ما الـJSON يكتمل (MAX_TOKENS). زوّد max_output_tokens أو قصّر المطلوب. بداية الرد: {   \"files\": [     {       \"name\": \"01-الهدف-شرط-القبول.md\",       \"reality\": {         \"verdict\": \"revise\",         \"no",
+        "problem_type": "blocked",
+        "escalated_to": "mgr_qa",
+        "escalated_to_name": "مدير قسم الجودة",
+        "status": "resolved",
+        "resolved_at": "2027-01-01T00:04:37+00:00"
       },
       {
         "id": "esc-2a4b3772",
@@ -5340,21 +5529,8 @@
         "problem_type": "hr",
         "escalated_to": "hr",
         "escalated_to_name": "مسؤول التوظيف",
-        "status": "open"
-      },
-      {
-        "id": "esc-5cfb2777",
-        "at": "2026-12-31T03:05:04+00:00",
-        "run_id": "",
-        "task": "",
-        "seat_id": "security",
-        "seat_name": "مسؤول أمان",
-        "dept": "qa",
-        "problem": "مزاج محبط — محتاج دعم وتخفيف حمل (مشكلة موارد بشرية)",
-        "problem_type": "hr",
-        "escalated_to": "hr",
-        "escalated_to_name": "مسؤول التوظيف",
-        "status": "open"
+        "status": "resolved",
+        "resolved_at": "2027-01-01T00:14:38+00:00"
       },
       {
         "id": "esc-35d089be",
@@ -5371,34 +5547,6 @@
         "status": "open"
       },
       {
-        "id": "esc-974a0b72",
-        "at": "2026-12-31T03:00:32+00:00",
-        "run_id": "",
-        "task": "",
-        "seat_id": "product",
-        "seat_name": "مدير المنتج",
-        "dept": "management",
-        "problem": "مزاج محبط — محتاج دعم وتخفيف حمل (مشكلة موارد بشرية)",
-        "problem_type": "hr",
-        "escalated_to": "hr",
-        "escalated_to_name": "مسؤول التوظيف",
-        "status": "open"
-      },
-      {
-        "id": "esc-af124a2f",
-        "at": "2026-12-31T02:04:10+00:00",
-        "run_id": "run-20261231-020032-3222",
-        "task": "نفّذ المقترح المعتمد: Mistral 7B Instruct. ليه: نموذج مفتوح المصدر وخفيف يناسب م",
-        "seat_id": "reviewer",
-        "seat_name": "بوابة الجودة",
-        "dept": "qa",
-        "problem": "تسليم موقوف على البوابة: بوابة الملفات قالت محتاج شغل: 7 ملف محتاج تعديل أو التكامل محتاج شغل.",
-        "problem_type": "blocked",
-        "escalated_to": "mgr_qa",
-        "escalated_to_name": "مدير قسم الجودة",
-        "status": "open"
-      },
-      {
         "id": "esc-f89cc0e3",
         "at": "2026-12-31T02:00:32+00:00",
         "run_id": "",
@@ -5410,7 +5558,8 @@
         "problem_type": "hr",
         "escalated_to": "hr",
         "escalated_to_name": "مسؤول التوظيف",
-        "status": "open"
+        "status": "resolved",
+        "resolved_at": "2027-01-01T00:04:37+00:00"
       },
       {
         "id": "esc-b7e7cf6a",
@@ -5427,34 +5576,6 @@
         "status": "open"
       },
       {
-        "id": "esc-a6fd7a0d",
-        "at": "2026-12-31T01:08:03+00:00",
-        "run_id": "run-20261231-010435-886c",
-        "task": "نفّذ المقترح المعتمد: Ollama. ليه: أداة لتشغيل النماذج اللغوية محلياً على سيرفرا",
-        "seat_id": "reviewer",
-        "seat_name": "بوابة الجودة",
-        "dept": "qa",
-        "problem": "تسليم موقوف على البوابة: بوابة الملفات قالت محتاج شغل: 6 ملف محتاج تعديل أو التكامل محتاج شغل.",
-        "problem_type": "blocked",
-        "escalated_to": "mgr_qa",
-        "escalated_to_name": "مدير قسم الجودة",
-        "status": "open"
-      },
-      {
-        "id": "esc-f47e1c01",
-        "at": "2026-12-31T01:04:34+00:00",
-        "run_id": "run-20261231-010033-cb1e",
-        "task": "نفّذ المقترح المعتمد: LangChain Open Source. ليه: إطار عمل لبناء تطبيقات الذكاء ",
-        "seat_id": "reviewer",
-        "seat_name": "بوابة الجودة",
-        "dept": "qa",
-        "problem": "تسليم موقوف على البوابة: بوابة الملفات قالت محتاج شغل: 4 ملف محتاج تعديل أو التكامل محتاج شغل.",
-        "problem_type": "blocked",
-        "escalated_to": "mgr_qa",
-        "escalated_to_name": "مدير قسم الجودة",
-        "status": "open"
-      },
-      {
         "id": "esc-d7ffdc50",
         "at": "2026-12-31T01:00:33+00:00",
         "run_id": "",
@@ -5467,71 +5588,15 @@
         "escalated_to": "hr",
         "escalated_to_name": "مسؤول التوظيف",
         "status": "open"
-      },
-      {
-        "id": "esc-b0fdec28",
-        "at": "2026-12-31T01:00:33+00:00",
-        "run_id": "",
-        "task": "",
-        "seat_id": "frontend",
-        "seat_name": "مهندس فرونت إند",
-        "dept": "engineering",
-        "problem": "مزاج محبط — محتاج دعم وتخفيف حمل (مشكلة موارد بشرية)",
-        "problem_type": "hr",
-        "escalated_to": "hr",
-        "escalated_to_name": "مسؤول التوظيف",
-        "status": "open"
-      },
-      {
-        "id": "esc-bde39de3",
-        "at": "2026-12-31T00:09:14+00:00",
-        "run_id": "run-20261231-000627-70f5",
-        "task": "نفّذ المقترح المعتمد: موديل Llama 3.2. ليه: مناسب للاستخدام المحلي حسب وثائق الم",
-        "seat_id": "reviewer",
-        "seat_name": "بوابة الجودة",
-        "dept": "qa",
-        "problem": "تسليم موقوف على البوابة: بوابة الملفات قالت محتاج شغل: 8 ملف محتاج تعديل أو التكامل محتاج شغل.",
-        "problem_type": "blocked",
-        "escalated_to": "mgr_qa",
-        "escalated_to_name": "مدير قسم الجودة",
-        "status": "open"
-      },
-      {
-        "id": "esc-050fe67e",
-        "at": "2026-12-31T00:06:27+00:00",
-        "run_id": "",
-        "task": "",
-        "seat_id": "reviewer",
-        "seat_name": "بوابة الجودة",
-        "dept": "qa",
-        "problem": "مزاج محبط — محتاج دعم وتخفيف حمل (مشكلة موارد بشرية)",
-        "problem_type": "hr",
-        "escalated_to": "hr",
-        "escalated_to_name": "مسؤول التوظيف",
-        "status": "open"
-      },
-      {
-        "id": "esc-96ee4f47",
-        "at": "2026-12-31T00:06:27+00:00",
-        "run_id": "run-20261231-000033-1d1e",
-        "task": "نفّذ المقترح المعتمد: موديل Llama 3.1. ليه: موديل مفتوح المصدر يمكن تشغيله محليا",
-        "seat_id": "reviewer",
-        "seat_name": "بوابة الجودة",
-        "dept": "qa",
-        "problem": "تسليم موقوف على البوابة: بوابة الملفات قالت محتاج شغل: 12 ملف محتاج تعديل أو التكامل محتاج شغل.",
-        "problem_type": "blocked",
-        "escalated_to": "mgr_qa",
-        "escalated_to_name": "مدير قسم الجودة",
-        "status": "open"
       }
     ],
-    "escalations_open_count": 15,
-    "updated_at": "2026-12-31T23:00:30+00:00",
+    "escalations_open_count": 11,
+    "updated_at": "2027-01-01T00:04:12+00:00",
     "mood_distribution": {
-      "متحمس": 0,
+      "متحمس": 1,
       "سعيد": 0,
-      "عادي": 23,
-      "متضايق": 34,
+      "عادي": 53,
+      "متضايق": 3,
       "محبط": 9
     },
     "low_mood": [
@@ -5547,7 +5612,7 @@
     ]
   },
   "payroll": {
-    "month": "2026-12",
+    "month": "2027-01",
     "currency": "EGP nominal — internal accounting only",
     "rows": [
       {
@@ -5600,17 +5665,17 @@
         "base": 10000,
         "bonus": 0,
         "gross": 10000,
-        "deductions_pct": 2,
+        "deductions_pct": 0,
         "deductions": {
           "probation": 0,
           "rejected": 0,
           "failed_steps": 0,
-          "absence": 2,
-          "total": 2
+          "absence": 0,
+          "total": 0
         },
-        "deducted": 200,
-        "net": 9800,
-        "absence_days": 2,
+        "deducted": 0,
+        "net": 10000,
+        "absence_days": 0,
         "tier": "watch"
       },
       {
@@ -5642,17 +5707,17 @@
         "base": 10000,
         "bonus": 0,
         "gross": 10000,
-        "deductions_pct": 4,
+        "deductions_pct": 1,
         "deductions": {
           "probation": 0,
           "rejected": 0,
           "failed_steps": 0,
-          "absence": 4,
-          "total": 4
+          "absence": 1,
+          "total": 1
         },
-        "deducted": 400,
-        "net": 9600,
-        "absence_days": 4,
+        "deducted": 100,
+        "net": 9900,
+        "absence_days": 1,
         "tier": "watch"
       },
       {
@@ -5663,17 +5728,17 @@
         "base": 10000,
         "bonus": 0,
         "gross": 10000,
-        "deductions_pct": 4,
+        "deductions_pct": 1,
         "deductions": {
           "probation": 0,
           "rejected": 0,
           "failed_steps": 0,
-          "absence": 4,
-          "total": 4
+          "absence": 1,
+          "total": 1
         },
-        "deducted": 400,
-        "net": 9600,
-        "absence_days": 4,
+        "deducted": 100,
+        "net": 9900,
+        "absence_days": 1,
         "tier": "no_work"
       },
       {
@@ -5684,17 +5749,17 @@
         "base": 10000,
         "bonus": 0,
         "gross": 10000,
-        "deductions_pct": 3,
+        "deductions_pct": 1,
         "deductions": {
           "probation": 0,
           "rejected": 0,
           "failed_steps": 0,
-          "absence": 3,
-          "total": 3
+          "absence": 1,
+          "total": 1
         },
-        "deducted": 300,
-        "net": 9700,
-        "absence_days": 3,
+        "deducted": 100,
+        "net": 9900,
+        "absence_days": 1,
         "tier": "watch"
       },
       {
@@ -5705,17 +5770,17 @@
         "base": 10000,
         "bonus": 0,
         "gross": 10000,
-        "deductions_pct": 17,
+        "deductions_pct": 20,
         "deductions": {
           "probation": 10,
           "rejected": 0,
-          "failed_steps": 6,
-          "absence": 1,
-          "total": 17
+          "failed_steps": 10,
+          "absence": 0,
+          "total": 20
         },
-        "deducted": 1700,
-        "net": 8300,
-        "absence_days": 1,
+        "deducted": 2000,
+        "net": 8000,
+        "absence_days": 0,
         "tier": "probation"
       },
       {
@@ -5747,17 +5812,17 @@
         "base": 10000,
         "bonus": 0,
         "gross": 10000,
-        "deductions_pct": 22,
+        "deductions_pct": 21,
         "deductions": {
           "probation": 10,
           "rejected": 0,
           "failed_steps": 10,
-          "absence": 2,
-          "total": 22
+          "absence": 1,
+          "total": 21
         },
-        "deducted": 2200,
-        "net": 7800,
-        "absence_days": 2,
+        "deducted": 2100,
+        "net": 7900,
+        "absence_days": 1,
         "tier": "probation"
       },
       {
@@ -5768,17 +5833,17 @@
         "base": 10000,
         "bonus": 1000,
         "gross": 11000,
-        "deductions_pct": 2,
+        "deductions_pct": 1,
         "deductions": {
           "probation": 0,
           "rejected": 0,
           "failed_steps": 0,
-          "absence": 2,
-          "total": 2
+          "absence": 1,
+          "total": 1
         },
-        "deducted": 220,
-        "net": 10780,
-        "absence_days": 2,
+        "deducted": 110,
+        "net": 10890,
+        "absence_days": 1,
         "tier": "good"
       },
       {
@@ -5789,17 +5854,17 @@
         "base": 10000,
         "bonus": 0,
         "gross": 10000,
-        "deductions_pct": 19,
+        "deductions_pct": 20,
         "deductions": {
           "probation": 10,
           "rejected": 0,
-          "failed_steps": 8,
-          "absence": 1,
-          "total": 19
+          "failed_steps": 10,
+          "absence": 0,
+          "total": 20
         },
-        "deducted": 1900,
-        "net": 8100,
-        "absence_days": 1,
+        "deducted": 2000,
+        "net": 8000,
+        "absence_days": 0,
         "tier": "probation"
       },
       {
@@ -5810,17 +5875,17 @@
         "base": 10000,
         "bonus": 0,
         "gross": 10000,
-        "deductions_pct": 21,
+        "deductions_pct": 20,
         "deductions": {
           "probation": 10,
           "rejected": 0,
           "failed_steps": 10,
-          "absence": 1,
-          "total": 21
+          "absence": 0,
+          "total": 20
         },
-        "deducted": 2100,
-        "net": 7900,
-        "absence_days": 1,
+        "deducted": 2000,
+        "net": 8000,
+        "absence_days": 0,
         "tier": "probation"
       },
       {
@@ -5831,17 +5896,17 @@
         "base": 10000,
         "bonus": 0,
         "gross": 10000,
-        "deductions_pct": 21,
+        "deductions_pct": 20,
         "deductions": {
           "probation": 10,
           "rejected": 0,
           "failed_steps": 10,
-          "absence": 1,
-          "total": 21
+          "absence": 0,
+          "total": 20
         },
-        "deducted": 2100,
-        "net": 7900,
-        "absence_days": 1,
+        "deducted": 2000,
+        "net": 8000,
+        "absence_days": 0,
         "tier": "probation"
       },
       {
@@ -5873,17 +5938,17 @@
         "base": 10000,
         "bonus": 0,
         "gross": 10000,
-        "deductions_pct": 4,
+        "deductions_pct": 3,
         "deductions": {
           "probation": 0,
           "rejected": 0,
           "failed_steps": 2,
-          "absence": 2,
-          "total": 4
+          "absence": 1,
+          "total": 3
         },
-        "deducted": 400,
-        "net": 9600,
-        "absence_days": 2,
+        "deducted": 300,
+        "net": 9700,
+        "absence_days": 1,
         "tier": "watch"
       },
       {
@@ -5894,17 +5959,17 @@
         "base": 10000,
         "bonus": 0,
         "gross": 10000,
-        "deductions_pct": 3,
+        "deductions_pct": 1,
         "deductions": {
           "probation": 0,
           "rejected": 0,
           "failed_steps": 0,
-          "absence": 3,
-          "total": 3
+          "absence": 1,
+          "total": 1
         },
-        "deducted": 300,
-        "net": 9700,
-        "absence_days": 3,
+        "deducted": 100,
+        "net": 9900,
+        "absence_days": 1,
         "tier": "watch"
       },
       {
@@ -5915,17 +5980,17 @@
         "base": 10000,
         "bonus": 0,
         "gross": 10000,
-        "deductions_pct": 4,
+        "deductions_pct": 1,
         "deductions": {
           "probation": 0,
           "rejected": 0,
           "failed_steps": 0,
-          "absence": 4,
-          "total": 4
+          "absence": 1,
+          "total": 1
         },
-        "deducted": 400,
-        "net": 9600,
-        "absence_days": 4,
+        "deducted": 100,
+        "net": 9900,
+        "absence_days": 1,
         "tier": "no_work"
       },
       {
@@ -5936,17 +6001,17 @@
         "base": 10000,
         "bonus": 0,
         "gross": 10000,
-        "deductions_pct": 4,
+        "deductions_pct": 1,
         "deductions": {
           "probation": 0,
           "rejected": 0,
           "failed_steps": 0,
-          "absence": 4,
-          "total": 4
+          "absence": 1,
+          "total": 1
         },
-        "deducted": 400,
-        "net": 9600,
-        "absence_days": 4,
+        "deducted": 100,
+        "net": 9900,
+        "absence_days": 1,
         "tier": "no_work"
       },
       {
@@ -5957,17 +6022,17 @@
         "base": 10000,
         "bonus": 0,
         "gross": 10000,
-        "deductions_pct": 4,
+        "deductions_pct": 1,
         "deductions": {
           "probation": 0,
           "rejected": 0,
           "failed_steps": 0,
-          "absence": 4,
-          "total": 4
+          "absence": 1,
+          "total": 1
         },
-        "deducted": 400,
-        "net": 9600,
-        "absence_days": 4,
+        "deducted": 100,
+        "net": 9900,
+        "absence_days": 1,
         "tier": "watch"
       },
       {
@@ -5978,17 +6043,17 @@
         "base": 10000,
         "bonus": 0,
         "gross": 10000,
-        "deductions_pct": 4,
+        "deductions_pct": 1,
         "deductions": {
           "probation": 0,
           "rejected": 0,
           "failed_steps": 0,
-          "absence": 4,
-          "total": 4
+          "absence": 1,
+          "total": 1
         },
-        "deducted": 400,
-        "net": 9600,
-        "absence_days": 4,
+        "deducted": 100,
+        "net": 9900,
+        "absence_days": 1,
         "tier": "no_work"
       },
       {
@@ -5999,17 +6064,17 @@
         "base": 10000,
         "bonus": 0,
         "gross": 10000,
-        "deductions_pct": 3,
+        "deductions_pct": 1,
         "deductions": {
           "probation": 0,
           "rejected": 0,
           "failed_steps": 0,
-          "absence": 3,
-          "total": 3
+          "absence": 1,
+          "total": 1
         },
-        "deducted": 300,
-        "net": 9700,
-        "absence_days": 3,
+        "deducted": 100,
+        "net": 9900,
+        "absence_days": 1,
         "tier": "watch"
       },
       {
@@ -6020,17 +6085,17 @@
         "base": 10000,
         "bonus": 1000,
         "gross": 11000,
-        "deductions_pct": 0,
+        "deductions_pct": 1,
         "deductions": {
           "probation": 0,
           "rejected": 0,
           "failed_steps": 0,
-          "absence": 0,
-          "total": 0
+          "absence": 1,
+          "total": 1
         },
-        "deducted": 0,
-        "net": 11000,
-        "absence_days": 0,
+        "deducted": 110,
+        "net": 10890,
+        "absence_days": 1,
         "tier": "good"
       },
       {
@@ -6062,17 +6127,17 @@
         "base": 10000,
         "bonus": 1000,
         "gross": 11000,
-        "deductions_pct": 3,
+        "deductions_pct": 1,
         "deductions": {
           "probation": 0,
           "rejected": 0,
           "failed_steps": 0,
-          "absence": 3,
-          "total": 3
+          "absence": 1,
+          "total": 1
         },
-        "deducted": 330,
-        "net": 10670,
-        "absence_days": 3,
+        "deducted": 110,
+        "net": 10890,
+        "absence_days": 1,
         "tier": "good"
       },
       {
@@ -6083,17 +6148,17 @@
         "base": 10000,
         "bonus": 0,
         "gross": 10000,
-        "deductions_pct": 4,
+        "deductions_pct": 1,
         "deductions": {
           "probation": 0,
           "rejected": 0,
           "failed_steps": 0,
-          "absence": 4,
-          "total": 4
+          "absence": 1,
+          "total": 1
         },
-        "deducted": 400,
-        "net": 9600,
-        "absence_days": 4,
+        "deducted": 100,
+        "net": 9900,
+        "absence_days": 1,
         "tier": "no_work"
       },
       {
@@ -6104,17 +6169,17 @@
         "base": 10000,
         "bonus": 0,
         "gross": 10000,
-        "deductions_pct": 4,
+        "deductions_pct": 1,
         "deductions": {
           "probation": 0,
           "rejected": 0,
           "failed_steps": 0,
-          "absence": 4,
-          "total": 4
+          "absence": 1,
+          "total": 1
         },
-        "deducted": 400,
-        "net": 9600,
-        "absence_days": 4,
+        "deducted": 100,
+        "net": 9900,
+        "absence_days": 1,
         "tier": "no_work"
       },
       {
@@ -6125,17 +6190,17 @@
         "base": 10000,
         "bonus": 0,
         "gross": 10000,
-        "deductions_pct": 4,
+        "deductions_pct": 1,
         "deductions": {
           "probation": 0,
           "rejected": 0,
           "failed_steps": 0,
-          "absence": 4,
-          "total": 4
+          "absence": 1,
+          "total": 1
         },
-        "deducted": 400,
-        "net": 9600,
-        "absence_days": 4,
+        "deducted": 100,
+        "net": 9900,
+        "absence_days": 1,
         "tier": "no_work"
       },
       {
@@ -6146,17 +6211,17 @@
         "base": 10000,
         "bonus": 0,
         "gross": 10000,
-        "deductions_pct": 4,
+        "deductions_pct": 1,
         "deductions": {
           "probation": 0,
           "rejected": 0,
           "failed_steps": 0,
-          "absence": 4,
-          "total": 4
+          "absence": 1,
+          "total": 1
         },
-        "deducted": 400,
-        "net": 9600,
-        "absence_days": 4,
+        "deducted": 100,
+        "net": 9900,
+        "absence_days": 1,
         "tier": "no_work"
       },
       {
@@ -6167,17 +6232,17 @@
         "base": 10000,
         "bonus": 0,
         "gross": 10000,
-        "deductions_pct": 2,
+        "deductions_pct": 1,
         "deductions": {
           "probation": 0,
           "rejected": 0,
           "failed_steps": 0,
-          "absence": 2,
-          "total": 2
+          "absence": 1,
+          "total": 1
         },
-        "deducted": 200,
-        "net": 9800,
-        "absence_days": 2,
+        "deducted": 100,
+        "net": 9900,
+        "absence_days": 1,
         "tier": "watch"
       },
       {
@@ -6188,17 +6253,17 @@
         "base": 10000,
         "bonus": 0,
         "gross": 10000,
-        "deductions_pct": 4,
+        "deductions_pct": 1,
         "deductions": {
           "probation": 0,
           "rejected": 0,
           "failed_steps": 0,
-          "absence": 4,
-          "total": 4
+          "absence": 1,
+          "total": 1
         },
-        "deducted": 400,
-        "net": 9600,
-        "absence_days": 4,
+        "deducted": 100,
+        "net": 9900,
+        "absence_days": 1,
         "tier": "no_work"
       },
       {
@@ -6209,17 +6274,17 @@
         "base": 10000,
         "bonus": 1000,
         "gross": 11000,
-        "deductions_pct": 3,
+        "deductions_pct": 0,
         "deductions": {
           "probation": 0,
           "rejected": 0,
           "failed_steps": 0,
-          "absence": 3,
-          "total": 3
+          "absence": 0,
+          "total": 0
         },
-        "deducted": 330,
-        "net": 10670,
-        "absence_days": 3,
+        "deducted": 0,
+        "net": 11000,
+        "absence_days": 0,
         "tier": "good"
       },
       {
@@ -6230,17 +6295,17 @@
         "base": 10000,
         "bonus": 0,
         "gross": 10000,
-        "deductions_pct": 4,
+        "deductions_pct": 1,
         "deductions": {
           "probation": 0,
           "rejected": 0,
           "failed_steps": 0,
-          "absence": 4,
-          "total": 4
+          "absence": 1,
+          "total": 1
         },
-        "deducted": 400,
-        "net": 9600,
-        "absence_days": 4,
+        "deducted": 100,
+        "net": 9900,
+        "absence_days": 1,
         "tier": "watch"
       },
       {
@@ -6251,17 +6316,17 @@
         "base": 10000,
         "bonus": 0,
         "gross": 10000,
-        "deductions_pct": 4,
+        "deductions_pct": 1,
         "deductions": {
           "probation": 0,
           "rejected": 0,
           "failed_steps": 0,
-          "absence": 4,
-          "total": 4
+          "absence": 1,
+          "total": 1
         },
-        "deducted": 400,
-        "net": 9600,
-        "absence_days": 4,
+        "deducted": 100,
+        "net": 9900,
+        "absence_days": 1,
         "tier": "no_work"
       },
       {
@@ -6272,17 +6337,17 @@
         "base": 10000,
         "bonus": 1000,
         "gross": 11000,
-        "deductions_pct": 2,
+        "deductions_pct": 1,
         "deductions": {
           "probation": 0,
           "rejected": 0,
           "failed_steps": 0,
-          "absence": 2,
-          "total": 2
+          "absence": 1,
+          "total": 1
         },
-        "deducted": 220,
-        "net": 10780,
-        "absence_days": 2,
+        "deducted": 110,
+        "net": 10890,
+        "absence_days": 1,
         "tier": "good"
       },
       {
@@ -6293,17 +6358,17 @@
         "base": 10000,
         "bonus": 0,
         "gross": 10000,
-        "deductions_pct": 4,
+        "deductions_pct": 1,
         "deductions": {
           "probation": 0,
           "rejected": 0,
           "failed_steps": 0,
-          "absence": 4,
-          "total": 4
+          "absence": 1,
+          "total": 1
         },
-        "deducted": 400,
-        "net": 9600,
-        "absence_days": 4,
+        "deducted": 100,
+        "net": 9900,
+        "absence_days": 1,
         "tier": "no_work"
       },
       {
@@ -6314,17 +6379,17 @@
         "base": 10000,
         "bonus": 0,
         "gross": 10000,
-        "deductions_pct": 3,
+        "deductions_pct": 1,
         "deductions": {
           "probation": 0,
           "rejected": 0,
           "failed_steps": 0,
-          "absence": 3,
-          "total": 3
+          "absence": 1,
+          "total": 1
         },
-        "deducted": 300,
-        "net": 9700,
-        "absence_days": 3,
+        "deducted": 100,
+        "net": 9900,
+        "absence_days": 1,
         "tier": "watch"
       },
       {
@@ -6335,17 +6400,17 @@
         "base": 18000,
         "bonus": 0,
         "gross": 18000,
-        "deductions_pct": 4,
+        "deductions_pct": 1,
         "deductions": {
           "probation": 0,
           "rejected": 0,
           "failed_steps": 0,
-          "absence": 4,
-          "total": 4
+          "absence": 1,
+          "total": 1
         },
-        "deducted": 720,
-        "net": 17280,
-        "absence_days": 4,
+        "deducted": 180,
+        "net": 17820,
+        "absence_days": 1,
         "tier": "no_work"
       },
       {
@@ -6356,17 +6421,17 @@
         "base": 18000,
         "bonus": 0,
         "gross": 18000,
-        "deductions_pct": 3,
+        "deductions_pct": 1,
         "deductions": {
           "probation": 0,
           "rejected": 0,
           "failed_steps": 0,
-          "absence": 3,
-          "total": 3
+          "absence": 1,
+          "total": 1
         },
-        "deducted": 540,
-        "net": 17460,
-        "absence_days": 3,
+        "deducted": 180,
+        "net": 17820,
+        "absence_days": 1,
         "tier": "watch"
       },
       {
@@ -6377,17 +6442,17 @@
         "base": 18000,
         "bonus": 0,
         "gross": 18000,
-        "deductions_pct": 19,
+        "deductions_pct": 20,
         "deductions": {
           "probation": 10,
           "rejected": 0,
-          "failed_steps": 8,
-          "absence": 1,
-          "total": 19
+          "failed_steps": 10,
+          "absence": 0,
+          "total": 20
         },
-        "deducted": 3420,
-        "net": 14580,
-        "absence_days": 1,
+        "deducted": 3600,
+        "net": 14400,
+        "absence_days": 0,
         "tier": "probation"
       },
       {
@@ -6398,17 +6463,17 @@
         "base": 18000,
         "bonus": 0,
         "gross": 18000,
-        "deductions_pct": 4,
+        "deductions_pct": 1,
         "deductions": {
           "probation": 0,
           "rejected": 0,
           "failed_steps": 0,
-          "absence": 4,
-          "total": 4
+          "absence": 1,
+          "total": 1
         },
-        "deducted": 720,
-        "net": 17280,
-        "absence_days": 4,
+        "deducted": 180,
+        "net": 17820,
+        "absence_days": 1,
         "tier": "no_work"
       },
       {
@@ -6419,17 +6484,17 @@
         "base": 18000,
         "bonus": 0,
         "gross": 18000,
-        "deductions_pct": 4,
+        "deductions_pct": 1,
         "deductions": {
           "probation": 0,
           "rejected": 0,
           "failed_steps": 0,
-          "absence": 4,
-          "total": 4
+          "absence": 1,
+          "total": 1
         },
-        "deducted": 720,
-        "net": 17280,
-        "absence_days": 4,
+        "deducted": 180,
+        "net": 17820,
+        "absence_days": 1,
         "tier": "no_work"
       },
       {
@@ -6440,17 +6505,17 @@
         "base": 18000,
         "bonus": 0,
         "gross": 18000,
-        "deductions_pct": 4,
+        "deductions_pct": 1,
         "deductions": {
           "probation": 0,
           "rejected": 0,
           "failed_steps": 0,
-          "absence": 4,
-          "total": 4
+          "absence": 1,
+          "total": 1
         },
-        "deducted": 720,
-        "net": 17280,
-        "absence_days": 4,
+        "deducted": 180,
+        "net": 17820,
+        "absence_days": 1,
         "tier": "no_work"
       },
       {
@@ -6461,17 +6526,17 @@
         "base": 18000,
         "bonus": 0,
         "gross": 18000,
-        "deductions_pct": 4,
+        "deductions_pct": 1,
         "deductions": {
           "probation": 0,
           "rejected": 0,
           "failed_steps": 0,
-          "absence": 4,
-          "total": 4
+          "absence": 1,
+          "total": 1
         },
-        "deducted": 720,
-        "net": 17280,
-        "absence_days": 4,
+        "deducted": 180,
+        "net": 17820,
+        "absence_days": 1,
         "tier": "no_work"
       },
       {
@@ -6482,17 +6547,17 @@
         "base": 18000,
         "bonus": 0,
         "gross": 18000,
-        "deductions_pct": 4,
+        "deductions_pct": 1,
         "deductions": {
           "probation": 0,
           "rejected": 0,
           "failed_steps": 0,
-          "absence": 4,
-          "total": 4
+          "absence": 1,
+          "total": 1
         },
-        "deducted": 720,
-        "net": 17280,
-        "absence_days": 4,
+        "deducted": 180,
+        "net": 17820,
+        "absence_days": 1,
         "tier": "no_work"
       },
       {
@@ -6503,17 +6568,17 @@
         "base": 18000,
         "bonus": 0,
         "gross": 18000,
-        "deductions_pct": 4,
+        "deductions_pct": 1,
         "deductions": {
           "probation": 0,
           "rejected": 0,
           "failed_steps": 0,
-          "absence": 4,
-          "total": 4
+          "absence": 1,
+          "total": 1
         },
-        "deducted": 720,
-        "net": 17280,
-        "absence_days": 4,
+        "deducted": 180,
+        "net": 17820,
+        "absence_days": 1,
         "tier": "no_work"
       },
       {
@@ -6524,17 +6589,17 @@
         "base": 18000,
         "bonus": 0,
         "gross": 18000,
-        "deductions_pct": 4,
+        "deductions_pct": 1,
         "deductions": {
           "probation": 0,
           "rejected": 0,
           "failed_steps": 0,
-          "absence": 4,
-          "total": 4
+          "absence": 1,
+          "total": 1
         },
-        "deducted": 720,
-        "net": 17280,
-        "absence_days": 4,
+        "deducted": 180,
+        "net": 17820,
+        "absence_days": 1,
         "tier": "no_work"
       },
       {
@@ -6545,17 +6610,17 @@
         "base": 10000,
         "bonus": 0,
         "gross": 10000,
-        "deductions_pct": 4,
+        "deductions_pct": 1,
         "deductions": {
           "probation": 0,
           "rejected": 0,
           "failed_steps": 0,
-          "absence": 4,
-          "total": 4
+          "absence": 1,
+          "total": 1
         },
-        "deducted": 400,
-        "net": 9600,
-        "absence_days": 4,
+        "deducted": 100,
+        "net": 9900,
+        "absence_days": 1,
         "tier": "no_work"
       },
       {
@@ -6566,27 +6631,6 @@
         "base": 10000,
         "bonus": 0,
         "gross": 10000,
-        "deductions_pct": 4,
-        "deductions": {
-          "probation": 0,
-          "rejected": 0,
-          "failed_steps": 0,
-          "absence": 4,
-          "total": 4
-        },
-        "deducted": 400,
-        "net": 9600,
-        "absence_days": 4,
-        "tier": "no_work"
-      },
-      {
-        "seat_id": "perf",
-        "name": "مهندس أداء",
-        "dept": "engineering",
-        "gender": "female",
-        "base": 10000,
-        "bonus": 1000,
-        "gross": 11000,
         "deductions_pct": 1,
         "deductions": {
           "probation": 0,
@@ -6595,10 +6639,31 @@
           "absence": 1,
           "total": 1
         },
-        "deducted": 110,
-        "net": 10890,
+        "deducted": 100,
+        "net": 9900,
         "absence_days": 1,
-        "tier": "good"
+        "tier": "no_work"
+      },
+      {
+        "seat_id": "perf",
+        "name": "مهندس أداء",
+        "dept": "engineering",
+        "gender": "female",
+        "base": 10000,
+        "bonus": 2000,
+        "gross": 12000,
+        "deductions_pct": 0,
+        "deductions": {
+          "probation": 0,
+          "rejected": 0,
+          "failed_steps": 0,
+          "absence": 0,
+          "total": 0
+        },
+        "deducted": 0,
+        "net": 12000,
+        "absence_days": 0,
+        "tier": "star"
       },
       {
         "seat_id": "pricing",
@@ -6608,17 +6673,17 @@
         "base": 10000,
         "bonus": 0,
         "gross": 10000,
-        "deductions_pct": 4,
+        "deductions_pct": 1,
         "deductions": {
           "probation": 0,
           "rejected": 0,
           "failed_steps": 0,
-          "absence": 4,
-          "total": 4
+          "absence": 1,
+          "total": 1
         },
-        "deducted": 400,
-        "net": 9600,
-        "absence_days": 4,
+        "deducted": 100,
+        "net": 9900,
+        "absence_days": 1,
         "tier": "no_work"
       },
       {
@@ -6629,17 +6694,17 @@
         "base": 10000,
         "bonus": 0,
         "gross": 10000,
-        "deductions_pct": 4,
+        "deductions_pct": 1,
         "deductions": {
           "probation": 0,
           "rejected": 0,
           "failed_steps": 0,
-          "absence": 4,
-          "total": 4
+          "absence": 1,
+          "total": 1
         },
-        "deducted": 400,
-        "net": 9600,
-        "absence_days": 4,
+        "deducted": 100,
+        "net": 9900,
+        "absence_days": 1,
         "tier": "no_work"
       },
       {
@@ -6647,69 +6712,6 @@
         "name": "مسؤول سيو",
         "dept": "marketing",
         "gender": "male",
-        "base": 10000,
-        "bonus": 1000,
-        "gross": 11000,
-        "deductions_pct": 2,
-        "deductions": {
-          "probation": 0,
-          "rejected": 0,
-          "failed_steps": 0,
-          "absence": 2,
-          "total": 2
-        },
-        "deducted": 220,
-        "net": 10780,
-        "absence_days": 2,
-        "tier": "good"
-      },
-      {
-        "seat_id": "analytics",
-        "name": "محلل بيانات",
-        "dept": "research",
-        "gender": "female",
-        "base": 10000,
-        "bonus": 0,
-        "gross": 10000,
-        "deductions_pct": 4,
-        "deductions": {
-          "probation": 0,
-          "rejected": 0,
-          "failed_steps": 2,
-          "absence": 2,
-          "total": 4
-        },
-        "deducted": 400,
-        "net": 9600,
-        "absence_days": 2,
-        "tier": "watch"
-      },
-      {
-        "seat_id": "partners",
-        "name": "مسؤول شراكات",
-        "dept": "sales",
-        "gender": "male",
-        "base": 10000,
-        "bonus": 0,
-        "gross": 10000,
-        "deductions_pct": 4,
-        "deductions": {
-          "probation": 0,
-          "rejected": 0,
-          "failed_steps": 0,
-          "absence": 4,
-          "total": 4
-        },
-        "deducted": 400,
-        "net": 9600,
-        "absence_days": 4,
-        "tier": "no_work"
-      },
-      {
-        "seat_id": "a11y",
-        "name": "مدقق إتاحة",
-        "dept": "qa",
-        "gender": "female",
         "base": 10000,
         "bonus": 1000,
         "gross": 11000,
@@ -6727,10 +6729,10 @@
         "tier": "good"
       },
       {
-        "seat_id": "legal",
-        "name": "مراجع تراخيص",
+        "seat_id": "analytics",
+        "name": "محلل بيانات",
         "dept": "research",
-        "gender": "male",
+        "gender": "female",
         "base": 10000,
         "bonus": 0,
         "gross": 10000,
@@ -6738,18 +6740,39 @@
         "deductions": {
           "probation": 0,
           "rejected": 0,
-          "failed_steps": 0,
-          "absence": 3,
+          "failed_steps": 2,
+          "absence": 1,
           "total": 3
         },
         "deducted": 300,
         "net": 9700,
-        "absence_days": 3,
+        "absence_days": 1,
         "tier": "watch"
       },
       {
-        "seat_id": "custom",
-        "name": "مهندس اختبار آلي",
+        "seat_id": "partners",
+        "name": "مسؤول شراكات",
+        "dept": "sales",
+        "gender": "male",
+        "base": 10000,
+        "bonus": 0,
+        "gross": 10000,
+        "deductions_pct": 1,
+        "deductions": {
+          "probation": 0,
+          "rejected": 0,
+          "failed_steps": 0,
+          "absence": 1,
+          "total": 1
+        },
+        "deducted": 100,
+        "net": 9900,
+        "absence_days": 1,
+        "tier": "no_work"
+      },
+      {
+        "seat_id": "a11y",
+        "name": "مدقق إتاحة",
         "dept": "qa",
         "gender": "female",
         "base": 10000,
@@ -6767,93 +6790,55 @@
         "net": 11000,
         "absence_days": 0,
         "tier": "good"
+      },
+      {
+        "seat_id": "legal",
+        "name": "مراجع تراخيص",
+        "dept": "research",
+        "gender": "male",
+        "base": 10000,
+        "bonus": 0,
+        "gross": 10000,
+        "deductions_pct": 1,
+        "deductions": {
+          "probation": 0,
+          "rejected": 0,
+          "failed_steps": 0,
+          "absence": 1,
+          "total": 1
+        },
+        "deducted": 100,
+        "net": 9900,
+        "absence_days": 1,
+        "tier": "watch"
+      },
+      {
+        "seat_id": "custom",
+        "name": "مهندس اختبار آلي",
+        "dept": "qa",
+        "gender": "female",
+        "base": 10000,
+        "bonus": 1000,
+        "gross": 11000,
+        "deductions_pct": 1,
+        "deductions": {
+          "probation": 0,
+          "rejected": 0,
+          "failed_steps": 0,
+          "absence": 1,
+          "total": 1
+        },
+        "deducted": 110,
+        "net": 10890,
+        "absence_days": 1,
+        "tier": "good"
       }
     ],
-    "total_net": 633320,
-    "total_gross": 671000,
-    "total_deducted": 37680
+    "total_net": 646800,
+    "total_gross": 672000,
+    "total_deducted": 25200
   },
   "notices": [
-    {
-      "id": "esc-4782f158",
-      "at": "2026-12-31T00:06:28+00:00",
-      "text": "تصعيد: مدير قسم الجودة عنده مشكلة (hr) راحت لـمسؤول التوظيف: مزاج محبط — محتاج دعم وتخفيف حمل (مشكلة موارد بشرية)"
-    },
-    {
-      "id": "esc-e76ba224",
-      "at": "2026-12-31T00:06:54+00:00",
-      "text": "تصعيد: مدقق عربي واتجاه عنده مشكلة (technical) راحت لـمهندس باك إند: رد الموديل اتقطع قبل ما الـJSON يكتمل (MAX_TOKENS). زوّد max_output_tokens أو قصّر المطلوب. بداية الرد: {   \"files\": [  "
-    },
-    {
-      "id": "esc-589a2580",
-      "at": "2026-12-31T00:06:55+00:00",
-      "text": "تصعيد: مختبر موبايل عنده مشكلة (technical) راحت لـمهندس باك إند: رد الموديل اتقطع قبل ما الـJSON يكتمل (MAX_TOKENS). زوّد max_output_tokens أو قصّر المطلوب. بداية الرد: {   \"files\": [  "
-    },
-    {
-      "id": "esc-25760228",
-      "at": "2026-12-31T00:07:50+00:00",
-      "text": "تصعيد: مختبر موبايل عنده مشكلة (blocked) راحت لـمدير قسم الجودة: رد الموديل اتقطع قبل ما الـJSON يكتمل (MAX_TOKENS). زوّد max_output_tokens أو قصّر المطلوب. بداية الرد: {   \"files\": [  "
-    },
-    {
-      "id": "esc-a8e5eb4a",
-      "at": "2026-12-31T00:08:54+00:00",
-      "text": "تصعيد: مدقق عربي واتجاه عنده مشكلة (technical) راحت لـمهندس باك إند: شات جي بي تي رجّع خطأ (400). {\n  \"error\": {\n    \"message\": \"Unsupported parameter: 'max_tokens' is not supported with th"
-    },
-    {
-      "id": "esc-bde39de3",
-      "at": "2026-12-31T00:09:14+00:00",
-      "text": "تصعيد: بوابة الجودة عنده مشكلة (blocked) راحت لـمدير قسم الجودة: تسليم موقوف على البوابة: بوابة الملفات قالت محتاج شغل: 8 ملف محتاج تعديل أو التكامل محتاج شغل."
-    },
-    {
-      "id": "esc-b0fdec28",
-      "at": "2026-12-31T01:00:33+00:00",
-      "text": "تصعيد: مهندس فرونت إند عنده مشكلة (hr) راحت لـمسؤول التوظيف: مزاج محبط — محتاج دعم وتخفيف حمل (مشكلة موارد بشرية)"
-    },
-    {
-      "id": "esc-d7ffdc50",
-      "at": "2026-12-31T01:00:33+00:00",
-      "text": "تصعيد: مختبر موبايل عنده مشكلة (hr) راحت لـمسؤول التوظيف: مزاج محبط — محتاج دعم وتخفيف حمل (مشكلة موارد بشرية)"
-    },
-    {
-      "id": "esc-601c986e",
-      "at": "2026-12-31T01:00:33+00:00",
-      "text": "تصعيد: مدقق عربي واتجاه عنده مشكلة (hr) راحت لـمسؤول التوظيف: مزاج محبط — محتاج دعم وتخفيف حمل (مشكلة موارد بشرية)"
-    },
-    {
-      "id": "esc-2ee8a4ca",
-      "at": "2026-12-31T01:00:33+00:00",
-      "text": "تصعيد: مسؤول أمان عنده مشكلة (hr) راحت لـمسؤول التوظيف: مزاج محبط — محتاج دعم وتخفيف حمل (مشكلة موارد بشرية)"
-    },
-    {
-      "id": "esc-2a84bb16",
-      "at": "2026-12-31T01:00:33+00:00",
-      "text": "تصعيد: مدير قسم الجودة عنده مشكلة (hr) راحت لـمسؤول التوظيف: مزاج محبط — محتاج دعم وتخفيف حمل (مشكلة موارد بشرية)"
-    },
-    {
-      "id": "esc-360b89b9",
-      "at": "2026-12-31T01:01:21+00:00",
-      "text": "تصعيد: مدقق عربي واتجاه عنده مشكلة (technical) راحت لـمهندس باك إند: شات جي بي تي رجّع خطأ (400). {\n  \"error\": {\n    \"message\": \"Unsupported parameter: 'max_tokens' is not supported with th"
-    },
-    {
-      "id": "esc-492acb62",
-      "at": "2026-12-31T01:02:15+00:00",
-      "text": "تصعيد: مدقق عربي واتجاه عنده مشكلة (technical) راحت لـمهندس باك إند: شات جي بي تي رجّع خطأ (400). {\n  \"error\": {\n    \"message\": \"Unsupported parameter: 'max_tokens' is not supported with th"
-    },
-    {
-      "id": "esc-3bfa38eb",
-      "at": "2026-12-31T01:03:06+00:00",
-      "text": "تصعيد: مهندس باك إند عنده مشكلة (owner) راحت لـمحمد: رد الموديل اتقطع قبل ما الـJSON يكتمل (MAX_TOKENS). زوّد max_output_tokens أو قصّر المطلوب. بداية الرد: {   \"title\": \"تع"
-    },
-    {
-      "id": "esc-0371f60a",
-      "at": "2026-12-31T01:03:29+00:00",
-      "text": "تصعيد: مدقق عربي واتجاه عنده مشكلة (technical) راحت لـمهندس باك إند: شات جي بي تي رجّع خطأ (400). {\n  \"error\": {\n    \"message\": \"Unsupported parameter: 'max_tokens' is not supported with th"
-    },
-    {
-      "id": "esc-7e60496c",
-      "at": "2026-12-31T01:03:52+00:00",
-      "text": "تصعيد: مهندس باك إند عنده مشكلة (owner) راحت لـمحمد: رد الموديل اتقطع قبل ما الـJSON يكتمل (MAX_TOKENS). زوّد max_output_tokens أو قصّر المطلوب. بداية الرد: {   \"title\": \"تع"
-    },
     {
       "id": "esc-f47e1c01",
       "at": "2026-12-31T01:04:34+00:00",
@@ -7023,6 +7008,86 @@
       "id": "esc-e6d148b2",
       "at": "2026-12-31T03:05:07+00:00",
       "text": "تصعيد: مدير المشاريع عنده مشكلة (provider) راحت لـمحمد: سقف الموظف اليومي (30000 توكن) خلص للكرسي product."
+    },
+    {
+      "id": "esc-0b2a5561",
+      "at": "2027-01-01T00:01:09+00:00",
+      "text": "تصعيد: بوابة الجودة عنده مشكلة (blocked) راحت لـمدير قسم الجودة: رد الموديل اتقطع قبل ما الـJSON يكتمل (MAX_TOKENS). زوّد max_output_tokens أو قصّر المطلوب. بداية الرد: {   \"files\": [  "
+    },
+    {
+      "id": "esc-6cc5ccb6",
+      "at": "2027-01-01T00:01:13+00:00",
+      "text": "تصعيد: مدقق عربي واتجاه عنده مشكلة (blocked) راحت لـمدير قسم الجودة: رد الموديل اتقطع قبل ما الـJSON يكتمل (MAX_TOKENS). زوّد max_output_tokens أو قصّر المطلوب. بداية الرد: {   \"files\": [  "
+    },
+    {
+      "id": "esc-81e546d4",
+      "at": "2027-01-01T00:01:19+00:00",
+      "text": "تصعيد: مختبر موبايل عنده مشكلة (blocked) راحت لـمدير قسم الجودة: رد الموديل اتقطع قبل ما الـJSON يكتمل (MAX_TOKENS). زوّد max_output_tokens أو قصّر المطلوب. بداية الرد: {   \"files\": [  "
+    },
+    {
+      "id": "esc-1722a09a",
+      "at": "2027-01-01T00:01:24+00:00",
+      "text": "تصعيد: مسؤول أمان عنده مشكلة (blocked) راحت لـمدير قسم الجودة: رد الموديل اتقطع قبل ما الـJSON يكتمل (MAX_TOKENS). زوّد max_output_tokens أو قصّر المطلوب. بداية الرد: {   \"files\": [  "
+    },
+    {
+      "id": "esc-75bff624",
+      "at": "2027-01-01T00:01:25+00:00",
+      "text": "تصعيد: مهندس فرونت إند عنده مشكلة (technical) راحت لـمهندس باك إند: شات جي بي تي رجّع خطأ (400). {\n  \"error\": {\n    \"message\": \"Unsupported parameter: 'max_tokens' is not supported with th"
+    },
+    {
+      "id": "esc-e5e0f90e",
+      "at": "2027-01-01T00:02:19+00:00",
+      "text": "تصعيد: مهندس فرونت إند عنده مشكلة (technical) راحت لـمهندس باك إند: شات جي بي تي رجّع خطأ (400). {\n  \"error\": {\n    \"message\": \"Unsupported parameter: 'max_tokens' is not supported with th"
+    },
+    {
+      "id": "esc-46b63f94",
+      "at": "2027-01-01T00:03:03+00:00",
+      "text": "تصعيد: مدير المنتج عنده مشكلة (blocked) راحت لـمدير المشاريع: رد الموديل اتقطع قبل ما الـJSON يكتمل (MAX_TOKENS). زوّد max_output_tokens أو قصّر المطلوب. بداية الرد: {\"files\": [{\"nam"
+    },
+    {
+      "id": "esc-92626550",
+      "at": "2027-01-01T00:03:07+00:00",
+      "text": "تصعيد: مدقق عربي واتجاه عنده مشكلة (blocked) راحت لـمدير قسم الجودة: رد الموديل اتقطع قبل ما الـJSON يكتمل (MAX_TOKENS). زوّد max_output_tokens أو قصّر المطلوب. بداية الرد: {   \"files\": [  "
+    },
+    {
+      "id": "esc-0048bb61",
+      "at": "2027-01-01T00:03:18+00:00",
+      "text": "تصعيد: مدير قسم الجودة عنده مشكلة (blocked) راحت لـمدير المشاريع: رد الموديل اتقطع قبل ما الـJSON يكتمل (MAX_TOKENS). زوّد max_output_tokens أو قصّر المطلوب. بداية الرد: {   \"files\": [  "
+    },
+    {
+      "id": "esc-76b11c36",
+      "at": "2027-01-01T00:03:22+00:00",
+      "text": "تصعيد: مسؤول أمان عنده مشكلة (blocked) راحت لـمدير قسم الجودة: رد الموديل اتقطع قبل ما الـJSON يكتمل (MAX_TOKENS). زوّد max_output_tokens أو قصّر المطلوب. بداية الرد: {   \"files\": [  "
+    },
+    {
+      "id": "esc-899462f2",
+      "at": "2027-01-01T00:04:12+00:00",
+      "text": "تصعيد: بوابة الجودة عنده مشكلة (blocked) راحت لـمدير قسم الجودة: تسليم موقوف على البوابة: بوابة الملفات قالت محتاج شغل: 4 ملف محتاج تعديل أو التكامل محتاج شغل."
+    },
+    {
+      "id": "esc-f94f2d59",
+      "at": "2027-01-01T00:04:12+00:00",
+      "text": "تصعيد: مدير المنتج عنده مشكلة (hr) راحت لـمسؤول التوظيف: مزاج محبط — محتاج دعم وتخفيف حمل (مشكلة موارد بشرية)"
+    },
+    {
+      "id": "esc-417be7a8",
+      "at": "2027-01-01T00:04:12+00:00",
+      "text": "تصعيد: مهندس فرونت إند عنده مشكلة (hr) راحت لـمسؤول التوظيف: مزاج محبط — محتاج دعم وتخفيف حمل (مشكلة موارد بشرية)"
+    },
+    {
+      "id": "esc-539ed4c3",
+      "at": "2027-01-01T00:04:12+00:00",
+      "text": "تصعيد: بوابة الجودة عنده مشكلة (hr) راحت لـمسؤول التوظيف: مزاج محبط — محتاج دعم وتخفيف حمل (مشكلة موارد بشرية)"
+    },
+    {
+      "id": "esc-7769ba1a",
+      "at": "2027-01-01T00:04:12+00:00",
+      "text": "تصعيد: مسؤول أمان عنده مشكلة (hr) راحت لـمسؤول التوظيف: مزاج محبط — محتاج دعم وتخفيف حمل (مشكلة موارد بشرية)"
+    },
+    {
+      "id": "esc-14a16d3c",
+      "at": "2027-01-01T00:14:38+00:00",
+      "text": "تصعيد: بوابة الجودة عنده مشكلة (blocked) راحت لـمدير قسم الجودة: تسليم موقوف على البوابة: بوابة الملفات قالت محتاج شغل: 11 ملف محتاج تعديل أو التكامل محتاج شغل."
     }
   ],
   "vowly": {
@@ -7095,6 +7160,241 @@
   },
   "escalations": [
     {
+      "id": "esc-14a16d3c",
+      "at": "2027-01-01T00:14:38+00:00",
+      "run_id": "run-20270101-000412-2e7f",
+      "task": "نفّذ المقترح المعتمد: منسّق متابعة بعد التسليم. ليه: قسم الإدارة هو أقل قسم بعدد",
+      "seat_id": "reviewer",
+      "seat_name": "بوابة الجودة",
+      "dept": "qa",
+      "problem": "تسليم موقوف على البوابة: بوابة الملفات قالت محتاج شغل: 11 ملف محتاج تعديل أو التكامل محتاج شغل.",
+      "problem_type": "blocked",
+      "escalated_to": "mgr_qa",
+      "escalated_to_name": "مدير قسم الجودة",
+      "status": "open"
+    },
+    {
+      "id": "esc-7769ba1a",
+      "at": "2027-01-01T00:04:12+00:00",
+      "run_id": "",
+      "task": "",
+      "seat_id": "security",
+      "seat_name": "مسؤول أمان",
+      "dept": "qa",
+      "problem": "مزاج محبط — محتاج دعم وتخفيف حمل (مشكلة موارد بشرية)",
+      "problem_type": "hr",
+      "escalated_to": "hr",
+      "escalated_to_name": "مسؤول التوظيف",
+      "status": "open"
+    },
+    {
+      "id": "esc-539ed4c3",
+      "at": "2027-01-01T00:04:12+00:00",
+      "run_id": "",
+      "task": "",
+      "seat_id": "reviewer",
+      "seat_name": "بوابة الجودة",
+      "dept": "qa",
+      "problem": "مزاج محبط — محتاج دعم وتخفيف حمل (مشكلة موارد بشرية)",
+      "problem_type": "hr",
+      "escalated_to": "hr",
+      "escalated_to_name": "مسؤول التوظيف",
+      "status": "resolved",
+      "resolved_at": "2027-01-01T00:04:42+00:00"
+    },
+    {
+      "id": "esc-417be7a8",
+      "at": "2027-01-01T00:04:12+00:00",
+      "run_id": "",
+      "task": "",
+      "seat_id": "frontend",
+      "seat_name": "مهندس فرونت إند",
+      "dept": "engineering",
+      "problem": "مزاج محبط — محتاج دعم وتخفيف حمل (مشكلة موارد بشرية)",
+      "problem_type": "hr",
+      "escalated_to": "hr",
+      "escalated_to_name": "مسؤول التوظيف",
+      "status": "open"
+    },
+    {
+      "id": "esc-f94f2d59",
+      "at": "2027-01-01T00:04:12+00:00",
+      "run_id": "",
+      "task": "",
+      "seat_id": "product",
+      "seat_name": "مدير المنتج",
+      "dept": "management",
+      "problem": "مزاج محبط — محتاج دعم وتخفيف حمل (مشكلة موارد بشرية)",
+      "problem_type": "hr",
+      "escalated_to": "hr",
+      "escalated_to_name": "مسؤول التوظيف",
+      "status": "resolved",
+      "resolved_at": "2027-01-01T00:04:47+00:00"
+    },
+    {
+      "id": "esc-899462f2",
+      "at": "2027-01-01T00:04:12+00:00",
+      "run_id": "run-20270101-000028-dd1c",
+      "task": "نفّذ المقترح المعتمد: موديلات Flash-Lite المجانية من Google. ليه: أرخص وأسرع فئة",
+      "seat_id": "reviewer",
+      "seat_name": "بوابة الجودة",
+      "dept": "qa",
+      "problem": "تسليم موقوف على البوابة: بوابة الملفات قالت محتاج شغل: 4 ملف محتاج تعديل أو التكامل محتاج شغل.",
+      "problem_type": "blocked",
+      "escalated_to": "mgr_qa",
+      "escalated_to_name": "مدير قسم الجودة",
+      "status": "resolved",
+      "resolved_at": "2027-01-01T00:04:42+00:00"
+    },
+    {
+      "id": "esc-76b11c36",
+      "at": "2027-01-01T00:03:22+00:00",
+      "run_id": "run-20270101-000028-dd1c",
+      "task": "مراجعة ملفات: ٢) تجربة موديل Flash-Lite على مهمة تجريبية",
+      "seat_id": "security",
+      "seat_name": "مسؤول أمان",
+      "dept": "qa",
+      "problem": "رد الموديل اتقطع قبل ما الـJSON يكتمل (MAX_TOKENS). زوّد max_output_tokens أو قصّر المطلوب. بداية الرد: {   \"files\": [     {       \"name\": \"01-الهدف-وشرط-القبول.md\",       \"reality\": {         \"verdict\": \"revise\",         \"n",
+      "problem_type": "blocked",
+      "escalated_to": "mgr_qa",
+      "escalated_to_name": "مدير قسم الجودة",
+      "status": "open"
+    },
+    {
+      "id": "esc-0048bb61",
+      "at": "2027-01-01T00:03:18+00:00",
+      "run_id": "run-20270101-000028-dd1c",
+      "task": "مراجعة ملفات: ٣) تحديث ملف البيئة وتوثيق التغييرات",
+      "seat_id": "mgr_qa",
+      "seat_name": "مدير قسم الجودة",
+      "dept": "qa",
+      "problem": "رد الموديل اتقطع قبل ما الـJSON يكتمل (MAX_TOKENS). زوّد max_output_tokens أو قصّر المطلوب. بداية الرد: {   \"files\": [     {       \"name\": \"01-هدف-المهمة-وشرط-القبول.md\",       \"reality\": {         \"verdict\": \"revise\",      ",
+      "problem_type": "blocked",
+      "escalated_to": "orchestrator",
+      "escalated_to_name": "مدير المشاريع",
+      "status": "resolved",
+      "resolved_at": "2027-01-01T00:14:38+00:00"
+    },
+    {
+      "id": "esc-92626550",
+      "at": "2027-01-01T00:03:07+00:00",
+      "run_id": "run-20270101-000028-dd1c",
+      "task": "مراجعة ملفات: ٢) تجربة موديل Flash-Lite على مهمة تجريبية",
+      "seat_id": "qa_arabic",
+      "seat_name": "مدقق عربي واتجاه",
+      "dept": "qa",
+      "problem": "رد الموديل اتقطع قبل ما الـJSON يكتمل (MAX_TOKENS). زوّد max_output_tokens أو قصّر المطلوب. بداية الرد: {   \"files\": [     {       \"name\": \"01-الهدف-وشرط-القبول.md\",       \"reality\": {         \"verdict\": \"revise\",         \"n",
+      "problem_type": "blocked",
+      "escalated_to": "mgr_qa",
+      "escalated_to_name": "مدير قسم الجودة",
+      "status": "resolved",
+      "resolved_at": "2027-01-01T00:04:37+00:00"
+    },
+    {
+      "id": "esc-46b63f94",
+      "at": "2027-01-01T00:03:03+00:00",
+      "run_id": "run-20270101-000028-dd1c",
+      "task": "مراجعة ملفات: ٣) تحديث ملف البيئة وتوثيق التغييرات",
+      "seat_id": "product",
+      "seat_name": "مدير المنتج",
+      "dept": "management",
+      "problem": "رد الموديل اتقطع قبل ما الـJSON يكتمل (MAX_TOKENS). زوّد max_output_tokens أو قصّر المطلوب. بداية الرد: {\"files\": [{\"name\": \"01-هدف-المهمة-وشرط-القبول.md\", \"reality\": {\"verdict\": \"revise\", \"notes\": \"\\u0645\\u0627\\u0646\\u0639:",
+      "problem_type": "blocked",
+      "escalated_to": "orchestrator",
+      "escalated_to_name": "مدير المشاريع",
+      "status": "resolved",
+      "resolved_at": "2027-01-01T00:03:52+00:00"
+    },
+    {
+      "id": "esc-e5e0f90e",
+      "at": "2027-01-01T00:02:19+00:00",
+      "run_id": "run-20270101-000028-dd1c",
+      "task": "تعديل ملف (جولة 2): 01-الهدف-وشرط-القبول.md",
+      "seat_id": "frontend",
+      "seat_name": "مهندس فرونت إند",
+      "dept": "engineering",
+      "problem": "شات جي بي تي رجّع خطأ (400). {\n  \"error\": {\n    \"message\": \"Unsupported parameter: 'max_tokens' is not supported with this model. Use 'max_completion_tokens' instead.\",\n    \"type\": \"invalid_request_error\",\n    \"param\": \"max_tokens\",\n    \"code\": \"unsupported_parameter\"\n",
+      "problem_type": "technical",
+      "escalated_to": "backend",
+      "escalated_to_name": "مهندس باك إند",
+      "status": "resolved",
+      "resolved_at": "2027-01-01T00:02:27+00:00"
+    },
+    {
+      "id": "esc-75bff624",
+      "at": "2027-01-01T00:01:25+00:00",
+      "run_id": "run-20270101-000028-dd1c",
+      "task": "تعديل ملف (جولة 1): 04-الميزانية-والحد-الأقصى.md",
+      "seat_id": "frontend",
+      "seat_name": "مهندس فرونت إند",
+      "dept": "engineering",
+      "problem": "شات جي بي تي رجّع خطأ (400). {\n  \"error\": {\n    \"message\": \"Unsupported parameter: 'max_tokens' is not supported with this model. Use 'max_completion_tokens' instead.\",\n    \"type\": \"invalid_request_error\",\n    \"param\": \"max_tokens\",\n    \"code\": \"unsupported_parameter\"\n",
+      "problem_type": "technical",
+      "escalated_to": "backend",
+      "escalated_to_name": "مهندس باك إند",
+      "status": "resolved",
+      "resolved_at": "2027-01-01T00:01:31+00:00"
+    },
+    {
+      "id": "esc-1722a09a",
+      "at": "2027-01-01T00:01:24+00:00",
+      "run_id": "run-20270101-000028-dd1c",
+      "task": "مراجعة ملفات: ٢) تجربة موديل Flash-Lite على مهمة تجريبية",
+      "seat_id": "security",
+      "seat_name": "مسؤول أمان",
+      "dept": "qa",
+      "problem": "رد الموديل اتقطع قبل ما الـJSON يكتمل (MAX_TOKENS). زوّد max_output_tokens أو قصّر المطلوب. بداية الرد: {   \"files\": [     {       \"name\": \"01-الهدف-شرط-القبول.md\",       \"reality\": {         \"verdict\": \"revise\",         \"no",
+      "problem_type": "blocked",
+      "escalated_to": "mgr_qa",
+      "escalated_to_name": "مدير قسم الجودة",
+      "status": "resolved",
+      "resolved_at": "2027-01-01T00:02:19+00:00"
+    },
+    {
+      "id": "esc-81e546d4",
+      "at": "2027-01-01T00:01:19+00:00",
+      "run_id": "run-20270101-000028-dd1c",
+      "task": "مراجعة ملفات: ١) فحص صفحة الموديلات في Google AI Studio",
+      "seat_id": "qa_mobile",
+      "seat_name": "مختبر موبايل",
+      "dept": "qa",
+      "problem": "رد الموديل اتقطع قبل ما الـJSON يكتمل (MAX_TOKENS). زوّد max_output_tokens أو قصّر المطلوب. بداية الرد: {   \"files\": [     {       \"name\": \"01-الناتج-المطلوب-شرط-القبول.md\",       \"reality\": {         \"verdict\": \"revise\",   ",
+      "problem_type": "blocked",
+      "escalated_to": "mgr_qa",
+      "escalated_to_name": "مدير قسم الجودة",
+      "status": "open"
+    },
+    {
+      "id": "esc-6cc5ccb6",
+      "at": "2027-01-01T00:01:13+00:00",
+      "run_id": "run-20270101-000028-dd1c",
+      "task": "مراجعة ملفات: ٢) تجربة موديل Flash-Lite على مهمة تجريبية",
+      "seat_id": "qa_arabic",
+      "seat_name": "مدقق عربي واتجاه",
+      "dept": "qa",
+      "problem": "رد الموديل اتقطع قبل ما الـJSON يكتمل (MAX_TOKENS). زوّد max_output_tokens أو قصّر المطلوب. بداية الرد: {   \"files\": [     {       \"name\": \"01-الهدف-شرط-القبول.md\",       \"reality\": {         \"verdict\": \"revise\",         \"no",
+      "problem_type": "blocked",
+      "escalated_to": "mgr_qa",
+      "escalated_to_name": "مدير قسم الجودة",
+      "status": "resolved",
+      "resolved_at": "2027-01-01T00:04:37+00:00"
+    },
+    {
+      "id": "esc-0b2a5561",
+      "at": "2027-01-01T00:01:09+00:00",
+      "run_id": "run-20270101-000028-dd1c",
+      "task": "مراجعة ملفات: ١) فحص صفحة الموديلات في Google AI Studio",
+      "seat_id": "reviewer",
+      "seat_name": "بوابة الجودة",
+      "dept": "qa",
+      "problem": "رد الموديل اتقطع قبل ما الـJSON يكتمل (MAX_TOKENS). زوّد max_output_tokens أو قصّر المطلوب. بداية الرد: {   \"files\": [     {       \"name\": \"01-الناتج-المطلوب-شرط-القبول.md\",       \"reality\": {         \"verdict\": \"revise\",   ",
+      "problem_type": "blocked",
+      "escalated_to": "mgr_qa",
+      "escalated_to_name": "مدير قسم الجودة",
+      "status": "resolved",
+      "resolved_at": "2027-01-01T00:04:12+00:00"
+    },
+    {
       "id": "esc-e6d148b2",
       "at": "2026-12-31T03:05:07+00:00",
       "run_id": "run-20261231-030504-e832",
@@ -7106,7 +7406,8 @@
       "problem_type": "provider",
       "escalated_to": "mohamed",
       "escalated_to_name": "محمد",
-      "status": "open"
+      "status": "resolved",
+      "resolved_at": "2027-01-01T00:00:32+00:00"
     },
     {
       "id": "esc-2a4b3772",
@@ -7120,7 +7421,8 @@
       "problem_type": "hr",
       "escalated_to": "hr",
       "escalated_to_name": "مسؤول التوظيف",
-      "status": "open"
+      "status": "resolved",
+      "resolved_at": "2027-01-01T00:14:38+00:00"
     },
     {
       "id": "esc-5cfb2777",
@@ -7134,7 +7436,8 @@
       "problem_type": "hr",
       "escalated_to": "hr",
       "escalated_to_name": "مسؤول التوظيف",
-      "status": "open"
+      "status": "resolved",
+      "resolved_at": "2027-01-01T00:02:19+00:00"
     },
     {
       "id": "esc-35d089be",
@@ -7192,7 +7495,8 @@
       "problem_type": "hr",
       "escalated_to": "hr",
       "escalated_to_name": "مسؤول التوظيف",
-      "status": "open"
+      "status": "resolved",
+      "resolved_at": "2027-01-01T00:01:03+00:00"
     },
     {
       "id": "esc-564ddb6c",
@@ -7281,7 +7585,8 @@
       "problem_type": "blocked",
       "escalated_to": "mgr_qa",
       "escalated_to_name": "مدير قسم الجودة",
-      "status": "open"
+      "status": "resolved",
+      "resolved_at": "2027-01-01T00:04:12+00:00"
     },
     {
       "id": "esc-d944063d",
@@ -7340,7 +7645,8 @@
       "problem_type": "hr",
       "escalated_to": "hr",
       "escalated_to_name": "مسؤول التوظيف",
-      "status": "open"
+      "status": "resolved",
+      "resolved_at": "2027-01-01T00:04:37+00:00"
     },
     {
       "id": "esc-b7e7cf6a",
@@ -7383,7 +7689,8 @@
       "problem_type": "blocked",
       "escalated_to": "mgr_qa",
       "escalated_to_name": "مدير قسم الجودة",
-      "status": "open"
+      "status": "resolved",
+      "resolved_at": "2027-01-01T00:04:12+00:00"
     },
     {
       "id": "esc-3eb43551",
@@ -7502,7 +7809,8 @@
       "problem_type": "blocked",
       "escalated_to": "mgr_qa",
       "escalated_to_name": "مدير قسم الجودة",
-      "status": "open"
+      "status": "resolved",
+      "resolved_at": "2027-01-01T00:04:12+00:00"
     },
     {
       "id": "esc-7e60496c",
@@ -7650,7 +7958,8 @@
       "problem_type": "hr",
       "escalated_to": "hr",
       "escalated_to_name": "مسؤول التوظيف",
-      "status": "open"
+      "status": "resolved",
+      "resolved_at": "2027-01-01T00:01:31+00:00"
     },
     {
       "id": "esc-bde39de3",
@@ -7664,7 +7973,8 @@
       "problem_type": "blocked",
       "escalated_to": "mgr_qa",
       "escalated_to_name": "مدير قسم الجودة",
-      "status": "open"
+      "status": "resolved",
+      "resolved_at": "2027-01-01T00:04:12+00:00"
     },
     {
       "id": "esc-a8e5eb4a",
@@ -7783,7 +8093,8 @@
       "problem_type": "hr",
       "escalated_to": "hr",
       "escalated_to_name": "مسؤول التوظيف",
-      "status": "open"
+      "status": "resolved",
+      "resolved_at": "2027-01-01T00:04:12+00:00"
     },
     {
       "id": "esc-3a234e4c",
@@ -7812,7 +8123,8 @@
       "problem_type": "blocked",
       "escalated_to": "mgr_qa",
       "escalated_to_name": "مدير قسم الجودة",
-      "status": "open"
+      "status": "resolved",
+      "resolved_at": "2027-01-01T00:04:12+00:00"
     },
     {
       "id": "esc-482c56f5",
@@ -8338,246 +8650,6 @@
       "escalated_to_name": "مهندس باك إند",
       "status": "resolved",
       "resolved_at": "2026-12-30T01:02:01+00:00"
-    },
-    {
-      "id": "esc-e1464e27",
-      "at": "2026-12-30T00:10:32+00:00",
-      "run_id": "run-20261230-000344-dec1",
-      "task": "مراجعة ملفات: رسائل إعلانات الإطلاق",
-      "seat_id": "qa_mobile",
-      "seat_name": "مختبر موبايل",
-      "dept": "qa",
-      "problem": "رد الموديل اتقطع قبل ما الـJSON يكتمل (MAX_TOKENS). زوّد max_output_tokens أو قصّر المطلوب. بداية الرد: {   \"files\": [     {       \"name\": \"01-فهم-المهمة-والشرط.md\",       \"reality\": {         \"verdict\": \"pass\",         \"not",
-      "problem_type": "technical",
-      "escalated_to": "backend",
-      "escalated_to_name": "مهندس باك إند",
-      "status": "resolved",
-      "resolved_at": "2026-12-30T00:11:35+00:00"
-    },
-    {
-      "id": "esc-842db295",
-      "at": "2026-12-30T00:10:22+00:00",
-      "run_id": "run-20261230-000344-dec1",
-      "task": "مراجعة ملفات: فحص التزام الخطة بالقواعد الثابتة",
-      "seat_id": "product",
-      "seat_name": "مدير المنتج",
-      "dept": "management",
-      "problem": "رد الموديل اتقطع قبل ما الـJSON يكتمل (MAX_TOKENS). زوّد max_output_tokens أو قصّر المطلوب. بداية الرد: {   \"files\": [     {       \"name\": \"01-الفحص-والقياس-على-٣٦٠٧٤٠-باللمس.md\",       \"reality\": {         \"verdict\": \"revis",
-      "problem_type": "technical",
-      "escalated_to": "backend",
-      "escalated_to_name": "مهندس باك إند",
-      "status": "resolved",
-      "resolved_at": "2026-12-30T00:11:30+00:00"
-    },
-    {
-      "id": "esc-90978a33",
-      "at": "2026-12-30T00:10:17+00:00",
-      "run_id": "run-20261230-000344-dec1",
-      "task": "مراجعة ملفات: رسائل إعلانات الإطلاق",
-      "seat_id": "reviewer",
-      "seat_name": "بوابة الجودة",
-      "dept": "qa",
-      "problem": "رد الموديل اتقطع قبل ما الـJSON يكتمل (MAX_TOKENS). زوّد max_output_tokens أو قصّر المطلوب. بداية الرد: {   \"files\": [     {       \"name\": \"01-فهم-المهمة-والشرط.md\",       \"reality\": {         \"verdict\": \"pass\",         \"not",
-      "problem_type": "technical",
-      "escalated_to": "backend",
-      "escalated_to_name": "مهندس باك إند",
-      "status": "resolved",
-      "resolved_at": "2026-12-30T00:11:09+00:00"
-    },
-    {
-      "id": "esc-25aa0092",
-      "at": "2026-12-30T00:06:19+00:00",
-      "run_id": "run-20261230-000344-dec1",
-      "task": "مراجعة ملفات: رسائل إعلانات الإطلاق",
-      "seat_id": "qa_mobile",
-      "seat_name": "مختبر موبايل",
-      "dept": "qa",
-      "problem": "رد الموديل اتقطع قبل ما الـJSON يكتمل (MAX_TOKENS). زوّد max_output_tokens أو قصّر المطلوب. بداية الرد: {\"files\": [{\"name\": \"01-فهم-المهمة-والشرط.md\", \"reality\": {\"verdict\": \"revise\", \"notes\": \"مانع: الملف يحتوي على ذكر (ممن",
-      "problem_type": "blocked",
-      "escalated_to": "mgr_qa",
-      "escalated_to_name": "مدير قسم الجودة",
-      "status": "resolved",
-      "resolved_at": "2026-12-30T00:11:35+00:00"
-    },
-    {
-      "id": "esc-66ae1f92",
-      "at": "2026-12-30T00:06:14+00:00",
-      "run_id": "run-20261230-000344-dec1",
-      "task": "مراجعة ملفات: رسائل إعلانات الإطلاق",
-      "seat_id": "reviewer",
-      "seat_name": "بوابة الجودة",
-      "dept": "qa",
-      "problem": "رد الموديل اتقطع قبل ما الـJSON يكتمل (MAX_TOKENS). زوّد max_output_tokens أو قصّر المطلوب. بداية الرد: {   \"files\": [     {       \"name\": \"01-فهم-المهمة-والشرط.md\",       \"reality\": {         \"verdict\": \"pass\",         \"not",
-      "problem_type": "technical",
-      "escalated_to": "backend",
-      "escalated_to_name": "مهندس باك إند",
-      "status": "resolved",
-      "resolved_at": "2026-12-30T00:08:37+00:00"
-    },
-    {
-      "id": "esc-89fdc5ea",
-      "at": "2026-12-30T00:06:04+00:00",
-      "run_id": "run-20261230-000344-dec1",
-      "task": "جماهير وأوقات نشر في مصر",
-      "seat_id": "backend",
-      "seat_name": "مهندس باك إند",
-      "dept": "engineering",
-      "problem": "دخل بديل مكان محلل بيانات في «جماهير وأوقات نشر في مصر» بعد ما مزوده وقف، والمهمة كمّلت من غير ما تستنى.",
-      "problem_type": "owner",
-      "escalated_to": "mohamed",
-      "escalated_to_name": "محمد",
-      "status": "resolved",
-      "resolved_at": "2026-12-31T00:08:27+00:00"
-    },
-    {
-      "id": "esc-35335a03",
-      "at": "2026-12-30T00:05:40+00:00",
-      "run_id": "run-20261230-000344-dec1",
-      "task": "مرشح 1: جماهير وأوقات نشر في مصر",
-      "seat_id": "analytics",
-      "seat_name": "محلل بيانات",
-      "dept": "research",
-      "problem": "رد الموديل اتقطع قبل ما الـJSON يكتمل (MAX_TOKENS). زوّد max_output_tokens أو قصّر المطلوب. بداية الرد: {   \"title\": \"خطة إعلانات إطلاق ڤاولي\",   \"body\": \"## فهم المهمة والشرط\\nالناتج المطلوبة: ٣ جماهير مستهدفة بمعايير وصفية",
-      "problem_type": "technical",
-      "escalated_to": "backend",
-      "escalated_to_name": "مهندس باك إند",
-      "status": "resolved",
-      "resolved_at": "2026-12-30T02:01:39+00:00"
-    },
-    {
-      "id": "esc-f3488739",
-      "at": "2026-12-30T00:03:43+00:00",
-      "run_id": "run-20261230-000036-3534",
-      "task": "اكتب وصفًا تسويقيًا قصيرًا لكل قالب في ڤاولي بالمصري: سطر واحد يبيع الفكرة، من غ",
-      "seat_id": "reviewer",
-      "seat_name": "بوابة الجودة",
-      "dept": "qa",
-      "problem": "تسليم موقوف على البوابة: بوابة الملفات قالت محتاج شغل: 3 ملف محتاج تعديل أو التكامل محتاج شغل.",
-      "problem_type": "blocked",
-      "escalated_to": "mgr_qa",
-      "escalated_to_name": "مدير قسم الجودة",
-      "status": "resolved",
-      "resolved_at": "2026-12-30T00:08:37+00:00"
-    },
-    {
-      "id": "esc-52b1499b",
-      "at": "2026-12-29T09:13:11+00:00",
-      "run_id": "run-20261229-091309-0bc1",
-      "task": "اكتب وصفًا تسويقيًا قصيرًا لكل قالب في ڤاولي بالمصري: سطر واحد يبيع الفكرة، من غ",
-      "seat_id": "orchestrator",
-      "seat_name": "مدير المشاريع",
-      "dept": "management",
-      "problem": "سقف الموظف اليومي (30000 توكن) خلص للكرسي product.",
-      "problem_type": "provider",
-      "escalated_to": "mohamed",
-      "escalated_to_name": "محمد",
-      "status": "resolved",
-      "resolved_at": "2026-12-30T00:00:57+00:00"
-    },
-    {
-      "id": "esc-003877fa",
-      "at": "2026-12-29T08:00:07+00:00",
-      "run_id": "run-20261229-075023-d581",
-      "task": "راجع مسار الطلب في ڤاولي من أول اختيار القالب لحد إرسال الطلب: كل خطوة العميل بي",
-      "seat_id": "reviewer",
-      "seat_name": "بوابة الجودة",
-      "dept": "qa",
-      "problem": "تسليم موقوف على البوابة: بوابة الملفات قالت محتاج شغل: 1 ملف محتاج تعديل أو التكامل محتاج شغل.",
-      "problem_type": "blocked",
-      "escalated_to": "mgr_qa",
-      "escalated_to_name": "مدير قسم الجودة",
-      "status": "resolved",
-      "resolved_at": "2026-12-30T00:01:13+00:00"
-    },
-    {
-      "id": "esc-2162abe9",
-      "at": "2026-12-29T06:03:48+00:00",
-      "run_id": "run-20261229-060031-4290",
-      "task": "بيخطّط للطلب",
-      "seat_id": "orchestrator",
-      "seat_name": "مدير المشاريع",
-      "dept": "management",
-      "problem": "Gemini خد وقت أطول من المسموح. جرّب تاني.",
-      "problem_type": "technical",
-      "escalated_to": "backend",
-      "escalated_to_name": "مهندس باك إند",
-      "status": "resolved",
-      "resolved_at": "2026-12-29T07:03:47+00:00"
-    },
-    {
-      "id": "esc-94525779",
-      "at": "2026-12-29T05:00:31+00:00",
-      "run_id": "",
-      "task": "",
-      "seat_id": "frontend",
-      "seat_name": "مهندس فرونت إند",
-      "dept": "engineering",
-      "problem": "مزاج محبط — محتاج دعم وتخفيف حمل (مشكلة موارد بشرية)",
-      "problem_type": "hr",
-      "escalated_to": "hr",
-      "escalated_to_name": "مسؤول التوظيف",
-      "status": "resolved",
-      "resolved_at": "2026-12-30T01:03:37+00:00"
-    },
-    {
-      "id": "esc-1e66ba2c",
-      "at": "2026-12-29T03:12:12+00:00",
-      "run_id": "run-20261229-030731-e4ad",
-      "task": "تعديل ملف (جولة 1): 01-المحتوى.md",
-      "seat_id": "frontend",
-      "seat_name": "مهندس فرونت إند",
-      "dept": "engineering",
-      "problem": "شات جي بي تي رجّع خطأ (400). {\n  \"error\": {\n    \"message\": \"Unsupported parameter: 'max_tokens' is not supported with this model. Use 'max_completion_tokens' instead.\",\n    \"type\": \"invalid_request_error\",\n    \"param\": \"max_tokens\",\n    \"code\": \"unsupported_parameter\"\n",
-      "problem_type": "technical",
-      "escalated_to": "backend",
-      "escalated_to_name": "مهندس باك إند",
-      "status": "resolved",
-      "resolved_at": "2026-12-30T01:03:37+00:00"
-    },
-    {
-      "id": "esc-a9fd9eaa",
-      "at": "2026-12-28T22:52:18+00:00",
-      "run_id": "run-20261228-225217-ddfa",
-      "task": "راجع مسار الطلب في ڤاولي من أول اختيار القالب لحد إرسال الطلب: كل خطوة العميل بي",
-      "seat_id": "orchestrator",
-      "seat_name": "مدير المشاريع",
-      "dept": "management",
-      "problem": "سقف الموظف اليومي (30000 توكن) خلص للكرسي product.",
-      "problem_type": "provider",
-      "escalated_to": "mohamed",
-      "escalated_to_name": "محمد",
-      "status": "resolved",
-      "resolved_at": "2026-12-29T03:08:39+00:00"
-    },
-    {
-      "id": "esc-58bca5d8",
-      "at": "2026-12-28T22:52:16+00:00",
-      "run_id": "run-20261228-224417-1949",
-      "task": "اكتب سكريبت ريلز ١٥ ثانية لقالب بدر: إشعارات واتساب بتسأل الفرح امتى وفين، العري",
-      "seat_id": "reviewer",
-      "seat_name": "بوابة الجودة",
-      "dept": "qa",
-      "problem": "تسليم موقوف على البوابة: بوابة الملفات قالت محتاج شغل: 1 ملف محتاج تعديل أو التكامل محتاج شغل.",
-      "problem_type": "blocked",
-      "escalated_to": "mgr_qa",
-      "escalated_to_name": "مدير قسم الجودة",
-      "status": "resolved",
-      "resolved_at": "2026-12-29T03:10:36+00:00"
-    },
-    {
-      "id": "esc-57af4f17",
-      "at": "2026-12-28T22:10:25+00:00",
-      "run_id": "run-20261228-220746-dfba",
-      "task": "نفّذ المقترح المعتمد: أداة Ollama للتشغيل المحلي. ليه: تتيح تشغيل الموديلات المف",
-      "seat_id": "security",
-      "seat_name": "مسؤول أمان",
-      "dept": "qa",
-      "problem": "تسليم موقوف على البوابة: 1 ملف موقوف على البوابة. مسؤول الأمان رفض: 1 خطر مانع في 1 ملف. لازم يتصلح قبل التسليم.",
-      "problem_type": "blocked",
-      "escalated_to": "mgr_qa",
-      "escalated_to_name": "مدير قسم الجودة",
-      "status": "resolved",
-      "resolved_at": "2026-12-28T22:36:53+00:00"
     }
   ],
   "attendance": {
@@ -8843,6 +8915,72 @@
         "analytics",
         "partners",
         "legal"
+      ]
+    },
+    "2027-01-01": {
+      "at": "2027-01-01T00:14:38+00:00",
+      "present": [
+        "orchestrator",
+        "product",
+        "hr",
+        "frontend",
+        "reviewer",
+        "qa_mobile",
+        "qa_arabic",
+        "security",
+        "accountant",
+        "mgr_qa",
+        "perf",
+        "a11y"
+      ],
+      "on_leave": [],
+      "absent": [
+        "ui",
+        "brand",
+        "motion",
+        "art",
+        "backend",
+        "devops",
+        "automation",
+        "copywriter",
+        "social",
+        "ads",
+        "growth",
+        "video",
+        "audio",
+        "photo",
+        "market",
+        "sources",
+        "updater",
+        "sales_lead",
+        "offer",
+        "pipeline",
+        "support_agent",
+        "faq",
+        "returns",
+        "unit_econ",
+        "billing",
+        "feedback",
+        "priorities",
+        "first_run",
+        "mgr_design",
+        "mgr_engineering",
+        "mgr_marketing",
+        "mgr_media",
+        "mgr_research",
+        "mgr_sales",
+        "mgr_support",
+        "mgr_finance",
+        "mgr_product",
+        "email",
+        "live",
+        "pricing",
+        "community",
+        "seo",
+        "analytics",
+        "partners",
+        "legal",
+        "custom"
       ]
     }
   }
