@@ -1,0 +1,21 @@
+{
+  "id": "03-اختبار-بنية-العمل",
+  "title": "اختبار بنية العمل",
+  "dept": "qa",
+  "owner": "مدير قسم الجودة",
+  "purpose": "اختبار بنية العمل",
+  "files": [
+    {
+      "name": "test_script.py",
+      "lines": 1,
+      "bytes": 511
+    }
+  ],
+  "depends_on": [
+    "02-إنشاء-السكريبت-التجريبي"
+  ],
+  "provides": [
+    "test_script"
+  ],
+  "overflow": false
+}

@@ -1,0 +1,21 @@
+{
+  "id": "02-٢-مراجعة-نتائج-السكربت",
+  "title": "٢) مراجعة نتائج السكربت",
+  "dept": "qa",
+  "owner": "مدير قسم الجودة",
+  "purpose": "٢) مراجعة نتائج السكربت",
+  "files": [
+    {
+      "name": "test_duckduckgo.py",
+      "lines": 20,
+      "bytes": 723
+    }
+  ],
+  "depends_on": [
+    "01-١-كتابة-سكربت-البحث"
+  ],
+  "provides": [
+    "test_duckduckgo"
+  ],
+  "overflow": false
+}

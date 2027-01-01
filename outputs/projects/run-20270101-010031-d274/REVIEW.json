@@ -1,0 +1,153 @@
+{
+  "deferred_paths": [],
+  "project": "run-20270101-010031-d274",
+  "run_id": "run-20270101-010031-d274",
+  "at": "2027-01-01T01:02:31+00:00",
+  "status": "revise",
+  "files_total": 4,
+  "files_pass": 0,
+  "files_revise": 4,
+  "files_block": 0,
+  "deferred": 0,
+  "structure": [],
+  "integration": {
+    "verdict": "deferred",
+    "score": 0,
+    "gaps": [],
+    "notes": "المراجعة التكاملية بتتعمل مرة واحدة في آخر اللفة."
+  },
+  "security": {
+    "verdict": "pass",
+    "counts": {
+      "files": 4,
+      "block": 0,
+      "warn": 0,
+      "files_block": 0,
+      "files_warn": 0
+    },
+    "decision": {
+      "verdict": "pass",
+      "note": "مسؤول الأمان: 4 ملف اتفحصوا على 31 قاعدة، مفيش مخالفة."
+    }
+  },
+  "files": [
+    {
+      "part": "01-مراجعة-ترخيص-جيثب",
+      "path": "01-مراجعة-ترخيص-جيثب/01-ادعاء-بلا-مصدر-والمصدر-الرسمي.md",
+      "name": "01-ادعاء-بلا-مصدر-والمصدر-الرسمي.md",
+      "title": "ادعاء بلا مصدر والمصدر الرسمي",
+      "lines": 4,
+      "numbers": 2,
+      "claims": 1,
+      "removed": [
+        "01",
+        "01",
+        "ترخيص"
+      ],
+      "rewritten": true,
+      "security": "pass",
+      "findings": [],
+      "lenses": {
+        "reality": {
+          "verdict": "revise",
+          "score": 4,
+          "notes": "مانع: التاريخ المذكور «28 ديسمبر 2026» مستقبل ومجرد رقم بلا مصدر موثق."
+        },
+        "evidence": {
+          "verdict": "revise",
+          "items": [],
+          "missing": "رابط مباشر للسطر أو الـ commit يثبت التاريخ المذكور"
+        }
+      },
+      "verdict": "revise",
+      "deferred": false
+    },
+    {
+      "part": "01-مراجعة-ترخيص-جيثب",
+      "path": "01-مراجعة-ترخيص-جيثب/02-نتيجة-تجربة-الأداة.md",
+      "name": "02-نتيجة-تجربة-الأداة.md",
+      "title": "نتيجة تجربة الأداة",
+      "lines": 4,
+      "numbers": 3,
+      "claims": 2,
+      "removed": [
+        "01",
+        "02",
+        "01",
+        "ترخيص",
+        "ترخيص"
+      ],
+      "rewritten": true,
+      "security": "pass",
+      "findings": [],
+      "lenses": {
+        "reality": {
+          "verdict": "revise",
+          "score": 3,
+          "notes": "مانع: الملف يدمج بين جدول مقارنة وترخيص وسكريبت تجريبي، ويحتوي على تاريخ مستقبل «2026-12-29» بدون سطر سجل أو كود السكريبت المطلوب."
+        },
+        "evidence": {
+          "verdict": "revise",
+          "items": [],
+          "missing": "كود وسكريبت تجريبي للربط مع قاعدة البيانات المحلية وسجل تنفيذه"
+        }
+      },
+      "verdict": "revise",
+      "deferred": false
+    },
+    {
+      "part": "02-إنشاء-السكريبت-التجريبي",
+      "path": "02-إنشاء-السكريبت-التجريبي/langchain_test.py",
+      "name": "langchain_test.py",
+      "title": "langchain_test",
+      "lines": 11,
+      "numbers": 0,
+      "claims": 0,
+      "removed": [],
+      "rewritten": false,
+      "security": "pass",
+      "findings": [],
+      "lenses": {
+        "reality": {
+          "verdict": "revise",
+          "score": 2,
+          "notes": "مانع: السطر ٨ يحتوي على قيمة «غير معروف» لرقم الموديل و«غير معروف» للحرارة — رقم بلا مصدر ومعلومات ناقصة. أصلح القيم وضع دليلاً معتمداً."
+        },
+        "evidence": {
+          "verdict": "revise",
+          "items": [],
+          "missing": "رقم الموديل الحقيقي وقيمة الحرارة ومصدرهما الموثق بدلاً من عبارة «غير معروف»."
+        }
+      },
+      "verdict": "revise",
+      "deferred": false
+    },
+    {
+      "part": "03-اختبار-بنية-العمل",
+      "path": "03-اختبار-بنية-العمل/test_script.py",
+      "name": "test_script.py",
+      "title": "test_script",
+      "lines": 25,
+      "numbers": 0,
+      "claims": 0,
+      "removed": [],
+      "rewritten": false,
+      "security": "pass",
+      "findings": [],
+      "lenses": {
+        "reality": {
+          "verdict": "revise",
+          "score": 3,
+          "notes": "مانع: زمن التحميل غير معروف ثانية (المصدر: قياس داخلي بالـ DevTools) — رقم بلا مصدر وكلمة غير معروف تدل على النقص. أعد القياس وابعت سكرين."
+        },
+        "evidence": {
+          "verdict": "revise",
+          "items": [],
+          "missing": "زمن التحميل الرقمي الدقيق مع سكرين ش็وت من DevTools وصورة تثبت الاختبار على التليفون 360x740."
+        }
+      },
+      "verdict": "revise",
+      "deferred": false
+    }
+  ]
+}

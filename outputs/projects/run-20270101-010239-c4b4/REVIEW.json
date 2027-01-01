@@ -1,0 +1,307 @@
+{
+  "deferred_paths": [],
+  "project": "run-20270101-010239-c4b4",
+  "run_id": "run-20270101-010239-c4b4",
+  "at": "2027-01-01T01:03:14+00:00",
+  "status": "revise",
+  "files_total": 9,
+  "files_pass": 3,
+  "files_revise": 6,
+  "files_block": 0,
+  "deferred": 0,
+  "structure": [],
+  "integration": {
+    "verdict": "deferred",
+    "score": 0,
+    "gaps": [],
+    "notes": "المراجعة التكاملية بتتعمل مرة واحدة في آخر اللفة."
+  },
+  "security": {
+    "verdict": "pass",
+    "counts": {
+      "files": 9,
+      "block": 0,
+      "warn": 0,
+      "files_block": 0,
+      "files_warn": 0
+    },
+    "decision": {
+      "verdict": "pass",
+      "note": "مسؤول الأمان: 9 ملف اتفحصوا على 31 قاعدة، مفيش مخالفة."
+    }
+  },
+  "files": [
+    {
+      "part": "01-تحميل-الموديل-محلياً",
+      "path": "01-تحميل-الموديل-محلياً/01-قراءة-المهمة-والهدف-المطلوب.md",
+      "name": "01-قراءة-المهمة-والهدف-المطلوب.md",
+      "title": "قراءة المهمة والهدف المطلوب",
+      "lines": 3,
+      "numbers": 0,
+      "claims": 0,
+      "removed": [],
+      "rewritten": false,
+      "security": "pass",
+      "findings": [],
+      "lenses": {
+        "reality": {
+          "verdict": "pass",
+          "score": 10,
+          "notes": "موافقة: الهدف واضح ومطابق لشروط ترخيص جوجل الرسمي وتجنب إرسال بيانات العملاء."
+        },
+        "evidence": {
+          "verdict": "pass",
+          "items": [
+            "سطر 3: توثيق القياسات بأرقام من مصادر رسمية مع الالتزام بعدم إرسال بيانات العملاء."
+          ],
+          "missing": ""
+        }
+      },
+      "verdict": "pass",
+      "deferred": false
+    },
+    {
+      "part": "01-تحميل-الموديل-محلياً",
+      "path": "01-تحميل-الموديل-محلياً/02-تقرير-الأداء-القياسي-قبل-وبعد-التحميل.md",
+      "name": "02-تقرير-الأداء-القياسي-قبل-وبعد-التحميل.md",
+      "title": "تقرير الأداء القياسي قبل وبعد التحميل",
+      "lines": 3,
+      "numbers": 0,
+      "claims": 0,
+      "removed": [],
+      "rewritten": false,
+      "security": "pass",
+      "findings": [],
+      "lenses": {
+        "reality": {
+          "verdict": "revise",
+          "score": 3,
+          "notes": "مانع: استخدام الذاكرة العشوائية والمعالج مسجلين بـ «غير معروف»، مفيش دليل قياس حقيقي أو سكرين."
+        },
+        "evidence": {
+          "verdict": "revise",
+          "items": [],
+          "missing": "رقم قياس استهلاك المعالج والذاكرة العشوائية وسكرين شوت من System Monitor."
+        }
+      },
+      "verdict": "revise",
+      "deferred": false
+    },
+    {
+      "part": "01-تحميل-الموديل-محلياً",
+      "path": "01-تحميل-الموديل-محلياً/03-قائمة-العناصر-المحذوفة-والمؤجلة.md",
+      "name": "03-قائمة-العناصر-المحذوفة-والمؤجلة.md",
+      "title": "قائمة العناصر المحذوفة والمؤجلة",
+      "lines": 3,
+      "numbers": 0,
+      "claims": 0,
+      "removed": [],
+      "rewritten": false,
+      "security": "pass",
+      "findings": [],
+      "lenses": {
+        "reality": {
+          "verdict": "pass",
+          "score": 10,
+          "notes": "موافقة: توضح العناصر المؤجلة والملغاة بدقة طبقاً للطلب."
+        },
+        "evidence": {
+          "verdict": "pass",
+          "items": [
+            "سطر 2: تم استبعاد تشغيل الموديل على خوادم سحابية خارجية طبقاً لترخيص جوجل الرسمي."
+          ],
+          "missing": ""
+        }
+      },
+      "verdict": "pass",
+      "deferred": false
+    },
+    {
+      "part": "01-تحميل-الموديل-محلياً",
+      "path": "01-تحميل-الموديل-محلياً/04-حد-أقصى-لميزانية-النشر-وقرار-محمد.md",
+      "name": "04-حد-أقصى-لميزانية-النشر-وقرار-محمد.md",
+      "title": "حد أقصى لميزانية النشر وقرار محمد",
+      "lines": 5,
+      "numbers": 2,
+      "claims": 0,
+      "removed": [
+        "0",
+        "3"
+      ],
+      "rewritten": true,
+      "security": "pass",
+      "findings": [],
+      "lenses": {
+        "reality": {
+          "verdict": "revise",
+          "score": 4,
+          "notes": "مانع: الميزانية مسجلة بـ «غير معروف جنيه»، رقم بلا مصدر."
+        },
+        "evidence": {
+          "verdict": "revise",
+          "items": [],
+          "missing": "مصدر موثق لرقم الميزانية أو إثبات عدم وجود تكلفة."
+        }
+      },
+      "verdict": "revise",
+      "deferred": false
+    },
+    {
+      "part": "02-فحص-استهلاك-الموارد",
+      "path": "02-فحص-استهلاك-الموارد/scripts/test_gemma2_resources.py",
+      "name": "scripts/test_gemma2_resources.py",
+      "title": "test_gemma2_resources",
+      "lines": 39,
+      "numbers": 6,
+      "claims": 0,
+      "removed": [
+        "1",
+        "1",
+        "0",
+        "1",
+        "0"
+      ],
+      "rewritten": true,
+      "security": "pass",
+      "findings": [],
+      "lenses": {
+        "reality": {
+          "verdict": "revise",
+          "score": 2,
+          "notes": "مانع: السطر 9 «time.sleep(غير معروف)» والسطر 15 «interval=غير معروف» والسطر 19 «timeout=غير معروف» — أرقام بلا مصدر وغير مكتملة. عدّل الكود بأرقام قياس حقيقية موثقة."
+        },
+        "evidence": {
+          "verdict": "revise",
+          "items": [],
+          "missing": "أرقام قياس واضحة وموثقة بدلاً من كلمات غير معروف"
+        }
+      },
+      "verdict": "revise",
+      "deferred": false
+    },
+    {
+      "part": "03-اختبار-جودة-الإجابات",
+      "path": "03-اختبار-جودة-الإجابات/01-ترخيص-المصدر-والتحقق-الرسمي.md",
+      "name": "01-ترخيص-المصدر-والتحقق-الرسمي.md",
+      "title": "ترخيص المصدر والتحقق الرسمي",
+      "lines": 6,
+      "numbers": 3,
+      "claims": 0,
+      "removed": [
+        "2027",
+        "01",
+        "01"
+      ],
+      "rewritten": true,
+      "security": "pass",
+      "findings": [],
+      "lenses": {
+        "reality": {
+          "verdict": "revise",
+          "score": 4,
+          "notes": "مانع: التاريخ «غير معروف» — رقم بلا مصدر في السطر الثالث."
+        },
+        "evidence": {
+          "verdict": "revise",
+          "items": [
+            "المصدر: وثائق جوجل الرسمية لموديل Gemma"
+          ],
+          "missing": "التاريخ المحدد بمصدر موثق"
+        }
+      },
+      "verdict": "revise",
+      "deferred": false
+    },
+    {
+      "part": "03-اختبار-جودة-الإجابات",
+      "path": "03-اختبار-جودة-الإجابات/02-خطوات-التجربة-المحلية.md",
+      "name": "02-خطوات-التجربة-المحلية.md",
+      "title": "خطوات التجربة المحلية",
+      "lines": 5,
+      "numbers": 0,
+      "claims": 0,
+      "removed": [],
+      "rewritten": false,
+      "security": "pass",
+      "findings": [],
+      "lenses": {
+        "reality": {
+          "verdict": "pass",
+          "score": 10,
+          "notes": "موافقة: خطوات قابلة للتنفيذ مذكورة بوضوح."
+        },
+        "evidence": {
+          "verdict": "pass",
+          "items": [
+            "الخطوة الأولى: تحميل الموديل محلياً",
+            "الخطوة الثانية: فحص استهلاك الموارد",
+            "الخطوة الثالثة: تقييم جودة الإجابات"
+          ],
+          "missing": ""
+        }
+      },
+      "verdict": "pass",
+      "deferred": false
+    },
+    {
+      "part": "03-اختبار-جودة-الإجابات",
+      "path": "03-اختبار-جودة-الإجابات/03-بدائل-مقترحة-في-حال-عدم-المطابقة.md",
+      "name": "03-بدائل-مقترحة-في-حال-عدم-المطابقة.md",
+      "title": "بدائل مقترحة في حال عدم المطابقة",
+      "lines": 4,
+      "numbers": 0,
+      "claims": 0,
+      "removed": [],
+      "rewritten": false,
+      "security": "pass",
+      "findings": [],
+      "lenses": {
+        "reality": {
+          "verdict": "revise",
+          "score": 2,
+          "notes": "مانع: وجود عبارات «ادعاء بلا مصدر» داخل نص الملف نفسه وعدم تحديد مرجع دقيق للبديل."
+        },
+        "evidence": {
+          "verdict": "revise",
+          "items": [],
+          "missing": "مصدر موثق لترخيص النموذج البديل"
+        }
+      },
+      "verdict": "revise",
+      "deferred": false
+    },
+    {
+      "part": "03-اختبار-جودة-الإجابات",
+      "path": "03-اختبار-جودة-الإجابات/04-بيانات-الداتابيز-المعتمدة.md",
+      "name": "04-بيانات-الداتابيز-المعتمدة.md",
+      "title": "بيانات الداتابيز المعتمدة",
+      "lines": 7,
+      "numbers": 11,
+      "claims": 1,
+      "removed": [
+        "3",
+        "1",
+        "2027",
+        "01",
+        "01"
+      ],
+      "rewritten": true,
+      "security": "pass",
+      "findings": [],
+      "lenses": {
+        "reality": {
+          "verdict": "revise",
+          "score": 1,
+          "notes": "مانع: عنوان الملف يحتوي على «ادعاء بلا مصدر» وأغلب البيانات غير معروفة أو بلا إثبات."
+        },
+        "evidence": {
+          "verdict": "revise",
+          "items": [],
+          "missing": "بيانات ومصادر صحيحة وموثقة بالأرقام"
+        }
+      },
+      "verdict": "revise",
+      "deferred": false
+    }
+  ]
+}

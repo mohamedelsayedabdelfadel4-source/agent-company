@@ -1,0 +1,97 @@
+{
+  "deferred_paths": [],
+  "project": "run-20270101-010318-b273",
+  "run_id": "run-20270101-010318-b273",
+  "at": "2027-01-01T01:04:28+00:00",
+  "status": "revise",
+  "files_total": 2,
+  "files_pass": 0,
+  "files_revise": 2,
+  "files_block": 0,
+  "deferred": 0,
+  "structure": [],
+  "integration": {
+    "verdict": "deferred",
+    "score": 0,
+    "gaps": [],
+    "notes": "المراجعة التكاملية بتتعمل مرة واحدة في آخر اللفة."
+  },
+  "security": {
+    "verdict": "pass",
+    "counts": {
+      "files": 2,
+      "block": 0,
+      "warn": 0,
+      "files_block": 0,
+      "files_warn": 0
+    },
+    "decision": {
+      "verdict": "pass",
+      "note": "مسؤول الأمان: 2 ملف اتفحصوا على 31 قاعدة، مفيش مخالفة."
+    }
+  },
+  "files": [
+    {
+      "part": "01-١-كتابة-سكربت-البحث",
+      "path": "01-١-كتابة-سكربت-البحث/test_ddg_search.py",
+      "name": "test_ddg_search.py",
+      "title": "test_ddg_search",
+      "lines": 4,
+      "numbers": 0,
+      "claims": 0,
+      "removed": [],
+      "rewritten": false,
+      "security": "pass",
+      "findings": [],
+      "lenses": {
+        "reality": {
+          "verdict": "revise",
+          "score": 5,
+          "notes": "مانع: السكربت يعرض نتيجة طباعة عادية من غير تحقق من نوع البيانات أو توافقها مع سياسة الاستخدام كما مطلوب في طلب المالك. أضف سطر تحقق من نوع الناتج وطباعته بموضع محدد."
+        },
+        "evidence": {
+          "verdict": "revise",
+          "items": [
+            "السطر ١-٤ في test_ddg_search.py"
+          ],
+          "missing": "دليل أو سطر يثبت مراجعة نوع البيانات الراجعة وتوافقها مع سياسة الاستخدام ومصدر مقروء للرقم أو الاستجابة."
+        }
+      },
+      "verdict": "revise",
+      "deferred": false
+    },
+    {
+      "part": "02-٢-مراجعة-نتائج-السكربت",
+      "path": "02-٢-مراجعة-نتائج-السكربت/test_duckduckgo.py",
+      "name": "test_duckduckgo.py",
+      "title": "test_duckduckgo",
+      "lines": 29,
+      "numbers": 8,
+      "claims": 0,
+      "removed": [
+        "360",
+        "0.45",
+        "02",
+        "٢",
+        "100"
+      ],
+      "rewritten": true,
+      "security": "pass",
+      "findings": [],
+      "lenses": {
+        "reality": {
+          "verdict": "revise",
+          "score": 3,
+          "notes": "مانع: العدّاد غير معروف وسجل زمن التحميل غير معروف — أرقام بلا مصدر. أعد الفحص وابعت سكرين."
+        },
+        "evidence": {
+          "verdict": "revise",
+          "items": [],
+          "missing": "صورة سكرين لـ counter-غير معروف-ddg.png وزمن تحميل مثبت برقم وخطوة تكرار."
+        }
+      },
+      "verdict": "revise",
+      "deferred": false
+    }
+  ]
+}

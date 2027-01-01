@@ -1,0 +1,19 @@
+{
+  "id": "01-١-كتابة-سكربت-البحث",
+  "title": "١) كتابة سكربت البحث",
+  "dept": "engineering",
+  "owner": "مدير قسم الهندسة",
+  "purpose": "١) كتابة سكربت البحث",
+  "files": [
+    {
+      "name": "test_ddg_search.py",
+      "lines": 4,
+      "bytes": 156
+    }
+  ],
+  "depends_on": [],
+  "provides": [
+    "test_ddg_search"
+  ],
+  "overflow": false
+}

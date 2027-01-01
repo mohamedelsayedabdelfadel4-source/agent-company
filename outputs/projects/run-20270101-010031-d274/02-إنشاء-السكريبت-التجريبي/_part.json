@@ -1,0 +1,21 @@
+{
+  "id": "02-إنشاء-السكريبت-التجريبي",
+  "title": "إنشاء السكريبت التجريبي",
+  "dept": "engineering",
+  "owner": "مدير قسم الهندسة",
+  "purpose": "إنشاء السكريبت التجريبي",
+  "files": [
+    {
+      "name": "langchain_test.py",
+      "lines": 2,
+      "bytes": 68
+    }
+  ],
+  "depends_on": [
+    "01-مراجعة-ترخيص-جيثب"
+  ],
+  "provides": [
+    "langchain_test"
+  ],
+  "overflow": false
+}

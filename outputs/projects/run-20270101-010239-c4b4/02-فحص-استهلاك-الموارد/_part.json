@@ -1,0 +1,21 @@
+{
+  "id": "02-فحص-استهلاك-الموارد",
+  "title": "فحص استهلاك الموارد",
+  "dept": "qa",
+  "owner": "مدير قسم الجودة",
+  "purpose": "فحص استهلاك الموارد",
+  "files": [
+    {
+      "name": "scripts/test_gemma2_resources.py",
+      "lines": 39,
+      "bytes": 1501
+    }
+  ],
+  "depends_on": [
+    "01-تحميل-الموديل-محلياً"
+  ],
+  "provides": [
+    "test_gemma2_resources"
+  ],
+  "overflow": false
+}
