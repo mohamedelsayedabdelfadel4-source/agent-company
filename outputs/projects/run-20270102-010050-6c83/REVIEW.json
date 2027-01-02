@@ -1,0 +1,221 @@
+{
+  "deferred_paths": [],
+  "project": "run-20270102-010050-6c83",
+  "run_id": "run-20270102-010050-6c83",
+  "at": "2027-01-02T01:05:17+00:00",
+  "status": "revise",
+  "files_total": 6,
+  "files_pass": 1,
+  "files_revise": 5,
+  "files_block": 0,
+  "deferred": 0,
+  "structure": [],
+  "integration": {
+    "verdict": "deferred",
+    "score": 0,
+    "gaps": [],
+    "notes": "المراجعة التكاملية بتتعمل مرة واحدة في آخر اللفة."
+  },
+  "security": {
+    "verdict": "pass",
+    "counts": {
+      "files": 6,
+      "block": 0,
+      "warn": 0,
+      "files_block": 0,
+      "files_warn": 0
+    },
+    "decision": {
+      "verdict": "pass",
+      "note": "مسؤول الأمان: 6 ملف اتفحصوا على 31 قاعدة، مفيش مخالفة."
+    }
+  },
+  "files": [
+    {
+      "part": "01-مراجعة-ترخيص-GitHub-وتوثيق-القيود",
+      "path": "01-مراجعة-ترخيص-GitHub-وتوثيق-القيود/01-مراجعة-الترخيص-من-المصدر-المباشر.md",
+      "name": "01-مراجعة-الترخيص-من-المصدر-المباشر.md",
+      "title": "مراجعة الترخيص من المصدر المباشر",
+      "lines": 3,
+      "numbers": 0,
+      "claims": 0,
+      "removed": [],
+      "rewritten": false,
+      "security": "pass",
+      "findings": [],
+      "lenses": {
+        "reality": {
+          "verdict": "pass",
+          "score": 10,
+          "notes": "موافقة: الترخيص والمصدر موثقين برابط مباشر وتاريخ محدد."
+        },
+        "evidence": {
+          "verdict": "pass",
+          "items": [
+            "https://github.com/huggingface/text-generation-inference/blob/main/LICENSE",
+            "تاريخ 28 ديسمبر 2026"
+          ],
+          "missing": ""
+        }
+      },
+      "verdict": "pass",
+      "deferred": false
+    },
+    {
+      "part": "01-مراجعة-ترخيص-GitHub-وتوثيق-القيود",
+      "path": "01-مراجعة-ترخيص-GitHub-وتوثيق-القيود/02-تجربة-الأداة-وحالة-الاستخدام.md",
+      "name": "02-تجربة-الأداة-وحالة-الاستخدام.md",
+      "title": "تجربة الأداة وحالة الاستخدام",
+      "lines": 9,
+      "numbers": 3,
+      "claims": 0,
+      "removed": [
+        "01",
+        "02",
+        "2"
+      ],
+      "rewritten": true,
+      "security": "pass",
+      "findings": [],
+      "lenses": {
+        "reality": {
+          "verdict": "revise",
+          "score": 2,
+          "notes": "مانع: النص يحتوي على كلمات غير معروفة وتضمنت عبارات غير مكتملة 'معالجة غير معروف طلب' و'مع ت...' بسبب التقصير."
+        },
+        "evidence": {
+          "verdict": "revise",
+          "items": [],
+          "missing": "سجل التوثيق المحلي الكامل وتوضيح الطلب التجريبي بدلا من عبارة غير معروف."
+        }
+      },
+      "verdict": "revise",
+      "deferred": false
+    },
+    {
+      "part": "01-مراجعة-ترخيص-GitHub-وتوثيق-القيود",
+      "path": "01-مراجعة-ترخيص-GitHub-وتوثيق-القيود/03-بدائل-مقترحة-في-حال-القيود.md",
+      "name": "03-بدائل-مقترحة-في-حال-القيود.md",
+      "title": "بدائل مقترحة في حال القيود",
+      "lines": 14,
+      "numbers": 0,
+      "claims": 2,
+      "removed": [
+        "توثيق",
+        "توثيق"
+      ],
+      "rewritten": true,
+      "security": "pass",
+      "findings": [],
+      "lenses": {
+        "reality": {
+          "verdict": "revise",
+          "score": 4,
+          "notes": "مانع: يحتوي على عبارة غير دقيقة ومصدرها غير موثق 'تحت رخص ادعاء بلا مصدر' بالإضافة لاقتطاع النص في النهاية."
+        },
+        "evidence": {
+          "verdict": "revise",
+          "items": [],
+          "missing": "مصدر موثق لجزئية رخص الادعاء وإكمال النص المقطوع."
+        }
+      },
+      "verdict": "revise",
+      "deferred": false
+    },
+    {
+      "part": "01-مراجعة-ترخيص-GitHub-وتوثيق-القيود",
+      "path": "01-مراجعة-ترخيص-GitHub-وتوثيق-القيود/04-أرقام-داتابيز-ڤاولي-والبيانات-المالية.md",
+      "name": "04-أرقام-داتابيز-ڤاولي-والبيانات-المالية.md",
+      "title": "أرقام داتابيز ڤاولي والبيانات المالية",
+      "lines": 5,
+      "numbers": 0,
+      "claims": 0,
+      "removed": [],
+      "rewritten": false,
+      "security": "pass",
+      "findings": [],
+      "lenses": {
+        "reality": {
+          "verdict": "revise",
+          "score": 3,
+          "notes": "مانع: العنوان يشير إلى أرقام داتابيز وبيانات مالية، والمحتوى لا يتضمن أي أرقام أو تفاصيل مالية فعلية ومصادرها."
+        },
+        "evidence": {
+          "verdict": "revise",
+          "items": [],
+          "missing": "رقم قياس أو سطر سجل دقيق يثبت محتوى الأرقام والبيانات المالية المشار إليها في العنوان."
+        }
+      },
+      "verdict": "revise",
+      "deferred": false
+    },
+    {
+      "part": "02-فحص-وتقييم-ثغرات-تسريب-البيانات",
+      "path": "02-فحص-وتقييم-ثغرات-تسريب-البيانات/tests/tgi_security_check.sh",
+      "name": "tests/tgi_security_check.sh",
+      "title": "!/bin/bash",
+      "lines": 22,
+      "numbers": 3,
+      "claims": 2,
+      "removed": [
+        "15",
+        "02",
+        "0",
+        "توثيق",
+        "توثيق"
+      ],
+      "rewritten": true,
+      "security": "pass",
+      "findings": [],
+      "lenses": {
+        "reality": {
+          "verdict": "revise",
+          "score": 2,
+          "notes": "مانع: السطر 9 - كود الخروج غير محدد برقم دقيق رقم بلا مصدر. مانع: السطور 7-غير معروف - أوامر grep و ss و env بدون مخرجات فعلية."
+        },
+        "evidence": {
+          "verdict": "revise",
+          "items": [],
+          "missing": "مخرجات أوامر التنفيذ الفعلية وسكرين شوت ورقم كود الخروج الصريح."
+        }
+      },
+      "verdict": "revise",
+      "deferred": false
+    },
+    {
+      "part": "03-إعداد-خطوات-النشر-الفني-للأداة",
+      "path": "03-إعداد-خطوات-النشر-الفني-للأداة/deploy_tgi.sh",
+      "name": "deploy_tgi.sh",
+      "title": "!/bin/bash",
+      "lines": 1,
+      "numbers": 14,
+      "claims": 0,
+      "removed": [
+        "03",
+        "2",
+        "1",
+        "8080",
+        "127.0.0.1"
+      ],
+      "rewritten": true,
+      "security": "pass",
+      "findings": [],
+      "lenses": {
+        "reality": {
+          "verdict": "revise",
+          "score": 3,
+          "notes": "مانع: سطر 1 في الملف يحتوي على رقم غير معروف «غير معروفb» في معرف الموديل ومصدر ناقص في ثغرات تسريب البيانات. أعد كتابة السطر بدليل رقمي صحيح."
+        },
+        "evidence": {
+          "verdict": "revise",
+          "items": [
+            "https://github.com/huggingface/text-generation-inference/blob/main/docs/basic_tutorials/quick_start.md"
+          ],
+          "missing": "رقم بلا مصدر في اسم الموديل وعدم توثيق خطوة التحقق من تسريب البيانات."
+        }
+      },
+      "verdict": "revise",
+      "deferred": false
+    }
+  ]
+}

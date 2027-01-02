@@ -781,22 +781,24 @@
   {
     "id": "t-024",
     "request": "نفّذ المقترح المعتمد: أداة Hugging Face TGI. ليه: أداة مجانية ومفتوحة المصدر لإدارة ونشر الموديلات حسب وثائقهم الرسمية لتنظيم سير العمل. التفاصيل والتحقق: خطوة التحقق: راجع ترخيص الاستخدام على GitHub واقفل أي ثغرة تتعلق بتسريب البيانات قبل الربط بالأنظمة. القسم: الجودة والأمان. سلّم خطوات قابلة للتنفيذ، وأي رقم معاه مصدره.",
-    "status": "pending",
+    "status": "needs_human",
     "added_at": "2026-12-28T19:00:30+00:00",
     "note": "اترجعت للطابور بعد إصلاح عطل في البوابة (مش غلطة في المحتوى)",
     "proposal_id": "prop-cbe18658",
     "dept": "qa",
     "seat": "mgr_qa",
-    "run_id": "run-20261228-223213-8788",
-    "deliverable": "run-20261228-223213-8788.md",
-    "revise_rounds": 0,
+    "run_id": "run-20270102-010050-6c83",
+    "deliverable": "run-20270102-010050-6c83.md",
+    "revise_rounds": 3,
     "gate": {
-      "status": "error",
-      "security": "unknown",
-      "integration": "deferred",
+      "status": "revise",
+      "security": "pass",
+      "integration": "revise",
       "files_block": 0,
-      "files_revise": 0,
+      "files_revise": 5,
       "deferred": 0
-    }
+    },
+    "finished_at": "2027-01-02T01:05:22+00:00",
+    "blocked_reason": "بوابة الملفات قالت محتاج شغل: 5 ملف محتاج تعديل أو التكامل محتاج شغل. — بعد 3 جولة تعديل"
   }
 ]

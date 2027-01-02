@@ -1,0 +1,21 @@
+{
+  "id": "02-فحص-وتقييم-ثغرات-تسريب-البيانات",
+  "title": "فحص وتقييم ثغرات تسريب البيانات",
+  "dept": "qa",
+  "owner": "مدير قسم الجودة",
+  "purpose": "فحص وتقييم ثغرات تسريب البيانات",
+  "files": [
+    {
+      "name": "tests/tgi_security_check.sh",
+      "lines": 11,
+      "bytes": 439
+    }
+  ],
+  "depends_on": [
+    "01-مراجعة-ترخيص-GitHub-وتوثيق-القيود"
+  ],
+  "provides": [
+    "!/bin/bash"
+  ],
+  "overflow": false
+}
