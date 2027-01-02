@@ -1,0 +1,21 @@
+{
+  "id": "03-٣-الفحص-الأمني-للتبعيات-الجديدة",
+  "title": "٣) الفحص الأمني للتبعيات الجديدة",
+  "dept": "qa",
+  "owner": "مدير قسم الجودة",
+  "purpose": "٣) الفحص الأمني للتبعيات الجديدة",
+  "files": [
+    {
+      "name": "scripts/security_check.sh",
+      "lines": 11,
+      "bytes": 375
+    }
+  ],
+  "depends_on": [
+    "02-٢-تثبيت-مكتبة-LangChain-واختبار-التبعيات"
+  ],
+  "provides": [
+    "!/bin/bash"
+  ],
+  "overflow": false
+}

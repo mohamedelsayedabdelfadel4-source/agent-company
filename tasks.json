@@ -758,23 +758,25 @@
   {
     "id": "t-023",
     "request": "نفّذ المقترح المعتمد: مكتبة LangChain المحلية. ليه: مكتبة مجانية ومفتوحة المصدر لبناء تطبيقات الذكاء الاصطناعي وفقاً لتوثيقهم الرسمي. التفاصيل والتحقق: خطوة التحقق: قم بتثبيت المكتبة في بيئة تجريبية معزولة وافحص التبعيات الأمنية قبل اعتمادها. القسم: الهندسة. سلّم خطوات قابلة للتنفيذ، وأي رقم معاه مصدره.",
-    "status": "pending",
+    "status": "needs_human",
     "added_at": "2026-12-28T19:00:30+00:00",
     "note": "سقف الموظف اليومي (30000 توكن) خلص للكرسي product.",
     "proposal_id": "prop-f12fa369",
     "dept": "engineering",
     "seat": "mgr_engineering",
-    "run_id": "run-20270101-230047-8079",
-    "deliverable": "run-20261228-223023-1b55.md",
-    "revise_rounds": 0,
+    "run_id": "run-20270102-000048-3515",
+    "deliverable": "run-20270102-000048-3515.md",
+    "revise_rounds": 3,
     "gate": {
-      "status": "error",
-      "security": "unknown",
-      "integration": "deferred",
+      "status": "revise",
+      "security": "pass",
+      "integration": "revise",
       "files_block": 0,
-      "files_revise": 0,
+      "files_revise": 9,
       "deferred": 0
-    }
+    },
+    "finished_at": "2027-01-02T00:24:34+00:00",
+    "blocked_reason": "بوابة الملفات قالت محتاج شغل: 9 ملف محتاج تعديل أو التكامل محتاج شغل. — بعد 3 جولة تعديل"
   },
   {
     "id": "t-024",

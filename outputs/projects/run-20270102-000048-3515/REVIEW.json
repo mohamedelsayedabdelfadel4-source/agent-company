@@ -1,0 +1,346 @@
+{
+  "deferred_paths": [],
+  "project": "run-20270102-000048-3515",
+  "run_id": "run-20270102-000048-3515",
+  "at": "2027-01-02T00:23:02+00:00",
+  "status": "revise",
+  "files_total": 10,
+  "files_pass": 1,
+  "files_revise": 9,
+  "files_block": 0,
+  "deferred": 0,
+  "structure": [],
+  "integration": {
+    "verdict": "deferred",
+    "score": 0,
+    "gaps": [],
+    "notes": "المراجعة التكاملية بتتعمل مرة واحدة في آخر اللفة."
+  },
+  "security": {
+    "verdict": "pass",
+    "counts": {
+      "files": 10,
+      "block": 0,
+      "warn": 0,
+      "files_block": 0,
+      "files_warn": 0
+    },
+    "decision": {
+      "verdict": "pass",
+      "note": "مسؤول الأمان: 10 ملف اتفحصوا على 31 قاعدة، مفيش مخالفة."
+    }
+  },
+  "files": [
+    {
+      "part": "01-١-تجهيز-البيئة-التجريبية-المعزولة",
+      "path": "01-١-تجهيز-البيئة-التجريبية-المعزولة/01-خريطة-المسار-وحالاته.md",
+      "name": "01-خريطة-المسار-وحالاته.md",
+      "title": "خريطة المسار وحالاته",
+      "lines": 7,
+      "numbers": 4,
+      "claims": 0,
+      "removed": [
+        "01",
+        "١",
+        "01",
+        "100"
+      ],
+      "rewritten": true,
+      "security": "pass",
+      "findings": [],
+      "lenses": {
+        "reality": {
+          "verdict": "revise",
+          "score": 2,
+          "notes": "مانع: نسبة الجاهزية مذكورة كـ «غير معروف%» رقم بلا مصدر. أعد التحديث برقم حقيقي مدعوم."
+        },
+        "evidence": {
+          "verdict": "revise",
+          "items": [],
+          "missing": "رقم الجاهزية الرسمي أو سطر التوثيق."
+        }
+      },
+      "verdict": "revise",
+      "deferred": false
+    },
+    {
+      "part": "01-١-تجهيز-البيئة-التجريبية-المعزولة",
+      "path": "01-١-تجهيز-البيئة-التجريبية-المعزولة/02-قرار-الأتمتة.md",
+      "name": "02-قرار-الأتمتة.md",
+      "title": "قرار الأتمتة",
+      "lines": 18,
+      "numbers": 11,
+      "claims": 1,
+      "removed": [
+        "0",
+        "01",
+        "١",
+        "02",
+        "4"
+      ],
+      "rewritten": true,
+      "security": "pass",
+      "findings": [],
+      "lenses": {
+        "reality": {
+          "verdict": "revise",
+          "score": 2,
+          "notes": "مانع: عدد الثغرات وزمن الاستجابة غير معروفين (رقم بلا مصدر)."
+        },
+        "evidence": {
+          "verdict": "revise",
+          "items": [],
+          "missing": "تقرير فحص الأمان وسطر قياس الأداء."
+        }
+      },
+      "verdict": "revise",
+      "deferred": false
+    },
+    {
+      "part": "01-١-تجهيز-البيئة-التجريبية-المعزولة",
+      "path": "01-١-تجهيز-البيئة-التجريبية-المعزولة/03-الوقت-الموفّر-والمخاطر.md",
+      "name": "03-الوقت-الموفّر-والمخاطر.md",
+      "title": "الوقت الموفّر والمخاطر",
+      "lines": 19,
+      "numbers": 7,
+      "claims": 0,
+      "removed": [
+        "01",
+        "١",
+        "03",
+        "0",
+        "١.٨"
+      ],
+      "rewritten": true,
+      "security": "pass",
+      "findings": [],
+      "lenses": {
+        "reality": {
+          "verdict": "revise",
+          "score": 2,
+          "notes": "مانع: الوقت الموفّر وزمن LCP وقوة الشبكة كلها «غير معروف» وتفتقر للأدلة."
+        },
+        "evidence": {
+          "verdict": "revise",
+          "items": [],
+          "missing": "قياسات LCP الحقيقية ورابط سكرين الشاشة."
+        }
+      },
+      "verdict": "revise",
+      "deferred": false
+    },
+    {
+      "part": "01-١-تجهيز-البيئة-التجريبية-المعزولة",
+      "path": "01-١-تجهيز-البيئة-التجريبية-المعزولة/04-نقاط-التفتيش-البشرية.md",
+      "name": "04-نقاط-التفتيش-البشرية.md",
+      "title": "نقاط التفتيش البشرية",
+      "lines": 3,
+      "numbers": 0,
+      "claims": 0,
+      "removed": [],
+      "rewritten": false,
+      "security": "pass",
+      "findings": [],
+      "lenses": {
+        "reality": {
+          "verdict": "pass",
+          "score": 8,
+          "notes": "موافقة: النقطة محددة ومسندة لمهندس الأتمتة."
+        },
+        "evidence": {
+          "verdict": "pass",
+          "items": [
+            "نقطة التفتيش: موافقة مهندس الجودة أو المدير"
+          ],
+          "missing": ""
+        }
+      },
+      "verdict": "pass",
+      "deferred": false
+    },
+    {
+      "part": "01-١-تجهيز-البيئة-التجريبية-المعزولة",
+      "path": "01-١-تجهيز-البيئة-التجريبية-المعزولة/05-خطة-المراقبة-والرجوع.md",
+      "name": "05-خطة-المراقبة-والرجوع.md",
+      "title": "خطة المراقبة والرجوع",
+      "lines": 13,
+      "numbers": 6,
+      "claims": 1,
+      "removed": [
+        "01",
+        "١",
+        "05",
+        "4",
+        "1.8"
+      ],
+      "rewritten": true,
+      "security": "pass",
+      "findings": [],
+      "lenses": {
+        "reality": {
+          "verdict": "revise",
+          "score": 3,
+          "notes": "مانع: قياس LCP والشبكة مذكور بـ «غير معروف»."
+        },
+        "evidence": {
+          "verdict": "revise",
+          "items": [],
+          "missing": "رقم قياس الأداء لـ LCP على الشبكة."
+        }
+      },
+      "verdict": "revise",
+      "deferred": false
+    },
+    {
+      "part": "02-٢-تثبيت-مكتبة-LangChain-واختبار-التبعيات",
+      "path": "02-٢-تثبيت-مكتبة-LangChain-واختبار-التبعيات/01-خريطة-المسار-وحالاته.md",
+      "name": "01-خريطة-المسار-وحالاته.md",
+      "title": "خريطة المسار وحالاته",
+      "lines": 26,
+      "numbers": 5,
+      "claims": 0,
+      "removed": [
+        "02",
+        "٢",
+        "01",
+        "١.٨",
+        "٤"
+      ],
+      "rewritten": true,
+      "security": "pass",
+      "findings": [],
+      "lenses": {
+        "reality": {
+          "verdict": "revise",
+          "score": 2,
+          "notes": "مانع: القياسات والأرقام غير مكتملة (LCP غير معروفs على غير معرو)، مفيش رقم أو سطر قياس حقيقي أو مصدر مقروء."
+        },
+        "evidence": {
+          "verdict": "revise",
+          "items": [],
+          "missing": "رقم قياس LCP حقيقي أو سطر من السجل يثبت خطوات التنفيذ."
+        }
+      },
+      "verdict": "revise",
+      "deferred": false
+    },
+    {
+      "part": "02-٢-تثبيت-مكتبة-LangChain-واختبار-التبعيات",
+      "path": "02-٢-تثبيت-مكتبة-LangChain-واختبار-التبعيات/02-القرار-والوقت-الموفّر.md",
+      "name": "02-القرار-والوقت-الموفّر.md",
+      "title": "القرار والوقت الموفّر",
+      "lines": 17,
+      "numbers": 0,
+      "claims": 0,
+      "removed": [],
+      "rewritten": false,
+      "security": "pass",
+      "findings": [],
+      "lenses": {
+        "reality": {
+          "verdict": "revise",
+          "score": 3,
+          "notes": "مانع: LCP غير معروفs على غير معروفG، وكلمة غير معروف تدل على رقم بلا مصدر أو قياس ناقص."
+        },
+        "evidence": {
+          "verdict": "revise",
+          "items": [],
+          "missing": "صورة أو سطر سجل أو قياس رقمي حقيقي لـ LCP."
+        }
+      },
+      "verdict": "revise",
+      "deferred": false
+    },
+    {
+      "part": "02-٢-تثبيت-مكتبة-LangChain-واختبار-التبعيات",
+      "path": "02-٢-تثبيت-مكتبة-LangChain-واختبار-التبعيات/03-نقاط-التفتيش-البشرية-ومالك-الأتمتة.md",
+      "name": "03-نقاط-التفتيش-البشرية-ومالك-الأتمتة.md",
+      "title": "نقاط التفتيش البشرية ومالك الأتمتة",
+      "lines": 17,
+      "numbers": 3,
+      "claims": 0,
+      "removed": [
+        "02",
+        "٢",
+        "03"
+      ],
+      "rewritten": true,
+      "security": "pass",
+      "findings": [],
+      "lenses": {
+        "reality": {
+          "verdict": "revise",
+          "score": 3,
+          "notes": "مانع: قياس الأداء منقطع وناقص (LCP حسب الحد الأقصى المسموح لزمن الاستجابة timeout ع...)، ومفيش دليل رقمي أو سكرين."
+        },
+        "evidence": {
+          "verdict": "revise",
+          "items": [],
+          "missing": "دليل قياس أداء حقيقي أو سطر من السجل يوثق نقاط التفتيش."
+        }
+      },
+      "verdict": "revise",
+      "deferred": false
+    },
+    {
+      "part": "02-٢-تثبيت-مكتبة-LangChain-واختبار-التبعيات",
+      "path": "02-٢-تثبيت-مكتبة-LangChain-واختبار-التبعيات/04-خطة-المراقبة-وخطوة-الرجوع.md",
+      "name": "04-خطة-المراقبة-وخطوة-الرجوع.md",
+      "title": "خطة المراقبة وخطوة الرجوع",
+      "lines": 5,
+      "numbers": 0,
+      "claims": 0,
+      "removed": [],
+      "rewritten": false,
+      "security": "pass",
+      "findings": [],
+      "lenses": {
+        "reality": {
+          "verdict": "revise",
+          "score": 2,
+          "notes": "مانع: استخدام صيغة مبهمة (في غير معروف ثانية) وهذا يعد رقم بلا مصدر."
+        },
+        "evidence": {
+          "verdict": "revise",
+          "items": [],
+          "missing": "رقم زمني حقيقي ومحدد مدعوم بسطر من السجل أو أداة الفحص."
+        }
+      },
+      "verdict": "revise",
+      "deferred": false
+    },
+    {
+      "part": "03-٣-الفحص-الأمني-للتبعيات-الجديدة",
+      "path": "03-٣-الفحص-الأمني-للتبعيات-الجديدة/scripts/security_check.sh",
+      "name": "scripts/security_check.sh",
+      "title": "!/bin/bash",
+      "lines": 21,
+      "numbers": 9,
+      "claims": 0,
+      "removed": [
+        "3",
+        "10",
+        "8",
+        "10",
+        "03"
+      ],
+      "rewritten": true,
+      "security": "pass",
+      "findings": [],
+      "lenses": {
+        "reality": {
+          "verdict": "revise",
+          "score": 2,
+          "notes": "مانع: السطور 6 و غير معروف تحتوي على قيم غير معروفة وتوقف السكريبت عند 'exi' بدلاً من 'exit 0' دون مصدر أو رقم صحيح. رقم بلا مصدر."
+        },
+        "evidence": {
+          "verdict": "revise",
+          "items": [],
+          "missing": "أكواد ورموز حالة صحيحة ومكتملة في السطر 6 ونهاية الملف بناءً على التوثيق الرسمي."
+        }
+      },
+      "verdict": "revise",
+      "deferred": false
+    }
+  ]
+}
