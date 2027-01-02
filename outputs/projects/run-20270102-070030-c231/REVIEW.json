@@ -1,0 +1,300 @@
+{
+  "deferred_paths": [],
+  "project": "run-20270102-070030-c231",
+  "run_id": "run-20270102-070030-c231",
+  "at": "2027-01-02T07:04:00+00:00",
+  "status": "revise",
+  "files_total": 9,
+  "files_pass": 0,
+  "files_revise": 9,
+  "files_block": 0,
+  "deferred": 0,
+  "structure": [],
+  "integration": {
+    "verdict": "deferred",
+    "score": 0,
+    "gaps": [],
+    "notes": "المراجعة التكاملية بتتعمل مرة واحدة في آخر اللفة."
+  },
+  "security": {
+    "verdict": "pass",
+    "counts": {
+      "files": 9,
+      "block": 0,
+      "warn": 0,
+      "files_block": 0,
+      "files_warn": 0
+    },
+    "decision": {
+      "verdict": "pass",
+      "note": "مسؤول الأمان: 9 ملف اتفحصوا على 31 قاعدة، مفيش مخالفة."
+    }
+  },
+  "files": [
+    {
+      "part": "01-١-استخراج-أهم-حاجة-ناقصة-في-الإيرادات-وا",
+      "path": "01-١-استخراج-أهم-حاجة-ناقصة-في-الإيرادات-وا/00-مقدمة.md",
+      "name": "00-مقدمة.md",
+      "title": "مقدمة",
+      "lines": 3,
+      "numbers": 0,
+      "claims": 0,
+      "removed": [],
+      "rewritten": false,
+      "security": "pass",
+      "findings": [],
+      "lenses": {
+        "reality": {
+          "verdict": "revise",
+          "score": 2,
+          "notes": "مانع: الملف غير مكتمل ومبتور في النهاية، ومفيش أي أرقام حقيقية بمصدرها."
+        },
+        "evidence": {
+          "verdict": "revise",
+          "items": [],
+          "missing": "مطلوب ذكر رقم السطر واسم الجدول المستخرج منه البيانات من state.json بدلاً من عبارة غير معروف."
+        }
+      },
+      "verdict": "revise",
+      "deferred": false
+    },
+    {
+      "part": "01-١-استخراج-أهم-حاجة-ناقصة-في-الإيرادات-وا",
+      "path": "01-١-استخراج-أهم-حاجة-ناقصة-في-الإيرادات-وا/01-جدول-الحركات-والمصادر.md",
+      "name": "01-جدول-الحركات-والمصادر.md",
+      "title": "جدول الحركات والمصادر",
+      "lines": 17,
+      "numbers": 3,
+      "claims": 0,
+      "removed": [
+        "01",
+        "١",
+        "01"
+      ],
+      "rewritten": true,
+      "security": "pass",
+      "findings": [],
+      "lenses": {
+        "reality": {
+          "verdict": "revise",
+          "score": 2,
+          "notes": "مانع: الملف مبتور، ويعتمد على تكرار كلمة غير متوفر بدون تقديم بيانات حقيقية أو استخراج ملزم من state.json."
+        },
+        "evidence": {
+          "verdict": "revise",
+          "items": [],
+          "missing": "مطلوب إرفاق مسار الملف أو سطر الدليل الفعلي من state.json لكل بند."
+        }
+      },
+      "verdict": "revise",
+      "deferred": false
+    },
+    {
+      "part": "01-١-استخراج-أهم-حاجة-ناقصة-في-الإيرادات-وا",
+      "path": "01-١-استخراج-أهم-حاجة-ناقصة-في-الإيرادات-وا/02-إجمالي-الإيراد-والمصروف-وصافي.md",
+      "name": "02-إجمالي-الإيراد-والمصروف-وصافي.md",
+      "title": "إجمالي الإيراد والمصروف وصافي",
+      "lines": 12,
+      "numbers": 3,
+      "claims": 1,
+      "removed": [
+        "01",
+        "١",
+        "02",
+        "تسجيل"
+      ],
+      "rewritten": true,
+      "security": "pass",
+      "findings": [],
+      "lenses": {
+        "reality": {
+          "verdict": "revise",
+          "score": 3,
+          "notes": "مانع: الملف مكرر العنوان داخلياً، ويحتوي على جمل إنشائية بدلاً من الأرقام المستخرجة."
+        },
+        "evidence": {
+          "verdict": "revise",
+          "items": [],
+          "missing": "مطلوب رقم السطر أو رقم مرجعي من state.json يثبت حالة الإيرادات والمصروفات."
+        }
+      },
+      "verdict": "revise",
+      "deferred": false
+    },
+    {
+      "part": "01-١-استخراج-أهم-حاجة-ناقصة-في-الإيرادات-وا",
+      "path": "01-١-استخراج-أهم-حاجة-ناقصة-في-الإيرادات-وا/03-قائمة-المبالغ-غير-المطابقة.md",
+      "name": "03-قائمة-المبالغ-غير-المطابقة.md",
+      "title": "قائمة المبالغ غير المطابقة",
+      "lines": 3,
+      "numbers": 0,
+      "claims": 0,
+      "removed": [],
+      "rewritten": false,
+      "security": "pass",
+      "findings": [],
+      "lenses": {
+        "reality": {
+          "verdict": "revise",
+          "score": 3,
+          "notes": "مانع: الملف قصير جداً (٣ أسطر) ولا يغطي المطلوب بدقة من حيث استخراج البيانات."
+        },
+        "evidence": {
+          "verdict": "revise",
+          "items": [],
+          "missing": "مطلوب ذكر السطر أو الرابط المرجعي لـ state.json الذي تم فحصه."
+        }
+      },
+      "verdict": "revise",
+      "deferred": false
+    },
+    {
+      "part": "02-٢-تحديد-أول-خطوة-عملية-لتحسين-المبيعات",
+      "path": "02-٢-تحديد-أول-خطوة-عملية-لتحسين-المبيعات/01-المحتوى.md",
+      "name": "01-المحتوى.md",
+      "title": "المحتوى",
+      "lines": 4,
+      "numbers": 6,
+      "claims": 0,
+      "removed": [
+        "02",
+        "٢",
+        "01",
+        "2027",
+        "1"
+      ],
+      "rewritten": true,
+      "security": "pass",
+      "findings": [],
+      "lenses": {
+        "reality": {
+          "verdict": "revise",
+          "score": 3,
+          "notes": "مانع: السعر والتواريخ معطوبة وتحتوي على عبارة غير معروف (مصدر: vowly-company-pack-ar.md)، والأرقام بلا مصدر حقيقي."
+        },
+        "evidence": {
+          "verdict": "revise",
+          "items": [
+            "إجمالي الطلبات صفراً (مصدر: state.json)"
+          ],
+          "missing": "رقم سعر حجز حقيقي وموثق بدليل من الملفات بدلاً من 'غير معروف أكواب قهوة'."
+        }
+      },
+      "verdict": "revise",
+      "deferred": false
+    },
+    {
+      "part": "03-٣-مراجعة-حالة-المصروفات-والإعلانات",
+      "path": "03-٣-مراجعة-حالة-المصروفات-والإعلانات/01-هدف-ومهمة-المراجعة.md",
+      "name": "01-هدف-ومهمة-المراجعة.md",
+      "title": "هدف ومهمة المراجعة",
+      "lines": 5,
+      "numbers": 2,
+      "claims": 0,
+      "removed": [
+        "8000",
+        "20"
+      ],
+      "rewritten": true,
+      "security": "pass",
+      "findings": [],
+      "lenses": {
+        "reality": {
+          "verdict": "revise",
+          "score": 2,
+          "notes": "مانع: ذكر صافي المرتب الاسمي (غير معروف جنيه) ونسب الخصم بدون مصدر مقروء، مما يعتبر رقم بلا مصدر."
+        },
+        "evidence": {
+          "verdict": "revise",
+          "items": [],
+          "missing": "رقم قياس أو سطر في السجل يثبت المرتب ونسبة الخصم."
+        }
+      },
+      "verdict": "revise",
+      "deferred": false
+    },
+    {
+      "part": "03-٣-مراجعة-حالة-المصروفات-والإعلانات",
+      "path": "03-٣-مراجعة-حالة-المصروفات-والإعلانات/02-الفحص-والتنفيذ.md",
+      "name": "02-الفحص-والتنفيذ.md",
+      "title": "الفحص والتنفيذ",
+      "lines": 9,
+      "numbers": 0,
+      "claims": 0,
+      "removed": [],
+      "rewritten": false,
+      "security": "pass",
+      "findings": [],
+      "lenses": {
+        "reality": {
+          "verdict": "revise",
+          "score": 3,
+          "notes": "مانع: مصروف الإعلانات غير متوفر بالرقم الفعلي، ومفيش صورة إثبات فعلية مرفقة."
+        },
+        "evidence": {
+          "verdict": "revise",
+          "items": [],
+          "missing": "سكرين شوت أو رقم قياس من manual-metrics.json."
+        }
+      },
+      "verdict": "revise",
+      "deferred": false
+    },
+    {
+      "part": "03-٣-مراجعة-حالة-المصروفات-والإعلانات",
+      "path": "03-٣-مراجعة-حالة-المصروفات-والإعلانات/03-المراجعة-الذاتية.md",
+      "name": "03-المراجعة-الذاتية.md",
+      "title": "المراجعة الذاتية",
+      "lines": 5,
+      "numbers": 1,
+      "claims": 0,
+      "removed": [
+        "0"
+      ],
+      "rewritten": true,
+      "security": "pass",
+      "findings": [],
+      "lenses": {
+        "reality": {
+          "verdict": "revise",
+          "score": 3,
+          "notes": "مانع: استخدام صورة افتراضية (expenses-missing.png) بدون سطر سجل حقيقي أو قيمة أرقام فعلية من المصدر."
+        },
+        "evidence": {
+          "verdict": "revise",
+          "items": [],
+          "missing": "سطر السجل الفعلي ورقم القياس من state.json."
+        }
+      },
+      "verdict": "revise",
+      "deferred": false
+    },
+    {
+      "part": "03-٣-مراجعة-حالة-المصروفات-والإعلانات",
+      "path": "03-٣-مراجعة-حالة-المصروفات-والإعلانات/04-التسليم-والقرار.md",
+      "name": "04-التسليم-والقرار.md",
+      "title": "التسليم والقرار",
+      "lines": 8,
+      "numbers": 0,
+      "claims": 0,
+      "removed": [],
+      "rewritten": false,
+      "security": "pass",
+      "findings": [],
+      "lenses": {
+        "reality": {
+          "verdict": "revise",
+          "score": 2,
+          "notes": "مانع: الاعتماد على صورة (مصروف-فارغ-غير معروف.png) باسم غير موثق وبلا رقم قياس حقيقي."
+        },
+        "evidence": {
+          "verdict": "revise",
+          "items": [],
+          "missing": "الدليل الرقمي الفعلي لمصروفات الإعلانات وسطر السجل المرتبط به."
+        }
+      },
+      "verdict": "revise",
+      "deferred": false
+    }
+  ]
+}
