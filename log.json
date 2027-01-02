@@ -1,6 +1,20 @@
 {
   "steps": [
     {
+      "id": "step-dfe38470b0",
+      "run_id": "review-2026-12-31",
+      "seat_id": "product",
+      "seat_name": "مدير المنتج",
+      "role": "المراجعة اليومية",
+      "task": "مراجعة يوم 2026-12-31",
+      "tokens": 2307,
+      "mode": "live",
+      "model": "gemini-3.5-flash-lite",
+      "status": "done",
+      "started_at": "2027-01-02T03:00:29+00:00",
+      "ended_at": "2027-01-02T03:00:31+00:00"
+    },
+    {
       "id": "step-7b4534a86b",
       "run_id": "review-2027-01-01",
       "seat_id": "product",
@@ -29,18 +43,18 @@
       "ended_at": "2027-01-02T01:05:22+00:00"
     },
     {
-      "id": "step-79b542d86e",
+      "id": "step-3447b62fe9",
       "run_id": "run-20270102-010050-6c83",
-      "seat_id": "reviewer",
-      "seat_name": "بوابة الجودة",
-      "role": "تراجع كل تسليم",
-      "task": "مراجعة ملفات: مراجعة ترخيص GitHub وتوثيق القيود",
-      "tokens": 2475,
+      "seat_id": "product",
+      "seat_name": "مدير المنتج",
+      "role": "المراجعة اليومية",
+      "task": "مراجعة ملفات: إعداد خطوات النشر الفني للأداة",
+      "tokens": 1442,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2027-01-02T01:04:58+00:00",
-      "ended_at": "2027-01-02T01:05:00+00:00"
+      "ended_at": "2027-01-02T01:05:17+00:00"
     },
     {
       "id": "step-18851e189a",
@@ -57,18 +71,18 @@
       "ended_at": "2027-01-02T01:05:06+00:00"
     },
     {
-      "id": "step-3447b62fe9",
+      "id": "step-79b542d86e",
       "run_id": "run-20270102-010050-6c83",
-      "seat_id": "product",
-      "seat_name": "مدير المنتج",
-      "role": "المراجعة اليومية",
-      "task": "مراجعة ملفات: إعداد خطوات النشر الفني للأداة",
-      "tokens": 1442,
+      "seat_id": "reviewer",
+      "seat_name": "بوابة الجودة",
+      "role": "تراجع كل تسليم",
+      "task": "مراجعة ملفات: مراجعة ترخيص GitHub وتوثيق القيود",
+      "tokens": 2475,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2027-01-02T01:04:58+00:00",
-      "ended_at": "2027-01-02T01:05:17+00:00"
+      "ended_at": "2027-01-02T01:05:00+00:00"
     },
     {
       "id": "step-91e5388866",
@@ -155,18 +169,18 @@
       "ended_at": "2027-01-02T01:03:50+00:00"
     },
     {
-      "id": "step-5d0088cb59",
+      "id": "step-7f1b96fe24",
       "run_id": "run-20270102-010050-6c83",
-      "seat_id": "qa_arabic",
-      "seat_name": "مدقق عربي واتجاه",
-      "role": "لغة وRTL",
-      "task": "مراجعة ملفات: فحص وتقييم ثغرات تسريب البيانات",
-      "tokens": 1395,
+      "seat_id": "product",
+      "seat_name": "مدير المنتج",
+      "role": "المراجعة اليومية",
+      "task": "مراجعة ملفات: إعداد خطوات النشر الفني للأداة",
+      "tokens": 1447,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2027-01-02T01:03:34+00:00",
-      "ended_at": "2027-01-02T01:03:35+00:00"
+      "ended_at": "2027-01-02T01:03:45+00:00"
     },
     {
       "id": "step-43b8274909",
@@ -183,18 +197,18 @@
       "ended_at": "2027-01-02T01:03:41+00:00"
     },
     {
-      "id": "step-7f1b96fe24",
+      "id": "step-5d0088cb59",
       "run_id": "run-20270102-010050-6c83",
-      "seat_id": "product",
-      "seat_name": "مدير المنتج",
-      "role": "المراجعة اليومية",
-      "task": "مراجعة ملفات: إعداد خطوات النشر الفني للأداة",
-      "tokens": 1447,
+      "seat_id": "qa_arabic",
+      "seat_name": "مدقق عربي واتجاه",
+      "role": "لغة وRTL",
+      "task": "مراجعة ملفات: فحص وتقييم ثغرات تسريب البيانات",
+      "tokens": 1395,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2027-01-02T01:03:34+00:00",
-      "ended_at": "2027-01-02T01:03:45+00:00"
+      "ended_at": "2027-01-02T01:03:35+00:00"
     },
     {
       "id": "step-ea8961d431",
@@ -281,18 +295,18 @@
       "ended_at": "2027-01-02T01:02:30+00:00"
     },
     {
-      "id": "step-3b6ac1ba33",
+      "id": "step-3f7b4aa537",
       "run_id": "run-20270102-010050-6c83",
-      "seat_id": "product",
-      "seat_name": "مدير المنتج",
-      "role": "المراجعة اليومية",
-      "task": "مراجعة ملفات: إعداد خطوات النشر الفني للأداة",
-      "tokens": 1469,
+      "seat_id": "reviewer",
+      "seat_name": "بوابة الجودة",
+      "role": "تراجع كل تسليم",
+      "task": "مراجعة ملفات: مراجعة ترخيص GitHub وتوثيق القيود",
+      "tokens": 0,
       "mode": "live",
-      "model": "gemini-3.5-flash-lite",
-      "status": "done",
+      "model": "",
+      "status": "failed",
       "started_at": "2027-01-02T01:02:13+00:00",
-      "ended_at": "2027-01-02T01:02:14+00:00"
+      "ended_at": "2027-01-02T01:02:25+00:00"
     },
     {
       "id": "step-5a630124d5",
@@ -309,18 +323,18 @@
       "ended_at": "2027-01-02T01:02:19+00:00"
     },
     {
-      "id": "step-3f7b4aa537",
+      "id": "step-3b6ac1ba33",
       "run_id": "run-20270102-010050-6c83",
-      "seat_id": "reviewer",
-      "seat_name": "بوابة الجودة",
-      "role": "تراجع كل تسليم",
-      "task": "مراجعة ملفات: مراجعة ترخيص GitHub وتوثيق القيود",
-      "tokens": 0,
+      "seat_id": "product",
+      "seat_name": "مدير المنتج",
+      "role": "المراجعة اليومية",
+      "task": "مراجعة ملفات: إعداد خطوات النشر الفني للأداة",
+      "tokens": 1469,
       "mode": "live",
-      "model": "",
-      "status": "failed",
+      "model": "gemini-3.5-flash-lite",
+      "status": "done",
       "started_at": "2027-01-02T01:02:13+00:00",
-      "ended_at": "2027-01-02T01:02:25+00:00"
+      "ended_at": "2027-01-02T01:02:14+00:00"
     },
     {
       "id": "step-34b565f041",
@@ -407,18 +421,18 @@
       "ended_at": "2027-01-02T01:01:28+00:00"
     },
     {
-      "id": "step-7bdc346e72",
+      "id": "step-447d7dcbec",
       "run_id": "run-20270102-010050-6c83",
-      "seat_id": "product",
-      "seat_name": "مدير المنتج",
-      "role": "المراجعة اليومية",
-      "task": "مراجعة ملفات: إعداد خطوات النشر الفني للأداة",
-      "tokens": 1273,
+      "seat_id": "qa_arabic",
+      "seat_name": "مدقق عربي واتجاه",
+      "role": "لغة وRTL",
+      "task": "مراجعة ملفات: فحص وتقييم ثغرات تسريب البيانات",
+      "tokens": 1352,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2027-01-02T01:01:09+00:00",
-      "ended_at": "2027-01-02T01:01:13+00:00"
+      "ended_at": "2027-01-02T01:01:24+00:00"
     },
     {
       "id": "step-34e32a93d6",
@@ -435,18 +449,18 @@
       "ended_at": "2027-01-02T01:01:19+00:00"
     },
     {
-      "id": "step-447d7dcbec",
+      "id": "step-7bdc346e72",
       "run_id": "run-20270102-010050-6c83",
-      "seat_id": "qa_arabic",
-      "seat_name": "مدقق عربي واتجاه",
-      "role": "لغة وRTL",
-      "task": "مراجعة ملفات: فحص وتقييم ثغرات تسريب البيانات",
-      "tokens": 1352,
+      "seat_id": "product",
+      "seat_name": "مدير المنتج",
+      "role": "المراجعة اليومية",
+      "task": "مراجعة ملفات: إعداد خطوات النشر الفني للأداة",
+      "tokens": 1273,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2027-01-02T01:01:09+00:00",
-      "ended_at": "2027-01-02T01:01:24+00:00"
+      "ended_at": "2027-01-02T01:01:13+00:00"
     },
     {
       "id": "step-7c6320f1be",
@@ -463,20 +477,6 @@
       "ended_at": "2027-01-02T01:00:59+00:00"
     },
     {
-      "id": "step-6bd0dd110f",
-      "run_id": "run-20270102-010050-6c83",
-      "seat_id": "sources",
-      "seat_name": "باحث مصادر",
-      "role": "مصادر وحقوق",
-      "task": "مرشح 1: مراجعة ترخيص GitHub وتوثيق القيود",
-      "tokens": 2774,
-      "mode": "live",
-      "model": "gemini-3.5-flash-lite",
-      "status": "done",
-      "started_at": "2027-01-02T01:00:53+00:00",
-      "ended_at": "2027-01-02T01:01:04+00:00"
-    },
-    {
       "id": "step-f4efc250c3",
       "run_id": "run-20270102-010050-6c83",
       "seat_id": "custom",
@@ -489,6 +489,20 @@
       "status": "done",
       "started_at": "2027-01-02T01:00:53+00:00",
       "ended_at": "2027-01-02T01:01:09+00:00"
+    },
+    {
+      "id": "step-6bd0dd110f",
+      "run_id": "run-20270102-010050-6c83",
+      "seat_id": "sources",
+      "seat_name": "باحث مصادر",
+      "role": "مصادر وحقوق",
+      "task": "مرشح 1: مراجعة ترخيص GitHub وتوثيق القيود",
+      "tokens": 2774,
+      "mode": "live",
+      "model": "gemini-3.5-flash-lite",
+      "status": "done",
+      "started_at": "2027-01-02T01:00:53+00:00",
+      "ended_at": "2027-01-02T01:01:04+00:00"
     },
     {
       "id": "step-5eb7b0610f",
@@ -533,18 +547,18 @@
       "ended_at": "2027-01-02T00:23:02+00:00"
     },
     {
-      "id": "step-1193b7895b",
+      "id": "step-5b2b4464f6",
       "run_id": "run-20270102-000048-3515",
-      "seat_id": "qa_arabic",
-      "seat_name": "مدقق عربي واتجاه",
-      "role": "لغة وRTL",
-      "task": "مراجعة ملفات: ٢) تثبيت مكتبة LangChain واختبار التبعيات",
-      "tokens": 2363,
+      "seat_id": "product",
+      "seat_name": "مدير المنتج",
+      "role": "المراجعة اليومية",
+      "task": "مراجعة ملفات: ٣) الفحص الأمني للتبعيات الجديدة",
+      "tokens": 1372,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2027-01-02T00:19:53+00:00",
-      "ended_at": "2027-01-02T00:21:34+00:00"
+      "ended_at": "2027-01-02T00:21:24+00:00"
     },
     {
       "id": "step-0ca9ca3bce",
@@ -561,18 +575,18 @@
       "ended_at": "2027-01-02T00:21:30+00:00"
     },
     {
-      "id": "step-5b2b4464f6",
+      "id": "step-1193b7895b",
       "run_id": "run-20270102-000048-3515",
-      "seat_id": "product",
-      "seat_name": "مدير المنتج",
-      "role": "المراجعة اليومية",
-      "task": "مراجعة ملفات: ٣) الفحص الأمني للتبعيات الجديدة",
-      "tokens": 1372,
+      "seat_id": "qa_arabic",
+      "seat_name": "مدقق عربي واتجاه",
+      "role": "لغة وRTL",
+      "task": "مراجعة ملفات: ٢) تثبيت مكتبة LangChain واختبار التبعيات",
+      "tokens": 2363,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2027-01-02T00:19:53+00:00",
-      "ended_at": "2027-01-02T00:21:24+00:00"
+      "ended_at": "2027-01-02T00:21:34+00:00"
     },
     {
       "id": "step-6e7ae7b7d8",
@@ -701,18 +715,18 @@
       "ended_at": "2027-01-02T00:14:54+00:00"
     },
     {
-      "id": "step-61fbb1f96f",
+      "id": "step-980e9e1a6e",
       "run_id": "run-20270102-000048-3515",
-      "seat_id": "product",
-      "seat_name": "مدير المنتج",
-      "role": "المراجعة اليومية",
-      "task": "مراجعة ملفات: ٣) الفحص الأمني للتبعيات الجديدة",
-      "tokens": 1349,
+      "seat_id": "reviewer",
+      "seat_name": "بوابة الجودة",
+      "role": "تراجع كل تسليم",
+      "task": "مراجعة ملفات: ١) تجهيز البيئة التجريبية المعزولة",
+      "tokens": 2076,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2027-01-02T00:13:08+00:00",
-      "ended_at": "2027-01-02T00:14:44+00:00"
+      "ended_at": "2027-01-02T00:14:40+00:00"
     },
     {
       "id": "step-1678a62e18",
@@ -729,18 +743,18 @@
       "ended_at": "2027-01-02T00:14:50+00:00"
     },
     {
-      "id": "step-980e9e1a6e",
+      "id": "step-61fbb1f96f",
       "run_id": "run-20270102-000048-3515",
-      "seat_id": "reviewer",
-      "seat_name": "بوابة الجودة",
-      "role": "تراجع كل تسليم",
-      "task": "مراجعة ملفات: ١) تجهيز البيئة التجريبية المعزولة",
-      "tokens": 2076,
+      "seat_id": "product",
+      "seat_name": "مدير المنتج",
+      "role": "المراجعة اليومية",
+      "task": "مراجعة ملفات: ٣) الفحص الأمني للتبعيات الجديدة",
+      "tokens": 1349,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2027-01-02T00:13:08+00:00",
-      "ended_at": "2027-01-02T00:14:40+00:00"
+      "ended_at": "2027-01-02T00:14:44+00:00"
     },
     {
       "id": "step-6a189eeec7",
@@ -841,18 +855,18 @@
       "ended_at": "2027-01-02T00:10:54+00:00"
     },
     {
-      "id": "step-74d6984fbc",
+      "id": "step-d731afc671",
       "run_id": "run-20270102-000048-3515",
-      "seat_id": "qa_arabic",
-      "seat_name": "مدقق عربي واتجاه",
-      "role": "لغة وRTL",
-      "task": "مراجعة ملفات: ٢) تثبيت مكتبة LangChain واختبار التبعيات",
-      "tokens": 2471,
+      "seat_id": "product",
+      "seat_name": "مدير المنتج",
+      "role": "المراجعة اليومية",
+      "task": "مراجعة ملفات: ٣) الفحص الأمني للتبعيات الجديدة",
+      "tokens": 1303,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2027-01-02T00:07:45+00:00",
-      "ended_at": "2027-01-02T00:09:29+00:00"
+      "ended_at": "2027-01-02T00:09:19+00:00"
     },
     {
       "id": "step-de272e54af",
@@ -869,18 +883,18 @@
       "ended_at": "2027-01-02T00:09:22+00:00"
     },
     {
-      "id": "step-d731afc671",
+      "id": "step-74d6984fbc",
       "run_id": "run-20270102-000048-3515",
-      "seat_id": "product",
-      "seat_name": "مدير المنتج",
-      "role": "المراجعة اليومية",
-      "task": "مراجعة ملفات: ٣) الفحص الأمني للتبعيات الجديدة",
-      "tokens": 1303,
+      "seat_id": "qa_arabic",
+      "seat_name": "مدقق عربي واتجاه",
+      "role": "لغة وRTL",
+      "task": "مراجعة ملفات: ٢) تثبيت مكتبة LangChain واختبار التبعيات",
+      "tokens": 2471,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2027-01-02T00:07:45+00:00",
-      "ended_at": "2027-01-02T00:09:19+00:00"
+      "ended_at": "2027-01-02T00:09:29+00:00"
     },
     {
       "id": "step-923734b932",
@@ -967,18 +981,18 @@
       "ended_at": "2027-01-02T00:05:51+00:00"
     },
     {
-      "id": "step-0d9354e79d",
+      "id": "step-fd6de5f663",
       "run_id": "run-20270102-000048-3515",
-      "seat_id": "qa_arabic",
-      "seat_name": "مدقق عربي واتجاه",
-      "role": "لغة وRTL",
-      "task": "مراجعة ملفات: ٢) تثبيت مكتبة LangChain واختبار التبعيات",
-      "tokens": 1910,
+      "seat_id": "reviewer",
+      "seat_name": "بوابة الجودة",
+      "role": "تراجع كل تسليم",
+      "task": "مراجعة ملفات: ١) تجهيز البيئة التجريبية المعزولة",
+      "tokens": 2148,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2027-01-02T00:04:05+00:00",
-      "ended_at": "2027-01-02T00:05:37+00:00"
+      "ended_at": "2027-01-02T00:05:47+00:00"
     },
     {
       "id": "step-19949c0bec",
@@ -995,46 +1009,32 @@
       "ended_at": "2027-01-02T00:05:41+00:00"
     },
     {
-      "id": "step-fd6de5f663",
+      "id": "step-0d9354e79d",
       "run_id": "run-20270102-000048-3515",
-      "seat_id": "reviewer",
-      "seat_name": "بوابة الجودة",
-      "role": "تراجع كل تسليم",
-      "task": "مراجعة ملفات: ١) تجهيز البيئة التجريبية المعزولة",
-      "tokens": 2148,
+      "seat_id": "qa_arabic",
+      "seat_name": "مدقق عربي واتجاه",
+      "role": "لغة وRTL",
+      "task": "مراجعة ملفات: ٢) تثبيت مكتبة LangChain واختبار التبعيات",
+      "tokens": 1910,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2027-01-02T00:04:05+00:00",
-      "ended_at": "2027-01-02T00:05:47+00:00"
+      "ended_at": "2027-01-02T00:05:37+00:00"
     },
     {
-      "id": "step-25eabf3804",
+      "id": "step-0b52a8b240",
       "run_id": "run-20270102-000048-3515",
-      "seat_id": "custom",
-      "seat_name": "مهندس اختبار آلي",
-      "role": "فحص بيتكرر لوحده",
-      "task": "مرشح 1: ٣) الفحص الأمني للتبعيات الجديدة",
-      "tokens": 2208,
+      "seat_id": "hr",
+      "seat_name": "مسؤول التوظيف",
+      "role": "يوظّف كفاءات جديدة",
+      "task": "بيدوّر على فجوة توظيف",
+      "tokens": 3850,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2027-01-02T00:02:24+00:00",
-      "ended_at": "2027-01-02T00:02:29+00:00"
-    },
-    {
-      "id": "step-2a6f6090e3",
-      "run_id": "run-20270102-000048-3515",
-      "seat_id": "automation",
-      "seat_name": "مهندس أتمتة",
-      "role": "ربط الأدوات والوكلاء",
-      "task": "مرشح 1: ١) تجهيز البيئة التجريبية المعزولة",
-      "tokens": 2356,
-      "mode": "live",
-      "model": "gemini-3.5-flash-lite",
-      "status": "done",
-      "started_at": "2027-01-02T00:02:24+00:00",
-      "ended_at": "2027-01-02T00:04:05+00:00"
+      "ended_at": "2027-01-02T00:04:00+00:00"
     },
     {
       "id": "step-29a9d49195",
@@ -1051,18 +1051,32 @@
       "ended_at": "2027-01-02T00:03:55+00:00"
     },
     {
-      "id": "step-0b52a8b240",
+      "id": "step-2a6f6090e3",
       "run_id": "run-20270102-000048-3515",
-      "seat_id": "hr",
-      "seat_name": "مسؤول التوظيف",
-      "role": "يوظّف كفاءات جديدة",
-      "task": "بيدوّر على فجوة توظيف",
-      "tokens": 3850,
+      "seat_id": "automation",
+      "seat_name": "مهندس أتمتة",
+      "role": "ربط الأدوات والوكلاء",
+      "task": "مرشح 1: ١) تجهيز البيئة التجريبية المعزولة",
+      "tokens": 2356,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2027-01-02T00:02:24+00:00",
-      "ended_at": "2027-01-02T00:04:00+00:00"
+      "ended_at": "2027-01-02T00:04:05+00:00"
+    },
+    {
+      "id": "step-25eabf3804",
+      "run_id": "run-20270102-000048-3515",
+      "seat_id": "custom",
+      "seat_name": "مهندس اختبار آلي",
+      "role": "فحص بيتكرر لوحده",
+      "task": "مرشح 1: ٣) الفحص الأمني للتبعيات الجديدة",
+      "tokens": 2208,
+      "mode": "live",
+      "model": "gemini-3.5-flash-lite",
+      "status": "done",
+      "started_at": "2027-01-02T00:02:24+00:00",
+      "ended_at": "2027-01-02T00:02:29+00:00"
     },
     {
       "id": "step-f7e83ad927",
@@ -1107,18 +1121,18 @@
       "ended_at": "2027-01-01T01:06:47+00:00"
     },
     {
-      "id": "step-8bb76117c2",
+      "id": "step-153d67af10",
       "run_id": "run-20270101-010606-9b0d",
-      "seat_id": "qa_mobile",
-      "seat_name": "مختبر موبايل",
-      "role": "اختبار على الأجهزة",
-      "task": "مراجعة ملفات: ١) تحميل موديل Gemma 2 محلياً",
+      "seat_id": "mgr_qa",
+      "seat_name": "مدير قسم الجودة",
+      "role": "يوزّع الفحص والمراجعة",
+      "task": "مراجعة ملفات: ٣) إعداد التقرير النهائي للتقييم",
       "tokens": 0,
       "mode": "live",
       "model": "",
       "status": "failed",
       "started_at": "2027-01-01T01:06:26+00:00",
-      "ended_at": "2027-01-01T01:06:32+00:00"
+      "ended_at": "2027-01-01T01:06:42+00:00"
     },
     {
       "id": "step-b2a25df0c1",
@@ -1135,32 +1149,32 @@
       "ended_at": "2027-01-01T01:06:36+00:00"
     },
     {
-      "id": "step-153d67af10",
+      "id": "step-8bb76117c2",
       "run_id": "run-20270101-010606-9b0d",
-      "seat_id": "mgr_qa",
-      "seat_name": "مدير قسم الجودة",
-      "role": "يوزّع الفحص والمراجعة",
-      "task": "مراجعة ملفات: ٣) إعداد التقرير النهائي للتقييم",
+      "seat_id": "qa_mobile",
+      "seat_name": "مختبر موبايل",
+      "role": "اختبار على الأجهزة",
+      "task": "مراجعة ملفات: ١) تحميل موديل Gemma 2 محلياً",
       "tokens": 0,
       "mode": "live",
       "model": "",
       "status": "failed",
       "started_at": "2027-01-01T01:06:26+00:00",
-      "ended_at": "2027-01-01T01:06:42+00:00"
+      "ended_at": "2027-01-01T01:06:32+00:00"
     },
     {
-      "id": "step-f3a8ec012f",
+      "id": "step-885a85b1fe",
       "run_id": "run-20270101-010606-9b0d",
-      "seat_id": "perf",
-      "seat_name": "مهندس أداء",
-      "role": "سرعة وتحميل",
-      "task": "مرشح 1: ١) تحميل موديل Gemma 2 محلياً",
-      "tokens": 2183,
+      "seat_id": "ui",
+      "seat_name": "مصمم واجهات",
+      "role": "شكل الشاشات",
+      "task": "مرشح 1: ٣) إعداد التقرير النهائي للتقييم",
+      "tokens": 2452,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2027-01-01T01:06:13+00:00",
-      "ended_at": "2027-01-01T01:06:26+00:00"
+      "ended_at": "2027-01-01T01:06:17+00:00"
     },
     {
       "id": "step-99ac17cb1e",
@@ -1177,18 +1191,18 @@
       "ended_at": "2027-01-01T01:06:23+00:00"
     },
     {
-      "id": "step-885a85b1fe",
+      "id": "step-f3a8ec012f",
       "run_id": "run-20270101-010606-9b0d",
-      "seat_id": "ui",
-      "seat_name": "مصمم واجهات",
-      "role": "شكل الشاشات",
-      "task": "مرشح 1: ٣) إعداد التقرير النهائي للتقييم",
-      "tokens": 2452,
+      "seat_id": "perf",
+      "seat_name": "مهندس أداء",
+      "role": "سرعة وتحميل",
+      "task": "مرشح 1: ١) تحميل موديل Gemma 2 محلياً",
+      "tokens": 2183,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2027-01-01T01:06:13+00:00",
-      "ended_at": "2027-01-01T01:06:17+00:00"
+      "ended_at": "2027-01-01T01:06:26+00:00"
     },
     {
       "id": "step-23ea94694b",
@@ -1233,18 +1247,18 @@
       "ended_at": "2027-01-01T01:06:01+00:00"
     },
     {
-      "id": "step-cc27aedab0",
+      "id": "step-8f4c6cccd4",
       "run_id": "run-20270101-010514-740d",
-      "seat_id": "qa_mobile",
-      "seat_name": "مختبر موبايل",
-      "role": "اختبار على الأجهزة",
-      "task": "مراجعة ملفات: ١) تحميل موديل Llama 3.1 8B",
-      "tokens": 2043,
+      "seat_id": "qa_arabic",
+      "seat_name": "مدقق عربي واتجاه",
+      "role": "لغة وRTL",
+      "task": "مراجعة ملفات: ٢) اختبار الاستجابة على عينة نصية",
+      "tokens": 2084,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2027-01-01T01:05:39+00:00",
-      "ended_at": "2027-01-01T01:05:45+00:00"
+      "ended_at": "2027-01-01T01:05:56+00:00"
     },
     {
       "id": "step-a7b49c012e",
@@ -1261,32 +1275,32 @@
       "ended_at": "2027-01-01T01:05:49+00:00"
     },
     {
-      "id": "step-8f4c6cccd4",
+      "id": "step-cc27aedab0",
       "run_id": "run-20270101-010514-740d",
-      "seat_id": "qa_arabic",
-      "seat_name": "مدقق عربي واتجاه",
-      "role": "لغة وRTL",
-      "task": "مراجعة ملفات: ٢) اختبار الاستجابة على عينة نصية",
-      "tokens": 2084,
+      "seat_id": "qa_mobile",
+      "seat_name": "مختبر موبايل",
+      "role": "اختبار على الأجهزة",
+      "task": "مراجعة ملفات: ١) تحميل موديل Llama 3.1 8B",
+      "tokens": 2043,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2027-01-01T01:05:39+00:00",
-      "ended_at": "2027-01-01T01:05:56+00:00"
+      "ended_at": "2027-01-01T01:05:45+00:00"
     },
     {
-      "id": "step-3375893d4a",
+      "id": "step-23a8bbb0ac",
       "run_id": "run-20270101-010514-740d",
-      "seat_id": "a11y",
-      "seat_name": "مدقق إتاحة",
-      "role": "استخدام لكل الناس",
-      "task": "مرشح 1: ٣) قياس أداء الموديل واستهلاك الموارد",
-      "tokens": 2239,
+      "seat_id": "perf",
+      "seat_name": "مهندس أداء",
+      "role": "سرعة وتحميل",
+      "task": "مرشح 1: ٢) اختبار الاستجابة على عينة نصية",
+      "tokens": 2158,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2027-01-01T01:05:18+00:00",
-      "ended_at": "2027-01-01T01:05:39+00:00"
+      "ended_at": "2027-01-01T01:05:34+00:00"
     },
     {
       "id": "step-4aa0a971c1",
@@ -1303,18 +1317,18 @@
       "ended_at": "2027-01-01T01:05:28+00:00"
     },
     {
-      "id": "step-23a8bbb0ac",
+      "id": "step-3375893d4a",
       "run_id": "run-20270101-010514-740d",
-      "seat_id": "perf",
-      "seat_name": "مهندس أداء",
-      "role": "سرعة وتحميل",
-      "task": "مرشح 1: ٢) اختبار الاستجابة على عينة نصية",
-      "tokens": 2158,
+      "seat_id": "a11y",
+      "seat_name": "مدقق إتاحة",
+      "role": "استخدام لكل الناس",
+      "task": "مرشح 1: ٣) قياس أداء الموديل واستهلاك الموارد",
+      "tokens": 2239,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2027-01-01T01:05:18+00:00",
-      "ended_at": "2027-01-01T01:05:34+00:00"
+      "ended_at": "2027-01-01T01:05:39+00:00"
     },
     {
       "id": "step-7cf402819f",
@@ -1345,18 +1359,18 @@
       "ended_at": "2027-01-01T01:05:13+00:00"
     },
     {
-      "id": "step-ad3cb133e8",
+      "id": "step-6cce07343e",
       "run_id": "run-20270101-010433-87ae",
-      "seat_id": "qa_mobile",
-      "seat_name": "مختبر موبايل",
-      "role": "اختبار على الأجهزة",
-      "task": "مراجعة ملفات: ١) تحميل وتثبيت أداة Ollama",
-      "tokens": 1913,
+      "seat_id": "product",
+      "seat_name": "مدير المنتج",
+      "role": "المراجعة اليومية",
+      "task": "مراجعة ملفات: ٣) اختبار الأمان والخصوصية بدون إنترنت",
+      "tokens": 1976,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2027-01-01T01:04:53+00:00",
-      "ended_at": "2027-01-01T01:04:59+00:00"
+      "ended_at": "2027-01-01T01:05:09+00:00"
     },
     {
       "id": "step-33cf0247db",
@@ -1373,32 +1387,32 @@
       "ended_at": "2027-01-01T01:05:04+00:00"
     },
     {
-      "id": "step-6cce07343e",
+      "id": "step-ad3cb133e8",
       "run_id": "run-20270101-010433-87ae",
-      "seat_id": "product",
-      "seat_name": "مدير المنتج",
-      "role": "المراجعة اليومية",
-      "task": "مراجعة ملفات: ٣) اختبار الأمان والخصوصية بدون إنترنت",
-      "tokens": 1976,
+      "seat_id": "qa_mobile",
+      "seat_name": "مختبر موبايل",
+      "role": "اختبار على الأجهزة",
+      "task": "مراجعة ملفات: ١) تحميل وتثبيت أداة Ollama",
+      "tokens": 1913,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2027-01-01T01:04:53+00:00",
-      "ended_at": "2027-01-01T01:05:09+00:00"
+      "ended_at": "2027-01-01T01:04:59+00:00"
     },
     {
-      "id": "step-64e583a5f0",
+      "id": "step-bfa8e8fb77",
       "run_id": "run-20270101-010433-87ae",
-      "seat_id": "automation",
-      "seat_name": "مهندس أتمتة",
-      "role": "ربط الأدوات والوكلاء",
-      "task": "مرشح 1: ٢) تشغيل موديل خفيف محلياً",
-      "tokens": 2438,
+      "seat_id": "a11y",
+      "seat_name": "مدقق إتاحة",
+      "role": "استخدام لكل الناس",
+      "task": "مرشح 1: ٣) اختبار الأمان والخصوصية بدون إنترنت",
+      "tokens": 2066,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2027-01-01T01:04:38+00:00",
-      "ended_at": "2027-01-01T01:04:49+00:00"
+      "ended_at": "2027-01-01T01:04:43+00:00"
     },
     {
       "id": "step-99e0f166ca",
@@ -1415,18 +1429,18 @@
       "ended_at": "2027-01-01T01:04:53+00:00"
     },
     {
-      "id": "step-bfa8e8fb77",
+      "id": "step-64e583a5f0",
       "run_id": "run-20270101-010433-87ae",
-      "seat_id": "a11y",
-      "seat_name": "مدقق إتاحة",
-      "role": "استخدام لكل الناس",
-      "task": "مرشح 1: ٣) اختبار الأمان والخصوصية بدون إنترنت",
-      "tokens": 2066,
+      "seat_id": "automation",
+      "seat_name": "مهندس أتمتة",
+      "role": "ربط الأدوات والوكلاء",
+      "task": "مرشح 1: ٢) تشغيل موديل خفيف محلياً",
+      "tokens": 2438,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2027-01-01T01:04:38+00:00",
-      "ended_at": "2027-01-01T01:04:43+00:00"
+      "ended_at": "2027-01-01T01:04:49+00:00"
     },
     {
       "id": "step-9194f4e518",
@@ -1457,20 +1471,6 @@
       "ended_at": "2027-01-01T01:04:33+00:00"
     },
     {
-      "id": "step-c59f3e5cb8",
-      "run_id": "run-20270101-010318-b273",
-      "seat_id": "qa_mobile",
-      "seat_name": "مختبر موبايل",
-      "role": "اختبار على الأجهزة",
-      "task": "مراجعة ملفات: ١) كتابة سكربت البحث",
-      "tokens": 1277,
-      "mode": "live",
-      "model": "gemini-3.5-flash-lite",
-      "status": "done",
-      "started_at": "2027-01-01T01:04:18+00:00",
-      "ended_at": "2027-01-01T01:04:24+00:00"
-    },
-    {
       "id": "step-fd513099f0",
       "run_id": "run-20270101-010318-b273",
       "seat_id": "qa_arabic",
@@ -1483,6 +1483,20 @@
       "status": "done",
       "started_at": "2027-01-01T01:04:18+00:00",
       "ended_at": "2027-01-01T01:04:28+00:00"
+    },
+    {
+      "id": "step-c59f3e5cb8",
+      "run_id": "run-20270101-010318-b273",
+      "seat_id": "qa_mobile",
+      "seat_name": "مختبر موبايل",
+      "role": "اختبار على الأجهزة",
+      "task": "مراجعة ملفات: ١) كتابة سكربت البحث",
+      "tokens": 1277,
+      "mode": "live",
+      "model": "gemini-3.5-flash-lite",
+      "status": "done",
+      "started_at": "2027-01-01T01:04:18+00:00",
+      "ended_at": "2027-01-01T01:04:24+00:00"
     },
     {
       "id": "step-a447b04443",
@@ -1499,20 +1513,6 @@
       "ended_at": "2027-01-01T01:04:18+00:00"
     },
     {
-      "id": "step-7971d80a87",
-      "run_id": "run-20270101-010318-b273",
-      "seat_id": "qa_arabic",
-      "seat_name": "مدقق عربي واتجاه",
-      "role": "لغة وRTL",
-      "task": "مراجعة ملفات: ٢) مراجعة نتائج السكربت",
-      "tokens": 1406,
-      "mode": "live",
-      "model": "gemini-3.5-flash-lite",
-      "status": "done",
-      "started_at": "2027-01-01T01:04:04+00:00",
-      "ended_at": "2027-01-01T01:04:08+00:00"
-    },
-    {
       "id": "step-c8ad1404d4",
       "run_id": "run-20270101-010318-b273",
       "seat_id": "qa_mobile",
@@ -1525,6 +1525,20 @@
       "status": "done",
       "started_at": "2027-01-01T01:04:04+00:00",
       "ended_at": "2027-01-01T01:04:13+00:00"
+    },
+    {
+      "id": "step-7971d80a87",
+      "run_id": "run-20270101-010318-b273",
+      "seat_id": "qa_arabic",
+      "seat_name": "مدقق عربي واتجاه",
+      "role": "لغة وRTL",
+      "task": "مراجعة ملفات: ٢) مراجعة نتائج السكربت",
+      "tokens": 1406,
+      "mode": "live",
+      "model": "gemini-3.5-flash-lite",
+      "status": "done",
+      "started_at": "2027-01-01T01:04:04+00:00",
+      "ended_at": "2027-01-01T01:04:08+00:00"
     },
     {
       "id": "step-351342d793",
@@ -1541,20 +1555,6 @@
       "ended_at": "2027-01-01T01:04:03+00:00"
     },
     {
-      "id": "step-8946d090c9",
-      "run_id": "run-20270101-010318-b273",
-      "seat_id": "qa_mobile",
-      "seat_name": "مختبر موبايل",
-      "role": "اختبار على الأجهزة",
-      "task": "مراجعة ملفات: ١) كتابة سكربت البحث",
-      "tokens": 1255,
-      "mode": "live",
-      "model": "gemini-3.5-flash-lite",
-      "status": "done",
-      "started_at": "2027-01-01T01:03:48+00:00",
-      "ended_at": "2027-01-01T01:03:53+00:00"
-    },
-    {
       "id": "step-ce77e5c187",
       "run_id": "run-20270101-010318-b273",
       "seat_id": "qa_arabic",
@@ -1567,6 +1567,20 @@
       "status": "done",
       "started_at": "2027-01-01T01:03:48+00:00",
       "ended_at": "2027-01-01T01:03:58+00:00"
+    },
+    {
+      "id": "step-8946d090c9",
+      "run_id": "run-20270101-010318-b273",
+      "seat_id": "qa_mobile",
+      "seat_name": "مختبر موبايل",
+      "role": "اختبار على الأجهزة",
+      "task": "مراجعة ملفات: ١) كتابة سكربت البحث",
+      "tokens": 1255,
+      "mode": "live",
+      "model": "gemini-3.5-flash-lite",
+      "status": "done",
+      "started_at": "2027-01-01T01:03:48+00:00",
+      "ended_at": "2027-01-01T01:03:53+00:00"
     },
     {
       "id": "step-efb506fa1d",
@@ -1583,20 +1597,6 @@
       "ended_at": "2027-01-01T01:03:48+00:00"
     },
     {
-      "id": "step-b2ec85f9a5",
-      "run_id": "run-20270101-010318-b273",
-      "seat_id": "qa_arabic",
-      "seat_name": "مدقق عربي واتجاه",
-      "role": "لغة وRTL",
-      "task": "مراجعة ملفات: ٢) مراجعة نتائج السكربت",
-      "tokens": 1393,
-      "mode": "live",
-      "model": "gemini-3.5-flash-lite",
-      "status": "done",
-      "started_at": "2027-01-01T01:03:33+00:00",
-      "ended_at": "2027-01-01T01:03:38+00:00"
-    },
-    {
       "id": "step-5715f1144e",
       "run_id": "run-20270101-010318-b273",
       "seat_id": "qa_mobile",
@@ -1611,18 +1611,18 @@
       "ended_at": "2027-01-01T01:03:43+00:00"
     },
     {
-      "id": "step-0877fcbb3d",
+      "id": "step-b2ec85f9a5",
       "run_id": "run-20270101-010318-b273",
-      "seat_id": "automation",
-      "seat_name": "مهندس أتمتة",
-      "role": "ربط الأدوات والوكلاء",
-      "task": "مرشح 1: ١) كتابة سكربت البحث",
-      "tokens": 2376,
+      "seat_id": "qa_arabic",
+      "seat_name": "مدقق عربي واتجاه",
+      "role": "لغة وRTL",
+      "task": "مراجعة ملفات: ٢) مراجعة نتائج السكربت",
+      "tokens": 1393,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
-      "started_at": "2027-01-01T01:03:23+00:00",
-      "ended_at": "2027-01-01T01:03:33+00:00"
+      "started_at": "2027-01-01T01:03:33+00:00",
+      "ended_at": "2027-01-01T01:03:38+00:00"
     },
     {
       "id": "step-9af2d1a4a2",
@@ -1637,6 +1637,20 @@
       "status": "done",
       "started_at": "2027-01-01T01:03:23+00:00",
       "ended_at": "2027-01-01T01:03:29+00:00"
+    },
+    {
+      "id": "step-0877fcbb3d",
+      "run_id": "run-20270101-010318-b273",
+      "seat_id": "automation",
+      "seat_name": "مهندس أتمتة",
+      "role": "ربط الأدوات والوكلاء",
+      "task": "مرشح 1: ١) كتابة سكربت البحث",
+      "tokens": 2376,
+      "mode": "live",
+      "model": "gemini-3.5-flash-lite",
+      "status": "done",
+      "started_at": "2027-01-01T01:03:23+00:00",
+      "ended_at": "2027-01-01T01:03:33+00:00"
     },
     {
       "id": "step-19c1577ed1",
@@ -1667,18 +1681,18 @@
       "ended_at": "2027-01-01T01:03:18+00:00"
     },
     {
-      "id": "step-01c11f83e8",
+      "id": "step-1dce032457",
       "run_id": "run-20270101-010239-c4b4",
-      "seat_id": "product",
-      "seat_name": "مدير المنتج",
-      "role": "المراجعة اليومية",
-      "task": "مراجعة ملفات: اختبار جودة الإجابات",
-      "tokens": 2128,
+      "seat_id": "qa_mobile",
+      "seat_name": "مختبر موبايل",
+      "role": "اختبار على الأجهزة",
+      "task": "مراجعة ملفات: تحميل الموديل محلياً",
+      "tokens": 2151,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2027-01-01T01:02:59+00:00",
-      "ended_at": "2027-01-01T01:03:04+00:00"
+      "ended_at": "2027-01-01T01:03:14+00:00"
     },
     {
       "id": "step-401f446240",
@@ -1695,32 +1709,32 @@
       "ended_at": "2027-01-01T01:03:08+00:00"
     },
     {
-      "id": "step-1dce032457",
+      "id": "step-01c11f83e8",
       "run_id": "run-20270101-010239-c4b4",
-      "seat_id": "qa_mobile",
-      "seat_name": "مختبر موبايل",
-      "role": "اختبار على الأجهزة",
-      "task": "مراجعة ملفات: تحميل الموديل محلياً",
-      "tokens": 2151,
+      "seat_id": "product",
+      "seat_name": "مدير المنتج",
+      "role": "المراجعة اليومية",
+      "task": "مراجعة ملفات: اختبار جودة الإجابات",
+      "tokens": 2128,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2027-01-01T01:02:59+00:00",
-      "ended_at": "2027-01-01T01:03:14+00:00"
+      "ended_at": "2027-01-01T01:03:04+00:00"
     },
     {
-      "id": "step-e1c48a931e",
+      "id": "step-6a6d082894",
       "run_id": "run-20270101-010239-c4b4",
-      "seat_id": "sources",
-      "seat_name": "باحث مصادر",
-      "role": "مصادر وحقوق",
-      "task": "مرشح 1: اختبار جودة الإجابات",
-      "tokens": 2708,
+      "seat_id": "custom",
+      "seat_name": "مهندس اختبار آلي",
+      "role": "فحص بيتكرر لوحده",
+      "task": "مرشح 1: فحص استهلاك الموارد",
+      "tokens": 2549,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2027-01-01T01:02:43+00:00",
-      "ended_at": "2027-01-01T01:02:49+00:00"
+      "ended_at": "2027-01-01T01:02:59+00:00"
     },
     {
       "id": "step-282ee946ae",
@@ -1737,18 +1751,18 @@
       "ended_at": "2027-01-01T01:02:54+00:00"
     },
     {
-      "id": "step-6a6d082894",
+      "id": "step-e1c48a931e",
       "run_id": "run-20270101-010239-c4b4",
-      "seat_id": "custom",
-      "seat_name": "مهندس اختبار آلي",
-      "role": "فحص بيتكرر لوحده",
-      "task": "مرشح 1: فحص استهلاك الموارد",
-      "tokens": 2549,
+      "seat_id": "sources",
+      "seat_name": "باحث مصادر",
+      "role": "مصادر وحقوق",
+      "task": "مرشح 1: اختبار جودة الإجابات",
+      "tokens": 2708,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2027-01-01T01:02:43+00:00",
-      "ended_at": "2027-01-01T01:02:59+00:00"
+      "ended_at": "2027-01-01T01:02:49+00:00"
     },
     {
       "id": "step-15a0af4575",
@@ -1849,18 +1863,18 @@
       "ended_at": "2027-01-01T01:02:15+00:00"
     },
     {
-      "id": "step-6e5f70a37e",
+      "id": "step-cf5a974c3d",
       "run_id": "run-20270101-010031-d274",
-      "seat_id": "product",
-      "seat_name": "مدير المنتج",
-      "role": "المراجعة اليومية",
-      "task": "مراجعة ملفات: اختبار بنية العمل",
-      "tokens": 1405,
+      "seat_id": "qa_mobile",
+      "seat_name": "مختبر موبايل",
+      "role": "اختبار على الأجهزة",
+      "task": "مراجعة ملفات: مراجعة ترخيص جيثب",
+      "tokens": 1816,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2027-01-01T01:01:56+00:00",
-      "ended_at": "2027-01-01T01:01:58+00:00"
+      "ended_at": "2027-01-01T01:02:10+00:00"
     },
     {
       "id": "step-073e7e8a2d",
@@ -1877,18 +1891,18 @@
       "ended_at": "2027-01-01T01:02:14+00:00"
     },
     {
-      "id": "step-cf5a974c3d",
+      "id": "step-6e5f70a37e",
       "run_id": "run-20270101-010031-d274",
-      "seat_id": "qa_mobile",
-      "seat_name": "مختبر موبايل",
-      "role": "اختبار على الأجهزة",
-      "task": "مراجعة ملفات: مراجعة ترخيص جيثب",
-      "tokens": 1816,
+      "seat_id": "product",
+      "seat_name": "مدير المنتج",
+      "role": "المراجعة اليومية",
+      "task": "مراجعة ملفات: اختبار بنية العمل",
+      "tokens": 1405,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2027-01-01T01:01:56+00:00",
-      "ended_at": "2027-01-01T01:02:10+00:00"
+      "ended_at": "2027-01-01T01:01:58+00:00"
     },
     {
       "id": "step-5b19067fcd",
@@ -1947,18 +1961,18 @@
       "ended_at": "2027-01-01T01:01:44+00:00"
     },
     {
-      "id": "step-8a1cce9bc9",
+      "id": "step-d02e89d0d4",
       "run_id": "run-20270101-010031-d274",
-      "seat_id": "qa_mobile",
-      "seat_name": "مختبر موبايل",
-      "role": "اختبار على الأجهزة",
-      "task": "مراجعة ملفات: مراجعة ترخيص جيثب",
-      "tokens": 1748,
+      "seat_id": "qa_arabic",
+      "seat_name": "مدقق عربي واتجاه",
+      "role": "لغة وRTL",
+      "task": "مراجعة ملفات: إنشاء السكريبت التجريبي",
+      "tokens": 1340,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2027-01-01T01:01:30+00:00",
-      "ended_at": "2027-01-01T01:01:35+00:00"
+      "ended_at": "2027-01-01T01:01:43+00:00"
     },
     {
       "id": "step-d306c68e40",
@@ -1975,18 +1989,18 @@
       "ended_at": "2027-01-01T01:01:41+00:00"
     },
     {
-      "id": "step-d02e89d0d4",
+      "id": "step-8a1cce9bc9",
       "run_id": "run-20270101-010031-d274",
-      "seat_id": "qa_arabic",
-      "seat_name": "مدقق عربي واتجاه",
-      "role": "لغة وRTL",
-      "task": "مراجعة ملفات: إنشاء السكريبت التجريبي",
-      "tokens": 1340,
+      "seat_id": "qa_mobile",
+      "seat_name": "مختبر موبايل",
+      "role": "اختبار على الأجهزة",
+      "task": "مراجعة ملفات: مراجعة ترخيص جيثب",
+      "tokens": 1748,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2027-01-01T01:01:30+00:00",
-      "ended_at": "2027-01-01T01:01:43+00:00"
+      "ended_at": "2027-01-01T01:01:35+00:00"
     },
     {
       "id": "step-2ecfb1050e",
@@ -2045,18 +2059,18 @@
       "ended_at": "2027-01-01T01:01:20+00:00"
     },
     {
-      "id": "step-d129341c15",
+      "id": "step-4e1f5afc4c",
       "run_id": "run-20270101-010031-d274",
-      "seat_id": "product",
-      "seat_name": "مدير المنتج",
-      "role": "المراجعة اليومية",
-      "task": "مراجعة ملفات: اختبار بنية العمل",
-      "tokens": 1333,
+      "seat_id": "qa_mobile",
+      "seat_name": "مختبر موبايل",
+      "role": "اختبار على الأجهزة",
+      "task": "مراجعة ملفات: مراجعة ترخيص جيثب",
+      "tokens": 1623,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2027-01-01T01:00:54+00:00",
-      "ended_at": "2027-01-01T01:00:59+00:00"
+      "ended_at": "2027-01-01T01:01:07+00:00"
     },
     {
       "id": "step-ce17245ee8",
@@ -2073,32 +2087,32 @@
       "ended_at": "2027-01-01T01:01:03+00:00"
     },
     {
-      "id": "step-4e1f5afc4c",
+      "id": "step-d129341c15",
       "run_id": "run-20270101-010031-d274",
-      "seat_id": "qa_mobile",
-      "seat_name": "مختبر موبايل",
-      "role": "اختبار على الأجهزة",
-      "task": "مراجعة ملفات: مراجعة ترخيص جيثب",
-      "tokens": 1623,
+      "seat_id": "product",
+      "seat_name": "مدير المنتج",
+      "role": "المراجعة اليومية",
+      "task": "مراجعة ملفات: اختبار بنية العمل",
+      "tokens": 1333,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2027-01-01T01:00:54+00:00",
-      "ended_at": "2027-01-01T01:01:07+00:00"
+      "ended_at": "2027-01-01T01:00:59+00:00"
     },
     {
-      "id": "step-7730a1c837",
+      "id": "step-1dea4fae44",
       "run_id": "run-20270101-010031-d274",
-      "seat_id": "automation",
-      "seat_name": "مهندس أتمتة",
-      "role": "ربط الأدوات والوكلاء",
-      "task": "مرشح 1: إنشاء السكريبت التجريبي",
-      "tokens": 2327,
+      "seat_id": "sources",
+      "seat_name": "باحث مصادر",
+      "role": "مصادر وحقوق",
+      "task": "مرشح 1: مراجعة ترخيص جيثب",
+      "tokens": 2567,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2027-01-01T01:00:38+00:00",
-      "ended_at": "2027-01-01T01:00:54+00:00"
+      "ended_at": "2027-01-01T01:00:46+00:00"
     },
     {
       "id": "step-2a735e1ded",
@@ -2115,18 +2129,18 @@
       "ended_at": "2027-01-01T01:00:43+00:00"
     },
     {
-      "id": "step-1dea4fae44",
+      "id": "step-7730a1c837",
       "run_id": "run-20270101-010031-d274",
-      "seat_id": "sources",
-      "seat_name": "باحث مصادر",
-      "role": "مصادر وحقوق",
-      "task": "مرشح 1: مراجعة ترخيص جيثب",
-      "tokens": 2567,
+      "seat_id": "automation",
+      "seat_name": "مهندس أتمتة",
+      "role": "ربط الأدوات والوكلاء",
+      "task": "مرشح 1: إنشاء السكريبت التجريبي",
+      "tokens": 2327,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2027-01-01T01:00:38+00:00",
-      "ended_at": "2027-01-01T01:00:46+00:00"
+      "ended_at": "2027-01-01T01:00:54+00:00"
     },
     {
       "id": "step-938cdb6324",
@@ -2157,18 +2171,18 @@
       "ended_at": "2027-01-01T00:14:38+00:00"
     },
     {
-      "id": "step-a9e1a1f643",
+      "id": "step-661e3e0653",
       "run_id": "run-20270101-000412-2e7f",
-      "seat_id": "reviewer",
-      "seat_name": "بوابة الجودة",
-      "role": "تراجع كل تسليم",
-      "task": "مراجعة ملفات: ١) إعداد وصف الوظيفة",
-      "tokens": 1893,
+      "seat_id": "product",
+      "seat_name": "مدير المنتج",
+      "role": "المراجعة اليومية",
+      "task": "مراجعة ملفات: ٣) مراجعة السجلات المالية والتشغيلية",
+      "tokens": 2414,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2027-01-01T00:14:12+00:00",
-      "ended_at": "2027-01-01T00:14:34+00:00"
+      "ended_at": "2027-01-01T00:14:19+00:00"
     },
     {
       "id": "step-6de1b51c9e",
@@ -2185,18 +2199,18 @@
       "ended_at": "2027-01-01T00:14:24+00:00"
     },
     {
-      "id": "step-661e3e0653",
+      "id": "step-a9e1a1f643",
       "run_id": "run-20270101-000412-2e7f",
-      "seat_id": "product",
-      "seat_name": "مدير المنتج",
-      "role": "المراجعة اليومية",
-      "task": "مراجعة ملفات: ٣) مراجعة السجلات المالية والتشغيلية",
-      "tokens": 2414,
+      "seat_id": "reviewer",
+      "seat_name": "بوابة الجودة",
+      "role": "تراجع كل تسليم",
+      "task": "مراجعة ملفات: ١) إعداد وصف الوظيفة",
+      "tokens": 1893,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2027-01-01T00:14:12+00:00",
-      "ended_at": "2027-01-01T00:14:19+00:00"
+      "ended_at": "2027-01-01T00:14:34+00:00"
     },
     {
       "id": "step-4f240e9add",
@@ -2255,18 +2269,18 @@
       "ended_at": "2027-01-01T00:12:27+00:00"
     },
     {
-      "id": "step-e0fed801d7",
+      "id": "step-fb3b76c9d4",
       "run_id": "run-20270101-000412-2e7f",
-      "seat_id": "reviewer",
-      "seat_name": "بوابة الجودة",
-      "role": "تراجع كل تسليم",
-      "task": "مراجعة ملفات: ١) إعداد وصف الوظيفة",
-      "tokens": 1876,
+      "seat_id": "qa_arabic",
+      "seat_name": "مدقق عربي واتجاه",
+      "role": "لغة وRTL",
+      "task": "مراجعة ملفات: ٢) تجهيز خطة مقاييس الأداء",
+      "tokens": 2422,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2027-01-01T00:12:07+00:00",
-      "ended_at": "2027-01-01T00:12:24+00:00"
+      "ended_at": "2027-01-01T00:12:12+00:00"
     },
     {
       "id": "step-6f313ec379",
@@ -2283,18 +2297,18 @@
       "ended_at": "2027-01-01T00:12:18+00:00"
     },
     {
-      "id": "step-fb3b76c9d4",
+      "id": "step-e0fed801d7",
       "run_id": "run-20270101-000412-2e7f",
-      "seat_id": "qa_arabic",
-      "seat_name": "مدقق عربي واتجاه",
-      "role": "لغة وRTL",
-      "task": "مراجعة ملفات: ٢) تجهيز خطة مقاييس الأداء",
-      "tokens": 2422,
+      "seat_id": "reviewer",
+      "seat_name": "بوابة الجودة",
+      "role": "تراجع كل تسليم",
+      "task": "مراجعة ملفات: ١) إعداد وصف الوظيفة",
+      "tokens": 1876,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2027-01-01T00:12:07+00:00",
-      "ended_at": "2027-01-01T00:12:12+00:00"
+      "ended_at": "2027-01-01T00:12:24+00:00"
     },
     {
       "id": "step-9d5f924466",
@@ -2451,18 +2465,18 @@
       "ended_at": "2027-01-01T00:07:23+00:00"
     },
     {
-      "id": "step-74d00140b3",
+      "id": "step-383abf388f",
       "run_id": "run-20270101-000412-2e7f",
-      "seat_id": "qa_arabic",
-      "seat_name": "مدقق عربي واتجاه",
-      "role": "لغة وRTL",
-      "task": "مراجعة ملفات: ٢) تجهيز خطة مقاييس الأداء",
-      "tokens": 2415,
+      "seat_id": "product",
+      "seat_name": "مدير المنتج",
+      "role": "المراجعة اليومية",
+      "task": "مراجعة ملفات: ٣) مراجعة السجلات المالية والتشغيلية",
+      "tokens": 2431,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2027-01-01T00:07:04+00:00",
-      "ended_at": "2027-01-01T00:07:19+00:00"
+      "ended_at": "2027-01-01T00:07:10+00:00"
     },
     {
       "id": "step-e496e85052",
@@ -2479,18 +2493,18 @@
       "ended_at": "2027-01-01T00:07:14+00:00"
     },
     {
-      "id": "step-383abf388f",
+      "id": "step-74d00140b3",
       "run_id": "run-20270101-000412-2e7f",
-      "seat_id": "product",
-      "seat_name": "مدير المنتج",
-      "role": "المراجعة اليومية",
-      "task": "مراجعة ملفات: ٣) مراجعة السجلات المالية والتشغيلية",
-      "tokens": 2431,
+      "seat_id": "qa_arabic",
+      "seat_name": "مدقق عربي واتجاه",
+      "role": "لغة وRTL",
+      "task": "مراجعة ملفات: ٢) تجهيز خطة مقاييس الأداء",
+      "tokens": 2415,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2027-01-01T00:07:04+00:00",
-      "ended_at": "2027-01-01T00:07:10+00:00"
+      "ended_at": "2027-01-01T00:07:19+00:00"
     },
     {
       "id": "step-efb0fc4c39",
@@ -2647,18 +2661,18 @@
       "ended_at": "2027-01-01T00:04:52+00:00"
     },
     {
-      "id": "step-d3a0297115",
+      "id": "step-b3a15b8cda",
       "run_id": "run-20270101-000412-2e7f",
-      "seat_id": "product",
-      "seat_name": "مدير المنتج",
-      "role": "المراجعة اليومية",
-      "task": "مراجعة ملفات: ٣) مراجعة السجلات المالية والتشغيلية",
-      "tokens": 2029,
+      "seat_id": "qa_arabic",
+      "seat_name": "مدقق عربي واتجاه",
+      "role": "لغة وRTL",
+      "task": "مراجعة ملفات: ٢) تجهيز خطة مقاييس الأداء",
+      "tokens": 1979,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2027-01-01T00:04:32+00:00",
-      "ended_at": "2027-01-01T00:04:47+00:00"
+      "ended_at": "2027-01-01T00:04:37+00:00"
     },
     {
       "id": "step-21eba8eab7",
@@ -2675,32 +2689,32 @@
       "ended_at": "2027-01-01T00:04:42+00:00"
     },
     {
-      "id": "step-b3a15b8cda",
+      "id": "step-d3a0297115",
       "run_id": "run-20270101-000412-2e7f",
-      "seat_id": "qa_arabic",
-      "seat_name": "مدقق عربي واتجاه",
-      "role": "لغة وRTL",
-      "task": "مراجعة ملفات: ٢) تجهيز خطة مقاييس الأداء",
-      "tokens": 1979,
+      "seat_id": "product",
+      "seat_name": "مدير المنتج",
+      "role": "المراجعة اليومية",
+      "task": "مراجعة ملفات: ٣) مراجعة السجلات المالية والتشغيلية",
+      "tokens": 2029,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2027-01-01T00:04:32+00:00",
-      "ended_at": "2027-01-01T00:04:37+00:00"
+      "ended_at": "2027-01-01T00:04:47+00:00"
     },
     {
-      "id": "step-e5158cc4d0",
+      "id": "step-beedbadb40",
       "run_id": "run-20270101-000412-2e7f",
-      "seat_id": "accountant",
-      "seat_name": "محاسب ومتابع فلوس",
-      "role": "إيراد ومصروف",
-      "task": "مرشح 1: ٣) مراجعة السجلات المالية والتشغيلية",
-      "tokens": 2341,
+      "seat_id": "orchestrator",
+      "seat_name": "مدير المشاريع",
+      "role": "يستلم الطلب ويقسّمه",
+      "task": "مرشح 1: ١) إعداد وصف الوظيفة",
+      "tokens": 2250,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2027-01-01T00:04:17+00:00",
-      "ended_at": "2027-01-01T00:04:23+00:00"
+      "ended_at": "2027-01-01T00:04:27+00:00"
     },
     {
       "id": "step-37d129c6b6",
@@ -2717,18 +2731,18 @@
       "ended_at": "2027-01-01T00:04:32+00:00"
     },
     {
-      "id": "step-beedbadb40",
+      "id": "step-e5158cc4d0",
       "run_id": "run-20270101-000412-2e7f",
-      "seat_id": "orchestrator",
-      "seat_name": "مدير المشاريع",
-      "role": "يستلم الطلب ويقسّمه",
-      "task": "مرشح 1: ١) إعداد وصف الوظيفة",
-      "tokens": 2250,
+      "seat_id": "accountant",
+      "seat_name": "محاسب ومتابع فلوس",
+      "role": "إيراد ومصروف",
+      "task": "مرشح 1: ٣) مراجعة السجلات المالية والتشغيلية",
+      "tokens": 2341,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2027-01-01T00:04:17+00:00",
-      "ended_at": "2027-01-01T00:04:27+00:00"
+      "ended_at": "2027-01-01T00:04:23+00:00"
     },
     {
       "id": "step-5f339b4235",
@@ -2787,18 +2801,18 @@
       "ended_at": "2027-01-01T00:04:02+00:00"
     },
     {
-      "id": "step-07866e6c30",
+      "id": "step-7445108e1c",
       "run_id": "run-20270101-000028-dd1c",
-      "seat_id": "qa_arabic",
-      "seat_name": "مدقق عربي واتجاه",
-      "role": "لغة وRTL",
-      "task": "مراجعة ملفات: ٢) تجربة موديل Flash-Lite على مهمة تجريبية",
+      "seat_id": "reviewer",
+      "seat_name": "بوابة الجودة",
+      "role": "تراجع كل تسليم",
+      "task": "مراجعة ملفات: ١) فحص صفحة الموديلات في Google AI Studio",
       "tokens": 0,
       "mode": "live",
       "model": "",
       "status": "failed",
       "started_at": "2027-01-01T00:03:42+00:00",
-      "ended_at": "2027-01-01T00:03:58+00:00"
+      "ended_at": "2027-01-01T00:03:47+00:00"
     },
     {
       "id": "step-806bdb4bed",
@@ -2815,18 +2829,18 @@
       "ended_at": "2027-01-01T00:03:52+00:00"
     },
     {
-      "id": "step-7445108e1c",
+      "id": "step-07866e6c30",
       "run_id": "run-20270101-000028-dd1c",
-      "seat_id": "reviewer",
-      "seat_name": "بوابة الجودة",
-      "role": "تراجع كل تسليم",
-      "task": "مراجعة ملفات: ١) فحص صفحة الموديلات في Google AI Studio",
+      "seat_id": "qa_arabic",
+      "seat_name": "مدقق عربي واتجاه",
+      "role": "لغة وRTL",
+      "task": "مراجعة ملفات: ٢) تجربة موديل Flash-Lite على مهمة تجريبية",
       "tokens": 0,
       "mode": "live",
       "model": "",
       "status": "failed",
       "started_at": "2027-01-01T00:03:42+00:00",
-      "ended_at": "2027-01-01T00:03:47+00:00"
+      "ended_at": "2027-01-01T00:03:58+00:00"
     },
     {
       "id": "step-1834d663e7",
@@ -2927,18 +2941,18 @@
       "ended_at": "2027-01-01T00:03:13+00:00"
     },
     {
-      "id": "step-597f1be592",
+      "id": "step-6422394093",
       "run_id": "run-20270101-000028-dd1c",
-      "seat_id": "qa_arabic",
-      "seat_name": "مدقق عربي واتجاه",
-      "role": "لغة وRTL",
-      "task": "مراجعة ملفات: ٢) تجربة موديل Flash-Lite على مهمة تجريبية",
+      "seat_id": "reviewer",
+      "seat_name": "بوابة الجودة",
+      "role": "تراجع كل تسليم",
+      "task": "مراجعة ملفات: ١) فحص صفحة الموديلات في Google AI Studio",
       "tokens": 0,
       "mode": "live",
       "model": "",
       "status": "failed",
       "started_at": "2027-01-01T00:02:52+00:00",
-      "ended_at": "2027-01-01T00:03:07+00:00"
+      "ended_at": "2027-01-01T00:02:58+00:00"
     },
     {
       "id": "step-eb0ec27ba8",
@@ -2955,18 +2969,18 @@
       "ended_at": "2027-01-01T00:03:02+00:00"
     },
     {
-      "id": "step-6422394093",
+      "id": "step-597f1be592",
       "run_id": "run-20270101-000028-dd1c",
-      "seat_id": "reviewer",
-      "seat_name": "بوابة الجودة",
-      "role": "تراجع كل تسليم",
-      "task": "مراجعة ملفات: ١) فحص صفحة الموديلات في Google AI Studio",
+      "seat_id": "qa_arabic",
+      "seat_name": "مدقق عربي واتجاه",
+      "role": "لغة وRTL",
+      "task": "مراجعة ملفات: ٢) تجربة موديل Flash-Lite على مهمة تجريبية",
       "tokens": 0,
       "mode": "live",
       "model": "",
       "status": "failed",
       "started_at": "2027-01-01T00:02:52+00:00",
-      "ended_at": "2027-01-01T00:02:58+00:00"
+      "ended_at": "2027-01-01T00:03:07+00:00"
     },
     {
       "id": "step-275582568f",
@@ -3095,18 +3109,18 @@
       "ended_at": "2027-01-01T00:02:19+00:00"
     },
     {
-      "id": "step-66700e93af",
+      "id": "step-c2841e1bf6",
       "run_id": "run-20270101-000028-dd1c",
-      "seat_id": "qa_mobile",
-      "seat_name": "مختبر موبايل",
-      "role": "اختبار على الأجهزة",
-      "task": "مراجعة ملفات: ١) فحص صفحة الموديلات في Google AI Studio",
-      "tokens": 0,
+      "seat_id": "product",
+      "seat_name": "مدير المنتج",
+      "role": "المراجعة اليومية",
+      "task": "مراجعة ملفات: ٣) تحديث ملف البيئة وتوثيق التغييرات",
+      "tokens": 2100,
       "mode": "live",
-      "model": "",
-      "status": "failed",
+      "model": "gemini-3.5-flash-lite",
+      "status": "done",
       "started_at": "2027-01-01T00:01:59+00:00",
-      "ended_at": "2027-01-01T00:02:13+00:00"
+      "ended_at": "2027-01-01T00:02:02+00:00"
     },
     {
       "id": "step-32017bda8b",
@@ -3123,18 +3137,18 @@
       "ended_at": "2027-01-01T00:02:07+00:00"
     },
     {
-      "id": "step-c2841e1bf6",
+      "id": "step-66700e93af",
       "run_id": "run-20270101-000028-dd1c",
-      "seat_id": "product",
-      "seat_name": "مدير المنتج",
-      "role": "المراجعة اليومية",
-      "task": "مراجعة ملفات: ٣) تحديث ملف البيئة وتوثيق التغييرات",
-      "tokens": 2100,
+      "seat_id": "qa_mobile",
+      "seat_name": "مختبر موبايل",
+      "role": "اختبار على الأجهزة",
+      "task": "مراجعة ملفات: ١) فحص صفحة الموديلات في Google AI Studio",
+      "tokens": 0,
       "mode": "live",
-      "model": "gemini-3.5-flash-lite",
-      "status": "done",
+      "model": "",
+      "status": "failed",
       "started_at": "2027-01-01T00:01:59+00:00",
-      "ended_at": "2027-01-01T00:02:02+00:00"
+      "ended_at": "2027-01-01T00:02:13+00:00"
     },
     {
       "id": "step-fcb0b66e1d",
@@ -3207,20 +3221,6 @@
       "ended_at": "2027-01-01T00:01:31+00:00"
     },
     {
-      "id": "step-e2ef944cd8",
-      "run_id": "run-20270101-000028-dd1c",
-      "seat_id": "frontend",
-      "seat_name": "مهندس فرونت إند",
-      "role": "واجهات الويب",
-      "task": "تعديل ملف (جولة 1): 06-اللي-محتاج-قرار-محمد.md",
-      "tokens": 0,
-      "mode": "live",
-      "model": "",
-      "status": "failed",
-      "started_at": "2027-01-01T00:01:27+00:00",
-      "ended_at": "2027-01-01T00:01:28+00:00"
-    },
-    {
       "id": "step-625606f9f2",
       "run_id": "run-20270101-000028-dd1c",
       "seat_id": "frontend",
@@ -3233,6 +3233,20 @@
       "status": "failed",
       "started_at": "2027-01-01T00:01:27+00:00",
       "ended_at": "2027-01-01T00:01:27+00:00"
+    },
+    {
+      "id": "step-e2ef944cd8",
+      "run_id": "run-20270101-000028-dd1c",
+      "seat_id": "frontend",
+      "seat_name": "مهندس فرونت إند",
+      "role": "واجهات الويب",
+      "task": "تعديل ملف (جولة 1): 06-اللي-محتاج-قرار-محمد.md",
+      "tokens": 0,
+      "mode": "live",
+      "model": "",
+      "status": "failed",
+      "started_at": "2027-01-01T00:01:27+00:00",
+      "ended_at": "2027-01-01T00:01:28+00:00"
     },
     {
       "id": "step-0a000c156a",
@@ -3305,18 +3319,18 @@
       "ended_at": "2027-01-01T00:01:19+00:00"
     },
     {
-      "id": "step-534ed8f363",
+      "id": "step-dd1e365054",
       "run_id": "run-20270101-000028-dd1c",
-      "seat_id": "qa_arabic",
-      "seat_name": "مدقق عربي واتجاه",
-      "role": "لغة وRTL",
-      "task": "مراجعة ملفات: ٢) تجربة موديل Flash-Lite على مهمة تجريبية",
-      "tokens": 0,
+      "seat_id": "product",
+      "seat_name": "مدير المنتج",
+      "role": "المراجعة اليومية",
+      "task": "مراجعة ملفات: ٣) تحديث ملف البيئة وتوثيق التغييرات",
+      "tokens": 1877,
       "mode": "live",
-      "model": "",
-      "status": "failed",
+      "model": "gemini-3.5-flash-lite",
+      "status": "done",
       "started_at": "2027-01-01T00:00:59+00:00",
-      "ended_at": "2027-01-01T00:01:13+00:00"
+      "ended_at": "2027-01-01T00:01:03+00:00"
     },
     {
       "id": "step-3d8bcf57dd",
@@ -3333,46 +3347,32 @@
       "ended_at": "2027-01-01T00:01:09+00:00"
     },
     {
-      "id": "step-dd1e365054",
+      "id": "step-534ed8f363",
       "run_id": "run-20270101-000028-dd1c",
-      "seat_id": "product",
-      "seat_name": "مدير المنتج",
-      "role": "المراجعة اليومية",
-      "task": "مراجعة ملفات: ٣) تحديث ملف البيئة وتوثيق التغييرات",
-      "tokens": 1877,
+      "seat_id": "qa_arabic",
+      "seat_name": "مدقق عربي واتجاه",
+      "role": "لغة وRTL",
+      "task": "مراجعة ملفات: ٢) تجربة موديل Flash-Lite على مهمة تجريبية",
+      "tokens": 0,
       "mode": "live",
-      "model": "gemini-3.5-flash-lite",
-      "status": "done",
+      "model": "",
+      "status": "failed",
       "started_at": "2027-01-01T00:00:59+00:00",
-      "ended_at": "2027-01-01T00:01:03+00:00"
+      "ended_at": "2027-01-01T00:01:13+00:00"
     },
     {
-      "id": "step-ada5ee1653",
+      "id": "step-122936a27a",
       "run_id": "run-20270101-000028-dd1c",
-      "seat_id": "perf",
-      "seat_name": "مهندس أداء",
-      "role": "سرعة وتحميل",
-      "task": "مرشح 1: ٢) تجربة موديل Flash-Lite على مهمة تجريبية",
-      "tokens": 2163,
+      "seat_id": "hr",
+      "seat_name": "مسؤول التوظيف",
+      "role": "يوظّف كفاءات جديدة",
+      "task": "بيدوّر على فجوة توظيف",
+      "tokens": 3840,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2027-01-01T00:00:32+00:00",
-      "ended_at": "2027-01-01T00:00:47+00:00"
-    },
-    {
-      "id": "step-c53b1b469e",
-      "run_id": "run-20270101-000028-dd1c",
-      "seat_id": "perf",
-      "seat_name": "مهندس أداء",
-      "role": "سرعة وتحميل",
-      "task": "مرشح 1: ١) فحص صفحة الموديلات في Google AI Studio",
-      "tokens": 2340,
-      "mode": "live",
-      "model": "gemini-3.5-flash-lite",
-      "status": "done",
-      "started_at": "2027-01-01T00:00:32+00:00",
-      "ended_at": "2027-01-01T00:00:59+00:00"
+      "ended_at": "2027-01-01T00:00:36+00:00"
     },
     {
       "id": "step-2bd8c62dd0",
@@ -3389,18 +3389,32 @@
       "ended_at": "2027-01-01T00:00:42+00:00"
     },
     {
-      "id": "step-122936a27a",
+      "id": "step-c53b1b469e",
       "run_id": "run-20270101-000028-dd1c",
-      "seat_id": "hr",
-      "seat_name": "مسؤول التوظيف",
-      "role": "يوظّف كفاءات جديدة",
-      "task": "بيدوّر على فجوة توظيف",
-      "tokens": 3840,
+      "seat_id": "perf",
+      "seat_name": "مهندس أداء",
+      "role": "سرعة وتحميل",
+      "task": "مرشح 1: ١) فحص صفحة الموديلات في Google AI Studio",
+      "tokens": 2340,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2027-01-01T00:00:32+00:00",
-      "ended_at": "2027-01-01T00:00:36+00:00"
+      "ended_at": "2027-01-01T00:00:59+00:00"
+    },
+    {
+      "id": "step-ada5ee1653",
+      "run_id": "run-20270101-000028-dd1c",
+      "seat_id": "perf",
+      "seat_name": "مهندس أداء",
+      "role": "سرعة وتحميل",
+      "task": "مرشح 1: ٢) تجربة موديل Flash-Lite على مهمة تجريبية",
+      "tokens": 2163,
+      "mode": "live",
+      "model": "gemini-3.5-flash-lite",
+      "status": "done",
+      "started_at": "2027-01-01T00:00:32+00:00",
+      "ended_at": "2027-01-01T00:00:47+00:00"
     },
     {
       "id": "step-a64a28fba0",
@@ -3697,20 +3711,6 @@
       "ended_at": "2026-12-31T03:02:29+00:00"
     },
     {
-      "id": "step-691ed75179",
-      "run_id": "run-20261231-030032-e9b2",
-      "seat_id": "security",
-      "seat_name": "مسؤول أمان",
-      "role": "أمن وسايبر سيكيورتي",
-      "task": "مراجعة ملفات: تجربة موديل صغير لمهمة كتابة",
-      "tokens": 2463,
-      "mode": "live",
-      "model": "gemini-3.5-flash-lite",
-      "status": "done",
-      "started_at": "2026-12-31T03:02:06+00:00",
-      "ended_at": "2026-12-31T03:02:23+00:00"
-    },
-    {
       "id": "step-7af8d98b88",
       "run_id": "run-20261231-030032-e9b2",
       "seat_id": "mgr_qa",
@@ -3723,6 +3723,20 @@
       "status": "done",
       "started_at": "2026-12-31T03:02:06+00:00",
       "ended_at": "2026-12-31T03:02:17+00:00"
+    },
+    {
+      "id": "step-691ed75179",
+      "run_id": "run-20261231-030032-e9b2",
+      "seat_id": "security",
+      "seat_name": "مسؤول أمان",
+      "role": "أمن وسايبر سيكيورتي",
+      "task": "مراجعة ملفات: تجربة موديل صغير لمهمة كتابة",
+      "tokens": 2463,
+      "mode": "live",
+      "model": "gemini-3.5-flash-lite",
+      "status": "done",
+      "started_at": "2026-12-31T03:02:06+00:00",
+      "ended_at": "2026-12-31T03:02:23+00:00"
     },
     {
       "id": "step-2a5a855daf",
@@ -3851,20 +3865,6 @@
       "ended_at": "2026-12-31T03:01:12+00:00"
     },
     {
-      "id": "step-95cb7b7525",
-      "run_id": "run-20261231-030032-e9b2",
-      "seat_id": "security",
-      "seat_name": "مسؤول أمان",
-      "role": "أمن وسايبر سيكيورتي",
-      "task": "مراجعة ملفات: تجربة موديل صغير لمهمة كتابة",
-      "tokens": 2093,
-      "mode": "live",
-      "model": "gemini-3.5-flash-lite",
-      "status": "done",
-      "started_at": "2026-12-31T03:00:58+00:00",
-      "ended_at": "2026-12-31T03:01:07+00:00"
-    },
-    {
       "id": "step-d1066aff97",
       "run_id": "run-20261231-030032-e9b2",
       "seat_id": "mgr_qa",
@@ -3879,18 +3879,32 @@
       "ended_at": "2026-12-31T03:01:11+00:00"
     },
     {
-      "id": "step-f3e2024fa7",
+      "id": "step-95cb7b7525",
       "run_id": "run-20261231-030032-e9b2",
-      "seat_id": "accountant",
-      "seat_name": "محاسب ومتابع فلوس",
-      "role": "إيراد ومصروف",
-      "task": "مرشح 1: مقارنة الجودة والتكلفة المالية",
-      "tokens": 2129,
+      "seat_id": "security",
+      "seat_name": "مسؤول أمان",
+      "role": "أمن وسايبر سيكيورتي",
+      "task": "مراجعة ملفات: تجربة موديل صغير لمهمة كتابة",
+      "tokens": 2093,
+      "mode": "live",
+      "model": "gemini-3.5-flash-lite",
+      "status": "done",
+      "started_at": "2026-12-31T03:00:58+00:00",
+      "ended_at": "2026-12-31T03:01:07+00:00"
+    },
+    {
+      "id": "step-fd9343219d",
+      "run_id": "run-20261231-030032-e9b2",
+      "seat_id": "sources",
+      "seat_name": "باحث مصادر",
+      "role": "مصادر وحقوق",
+      "task": "مرشح 1: تجربة موديل صغير لمهمة كتابة",
+      "tokens": 2698,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2026-12-31T03:00:36+00:00",
-      "ended_at": "2026-12-31T03:00:42+00:00"
+      "ended_at": "2026-12-31T03:00:54+00:00"
     },
     {
       "id": "step-78e1e5ee2e",
@@ -3907,18 +3921,18 @@
       "ended_at": "2026-12-31T03:00:58+00:00"
     },
     {
-      "id": "step-fd9343219d",
+      "id": "step-f3e2024fa7",
       "run_id": "run-20261231-030032-e9b2",
-      "seat_id": "sources",
-      "seat_name": "باحث مصادر",
-      "role": "مصادر وحقوق",
-      "task": "مرشح 1: تجربة موديل صغير لمهمة كتابة",
-      "tokens": 2698,
+      "seat_id": "accountant",
+      "seat_name": "محاسب ومتابع فلوس",
+      "role": "إيراد ومصروف",
+      "task": "مرشح 1: مقارنة الجودة والتكلفة المالية",
+      "tokens": 2129,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2026-12-31T03:00:36+00:00",
-      "ended_at": "2026-12-31T03:00:54+00:00"
+      "ended_at": "2026-12-31T03:00:42+00:00"
     },
     {
       "id": "step-2460253b44",
@@ -3949,20 +3963,6 @@
       "ended_at": "2026-12-31T02:08:13+00:00"
     },
     {
-      "id": "step-a124a8f1f1",
-      "run_id": "run-20261231-020411-4eb3",
-      "seat_id": "mgr_qa",
-      "seat_name": "مدير قسم الجودة",
-      "role": "يوزّع الفحص والمراجعة",
-      "task": "مراجعة ملفات: ٣) مراجعة وتجهيز تقرير الجودة النهائي",
-      "tokens": 1957,
-      "mode": "live",
-      "model": "gemini-3.5-flash-lite",
-      "status": "done",
-      "started_at": "2026-12-31T02:08:00+00:00",
-      "ended_at": "2026-12-31T02:08:11+00:00"
-    },
-    {
       "id": "step-3df29db1ee",
       "run_id": "run-20261231-020411-4eb3",
       "seat_id": "security",
@@ -3975,6 +3975,20 @@
       "status": "done",
       "started_at": "2026-12-31T02:08:00+00:00",
       "ended_at": "2026-12-31T02:08:04+00:00"
+    },
+    {
+      "id": "step-a124a8f1f1",
+      "run_id": "run-20261231-020411-4eb3",
+      "seat_id": "mgr_qa",
+      "seat_name": "مدير قسم الجودة",
+      "role": "يوزّع الفحص والمراجعة",
+      "task": "مراجعة ملفات: ٣) مراجعة وتجهيز تقرير الجودة النهائي",
+      "tokens": 1957,
+      "mode": "live",
+      "model": "gemini-3.5-flash-lite",
+      "status": "done",
+      "started_at": "2026-12-31T02:08:00+00:00",
+      "ended_at": "2026-12-31T02:08:11+00:00"
     },
     {
       "id": "step-f63f968b56",
@@ -4075,20 +4089,6 @@
       "ended_at": "2026-12-31T02:07:18+00:00"
     },
     {
-      "id": "step-76cb396941",
-      "run_id": "run-20261231-020411-4eb3",
-      "seat_id": "mgr_qa",
-      "seat_name": "مدير قسم الجودة",
-      "role": "يوزّع الفحص والمراجعة",
-      "task": "مراجعة ملفات: ٣) مراجعة وتجهيز تقرير الجودة النهائي",
-      "tokens": 1526,
-      "mode": "live",
-      "model": "gemini-3.5-flash-lite",
-      "status": "done",
-      "started_at": "2026-12-31T02:07:01+00:00",
-      "ended_at": "2026-12-31T02:07:12+00:00"
-    },
-    {
       "id": "step-0d9817e18f",
       "run_id": "run-20261231-020411-4eb3",
       "seat_id": "security",
@@ -4101,6 +4101,20 @@
       "status": "done",
       "started_at": "2026-12-31T02:07:01+00:00",
       "ended_at": "2026-12-31T02:07:07+00:00"
+    },
+    {
+      "id": "step-76cb396941",
+      "run_id": "run-20261231-020411-4eb3",
+      "seat_id": "mgr_qa",
+      "seat_name": "مدير قسم الجودة",
+      "role": "يوزّع الفحص والمراجعة",
+      "task": "مراجعة ملفات: ٣) مراجعة وتجهيز تقرير الجودة النهائي",
+      "tokens": 1526,
+      "mode": "live",
+      "model": "gemini-3.5-flash-lite",
+      "status": "done",
+      "started_at": "2026-12-31T02:07:01+00:00",
+      "ended_at": "2026-12-31T02:07:12+00:00"
     },
     {
       "id": "step-a4c85ca85c",
@@ -4215,20 +4229,6 @@
       "ended_at": "2026-12-31T02:05:56+00:00"
     },
     {
-      "id": "step-d4e292c574",
-      "run_id": "run-20261231-020411-4eb3",
-      "seat_id": "security",
-      "seat_name": "مسؤول أمان",
-      "role": "أمن وسايبر سيكيورتي",
-      "task": "مراجعة ملفات: ٢) توثيق معايير القياس والمخرجات",
-      "tokens": 0,
-      "mode": "live",
-      "model": "",
-      "status": "failed",
-      "started_at": "2026-12-31T02:05:36+00:00",
-      "ended_at": "2026-12-31T02:05:47+00:00"
-    },
-    {
       "id": "step-78ed9475d7",
       "run_id": "run-20261231-020411-4eb3",
       "seat_id": "product",
@@ -4241,6 +4241,20 @@
       "status": "done",
       "started_at": "2026-12-31T02:05:36+00:00",
       "ended_at": "2026-12-31T02:05:42+00:00"
+    },
+    {
+      "id": "step-d4e292c574",
+      "run_id": "run-20261231-020411-4eb3",
+      "seat_id": "security",
+      "seat_name": "مسؤول أمان",
+      "role": "أمن وسايبر سيكيورتي",
+      "task": "مراجعة ملفات: ٢) توثيق معايير القياس والمخرجات",
+      "tokens": 0,
+      "mode": "live",
+      "model": "",
+      "status": "failed",
+      "started_at": "2026-12-31T02:05:36+00:00",
+      "ended_at": "2026-12-31T02:05:47+00:00"
     },
     {
       "id": "step-54b2dea723",
@@ -4355,20 +4369,6 @@
       "ended_at": "2026-12-31T02:04:48+00:00"
     },
     {
-      "id": "step-2a9adf6e22",
-      "run_id": "run-20261231-020411-4eb3",
-      "seat_id": "security",
-      "seat_name": "مسؤول أمان",
-      "role": "أمن وسايبر سيكيورتي",
-      "task": "مراجعة ملفات: ٢) توثيق معايير القياس والمخرجات",
-      "tokens": 1994,
-      "mode": "live",
-      "model": "gemini-3.5-flash-lite",
-      "status": "done",
-      "started_at": "2026-12-31T02:04:30+00:00",
-      "ended_at": "2026-12-31T02:04:41+00:00"
-    },
-    {
       "id": "step-ca3217937f",
       "run_id": "run-20261231-020411-4eb3",
       "seat_id": "product",
@@ -4383,18 +4383,32 @@
       "ended_at": "2026-12-31T02:04:35+00:00"
     },
     {
-      "id": "step-f50080e11b",
+      "id": "step-2a9adf6e22",
       "run_id": "run-20261231-020411-4eb3",
-      "seat_id": "feedback",
-      "seat_name": "مركّب ملاحظات العملاء",
-      "role": "من الشكاوى لتغيير",
-      "task": "مرشح 1: ٢) توثيق معايير القياس والمخرجات",
-      "tokens": 2538,
+      "seat_id": "security",
+      "seat_name": "مسؤول أمان",
+      "role": "أمن وسايبر سيكيورتي",
+      "task": "مراجعة ملفات: ٢) توثيق معايير القياس والمخرجات",
+      "tokens": 1994,
+      "mode": "live",
+      "model": "gemini-3.5-flash-lite",
+      "status": "done",
+      "started_at": "2026-12-31T02:04:30+00:00",
+      "ended_at": "2026-12-31T02:04:41+00:00"
+    },
+    {
+      "id": "step-d56b495f5e",
+      "run_id": "run-20261231-020411-4eb3",
+      "seat_id": "orchestrator",
+      "seat_name": "مدير المشاريع",
+      "role": "يستلم الطلب ويقسّمه",
+      "task": "مرشح 1: ٣) مراجعة وتجهيز تقرير الجودة النهائي",
+      "tokens": 2107,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2026-12-31T02:04:15+00:00",
-      "ended_at": "2026-12-31T02:04:30+00:00"
+      "ended_at": "2026-12-31T02:04:28+00:00"
     },
     {
       "id": "step-14d9527128",
@@ -4411,18 +4425,18 @@
       "ended_at": "2026-12-31T02:04:26+00:00"
     },
     {
-      "id": "step-d56b495f5e",
+      "id": "step-f50080e11b",
       "run_id": "run-20261231-020411-4eb3",
-      "seat_id": "orchestrator",
-      "seat_name": "مدير المشاريع",
-      "role": "يستلم الطلب ويقسّمه",
-      "task": "مرشح 1: ٣) مراجعة وتجهيز تقرير الجودة النهائي",
-      "tokens": 2107,
+      "seat_id": "feedback",
+      "seat_name": "مركّب ملاحظات العملاء",
+      "role": "من الشكاوى لتغيير",
+      "task": "مرشح 1: ٢) توثيق معايير القياس والمخرجات",
+      "tokens": 2538,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2026-12-31T02:04:15+00:00",
-      "ended_at": "2026-12-31T02:04:28+00:00"
+      "ended_at": "2026-12-31T02:04:30+00:00"
     },
     {
       "id": "step-d975a20e78",
@@ -4467,20 +4481,6 @@
       "ended_at": "2026-12-31T02:04:09+00:00"
     },
     {
-      "id": "step-a29a53e5ba",
-      "run_id": "run-20261231-020032-3222",
-      "seat_id": "product",
-      "seat_name": "مدير المنتج",
-      "role": "المراجعة اليومية",
-      "task": "مراجعة ملفات: فحص تفاصيل الاستضافة",
-      "tokens": 1904,
-      "mode": "live",
-      "model": "gemini-3.5-flash-lite",
-      "status": "done",
-      "started_at": "2026-12-31T02:03:50+00:00",
-      "ended_at": "2026-12-31T02:03:52+00:00"
-    },
-    {
       "id": "step-55c6db81f4",
       "run_id": "run-20261231-020032-3222",
       "seat_id": "devops",
@@ -4495,18 +4495,32 @@
       "ended_at": "2026-12-31T02:03:50+00:00"
     },
     {
-      "id": "step-a3c81f162f",
+      "id": "step-a29a53e5ba",
+      "run_id": "run-20261231-020032-3222",
+      "seat_id": "product",
+      "seat_name": "مدير المنتج",
+      "role": "المراجعة اليومية",
+      "task": "مراجعة ملفات: فحص تفاصيل الاستضافة",
+      "tokens": 1904,
+      "mode": "live",
+      "model": "gemini-3.5-flash-lite",
+      "status": "done",
+      "started_at": "2026-12-31T02:03:50+00:00",
+      "ended_at": "2026-12-31T02:03:52+00:00"
+    },
+    {
+      "id": "step-16dbced587",
       "run_id": "run-20261231-020032-3222",
       "seat_id": "devops",
       "seat_name": "مهندس تشغيل",
       "role": "نشر ونسخ احتياطي ورجوع",
-      "task": "تعديل ملف (جولة 3): 03-نقاط-التفتيش-البشرية.md",
+      "task": "تعديل ملف (جولة 3): 01-خريطة-المسار-وحالاته.md",
       "tokens": 0,
       "mode": "live",
       "model": "",
       "status": "failed",
       "started_at": "2026-12-31T02:03:49+00:00",
-      "ended_at": "2026-12-31T02:03:50+00:00"
+      "ended_at": "2026-12-31T02:03:49+00:00"
     },
     {
       "id": "step-71df28412e",
@@ -4523,18 +4537,18 @@
       "ended_at": "2026-12-31T02:03:49+00:00"
     },
     {
-      "id": "step-16dbced587",
+      "id": "step-a3c81f162f",
       "run_id": "run-20261231-020032-3222",
       "seat_id": "devops",
       "seat_name": "مهندس تشغيل",
       "role": "نشر ونسخ احتياطي ورجوع",
-      "task": "تعديل ملف (جولة 3): 01-خريطة-المسار-وحالاته.md",
+      "task": "تعديل ملف (جولة 3): 03-نقاط-التفتيش-البشرية.md",
       "tokens": 0,
       "mode": "live",
       "model": "",
       "status": "failed",
       "started_at": "2026-12-31T02:03:49+00:00",
-      "ended_at": "2026-12-31T02:03:49+00:00"
+      "ended_at": "2026-12-31T02:03:50+00:00"
     },
     {
       "id": "step-e2c85f75b4",
@@ -4593,20 +4607,6 @@
       "ended_at": "2026-12-31T02:03:20+00:00"
     },
     {
-      "id": "step-3c0216cd52",
-      "run_id": "run-20261231-020032-3222",
-      "seat_id": "product",
-      "seat_name": "مدير المنتج",
-      "role": "المراجعة اليومية",
-      "task": "مراجعة ملفات: فحص تفاصيل الاستضافة",
-      "tokens": 1869,
-      "mode": "live",
-      "model": "gemini-3.5-flash-lite",
-      "status": "done",
-      "started_at": "2026-12-31T02:03:06+00:00",
-      "ended_at": "2026-12-31T02:03:17+00:00"
-    },
-    {
       "id": "step-e91dd72fac",
       "run_id": "run-20261231-020032-3222",
       "seat_id": "security",
@@ -4621,18 +4621,18 @@
       "ended_at": "2026-12-31T02:03:08+00:00"
     },
     {
-      "id": "step-10416c3150",
+      "id": "step-3c0216cd52",
       "run_id": "run-20261231-020032-3222",
-      "seat_id": "devops",
-      "seat_name": "مهندس تشغيل",
-      "role": "نشر ونسخ احتياطي ورجوع",
-      "task": "تعديل ملف (جولة 2): 03-نقاط-التفتيش-البشرية.md",
-      "tokens": 0,
+      "seat_id": "product",
+      "seat_name": "مدير المنتج",
+      "role": "المراجعة اليومية",
+      "task": "مراجعة ملفات: فحص تفاصيل الاستضافة",
+      "tokens": 1869,
       "mode": "live",
-      "model": "",
-      "status": "failed",
-      "started_at": "2026-12-31T02:03:05+00:00",
-      "ended_at": "2026-12-31T02:03:06+00:00"
+      "model": "gemini-3.5-flash-lite",
+      "status": "done",
+      "started_at": "2026-12-31T02:03:06+00:00",
+      "ended_at": "2026-12-31T02:03:17+00:00"
     },
     {
       "id": "step-12b5f5424e",
@@ -4647,6 +4647,20 @@
       "status": "failed",
       "started_at": "2026-12-31T02:03:05+00:00",
       "ended_at": "2026-12-31T02:03:05+00:00"
+    },
+    {
+      "id": "step-10416c3150",
+      "run_id": "run-20261231-020032-3222",
+      "seat_id": "devops",
+      "seat_name": "مهندس تشغيل",
+      "role": "نشر ونسخ احتياطي ورجوع",
+      "task": "تعديل ملف (جولة 2): 03-نقاط-التفتيش-البشرية.md",
+      "tokens": 0,
+      "mode": "live",
+      "model": "",
+      "status": "failed",
+      "started_at": "2026-12-31T02:03:05+00:00",
+      "ended_at": "2026-12-31T02:03:06+00:00"
     },
     {
       "id": "step-a76445b7f1",
@@ -4719,20 +4733,6 @@
       "ended_at": "2026-12-31T02:02:34+00:00"
     },
     {
-      "id": "step-dc1ba76681",
-      "run_id": "run-20261231-020032-3222",
-      "seat_id": "security",
-      "seat_name": "مسؤول أمان",
-      "role": "أمن وسايبر سيكيورتي",
-      "task": "مراجعة ملفات: قراءة شروط الترخيص",
-      "tokens": 2049,
-      "mode": "live",
-      "model": "gemini-3.5-flash-lite",
-      "status": "done",
-      "started_at": "2026-12-31T02:02:18+00:00",
-      "ended_at": "2026-12-31T02:02:28+00:00"
-    },
-    {
       "id": "step-e4f9aac516",
       "run_id": "run-20261231-020032-3222",
       "seat_id": "product",
@@ -4745,6 +4745,20 @@
       "status": "done",
       "started_at": "2026-12-31T02:02:18+00:00",
       "ended_at": "2026-12-31T02:02:23+00:00"
+    },
+    {
+      "id": "step-dc1ba76681",
+      "run_id": "run-20261231-020032-3222",
+      "seat_id": "security",
+      "seat_name": "مسؤول أمان",
+      "role": "أمن وسايبر سيكيورتي",
+      "task": "مراجعة ملفات: قراءة شروط الترخيص",
+      "tokens": 2049,
+      "mode": "live",
+      "model": "gemini-3.5-flash-lite",
+      "status": "done",
+      "started_at": "2026-12-31T02:02:18+00:00",
+      "ended_at": "2026-12-31T02:02:28+00:00"
     },
     {
       "id": "step-a423eed79a",
@@ -4817,20 +4831,6 @@
       "ended_at": "2026-12-31T02:02:00+00:00"
     },
     {
-      "id": "step-3218972131",
-      "run_id": "run-20261231-020032-3222",
-      "seat_id": "product",
-      "seat_name": "مدير المنتج",
-      "role": "المراجعة اليومية",
-      "task": "مراجعة ملفات: فحص تفاصيل الاستضافة",
-      "tokens": 1888,
-      "mode": "live",
-      "model": "gemini-3.5-flash-lite",
-      "status": "done",
-      "started_at": "2026-12-31T02:01:11+00:00",
-      "ended_at": "2026-12-31T02:01:28+00:00"
-    },
-    {
       "id": "step-32c972a316",
       "run_id": "run-20261231-020032-3222",
       "seat_id": "security",
@@ -4845,32 +4845,32 @@
       "ended_at": "2026-12-31T02:01:16+00:00"
     },
     {
-      "id": "step-ed4bf709eb",
+      "id": "step-3218972131",
+      "run_id": "run-20261231-020032-3222",
+      "seat_id": "product",
+      "seat_name": "مدير المنتج",
+      "role": "المراجعة اليومية",
+      "task": "مراجعة ملفات: فحص تفاصيل الاستضافة",
+      "tokens": 1888,
+      "mode": "live",
+      "model": "gemini-3.5-flash-lite",
+      "status": "done",
+      "started_at": "2026-12-31T02:01:11+00:00",
+      "ended_at": "2026-12-31T02:01:28+00:00"
+    },
+    {
+      "id": "step-f117b5ca57",
       "run_id": "run-20261231-020032-3222",
       "seat_id": "sources",
       "seat_name": "باحث مصادر",
       "role": "مصادر وحقوق",
-      "task": "مرشح 1: قراءة شروط الترخيص",
-      "tokens": 2686,
+      "task": "مرشح 1: مراجعة صفحة Hugging Face",
+      "tokens": 2534,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2026-12-31T02:00:36+00:00",
-      "ended_at": "2026-12-31T02:00:57+00:00"
-    },
-    {
-      "id": "step-6fceb125f6",
-      "run_id": "run-20261231-020032-3222",
-      "seat_id": "faq",
-      "seat_name": "كاتب إجابات جاهزة",
-      "role": "أسئلة متكررة وردود",
-      "task": "مرشح 1: مراجعة توافق الدعم الآلي",
-      "tokens": 2174,
-      "mode": "live",
-      "model": "gemini-3.5-flash-lite",
-      "status": "done",
-      "started_at": "2026-12-31T02:00:36+00:00",
-      "ended_at": "2026-12-31T02:01:06+00:00"
+      "ended_at": "2026-12-31T02:01:11+00:00"
     },
     {
       "id": "step-661b0877bc",
@@ -4887,18 +4887,32 @@
       "ended_at": "2026-12-31T02:01:01+00:00"
     },
     {
-      "id": "step-f117b5ca57",
+      "id": "step-6fceb125f6",
       "run_id": "run-20261231-020032-3222",
-      "seat_id": "sources",
-      "seat_name": "باحث مصادر",
-      "role": "مصادر وحقوق",
-      "task": "مرشح 1: مراجعة صفحة Hugging Face",
-      "tokens": 2534,
+      "seat_id": "faq",
+      "seat_name": "كاتب إجابات جاهزة",
+      "role": "أسئلة متكررة وردود",
+      "task": "مرشح 1: مراجعة توافق الدعم الآلي",
+      "tokens": 2174,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2026-12-31T02:00:36+00:00",
-      "ended_at": "2026-12-31T02:01:11+00:00"
+      "ended_at": "2026-12-31T02:01:06+00:00"
+    },
+    {
+      "id": "step-ed4bf709eb",
+      "run_id": "run-20261231-020032-3222",
+      "seat_id": "sources",
+      "seat_name": "باحث مصادر",
+      "role": "مصادر وحقوق",
+      "task": "مرشح 1: قراءة شروط الترخيص",
+      "tokens": 2686,
+      "mode": "live",
+      "model": "gemini-3.5-flash-lite",
+      "status": "done",
+      "started_at": "2026-12-31T02:00:36+00:00",
+      "ended_at": "2026-12-31T02:00:57+00:00"
     },
     {
       "id": "step-a0a3f325b8",
@@ -4943,20 +4957,6 @@
       "ended_at": "2026-12-31T01:07:59+00:00"
     },
     {
-      "id": "step-5d67e00944",
-      "run_id": "run-20261231-010435-886c",
-      "seat_id": "security",
-      "seat_name": "مسؤول أمان",
-      "role": "أمن وسايبر سيكيورتي",
-      "task": "مراجعة ملفات: ٢) التحقق من سياسة الأمان",
-      "tokens": 1406,
-      "mode": "live",
-      "model": "gemini-3.5-flash-lite",
-      "status": "done",
-      "started_at": "2026-12-31T01:07:41+00:00",
-      "ended_at": "2026-12-31T01:07:43+00:00"
-    },
-    {
       "id": "step-2babdd936f",
       "run_id": "run-20261231-010435-886c",
       "seat_id": "product",
@@ -4969,6 +4969,20 @@
       "status": "failed",
       "started_at": "2026-12-31T01:07:41+00:00",
       "ended_at": "2026-12-31T01:07:54+00:00"
+    },
+    {
+      "id": "step-5d67e00944",
+      "run_id": "run-20261231-010435-886c",
+      "seat_id": "security",
+      "seat_name": "مسؤول أمان",
+      "role": "أمن وسايبر سيكيورتي",
+      "task": "مراجعة ملفات: ٢) التحقق من سياسة الأمان",
+      "tokens": 1406,
+      "mode": "live",
+      "model": "gemini-3.5-flash-lite",
+      "status": "done",
+      "started_at": "2026-12-31T01:07:41+00:00",
+      "ended_at": "2026-12-31T01:07:43+00:00"
     },
     {
       "id": "step-79e496f265",
@@ -5055,20 +5069,6 @@
       "ended_at": "2026-12-31T01:06:52+00:00"
     },
     {
-      "id": "step-4c8869dadc",
-      "run_id": "run-20261231-010435-886c",
-      "seat_id": "qa_arabic",
-      "seat_name": "مدقق عربي واتجاه",
-      "role": "لغة وRTL",
-      "task": "مراجعة ملفات: ٢) التحقق من سياسة الأمان",
-      "tokens": 1393,
-      "mode": "live",
-      "model": "gemini-3.5-flash-lite",
-      "status": "done",
-      "started_at": "2026-12-31T01:06:36+00:00",
-      "ended_at": "2026-12-31T01:06:40+00:00"
-    },
-    {
       "id": "step-575588d6ac",
       "run_id": "run-20261231-010435-886c",
       "seat_id": "product",
@@ -5081,6 +5081,20 @@
       "status": "done",
       "started_at": "2026-12-31T01:06:36+00:00",
       "ended_at": "2026-12-31T01:06:50+00:00"
+    },
+    {
+      "id": "step-4c8869dadc",
+      "run_id": "run-20261231-010435-886c",
+      "seat_id": "qa_arabic",
+      "seat_name": "مدقق عربي واتجاه",
+      "role": "لغة وRTL",
+      "task": "مراجعة ملفات: ٢) التحقق من سياسة الأمان",
+      "tokens": 1393,
+      "mode": "live",
+      "model": "gemini-3.5-flash-lite",
+      "status": "done",
+      "started_at": "2026-12-31T01:06:36+00:00",
+      "ended_at": "2026-12-31T01:06:40+00:00"
     },
     {
       "id": "step-4a46cf0992",
@@ -5181,20 +5195,6 @@
       "ended_at": "2026-12-31T01:06:00+00:00"
     },
     {
-      "id": "step-b429344bb9",
-      "run_id": "run-20261231-010435-886c",
-      "seat_id": "qa_arabic",
-      "seat_name": "مدقق عربي واتجاه",
-      "role": "لغة وRTL",
-      "task": "مراجعة ملفات: ٢) التحقق من سياسة الأمان",
-      "tokens": 1446,
-      "mode": "live",
-      "model": "gemini-3.5-flash-lite",
-      "status": "done",
-      "started_at": "2026-12-31T01:05:42+00:00",
-      "ended_at": "2026-12-31T01:05:49+00:00"
-    },
-    {
       "id": "step-ee4cfde814",
       "run_id": "run-20261231-010435-886c",
       "seat_id": "product",
@@ -5207,6 +5207,20 @@
       "status": "failed",
       "started_at": "2026-12-31T01:05:42+00:00",
       "ended_at": "2026-12-31T01:05:54+00:00"
+    },
+    {
+      "id": "step-b429344bb9",
+      "run_id": "run-20261231-010435-886c",
+      "seat_id": "qa_arabic",
+      "seat_name": "مدقق عربي واتجاه",
+      "role": "لغة وRTL",
+      "task": "مراجعة ملفات: ٢) التحقق من سياسة الأمان",
+      "tokens": 1446,
+      "mode": "live",
+      "model": "gemini-3.5-flash-lite",
+      "status": "done",
+      "started_at": "2026-12-31T01:05:42+00:00",
+      "ended_at": "2026-12-31T01:05:49+00:00"
     },
     {
       "id": "step-75fdd9dd68",
@@ -5279,20 +5293,6 @@
       "ended_at": "2026-12-31T01:05:14+00:00"
     },
     {
-      "id": "step-86d3a78610",
-      "run_id": "run-20261231-010435-886c",
-      "seat_id": "product",
-      "seat_name": "مدير المنتج",
-      "role": "المراجعة اليومية",
-      "task": "مراجعة ملفات: ٣) اختبار الأداة بيئياً",
-      "tokens": 0,
-      "mode": "live",
-      "model": "",
-      "status": "failed",
-      "started_at": "2026-12-31T01:04:56+00:00",
-      "ended_at": "2026-12-31T01:05:01+00:00"
-    },
-    {
       "id": "step-557b5c6437",
       "run_id": "run-20261231-010435-886c",
       "seat_id": "qa_arabic",
@@ -5307,18 +5307,32 @@
       "ended_at": "2026-12-31T01:05:18+00:00"
     },
     {
-      "id": "step-1e360f3251",
+      "id": "step-86d3a78610",
       "run_id": "run-20261231-010435-886c",
-      "seat_id": "perf",
-      "seat_name": "مهندس أداء",
-      "role": "سرعة وتحميل",
-      "task": "مرشح 1: ٣) اختبار الأداة بيئياً",
-      "tokens": 2492,
+      "seat_id": "product",
+      "seat_name": "مدير المنتج",
+      "role": "المراجعة اليومية",
+      "task": "مراجعة ملفات: ٣) اختبار الأداة بيئياً",
+      "tokens": 0,
+      "mode": "live",
+      "model": "",
+      "status": "failed",
+      "started_at": "2026-12-31T01:04:56+00:00",
+      "ended_at": "2026-12-31T01:05:01+00:00"
+    },
+    {
+      "id": "step-b5f77ab190",
+      "run_id": "run-20261231-010435-886c",
+      "seat_id": "custom",
+      "seat_name": "مهندس اختبار آلي",
+      "role": "فحص بيتكرر لوحده",
+      "task": "مرشح 1: ٢) التحقق من سياسة الأمان",
+      "tokens": 2265,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2026-12-31T01:04:39+00:00",
-      "ended_at": "2026-12-31T01:04:49+00:00"
+      "ended_at": "2026-12-31T01:04:56+00:00"
     },
     {
       "id": "step-64b57d25f6",
@@ -5335,18 +5349,18 @@
       "ended_at": "2026-12-31T01:04:52+00:00"
     },
     {
-      "id": "step-b5f77ab190",
+      "id": "step-1e360f3251",
       "run_id": "run-20261231-010435-886c",
-      "seat_id": "custom",
-      "seat_name": "مهندس اختبار آلي",
-      "role": "فحص بيتكرر لوحده",
-      "task": "مرشح 1: ٢) التحقق من سياسة الأمان",
-      "tokens": 2265,
+      "seat_id": "perf",
+      "seat_name": "مهندس أداء",
+      "role": "سرعة وتحميل",
+      "task": "مرشح 1: ٣) اختبار الأداة بيئياً",
+      "tokens": 2492,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2026-12-31T01:04:39+00:00",
-      "ended_at": "2026-12-31T01:04:56+00:00"
+      "ended_at": "2026-12-31T01:04:49+00:00"
     },
     {
       "id": "step-280952abd9",
@@ -5377,20 +5391,6 @@
       "ended_at": "2026-12-31T01:04:34+00:00"
     },
     {
-      "id": "step-7007c2d4ab",
-      "run_id": "run-20261231-010033-cb1e",
-      "seat_id": "qa_arabic",
-      "seat_name": "مدقق عربي واتجاه",
-      "role": "لغة وRTL",
-      "task": "مراجعة ملفات: مراجعة الترخيص",
-      "tokens": 1340,
-      "mode": "live",
-      "model": "gemini-3.5-flash-lite",
-      "status": "done",
-      "started_at": "2026-12-31T01:04:16+00:00",
-      "ended_at": "2026-12-31T01:04:17+00:00"
-    },
-    {
       "id": "step-14ff8ea73b",
       "run_id": "run-20261231-010033-cb1e",
       "seat_id": "product",
@@ -5403,6 +5403,20 @@
       "status": "done",
       "started_at": "2026-12-31T01:04:16+00:00",
       "ended_at": "2026-12-31T01:04:30+00:00"
+    },
+    {
+      "id": "step-7007c2d4ab",
+      "run_id": "run-20261231-010033-cb1e",
+      "seat_id": "qa_arabic",
+      "seat_name": "مدقق عربي واتجاه",
+      "role": "لغة وRTL",
+      "task": "مراجعة ملفات: مراجعة الترخيص",
+      "tokens": 1340,
+      "mode": "live",
+      "model": "gemini-3.5-flash-lite",
+      "status": "done",
+      "started_at": "2026-12-31T01:04:16+00:00",
+      "ended_at": "2026-12-31T01:04:17+00:00"
     },
     {
       "id": "step-f0adffea69",
@@ -5573,20 +5587,6 @@
       "ended_at": "2026-12-31T01:02:14+00:00"
     },
     {
-      "id": "step-3fd0be3126",
-      "run_id": "run-20261231-010033-cb1e",
-      "seat_id": "qa_arabic",
-      "seat_name": "مدقق عربي واتجاه",
-      "role": "لغة وRTL",
-      "task": "مراجعة ملفات: مراجعة الترخيص",
-      "tokens": 1338,
-      "mode": "live",
-      "model": "gemini-3.5-flash-lite",
-      "status": "done",
-      "started_at": "2026-12-31T01:01:57+00:00",
-      "ended_at": "2026-12-31T01:01:59+00:00"
-    },
-    {
       "id": "step-db7d6ecc48",
       "run_id": "run-20261231-010033-cb1e",
       "seat_id": "product",
@@ -5599,6 +5599,20 @@
       "status": "done",
       "started_at": "2026-12-31T01:01:57+00:00",
       "ended_at": "2026-12-31T01:02:11+00:00"
+    },
+    {
+      "id": "step-3fd0be3126",
+      "run_id": "run-20261231-010033-cb1e",
+      "seat_id": "qa_arabic",
+      "seat_name": "مدقق عربي واتجاه",
+      "role": "لغة وRTL",
+      "task": "مراجعة ملفات: مراجعة الترخيص",
+      "tokens": 1338,
+      "mode": "live",
+      "model": "gemini-3.5-flash-lite",
+      "status": "done",
+      "started_at": "2026-12-31T01:01:57+00:00",
+      "ended_at": "2026-12-31T01:01:59+00:00"
     },
     {
       "id": "step-b4dd4ae689",
@@ -5671,20 +5685,6 @@
       "ended_at": "2026-12-31T01:01:20+00:00"
     },
     {
-      "id": "step-54b89cadcd",
-      "run_id": "run-20261231-010033-cb1e",
-      "seat_id": "product",
-      "seat_name": "مدير المنتج",
-      "role": "المراجعة اليومية",
-      "task": "مراجعة ملفات: تنفيذ نموذج أولي",
-      "tokens": 2018,
-      "mode": "live",
-      "model": "gemini-3.5-flash-lite",
-      "status": "done",
-      "started_at": "2026-12-31T01:01:06+00:00",
-      "ended_at": "2026-12-31T01:01:12+00:00"
-    },
-    {
       "id": "step-205745e023",
       "run_id": "run-20261231-010033-cb1e",
       "seat_id": "qa_arabic",
@@ -5699,18 +5699,32 @@
       "ended_at": "2026-12-31T01:01:17+00:00"
     },
     {
-      "id": "step-af556cecbd",
+      "id": "step-54b89cadcd",
       "run_id": "run-20261231-010033-cb1e",
-      "seat_id": "devops",
-      "seat_name": "مهندس تشغيل",
-      "role": "نشر ونسخ احتياطي ورجوع",
-      "task": "مرشح 1: تنفيذ نموذج أولي",
-      "tokens": 2426,
+      "seat_id": "product",
+      "seat_name": "مدير المنتج",
+      "role": "المراجعة اليومية",
+      "task": "مراجعة ملفات: تنفيذ نموذج أولي",
+      "tokens": 2018,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
+      "started_at": "2026-12-31T01:01:06+00:00",
+      "ended_at": "2026-12-31T01:01:12+00:00"
+    },
+    {
+      "id": "step-6c60fbc2fb",
+      "run_id": "run-20261231-010033-cb1e",
+      "seat_id": "market",
+      "seat_name": "باحث سوق",
+      "role": "منافسين وأسعار",
+      "task": "مرشح 1: قراءة التوثيق الرسمي",
+      "tokens": 2570,
+      "mode": "live",
+      "model": "gemini-3.1-flash-lite",
+      "status": "done",
       "started_at": "2026-12-31T01:00:38+00:00",
-      "ended_at": "2026-12-31T01:00:44+00:00"
+      "ended_at": "2026-12-31T01:01:06+00:00"
     },
     {
       "id": "step-04299da301",
@@ -5727,18 +5741,18 @@
       "ended_at": "2026-12-31T01:00:48+00:00"
     },
     {
-      "id": "step-6c60fbc2fb",
+      "id": "step-af556cecbd",
       "run_id": "run-20261231-010033-cb1e",
-      "seat_id": "market",
-      "seat_name": "باحث سوق",
-      "role": "منافسين وأسعار",
-      "task": "مرشح 1: قراءة التوثيق الرسمي",
-      "tokens": 2570,
+      "seat_id": "devops",
+      "seat_name": "مهندس تشغيل",
+      "role": "نشر ونسخ احتياطي ورجوع",
+      "task": "مرشح 1: تنفيذ نموذج أولي",
+      "tokens": 2426,
       "mode": "live",
-      "model": "gemini-3.1-flash-lite",
+      "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2026-12-31T01:00:38+00:00",
-      "ended_at": "2026-12-31T01:01:06+00:00"
+      "ended_at": "2026-12-31T01:00:44+00:00"
     },
     {
       "id": "step-7db0856750",
@@ -5895,20 +5909,6 @@
       "ended_at": "2026-12-31T00:08:27+00:00"
     },
     {
-      "id": "step-1b6a038a7a",
-      "run_id": "run-20261231-000627-70f5",
-      "seat_id": "qa_mobile",
-      "seat_name": "مختبر موبايل",
-      "role": "اختبار على الأجهزة",
-      "task": "مراجعة ملفات: تحميل الموديل واختبار العينة",
-      "tokens": 2141,
-      "mode": "live",
-      "model": "gemini-3.5-flash-lite",
-      "status": "done",
-      "started_at": "2026-12-31T00:08:10+00:00",
-      "ended_at": "2026-12-31T00:08:26+00:00"
-    },
-    {
       "id": "step-89b9f975cb",
       "run_id": "run-20261231-000627-70f5",
       "seat_id": "qa_arabic",
@@ -5921,6 +5921,20 @@
       "status": "done",
       "started_at": "2026-12-31T00:08:10+00:00",
       "ended_at": "2026-12-31T00:08:20+00:00"
+    },
+    {
+      "id": "step-1b6a038a7a",
+      "run_id": "run-20261231-000627-70f5",
+      "seat_id": "qa_mobile",
+      "seat_name": "مختبر موبايل",
+      "role": "اختبار على الأجهزة",
+      "task": "مراجعة ملفات: تحميل الموديل واختبار العينة",
+      "tokens": 2141,
+      "mode": "live",
+      "model": "gemini-3.5-flash-lite",
+      "status": "done",
+      "started_at": "2026-12-31T00:08:10+00:00",
+      "ended_at": "2026-12-31T00:08:26+00:00"
     },
     {
       "id": "step-46426292b2",
@@ -5965,20 +5979,6 @@
       "ended_at": "2026-12-31T00:07:55+00:00"
     },
     {
-      "id": "step-a64eb67792",
-      "run_id": "run-20261231-000627-70f5",
-      "seat_id": "qa_mobile",
-      "seat_name": "مختبر موبايل",
-      "role": "اختبار على الأجهزة",
-      "task": "مراجعة ملفات: تحميل الموديل واختبار العينة",
-      "tokens": 0,
-      "mode": "live",
-      "model": "",
-      "status": "failed",
-      "started_at": "2026-12-31T00:07:39+00:00",
-      "ended_at": "2026-12-31T00:07:50+00:00"
-    },
-    {
       "id": "step-158dedf59c",
       "run_id": "run-20261231-000627-70f5",
       "seat_id": "qa_arabic",
@@ -5989,6 +5989,20 @@
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
+      "started_at": "2026-12-31T00:07:39+00:00",
+      "ended_at": "2026-12-31T00:07:50+00:00"
+    },
+    {
+      "id": "step-a64eb67792",
+      "run_id": "run-20261231-000627-70f5",
+      "seat_id": "qa_mobile",
+      "seat_name": "مختبر موبايل",
+      "role": "اختبار على الأجهزة",
+      "task": "مراجعة ملفات: تحميل الموديل واختبار العينة",
+      "tokens": 0,
+      "mode": "live",
+      "model": "",
+      "status": "failed",
       "started_at": "2026-12-31T00:07:39+00:00",
       "ended_at": "2026-12-31T00:07:50+00:00"
     },
@@ -6077,20 +6091,6 @@
       "ended_at": "2026-12-31T00:07:06+00:00"
     },
     {
-      "id": "step-c577a3829e",
-      "run_id": "run-20261231-000627-70f5",
-      "seat_id": "qa_arabic",
-      "seat_name": "مدقق عربي واتجاه",
-      "role": "لغة وRTL",
-      "task": "مراجعة ملفات: مراجعة شروط الترخيص",
-      "tokens": 0,
-      "mode": "live",
-      "model": "",
-      "status": "failed",
-      "started_at": "2026-12-31T00:06:47+00:00",
-      "ended_at": "2026-12-31T00:06:54+00:00"
-    },
-    {
       "id": "step-0f6666eca3",
       "run_id": "run-20261231-000627-70f5",
       "seat_id": "qa_mobile",
@@ -6105,18 +6105,18 @@
       "ended_at": "2026-12-31T00:06:55+00:00"
     },
     {
-      "id": "step-bb59c45afc",
+      "id": "step-c577a3829e",
       "run_id": "run-20261231-000627-70f5",
-      "seat_id": "perf",
-      "seat_name": "مهندس أداء",
-      "role": "سرعة وتحميل",
-      "task": "مرشح 1: تحميل الموديل واختبار العينة",
-      "tokens": 2156,
+      "seat_id": "qa_arabic",
+      "seat_name": "مدقق عربي واتجاه",
+      "role": "لغة وRTL",
+      "task": "مراجعة ملفات: مراجعة شروط الترخيص",
+      "tokens": 0,
       "mode": "live",
-      "model": "gemini-3.5-flash-lite",
-      "status": "done",
-      "started_at": "2026-12-31T00:06:32+00:00",
-      "ended_at": "2026-12-31T00:06:39+00:00"
+      "model": "",
+      "status": "failed",
+      "started_at": "2026-12-31T00:06:47+00:00",
+      "ended_at": "2026-12-31T00:06:54+00:00"
     },
     {
       "id": "step-ae0615cf21",
@@ -6131,6 +6131,20 @@
       "status": "done",
       "started_at": "2026-12-31T00:06:32+00:00",
       "ended_at": "2026-12-31T00:06:47+00:00"
+    },
+    {
+      "id": "step-bb59c45afc",
+      "run_id": "run-20261231-000627-70f5",
+      "seat_id": "perf",
+      "seat_name": "مهندس أداء",
+      "role": "سرعة وتحميل",
+      "task": "مرشح 1: تحميل الموديل واختبار العينة",
+      "tokens": 2156,
+      "mode": "live",
+      "model": "gemini-3.5-flash-lite",
+      "status": "done",
+      "started_at": "2026-12-31T00:06:32+00:00",
+      "ended_at": "2026-12-31T00:06:39+00:00"
     },
     {
       "id": "step-b6ea47c1cf",
@@ -6161,18 +6175,18 @@
       "ended_at": "2026-12-31T00:06:27+00:00"
     },
     {
-      "id": "step-e1cc71b20a",
+      "id": "step-d28ce759b2",
       "run_id": "run-20261231-000033-1d1e",
-      "seat_id": "qa_arabic",
-      "seat_name": "مدقق عربي واتجاه",
-      "role": "لغة وRTL",
-      "task": "مراجعة ملفات: ٢) تحميل الموديل",
-      "tokens": 2352,
+      "seat_id": "product",
+      "seat_name": "مدير المنتج",
+      "role": "المراجعة اليومية",
+      "task": "مراجعة ملفات: ٣) اختبار مهمة نصية واحدة",
+      "tokens": 2386,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2026-12-31T00:05:52+00:00",
-      "ended_at": "2026-12-31T00:06:18+00:00"
+      "ended_at": "2026-12-31T00:06:04+00:00"
     },
     {
       "id": "step-2087e4cf9a",
@@ -6189,18 +6203,18 @@
       "ended_at": "2026-12-31T00:06:05+00:00"
     },
     {
-      "id": "step-d28ce759b2",
+      "id": "step-e1cc71b20a",
       "run_id": "run-20261231-000033-1d1e",
-      "seat_id": "product",
-      "seat_name": "مدير المنتج",
-      "role": "المراجعة اليومية",
-      "task": "مراجعة ملفات: ٣) اختبار مهمة نصية واحدة",
-      "tokens": 2386,
+      "seat_id": "qa_arabic",
+      "seat_name": "مدقق عربي واتجاه",
+      "role": "لغة وRTL",
+      "task": "مراجعة ملفات: ٢) تحميل الموديل",
+      "tokens": 2352,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2026-12-31T00:05:52+00:00",
-      "ended_at": "2026-12-31T00:06:04+00:00"
+      "ended_at": "2026-12-31T00:06:18+00:00"
     },
     {
       "id": "step-0599a1ed55",
@@ -6371,18 +6385,18 @@
       "ended_at": "2026-12-31T00:04:46+00:00"
     },
     {
-      "id": "step-756a25ea00",
+      "id": "step-8648fb40fb",
       "run_id": "run-20261231-000033-1d1e",
-      "seat_id": "qa_arabic",
-      "seat_name": "مدقق عربي واتجاه",
-      "role": "لغة وRTL",
-      "task": "مراجعة ملفات: ٢) تحميل الموديل",
-      "tokens": 2283,
+      "seat_id": "product",
+      "seat_name": "مدير المنتج",
+      "role": "المراجعة اليومية",
+      "task": "مراجعة ملفات: ٣) اختبار مهمة نصية واحدة",
+      "tokens": 2319,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2026-12-31T00:04:21+00:00",
-      "ended_at": "2026-12-31T00:04:44+00:00"
+      "ended_at": "2026-12-31T00:04:25+00:00"
     },
     {
       "id": "step-061b098036",
@@ -6399,18 +6413,18 @@
       "ended_at": "2026-12-31T00:04:39+00:00"
     },
     {
-      "id": "step-8648fb40fb",
+      "id": "step-756a25ea00",
       "run_id": "run-20261231-000033-1d1e",
-      "seat_id": "product",
-      "seat_name": "مدير المنتج",
-      "role": "المراجعة اليومية",
-      "task": "مراجعة ملفات: ٣) اختبار مهمة نصية واحدة",
-      "tokens": 2319,
+      "seat_id": "qa_arabic",
+      "seat_name": "مدقق عربي واتجاه",
+      "role": "لغة وRTL",
+      "task": "مراجعة ملفات: ٢) تحميل الموديل",
+      "tokens": 2283,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2026-12-31T00:04:21+00:00",
-      "ended_at": "2026-12-31T00:04:25+00:00"
+      "ended_at": "2026-12-31T00:04:44+00:00"
     },
     {
       "id": "step-d96af9c8b7",
@@ -6539,18 +6553,18 @@
       "ended_at": "2026-12-31T00:03:30+00:00"
     },
     {
-      "id": "step-063cb5faf4",
+      "id": "step-c68c8fe2a1",
       "run_id": "run-20261231-000033-1d1e",
-      "seat_id": "product",
-      "seat_name": "مدير المنتج",
-      "role": "المراجعة اليومية",
-      "task": "مراجعة ملفات: ٣) اختبار مهمة نصية واحدة",
-      "tokens": 2320,
+      "seat_id": "reviewer",
+      "seat_name": "بوابة الجودة",
+      "role": "تراجع كل تسليم",
+      "task": "مراجعة ملفات: ١) مراجعة شروط الترخيص",
+      "tokens": 2338,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2026-12-31T00:03:03+00:00",
-      "ended_at": "2026-12-31T00:03:25+00:00"
+      "ended_at": "2026-12-31T00:03:05+00:00"
     },
     {
       "id": "step-c1c779c530",
@@ -6567,18 +6581,18 @@
       "ended_at": "2026-12-31T00:03:12+00:00"
     },
     {
-      "id": "step-c68c8fe2a1",
+      "id": "step-063cb5faf4",
       "run_id": "run-20261231-000033-1d1e",
-      "seat_id": "reviewer",
-      "seat_name": "بوابة الجودة",
-      "role": "تراجع كل تسليم",
-      "task": "مراجعة ملفات: ١) مراجعة شروط الترخيص",
-      "tokens": 2338,
+      "seat_id": "product",
+      "seat_name": "مدير المنتج",
+      "role": "المراجعة اليومية",
+      "task": "مراجعة ملفات: ٣) اختبار مهمة نصية واحدة",
+      "tokens": 2320,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2026-12-31T00:03:03+00:00",
-      "ended_at": "2026-12-31T00:03:05+00:00"
+      "ended_at": "2026-12-31T00:03:25+00:00"
     },
     {
       "id": "step-19c49431ac",
@@ -6749,18 +6763,18 @@
       "ended_at": "2026-12-31T00:01:43+00:00"
     },
     {
-      "id": "step-d153c483bc",
+      "id": "step-737d29cbbc",
       "run_id": "run-20261231-000033-1d1e",
-      "seat_id": "product",
-      "seat_name": "مدير المنتج",
-      "role": "المراجعة اليومية",
-      "task": "مراجعة ملفات: ٣) اختبار مهمة نصية واحدة",
-      "tokens": 1891,
+      "seat_id": "reviewer",
+      "seat_name": "بوابة الجودة",
+      "role": "تراجع كل تسليم",
+      "task": "مراجعة ملفات: ١) مراجعة شروط الترخيص",
+      "tokens": 1926,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2026-12-31T00:01:14+00:00",
-      "ended_at": "2026-12-31T00:01:41+00:00"
+      "ended_at": "2026-12-31T00:01:17+00:00"
     },
     {
       "id": "step-b85ef47310",
@@ -6777,32 +6791,32 @@
       "ended_at": "2026-12-31T00:01:29+00:00"
     },
     {
-      "id": "step-737d29cbbc",
+      "id": "step-d153c483bc",
       "run_id": "run-20261231-000033-1d1e",
-      "seat_id": "reviewer",
-      "seat_name": "بوابة الجودة",
-      "role": "تراجع كل تسليم",
-      "task": "مراجعة ملفات: ١) مراجعة شروط الترخيص",
-      "tokens": 1926,
+      "seat_id": "product",
+      "seat_name": "مدير المنتج",
+      "role": "المراجعة اليومية",
+      "task": "مراجعة ملفات: ٣) اختبار مهمة نصية واحدة",
+      "tokens": 1891,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2026-12-31T00:01:14+00:00",
-      "ended_at": "2026-12-31T00:01:17+00:00"
+      "ended_at": "2026-12-31T00:01:41+00:00"
     },
     {
-      "id": "step-a744b2a400",
+      "id": "step-1863e877e5",
       "run_id": "run-20261231-000033-1d1e",
-      "seat_id": "qa_mobile",
-      "seat_name": "مختبر موبايل",
-      "role": "اختبار على الأجهزة",
-      "task": "مرشح 1: ٣) اختبار مهمة نصية واحدة",
-      "tokens": 2373,
+      "seat_id": "perf",
+      "seat_name": "مهندس أداء",
+      "role": "سرعة وتحميل",
+      "task": "مرشح 1: ٢) تحميل الموديل",
+      "tokens": 2034,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2026-12-31T00:00:45+00:00",
-      "ended_at": "2026-12-31T00:01:13+00:00"
+      "ended_at": "2026-12-31T00:00:59+00:00"
     },
     {
       "id": "step-0c77ac686a",
@@ -6819,18 +6833,18 @@
       "ended_at": "2026-12-31T00:01:03+00:00"
     },
     {
-      "id": "step-1863e877e5",
+      "id": "step-a744b2a400",
       "run_id": "run-20261231-000033-1d1e",
-      "seat_id": "perf",
-      "seat_name": "مهندس أداء",
-      "role": "سرعة وتحميل",
-      "task": "مرشح 1: ٢) تحميل الموديل",
-      "tokens": 2034,
+      "seat_id": "qa_mobile",
+      "seat_name": "مختبر موبايل",
+      "role": "اختبار على الأجهزة",
+      "task": "مرشح 1: ٣) اختبار مهمة نصية واحدة",
+      "tokens": 2373,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2026-12-31T00:00:45+00:00",
-      "ended_at": "2026-12-31T00:00:59+00:00"
+      "ended_at": "2026-12-31T00:01:13+00:00"
     },
     {
       "id": "step-79f09a8014",
@@ -6875,20 +6889,6 @@
       "ended_at": "2026-12-30T02:02:13+00:00"
     },
     {
-      "id": "step-068eb8abfb",
-      "run_id": "run-20261230-020117-b5bf",
-      "seat_id": "mgr_qa",
-      "seat_name": "مدير قسم الجودة",
-      "role": "يوزّع الفحص والمراجعة",
-      "task": "مراجعة ملفات: مراجعة ناتج الفحص والأداء",
-      "tokens": 1331,
-      "mode": "live",
-      "model": "gemini-3.5-flash-lite",
-      "status": "done",
-      "started_at": "2026-12-30T02:01:50+00:00",
-      "ended_at": "2026-12-30T02:01:58+00:00"
-    },
-    {
       "id": "step-d73639b5a1",
       "run_id": "run-20261230-020117-b5bf",
       "seat_id": "security",
@@ -6903,18 +6903,32 @@
       "ended_at": "2026-12-30T02:02:08+00:00"
     },
     {
-      "id": "step-5ba1750af9",
+      "id": "step-068eb8abfb",
       "run_id": "run-20261230-020117-b5bf",
-      "seat_id": "custom",
-      "seat_name": "مهندس اختبار آلي",
-      "role": "فحص بيتكرر لوحده",
-      "task": "مرشح 1: مراجعة ناتج الفحص والأداء",
-      "tokens": 2331,
+      "seat_id": "mgr_qa",
+      "seat_name": "مدير قسم الجودة",
+      "role": "يوزّع الفحص والمراجعة",
+      "task": "مراجعة ملفات: مراجعة ناتج الفحص والأداء",
+      "tokens": 1331,
+      "mode": "live",
+      "model": "gemini-3.5-flash-lite",
+      "status": "done",
+      "started_at": "2026-12-30T02:01:50+00:00",
+      "ended_at": "2026-12-30T02:01:58+00:00"
+    },
+    {
+      "id": "step-a5a5cd5eac",
+      "run_id": "run-20261230-020117-b5bf",
+      "seat_id": "analytics",
+      "seat_name": "محلل بيانات",
+      "role": "أرقام وقرار",
+      "task": "مرشح 1: مراجعة قيود الاستخدام الرسمية",
+      "tokens": 2576,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2026-12-30T02:01:28+00:00",
-      "ended_at": "2026-12-30T02:01:49+00:00"
+      "ended_at": "2026-12-30T02:01:39+00:00"
     },
     {
       "id": "step-c16162e8bf",
@@ -6931,18 +6945,18 @@
       "ended_at": "2026-12-30T02:01:44+00:00"
     },
     {
-      "id": "step-a5a5cd5eac",
+      "id": "step-5ba1750af9",
       "run_id": "run-20261230-020117-b5bf",
-      "seat_id": "analytics",
-      "seat_name": "محلل بيانات",
-      "role": "أرقام وقرار",
-      "task": "مرشح 1: مراجعة قيود الاستخدام الرسمية",
-      "tokens": 2576,
+      "seat_id": "custom",
+      "seat_name": "مهندس اختبار آلي",
+      "role": "فحص بيتكرر لوحده",
+      "task": "مرشح 1: مراجعة ناتج الفحص والأداء",
+      "tokens": 2331,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2026-12-30T02:01:28+00:00",
-      "ended_at": "2026-12-30T02:01:39+00:00"
+      "ended_at": "2026-12-30T02:01:49+00:00"
     },
     {
       "id": "step-1c0438b8d8",
@@ -6987,18 +7001,18 @@
       "ended_at": "2026-12-30T02:01:12+00:00"
     },
     {
-      "id": "step-11c2e5991c",
+      "id": "step-3091183e6a",
       "run_id": "run-20261230-020035-78af",
-      "seat_id": "a11y",
-      "seat_name": "مدقق إتاحة",
-      "role": "استخدام لكل الناس",
-      "task": "مرشح 1: ٣) تقييم الأداء والتوافق التقني",
-      "tokens": 1997,
+      "seat_id": "sources",
+      "seat_name": "باحث مصادر",
+      "role": "مصادر وحقوق",
+      "task": "مرشح 1: ١) كتابة السكربت التجريبي",
+      "tokens": 2649,
       "mode": "live",
-      "model": "gemini-3.1-flash-lite",
+      "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2026-12-30T02:00:39+00:00",
-      "ended_at": "2026-12-30T02:01:10+00:00"
+      "ended_at": "2026-12-30T02:00:50+00:00"
     },
     {
       "id": "step-2ab9bba52c",
@@ -7015,18 +7029,18 @@
       "ended_at": "2026-12-30T02:00:55+00:00"
     },
     {
-      "id": "step-3091183e6a",
+      "id": "step-11c2e5991c",
       "run_id": "run-20261230-020035-78af",
-      "seat_id": "sources",
-      "seat_name": "باحث مصادر",
-      "role": "مصادر وحقوق",
-      "task": "مرشح 1: ١) كتابة السكربت التجريبي",
-      "tokens": 2649,
+      "seat_id": "a11y",
+      "seat_name": "مدقق إتاحة",
+      "role": "استخدام لكل الناس",
+      "task": "مرشح 1: ٣) تقييم الأداء والتوافق التقني",
+      "tokens": 1997,
       "mode": "live",
-      "model": "gemini-3.5-flash-lite",
+      "model": "gemini-3.1-flash-lite",
       "status": "done",
       "started_at": "2026-12-30T02:00:39+00:00",
-      "ended_at": "2026-12-30T02:00:50+00:00"
+      "ended_at": "2026-12-30T02:01:10+00:00"
     },
     {
       "id": "step-09566d3de1",
@@ -7197,20 +7211,6 @@
       "ended_at": "2026-12-30T01:07:17+00:00"
     },
     {
-      "id": "step-eb1c21e720",
-      "run_id": "run-20261230-010658-6483",
-      "seat_id": "custom",
-      "seat_name": "مهندس اختبار آلي",
-      "role": "فحص بيتكرر لوحده",
-      "task": "مرشح 1: تحميل موديل Llama 3.3 محلياً",
-      "tokens": 2278,
-      "mode": "live",
-      "model": "gemini-3.5-flash-lite",
-      "status": "done",
-      "started_at": "2026-12-30T01:07:02+00:00",
-      "ended_at": "2026-12-30T01:07:13+00:00"
-    },
-    {
       "id": "step-87f60806cc",
       "run_id": "run-20261230-010658-6483",
       "seat_id": "custom",
@@ -7223,6 +7223,20 @@
       "status": "done",
       "started_at": "2026-12-30T01:07:02+00:00",
       "ended_at": "2026-12-30T01:07:08+00:00"
+    },
+    {
+      "id": "step-eb1c21e720",
+      "run_id": "run-20261230-010658-6483",
+      "seat_id": "custom",
+      "seat_name": "مهندس اختبار آلي",
+      "role": "فحص بيتكرر لوحده",
+      "task": "مرشح 1: تحميل موديل Llama 3.3 محلياً",
+      "tokens": 2278,
+      "mode": "live",
+      "model": "gemini-3.5-flash-lite",
+      "status": "done",
+      "started_at": "2026-12-30T01:07:02+00:00",
+      "ended_at": "2026-12-30T01:07:13+00:00"
     },
     {
       "id": "step-786383f33b",
@@ -7267,20 +7281,6 @@
       "ended_at": "2026-12-30T01:06:53+00:00"
     },
     {
-      "id": "step-d663b30514",
-      "run_id": "run-20261230-010202-91dd",
-      "seat_id": "product",
-      "seat_name": "مدير المنتج",
-      "role": "المراجعة اليومية",
-      "task": "مراجعة ملفات: فحص القواعد الثابتة والأرقام",
-      "tokens": 1410,
-      "mode": "live",
-      "model": "gemini-3.5-flash-lite",
-      "status": "done",
-      "started_at": "2026-12-30T01:06:38+00:00",
-      "ended_at": "2026-12-30T01:06:42+00:00"
-    },
-    {
       "id": "step-e1c58dae0f",
       "run_id": "run-20261230-010202-91dd",
       "seat_id": "qa_arabic",
@@ -7293,6 +7293,20 @@
       "status": "failed",
       "started_at": "2026-12-30T01:06:38+00:00",
       "ended_at": "2026-12-30T01:06:48+00:00"
+    },
+    {
+      "id": "step-d663b30514",
+      "run_id": "run-20261230-010202-91dd",
+      "seat_id": "product",
+      "seat_name": "مدير المنتج",
+      "role": "المراجعة اليومية",
+      "task": "مراجعة ملفات: فحص القواعد الثابتة والأرقام",
+      "tokens": 1410,
+      "mode": "live",
+      "model": "gemini-3.5-flash-lite",
+      "status": "done",
+      "started_at": "2026-12-30T01:06:38+00:00",
+      "ended_at": "2026-12-30T01:06:42+00:00"
     },
     {
       "id": "step-0d73da5b39",
@@ -7379,18 +7393,18 @@
       "ended_at": "2026-12-30T01:05:43+00:00"
     },
     {
-      "id": "step-700e2405e0",
+      "id": "step-929160f365",
       "run_id": "run-20261230-010202-91dd",
-      "seat_id": "product",
-      "seat_name": "مدير المنتج",
-      "role": "المراجعة اليومية",
-      "task": "مراجعة ملفات: فحص القواعد الثابتة والأرقام",
-      "tokens": 1297,
+      "seat_id": "qa_mobile",
+      "seat_name": "مختبر موبايل",
+      "role": "اختبار على الأجهزة",
+      "task": "مراجعة ملفات: قياس أساسي على الموبايل",
+      "tokens": 2167,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2026-12-30T01:05:17+00:00",
-      "ended_at": "2026-12-30T01:05:22+00:00"
+      "ended_at": "2026-12-30T01:05:33+00:00"
     },
     {
       "id": "step-0c11758542",
@@ -7407,18 +7421,18 @@
       "ended_at": "2026-12-30T01:05:38+00:00"
     },
     {
-      "id": "step-929160f365",
+      "id": "step-700e2405e0",
       "run_id": "run-20261230-010202-91dd",
-      "seat_id": "qa_mobile",
-      "seat_name": "مختبر موبايل",
-      "role": "اختبار على الأجهزة",
-      "task": "مراجعة ملفات: قياس أساسي على الموبايل",
-      "tokens": 2167,
+      "seat_id": "product",
+      "seat_name": "مدير المنتج",
+      "role": "المراجعة اليومية",
+      "task": "مراجعة ملفات: فحص القواعد الثابتة والأرقام",
+      "tokens": 1297,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2026-12-30T01:05:17+00:00",
-      "ended_at": "2026-12-30T01:05:33+00:00"
+      "ended_at": "2026-12-30T01:05:22+00:00"
     },
     {
       "id": "step-7d7677a98c",
@@ -7505,18 +7519,18 @@
       "ended_at": "2026-12-30T01:04:54+00:00"
     },
     {
-      "id": "step-00f6df620c",
+      "id": "step-a9395a25c4",
       "run_id": "run-20261230-010202-91dd",
-      "seat_id": "product",
-      "seat_name": "مدير المنتج",
-      "role": "المراجعة اليومية",
-      "task": "مراجعة ملفات: فحص القواعد الثابتة والأرقام",
-      "tokens": 1477,
+      "seat_id": "qa_arabic",
+      "seat_name": "مدقق عربي واتجاه",
+      "role": "لغة وRTL",
+      "task": "مراجعة ملفات: قرار اللي يتشال واللي يتأجل",
+      "tokens": 0,
       "mode": "live",
-      "model": "gemini-3.5-flash-lite",
-      "status": "done",
+      "model": "",
+      "status": "failed",
       "started_at": "2026-12-30T01:04:36+00:00",
-      "ended_at": "2026-12-30T01:04:42+00:00"
+      "ended_at": "2026-12-30T01:04:48+00:00"
     },
     {
       "id": "step-3584be8a0c",
@@ -7533,18 +7547,18 @@
       "ended_at": "2026-12-30T01:04:38+00:00"
     },
     {
-      "id": "step-a9395a25c4",
+      "id": "step-00f6df620c",
       "run_id": "run-20261230-010202-91dd",
-      "seat_id": "qa_arabic",
-      "seat_name": "مدقق عربي واتجاه",
-      "role": "لغة وRTL",
-      "task": "مراجعة ملفات: قرار اللي يتشال واللي يتأجل",
-      "tokens": 0,
+      "seat_id": "product",
+      "seat_name": "مدير المنتج",
+      "role": "المراجعة اليومية",
+      "task": "مراجعة ملفات: فحص القواعد الثابتة والأرقام",
+      "tokens": 1477,
       "mode": "live",
-      "model": "",
-      "status": "failed",
+      "model": "gemini-3.5-flash-lite",
+      "status": "done",
       "started_at": "2026-12-30T01:04:36+00:00",
-      "ended_at": "2026-12-30T01:04:48+00:00"
+      "ended_at": "2026-12-30T01:04:42+00:00"
     },
     {
       "id": "step-b1e2b99b73",
@@ -7631,18 +7645,18 @@
       "ended_at": "2026-12-30T01:03:15+00:00"
     },
     {
-      "id": "step-ad57b60b6a",
+      "id": "step-069a3b26fa",
       "run_id": "run-20261230-010202-91dd",
-      "seat_id": "qa_arabic",
-      "seat_name": "مدقق عربي واتجاه",
-      "role": "لغة وRTL",
-      "task": "مراجعة ملفات: قرار اللي يتشال واللي يتأجل",
-      "tokens": 0,
+      "seat_id": "qa_mobile",
+      "seat_name": "مختبر موبايل",
+      "role": "اختبار على الأجهزة",
+      "task": "مراجعة ملفات: قياس أساسي على الموبايل",
+      "tokens": 2082,
       "mode": "live",
-      "model": "",
-      "status": "failed",
+      "model": "gemini-3.5-flash-lite",
+      "status": "done",
       "started_at": "2026-12-30T01:02:56+00:00",
-      "ended_at": "2026-12-30T01:03:01+00:00"
+      "ended_at": "2026-12-30T01:03:11+00:00"
     },
     {
       "id": "step-82583468da",
@@ -7659,32 +7673,32 @@
       "ended_at": "2026-12-30T01:03:05+00:00"
     },
     {
-      "id": "step-069a3b26fa",
+      "id": "step-ad57b60b6a",
       "run_id": "run-20261230-010202-91dd",
-      "seat_id": "qa_mobile",
-      "seat_name": "مختبر موبايل",
-      "role": "اختبار على الأجهزة",
-      "task": "مراجعة ملفات: قياس أساسي على الموبايل",
-      "tokens": 2082,
+      "seat_id": "qa_arabic",
+      "seat_name": "مدقق عربي واتجاه",
+      "role": "لغة وRTL",
+      "task": "مراجعة ملفات: قرار اللي يتشال واللي يتأجل",
+      "tokens": 0,
       "mode": "live",
-      "model": "gemini-3.5-flash-lite",
-      "status": "done",
+      "model": "",
+      "status": "failed",
       "started_at": "2026-12-30T01:02:56+00:00",
-      "ended_at": "2026-12-30T01:03:11+00:00"
+      "ended_at": "2026-12-30T01:03:01+00:00"
     },
     {
-      "id": "step-c977df333a",
+      "id": "step-b1e15cd607",
       "run_id": "run-20261230-010202-91dd",
-      "seat_id": "ui",
-      "seat_name": "مصمم واجهات",
-      "role": "شكل الشاشات",
-      "task": "مرشح 1: قرار اللي يتشال واللي يتأجل",
-      "tokens": 2686,
+      "seat_id": "perf",
+      "seat_name": "مهندس أداء",
+      "role": "سرعة وتحميل",
+      "task": "مرشح 1: قياس أساسي على الموبايل",
+      "tokens": 2246,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2026-12-30T01:02:27+00:00",
-      "ended_at": "2026-12-30T01:02:56+00:00"
+      "ended_at": "2026-12-30T01:02:33+00:00"
     },
     {
       "id": "step-cf41b6d11b",
@@ -7701,18 +7715,18 @@
       "ended_at": "2026-12-30T01:02:29+00:00"
     },
     {
-      "id": "step-b1e15cd607",
+      "id": "step-c977df333a",
       "run_id": "run-20261230-010202-91dd",
-      "seat_id": "perf",
-      "seat_name": "مهندس أداء",
-      "role": "سرعة وتحميل",
-      "task": "مرشح 1: قياس أساسي على الموبايل",
-      "tokens": 2246,
+      "seat_id": "ui",
+      "seat_name": "مصمم واجهات",
+      "role": "شكل الشاشات",
+      "task": "مرشح 1: قرار اللي يتشال واللي يتأجل",
+      "tokens": 2686,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2026-12-30T01:02:27+00:00",
-      "ended_at": "2026-12-30T01:02:33+00:00"
+      "ended_at": "2026-12-30T01:02:56+00:00"
     },
     {
       "id": "step-4ef4bfdc27",
@@ -7757,18 +7771,18 @@
       "ended_at": "2026-12-30T01:01:57+00:00"
     },
     {
-      "id": "step-a9e9f608ae",
+      "id": "step-34034198bb",
       "run_id": "run-20261230-010035-cf12",
-      "seat_id": "product",
-      "seat_name": "مدير المنتج",
-      "role": "المراجعة اليومية",
-      "task": "مراجعة ملفات: خطة خطوات مرتبة للظهور",
-      "tokens": 0,
+      "seat_id": "qa_arabic",
+      "seat_name": "مدقق عربي واتجاه",
+      "role": "لغة وRTL",
+      "task": "مراجعة ملفات: جرد الحضور على السوشيال",
+      "tokens": 2060,
       "mode": "live",
-      "model": "",
-      "status": "failed",
+      "model": "gemini-3.5-flash-lite",
+      "status": "done",
       "started_at": "2026-12-30T01:01:37+00:00",
-      "ended_at": "2026-12-30T01:01:42+00:00"
+      "ended_at": "2026-12-30T01:01:52+00:00"
     },
     {
       "id": "step-3d6f6ccd7b",
@@ -7785,32 +7799,32 @@
       "ended_at": "2026-12-30T01:01:47+00:00"
     },
     {
-      "id": "step-34034198bb",
+      "id": "step-a9e9f608ae",
       "run_id": "run-20261230-010035-cf12",
-      "seat_id": "qa_arabic",
-      "seat_name": "مدقق عربي واتجاه",
-      "role": "لغة وRTL",
-      "task": "مراجعة ملفات: جرد الحضور على السوشيال",
-      "tokens": 2060,
+      "seat_id": "product",
+      "seat_name": "مدير المنتج",
+      "role": "المراجعة اليومية",
+      "task": "مراجعة ملفات: خطة خطوات مرتبة للظهور",
+      "tokens": 0,
       "mode": "live",
-      "model": "gemini-3.5-flash-lite",
-      "status": "done",
+      "model": "",
+      "status": "failed",
       "started_at": "2026-12-30T01:01:37+00:00",
-      "ended_at": "2026-12-30T01:01:52+00:00"
+      "ended_at": "2026-12-30T01:01:42+00:00"
     },
     {
-      "id": "step-579d9ec296",
+      "id": "step-1ecfe2486a",
       "run_id": "run-20261230-010035-cf12",
-      "seat_id": "seo",
-      "seat_name": "مسؤول سيو",
-      "role": "ظهور في بحث جوجل",
-      "task": "مرشح 1: خطة خطوات مرتبة للظهور",
-      "tokens": 2717,
+      "seat_id": "sources",
+      "seat_name": "باحث مصادر",
+      "role": "مصادر وحقوق",
+      "task": "مرشح 1: فحص فهرسة الموقعين في جوجل",
+      "tokens": 2685,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2026-12-30T01:00:58+00:00",
-      "ended_at": "2026-12-30T01:01:00+00:00"
+      "ended_at": "2026-12-30T01:01:05+00:00"
     },
     {
       "id": "step-fedff4fbf2",
@@ -7827,18 +7841,18 @@
       "ended_at": "2026-12-30T01:01:36+00:00"
     },
     {
-      "id": "step-1ecfe2486a",
+      "id": "step-579d9ec296",
       "run_id": "run-20261230-010035-cf12",
-      "seat_id": "sources",
-      "seat_name": "باحث مصادر",
-      "role": "مصادر وحقوق",
-      "task": "مرشح 1: فحص فهرسة الموقعين في جوجل",
-      "tokens": 2685,
+      "seat_id": "seo",
+      "seat_name": "مسؤول سيو",
+      "role": "ظهور في بحث جوجل",
+      "task": "مرشح 1: خطة خطوات مرتبة للظهور",
+      "tokens": 2717,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2026-12-30T01:00:58+00:00",
-      "ended_at": "2026-12-30T01:01:05+00:00"
+      "ended_at": "2026-12-30T01:01:00+00:00"
     },
     {
       "id": "step-50ceb8a6b0",
@@ -7897,18 +7911,18 @@
       "ended_at": "2026-12-30T00:12:06+00:00"
     },
     {
-      "id": "step-8748659d29",
+      "id": "step-8eb5d94bbf",
       "run_id": "run-20261230-000344-dec1",
-      "seat_id": "reviewer",
-      "seat_name": "بوابة الجودة",
-      "role": "تراجع كل تسليم",
-      "task": "مراجعة ملفات: رسائل إعلانات الإطلاق",
-      "tokens": 0,
+      "seat_id": "product",
+      "seat_name": "مدير المنتج",
+      "role": "المراجعة اليومية",
+      "task": "مراجعة ملفات: فحص التزام الخطة بالقواعد الثابتة",
+      "tokens": 2592,
       "mode": "live",
-      "model": "",
-      "status": "failed",
+      "model": "gemini-3.5-flash-lite",
+      "status": "done",
       "started_at": "2026-12-30T00:11:45+00:00",
-      "ended_at": "2026-12-30T00:12:00+00:00"
+      "ended_at": "2026-12-30T00:11:50+00:00"
     },
     {
       "id": "step-1cbc71d2b4",
@@ -7925,18 +7939,18 @@
       "ended_at": "2026-12-30T00:11:56+00:00"
     },
     {
-      "id": "step-8eb5d94bbf",
+      "id": "step-8748659d29",
       "run_id": "run-20261230-000344-dec1",
-      "seat_id": "product",
-      "seat_name": "مدير المنتج",
-      "role": "المراجعة اليومية",
-      "task": "مراجعة ملفات: فحص التزام الخطة بالقواعد الثابتة",
-      "tokens": 2592,
+      "seat_id": "reviewer",
+      "seat_name": "بوابة الجودة",
+      "role": "تراجع كل تسليم",
+      "task": "مراجعة ملفات: رسائل إعلانات الإطلاق",
+      "tokens": 0,
       "mode": "live",
-      "model": "gemini-3.5-flash-lite",
-      "status": "done",
+      "model": "",
+      "status": "failed",
       "started_at": "2026-12-30T00:11:45+00:00",
-      "ended_at": "2026-12-30T00:11:50+00:00"
+      "ended_at": "2026-12-30T00:12:00+00:00"
     },
     {
       "id": "step-5a30be9453",
@@ -7981,18 +7995,18 @@
       "ended_at": "2026-12-30T00:11:35+00:00"
     },
     {
-      "id": "step-f4c00c59c2",
+      "id": "step-8b6dd0a919",
       "run_id": "run-20261230-000344-dec1",
-      "seat_id": "product",
-      "seat_name": "مدير المنتج",
-      "role": "المراجعة اليومية",
-      "task": "مراجعة ملفات: فحص التزام الخطة بالقواعد الثابتة",
-      "tokens": 2546,
+      "seat_id": "reviewer",
+      "seat_name": "بوابة الجودة",
+      "role": "تراجع كل تسليم",
+      "task": "مراجعة ملفات: رسائل إعلانات الإطلاق",
+      "tokens": 0,
       "mode": "live",
-      "model": "gemini-3.5-flash-lite",
-      "status": "done",
+      "model": "",
+      "status": "failed",
       "started_at": "2026-12-30T00:11:15+00:00",
-      "ended_at": "2026-12-30T00:11:30+00:00"
+      "ended_at": "2026-12-30T00:11:20+00:00"
     },
     {
       "id": "step-8fb72e2c51",
@@ -8009,18 +8023,18 @@
       "ended_at": "2026-12-30T00:11:26+00:00"
     },
     {
-      "id": "step-8b6dd0a919",
+      "id": "step-f4c00c59c2",
       "run_id": "run-20261230-000344-dec1",
-      "seat_id": "reviewer",
-      "seat_name": "بوابة الجودة",
-      "role": "تراجع كل تسليم",
-      "task": "مراجعة ملفات: رسائل إعلانات الإطلاق",
-      "tokens": 0,
+      "seat_id": "product",
+      "seat_name": "مدير المنتج",
+      "role": "المراجعة اليومية",
+      "task": "مراجعة ملفات: فحص التزام الخطة بالقواعد الثابتة",
+      "tokens": 2546,
       "mode": "live",
-      "model": "",
-      "status": "failed",
+      "model": "gemini-3.5-flash-lite",
+      "status": "done",
       "started_at": "2026-12-30T00:11:15+00:00",
-      "ended_at": "2026-12-30T00:11:20+00:00"
+      "ended_at": "2026-12-30T00:11:30+00:00"
     },
     {
       "id": "step-a806be6cc6",
@@ -8121,18 +8135,18 @@
       "ended_at": "2026-12-30T00:10:32+00:00"
     },
     {
-      "id": "step-715f5c4bd7",
+      "id": "step-766a792492",
       "run_id": "run-20261230-000344-dec1",
-      "seat_id": "qa_arabic",
-      "seat_name": "مدقق عربي واتجاه",
-      "role": "لغة وRTL",
-      "task": "مراجعة ملفات: جماهير وأوقات نشر في مصر",
-      "tokens": 2598,
+      "seat_id": "reviewer",
+      "seat_name": "بوابة الجودة",
+      "role": "تراجع كل تسليم",
+      "task": "مراجعة ملفات: رسائل إعلانات الإطلاق",
+      "tokens": 0,
       "mode": "live",
-      "model": "gemini-3.5-flash-lite",
-      "status": "done",
+      "model": "",
+      "status": "failed",
       "started_at": "2026-12-30T00:10:11+00:00",
-      "ended_at": "2026-12-30T00:10:27+00:00"
+      "ended_at": "2026-12-30T00:10:17+00:00"
     },
     {
       "id": "step-850cefb79d",
@@ -8149,18 +8163,18 @@
       "ended_at": "2026-12-30T00:10:22+00:00"
     },
     {
-      "id": "step-766a792492",
+      "id": "step-715f5c4bd7",
       "run_id": "run-20261230-000344-dec1",
-      "seat_id": "reviewer",
-      "seat_name": "بوابة الجودة",
-      "role": "تراجع كل تسليم",
-      "task": "مراجعة ملفات: رسائل إعلانات الإطلاق",
-      "tokens": 0,
+      "seat_id": "qa_arabic",
+      "seat_name": "مدقق عربي واتجاه",
+      "role": "لغة وRTL",
+      "task": "مراجعة ملفات: جماهير وأوقات نشر في مصر",
+      "tokens": 2598,
       "mode": "live",
-      "model": "",
-      "status": "failed",
+      "model": "gemini-3.5-flash-lite",
+      "status": "done",
       "started_at": "2026-12-30T00:10:11+00:00",
-      "ended_at": "2026-12-30T00:10:17+00:00"
+      "ended_at": "2026-12-30T00:10:27+00:00"
     },
     {
       "id": "step-c61e5dd9b8",
@@ -8303,18 +8317,18 @@
       "ended_at": "2026-12-30T00:06:19+00:00"
     },
     {
-      "id": "step-c4f1eaa3e9",
+      "id": "step-ba0653f27b",
       "run_id": "run-20261230-000344-dec1",
-      "seat_id": "reviewer",
-      "seat_name": "بوابة الجودة",
-      "role": "تراجع كل تسليم",
-      "task": "مراجعة ملفات: رسائل إعلانات الإطلاق",
-      "tokens": 0,
+      "seat_id": "qa_arabic",
+      "seat_name": "مدقق عربي واتجاه",
+      "role": "لغة وRTL",
+      "task": "مراجعة ملفات: جماهير وأوقات نشر في مصر",
+      "tokens": 2128,
       "mode": "live",
-      "model": "",
-      "status": "failed",
+      "model": "gemini-3.5-flash-lite",
+      "status": "done",
       "started_at": "2026-12-30T00:06:04+00:00",
-      "ended_at": "2026-12-30T00:06:14+00:00"
+      "ended_at": "2026-12-30T00:06:09+00:00"
     },
     {
       "id": "step-3e5d8ef244",
@@ -8331,18 +8345,18 @@
       "ended_at": "2026-12-30T00:06:27+00:00"
     },
     {
-      "id": "step-ba0653f27b",
+      "id": "step-c4f1eaa3e9",
       "run_id": "run-20261230-000344-dec1",
-      "seat_id": "qa_arabic",
-      "seat_name": "مدقق عربي واتجاه",
-      "role": "لغة وRTL",
-      "task": "مراجعة ملفات: جماهير وأوقات نشر في مصر",
-      "tokens": 2128,
+      "seat_id": "reviewer",
+      "seat_name": "بوابة الجودة",
+      "role": "تراجع كل تسليم",
+      "task": "مراجعة ملفات: رسائل إعلانات الإطلاق",
+      "tokens": 0,
       "mode": "live",
-      "model": "gemini-3.5-flash-lite",
-      "status": "done",
+      "model": "",
+      "status": "failed",
       "started_at": "2026-12-30T00:06:04+00:00",
-      "ended_at": "2026-12-30T00:06:09+00:00"
+      "ended_at": "2026-12-30T00:06:14+00:00"
     },
     {
       "id": "step-952923ed98",
@@ -8359,18 +8373,18 @@
       "ended_at": "2026-12-30T00:06:04+00:00"
     },
     {
-      "id": "step-d2506aa2c5",
+      "id": "step-e605c8a584",
       "run_id": "run-20261230-000344-dec1",
-      "seat_id": "analytics",
-      "seat_name": "محلل بيانات",
-      "role": "أرقام وقرار",
-      "task": "مرشح 1: جماهير وأوقات نشر في مصر",
-      "tokens": 0,
+      "seat_id": "qa_mobile",
+      "seat_name": "مختبر موبايل",
+      "role": "اختبار على الأجهزة",
+      "task": "مرشح 1: فحص التزام الخطة بالقواعد الثابتة",
+      "tokens": 2605,
       "mode": "live",
-      "model": "",
-      "status": "failed",
+      "model": "gemini-3.5-flash-lite",
+      "status": "done",
       "started_at": "2026-12-30T00:04:05+00:00",
-      "ended_at": "2026-12-30T00:05:40+00:00"
+      "ended_at": "2026-12-30T00:04:09+00:00"
     },
     {
       "id": "step-7987fa4dfa",
@@ -8387,18 +8401,18 @@
       "ended_at": "2026-12-30T00:04:13+00:00"
     },
     {
-      "id": "step-e605c8a584",
+      "id": "step-d2506aa2c5",
       "run_id": "run-20261230-000344-dec1",
-      "seat_id": "qa_mobile",
-      "seat_name": "مختبر موبايل",
-      "role": "اختبار على الأجهزة",
-      "task": "مرشح 1: فحص التزام الخطة بالقواعد الثابتة",
-      "tokens": 2605,
+      "seat_id": "analytics",
+      "seat_name": "محلل بيانات",
+      "role": "أرقام وقرار",
+      "task": "مرشح 1: جماهير وأوقات نشر في مصر",
+      "tokens": 0,
       "mode": "live",
-      "model": "gemini-3.5-flash-lite",
-      "status": "done",
+      "model": "",
+      "status": "failed",
       "started_at": "2026-12-30T00:04:05+00:00",
-      "ended_at": "2026-12-30T00:04:09+00:00"
+      "ended_at": "2026-12-30T00:05:40+00:00"
     },
     {
       "id": "step-433f43402d",
@@ -8429,18 +8443,18 @@
       "ended_at": "2026-12-30T00:03:43+00:00"
     },
     {
-      "id": "step-c7de9dd813",
+      "id": "step-07dc93fd96",
       "run_id": "run-20261230-000036-3534",
-      "seat_id": "reviewer",
-      "seat_name": "بوابة الجودة",
-      "role": "تراجع كل تسليم",
-      "task": "مراجعة ملفات: حصر القوالب وفكرة كل قالب",
-      "tokens": 1502,
+      "seat_id": "qa_arabic",
+      "seat_name": "مدقق عربي واتجاه",
+      "role": "لغة وRTL",
+      "task": "مراجعة ملفات: كتابة سطر بيع لكل قالب بالمصري",
+      "tokens": 1283,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2026-12-30T00:03:25+00:00",
-      "ended_at": "2026-12-30T00:03:40+00:00"
+      "ended_at": "2026-12-30T00:03:28+00:00"
     },
     {
       "id": "step-a1d7acbc4e",
@@ -8457,18 +8471,18 @@
       "ended_at": "2026-12-30T00:03:33+00:00"
     },
     {
-      "id": "step-07dc93fd96",
+      "id": "step-c7de9dd813",
       "run_id": "run-20261230-000036-3534",
-      "seat_id": "qa_arabic",
-      "seat_name": "مدقق عربي واتجاه",
-      "role": "لغة وRTL",
-      "task": "مراجعة ملفات: كتابة سطر بيع لكل قالب بالمصري",
-      "tokens": 1283,
+      "seat_id": "reviewer",
+      "seat_name": "بوابة الجودة",
+      "role": "تراجع كل تسليم",
+      "task": "مراجعة ملفات: حصر القوالب وفكرة كل قالب",
+      "tokens": 1502,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2026-12-30T00:03:25+00:00",
-      "ended_at": "2026-12-30T00:03:28+00:00"
+      "ended_at": "2026-12-30T00:03:40+00:00"
     },
     {
       "id": "step-695da360fd",
@@ -8513,18 +8527,18 @@
       "ended_at": "2026-12-30T00:03:16+00:00"
     },
     {
-      "id": "step-8a0ab97086",
+      "id": "step-c06deb8cb5",
       "run_id": "run-20261230-000036-3534",
-      "seat_id": "qa_arabic",
-      "seat_name": "مدقق عربي واتجاه",
-      "role": "لغة وRTL",
-      "task": "مراجعة ملفات: كتابة سطر بيع لكل قالب بالمصري",
-      "tokens": 7759,
+      "seat_id": "product",
+      "seat_name": "مدير المنتج",
+      "role": "المراجعة اليومية",
+      "task": "مراجعة ملفات: مراجعة الأسطر على قواعد المالك",
+      "tokens": 1461,
       "mode": "live",
-      "model": "claude-haiku-5.5",
+      "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2026-12-30T00:02:54+00:00",
-      "ended_at": "2026-12-30T00:03:12+00:00"
+      "ended_at": "2026-12-30T00:03:04+00:00"
     },
     {
       "id": "step-09e2dd5d4b",
@@ -8541,18 +8555,18 @@
       "ended_at": "2026-12-30T00:02:58+00:00"
     },
     {
-      "id": "step-c06deb8cb5",
+      "id": "step-8a0ab97086",
       "run_id": "run-20261230-000036-3534",
-      "seat_id": "product",
-      "seat_name": "مدير المنتج",
-      "role": "المراجعة اليومية",
-      "task": "مراجعة ملفات: مراجعة الأسطر على قواعد المالك",
-      "tokens": 1461,
+      "seat_id": "qa_arabic",
+      "seat_name": "مدقق عربي واتجاه",
+      "role": "لغة وRTL",
+      "task": "مراجعة ملفات: كتابة سطر بيع لكل قالب بالمصري",
+      "tokens": 7759,
       "mode": "live",
-      "model": "gemini-3.5-flash-lite",
+      "model": "claude-haiku-5.5",
       "status": "done",
       "started_at": "2026-12-30T00:02:54+00:00",
-      "ended_at": "2026-12-30T00:03:04+00:00"
+      "ended_at": "2026-12-30T00:03:12+00:00"
     },
     {
       "id": "step-63447801c8",
@@ -8597,18 +8611,18 @@
       "ended_at": "2026-12-30T00:01:58+00:00"
     },
     {
-      "id": "step-0404ae7af7",
+      "id": "step-ada5caa7bc",
       "run_id": "run-20261230-000036-3534",
-      "seat_id": "product",
-      "seat_name": "مدير المنتج",
-      "role": "المراجعة اليومية",
-      "task": "مراجعة ملفات: مراجعة الأسطر على قواعد المالك",
-      "tokens": 1461,
+      "seat_id": "reviewer",
+      "seat_name": "بوابة الجودة",
+      "role": "تراجع كل تسليم",
+      "task": "مراجعة ملفات: حصر القوالب وفكرة كل قالب",
+      "tokens": 1428,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2026-12-30T00:01:34+00:00",
-      "ended_at": "2026-12-30T00:01:48+00:00"
+      "ended_at": "2026-12-30T00:01:55+00:00"
     },
     {
       "id": "step-34279d176c",
@@ -8625,18 +8639,18 @@
       "ended_at": "2026-12-30T00:01:45+00:00"
     },
     {
-      "id": "step-ada5caa7bc",
+      "id": "step-0404ae7af7",
       "run_id": "run-20261230-000036-3534",
-      "seat_id": "reviewer",
-      "seat_name": "بوابة الجودة",
-      "role": "تراجع كل تسليم",
-      "task": "مراجعة ملفات: حصر القوالب وفكرة كل قالب",
-      "tokens": 1428,
+      "seat_id": "product",
+      "seat_name": "مدير المنتج",
+      "role": "المراجعة اليومية",
+      "task": "مراجعة ملفات: مراجعة الأسطر على قواعد المالك",
+      "tokens": 1461,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2026-12-30T00:01:34+00:00",
-      "ended_at": "2026-12-30T00:01:55+00:00"
+      "ended_at": "2026-12-30T00:01:48+00:00"
     },
     {
       "id": "step-b73949a187",
@@ -8667,18 +8681,18 @@
       "ended_at": "2026-12-30T00:01:29+00:00"
     },
     {
-      "id": "step-cebaf13724",
+      "id": "step-1f4d5d54ff",
       "run_id": "run-20261230-000036-3534",
-      "seat_id": "product",
-      "seat_name": "مدير المنتج",
-      "role": "المراجعة اليومية",
-      "task": "مراجعة ملفات: مراجعة الأسطر على قواعد المالك",
-      "tokens": 1471,
+      "seat_id": "reviewer",
+      "seat_name": "بوابة الجودة",
+      "role": "تراجع كل تسليم",
+      "task": "مراجعة ملفات: حصر القوالب وفكرة كل قالب",
+      "tokens": 1504,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2026-12-30T00:01:10+00:00",
-      "ended_at": "2026-12-30T00:01:23+00:00"
+      "ended_at": "2026-12-30T00:01:13+00:00"
     },
     {
       "id": "step-7fd7cda792",
@@ -8695,46 +8709,32 @@
       "ended_at": "2026-12-30T00:01:18+00:00"
     },
     {
-      "id": "step-1f4d5d54ff",
+      "id": "step-cebaf13724",
       "run_id": "run-20261230-000036-3534",
-      "seat_id": "reviewer",
-      "seat_name": "بوابة الجودة",
-      "role": "تراجع كل تسليم",
-      "task": "مراجعة ملفات: حصر القوالب وفكرة كل قالب",
-      "tokens": 1504,
+      "seat_id": "product",
+      "seat_name": "مدير المنتج",
+      "role": "المراجعة اليومية",
+      "task": "مراجعة ملفات: مراجعة الأسطر على قواعد المالك",
+      "tokens": 1471,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2026-12-30T00:01:10+00:00",
-      "ended_at": "2026-12-30T00:01:13+00:00"
+      "ended_at": "2026-12-30T00:01:23+00:00"
     },
     {
-      "id": "step-35e4b83ba6",
+      "id": "step-eec08c6ff9",
       "run_id": "run-20261230-000036-3534",
-      "seat_id": "sources",
-      "seat_name": "باحث مصادر",
-      "role": "مصادر وحقوق",
-      "task": "مرشح 1: حصر القوالب وفكرة كل قالب",
-      "tokens": 2736,
+      "seat_id": "hr",
+      "seat_name": "مسؤول التوظيف",
+      "role": "يوظّف كفاءات جديدة",
+      "task": "بيدوّر على فجوة توظيف",
+      "tokens": 8793,
       "mode": "live",
-      "model": "gemini-3.5-flash-lite",
+      "model": "claude-haiku-5.5",
       "status": "done",
       "started_at": "2026-12-30T00:00:57+00:00",
-      "ended_at": "2026-12-30T00:01:09+00:00"
-    },
-    {
-      "id": "step-a7faf69a32",
-      "run_id": "run-20261230-000036-3534",
-      "seat_id": "seo",
-      "seat_name": "مسؤول سيو",
-      "role": "ظهور في بحث جوجل",
-      "task": "مرشح 1: كتابة سطر بيع لكل قالب بالمصري",
-      "tokens": 2591,
-      "mode": "live",
-      "model": "gemini-3.5-flash-lite",
-      "status": "done",
-      "started_at": "2026-12-30T00:00:57+00:00",
-      "ended_at": "2026-12-30T00:01:05+00:00"
+      "ended_at": "2026-12-30T00:01:10+00:00"
     },
     {
       "id": "step-db312ffe63",
@@ -8751,18 +8751,32 @@
       "ended_at": "2026-12-30T00:01:00+00:00"
     },
     {
-      "id": "step-eec08c6ff9",
+      "id": "step-a7faf69a32",
       "run_id": "run-20261230-000036-3534",
-      "seat_id": "hr",
-      "seat_name": "مسؤول التوظيف",
-      "role": "يوظّف كفاءات جديدة",
-      "task": "بيدوّر على فجوة توظيف",
-      "tokens": 8793,
+      "seat_id": "seo",
+      "seat_name": "مسؤول سيو",
+      "role": "ظهور في بحث جوجل",
+      "task": "مرشح 1: كتابة سطر بيع لكل قالب بالمصري",
+      "tokens": 2591,
       "mode": "live",
-      "model": "claude-haiku-5.5",
+      "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2026-12-30T00:00:57+00:00",
-      "ended_at": "2026-12-30T00:01:10+00:00"
+      "ended_at": "2026-12-30T00:01:05+00:00"
+    },
+    {
+      "id": "step-35e4b83ba6",
+      "run_id": "run-20261230-000036-3534",
+      "seat_id": "sources",
+      "seat_name": "باحث مصادر",
+      "role": "مصادر وحقوق",
+      "task": "مرشح 1: حصر القوالب وفكرة كل قالب",
+      "tokens": 2736,
+      "mode": "live",
+      "model": "gemini-3.5-flash-lite",
+      "status": "done",
+      "started_at": "2026-12-30T00:00:57+00:00",
+      "ended_at": "2026-12-30T00:01:09+00:00"
     },
     {
       "id": "step-559cbcbe6c",
@@ -8905,20 +8919,6 @@
       "ended_at": "2026-12-29T07:54:38+00:00"
     },
     {
-      "id": "step-f722ced15c",
-      "run_id": "run-20261229-075023-d581",
-      "seat_id": "product",
-      "seat_name": "مدير المنتج",
-      "role": "المراجعة اليومية",
-      "task": "مراجعة ملفات: فحص الاقتراحات على الموقع الرسمي ضد القواعد",
-      "tokens": 3190,
-      "mode": "live",
-      "model": "qwen/qwen4-35b-a3b-uncensored",
-      "status": "done",
-      "started_at": "2026-12-29T07:53:19+00:00",
-      "ended_at": "2026-12-29T07:53:52+00:00"
-    },
-    {
       "id": "step-fbc6f44f76",
       "run_id": "run-20261229-075023-d581",
       "seat_id": "security",
@@ -8933,32 +8933,18 @@
       "ended_at": "2026-12-29T07:54:12+00:00"
     },
     {
-      "id": "step-710fad880b",
+      "id": "step-f722ced15c",
       "run_id": "run-20261229-075023-d581",
-      "seat_id": "ui",
-      "seat_name": "مصمم واجهات",
-      "role": "شكل الشاشات",
-      "task": "مرشح 1: اقتراحات تبسيط من غير تغيير ظهور القوالب",
-      "tokens": 2838,
+      "seat_id": "product",
+      "seat_name": "مدير المنتج",
+      "role": "المراجعة اليومية",
+      "task": "مراجعة ملفات: فحص الاقتراحات على الموقع الرسمي ضد القواعد",
+      "tokens": 3190,
       "mode": "live",
-      "model": "gemini-3.5-flash-lite",
+      "model": "qwen/qwen4-35b-a3b-uncensored",
       "status": "done",
-      "started_at": "2026-12-29T07:51:33+00:00",
-      "ended_at": "2026-12-29T07:53:19+00:00"
-    },
-    {
-      "id": "step-2df6478a1d",
-      "run_id": "run-20261229-075023-d581",
-      "seat_id": "sources",
-      "seat_name": "باحث مصادر",
-      "role": "مصادر وحقوق",
-      "task": "مرشح 1: تتبّع مسار الطلب خطوة بخطوة",
-      "tokens": 2531,
-      "mode": "live",
-      "model": "gemini-3.5-flash-lite",
-      "status": "done",
-      "started_at": "2026-12-29T07:51:33+00:00",
-      "ended_at": "2026-12-29T07:52:54+00:00"
+      "started_at": "2026-12-29T07:53:19+00:00",
+      "ended_at": "2026-12-29T07:53:52+00:00"
     },
     {
       "id": "step-a63c40cbd7",
@@ -8975,6 +8961,34 @@
       "ended_at": "2026-12-29T07:51:34+00:00"
     },
     {
+      "id": "step-2df6478a1d",
+      "run_id": "run-20261229-075023-d581",
+      "seat_id": "sources",
+      "seat_name": "باحث مصادر",
+      "role": "مصادر وحقوق",
+      "task": "مرشح 1: تتبّع مسار الطلب خطوة بخطوة",
+      "tokens": 2531,
+      "mode": "live",
+      "model": "gemini-3.5-flash-lite",
+      "status": "done",
+      "started_at": "2026-12-29T07:51:33+00:00",
+      "ended_at": "2026-12-29T07:52:54+00:00"
+    },
+    {
+      "id": "step-710fad880b",
+      "run_id": "run-20261229-075023-d581",
+      "seat_id": "ui",
+      "seat_name": "مصمم واجهات",
+      "role": "شكل الشاشات",
+      "task": "مرشح 1: اقتراحات تبسيط من غير تغيير ظهور القوالب",
+      "tokens": 2838,
+      "mode": "live",
+      "model": "gemini-3.5-flash-lite",
+      "status": "done",
+      "started_at": "2026-12-29T07:51:33+00:00",
+      "ended_at": "2026-12-29T07:53:19+00:00"
+    },
+    {
       "id": "step-1a85194ae7",
       "run_id": "run-20261229-075023-d581",
       "seat_id": "orchestrator",
@@ -8989,20 +9003,6 @@
       "ended_at": "2026-12-29T07:51:33+00:00"
     },
     {
-      "id": "step-0f8cb8f890",
-      "run_id": "run-20261229-070032-2ee5",
-      "seat_id": "security",
-      "seat_name": "مسؤول أمان",
-      "role": "أمن وسايبر سيكيورتي",
-      "task": "مراجعة ملفات: فحص فتح كل قالب من الكارت بتاعه",
-      "tokens": 6445,
-      "mode": "live",
-      "model": "claude-haiku-5.5",
-      "status": "done",
-      "started_at": "2026-12-29T07:24:56+00:00",
-      "ended_at": "2026-12-29T07:25:32+00:00"
-    },
-    {
       "id": "step-48160ff202",
       "run_id": "run-20261229-070032-2ee5",
       "seat_id": "product",
@@ -9015,6 +9015,20 @@
       "status": "working",
       "started_at": "2026-12-29T07:24:56+00:00",
       "ended_at": ""
+    },
+    {
+      "id": "step-0f8cb8f890",
+      "run_id": "run-20261229-070032-2ee5",
+      "seat_id": "security",
+      "seat_name": "مسؤول أمان",
+      "role": "أمن وسايبر سيكيورتي",
+      "task": "مراجعة ملفات: فحص فتح كل قالب من الكارت بتاعه",
+      "tokens": 6445,
+      "mode": "live",
+      "model": "claude-haiku-5.5",
+      "status": "done",
+      "started_at": "2026-12-29T07:24:56+00:00",
+      "ended_at": "2026-12-29T07:25:32+00:00"
     },
     {
       "id": "step-0e04f04162",
@@ -9059,20 +9073,6 @@
       "ended_at": "2026-12-29T07:23:02+00:00"
     },
     {
-      "id": "step-f0c43742d8",
-      "run_id": "run-20261229-070032-2ee5",
-      "seat_id": "product",
-      "seat_name": "مدير المنتج",
-      "role": "المراجعة اليومية",
-      "task": "مراجعة ملفات: مطابقة محتوى القوالب للقواعد الثابتة",
-      "tokens": 6750,
-      "mode": "live",
-      "model": "claude-haiku-5.5",
-      "status": "done",
-      "started_at": "2026-12-29T07:21:32+00:00",
-      "ended_at": "2026-12-29T07:22:26+00:00"
-    },
-    {
       "id": "step-154a54c60f",
       "run_id": "run-20261229-070032-2ee5",
       "seat_id": "qa_arabic",
@@ -9085,6 +9085,20 @@
       "status": "done",
       "started_at": "2026-12-29T07:21:32+00:00",
       "ended_at": "2026-12-29T07:21:57+00:00"
+    },
+    {
+      "id": "step-f0c43742d8",
+      "run_id": "run-20261229-070032-2ee5",
+      "seat_id": "product",
+      "seat_name": "مدير المنتج",
+      "role": "المراجعة اليومية",
+      "task": "مراجعة ملفات: مطابقة محتوى القوالب للقواعد الثابتة",
+      "tokens": 6750,
+      "mode": "live",
+      "model": "claude-haiku-5.5",
+      "status": "done",
+      "started_at": "2026-12-29T07:21:32+00:00",
+      "ended_at": "2026-12-29T07:22:26+00:00"
     },
     {
       "id": "step-eb06f1bcd3",
@@ -9129,20 +9143,6 @@
       "ended_at": "2026-12-29T07:17:57+00:00"
     },
     {
-      "id": "step-7f87dfb515",
-      "run_id": "run-20261229-070032-2ee5",
-      "seat_id": "qa_arabic",
-      "seat_name": "مدقق عربي واتجاه",
-      "role": "لغة وRTL",
-      "task": "مراجعة ملفات: فحص فتح كل قالب من الكارت بتاعه",
-      "tokens": 5973,
-      "mode": "live",
-      "model": "claude-haiku-5.5",
-      "status": "done",
-      "started_at": "2026-12-29T07:16:08+00:00",
-      "ended_at": "2026-12-29T07:16:41+00:00"
-    },
-    {
       "id": "step-ce654ff107",
       "run_id": "run-20261229-070032-2ee5",
       "seat_id": "product",
@@ -9155,6 +9155,20 @@
       "status": "done",
       "started_at": "2026-12-29T07:16:08+00:00",
       "ended_at": "2026-12-29T07:17:01+00:00"
+    },
+    {
+      "id": "step-7f87dfb515",
+      "run_id": "run-20261229-070032-2ee5",
+      "seat_id": "qa_arabic",
+      "seat_name": "مدقق عربي واتجاه",
+      "role": "لغة وRTL",
+      "task": "مراجعة ملفات: فحص فتح كل قالب من الكارت بتاعه",
+      "tokens": 5973,
+      "mode": "live",
+      "model": "claude-haiku-5.5",
+      "status": "done",
+      "started_at": "2026-12-29T07:16:08+00:00",
+      "ended_at": "2026-12-29T07:16:41+00:00"
     },
     {
       "id": "step-8606813fa5",
@@ -9213,20 +9227,6 @@
       "ended_at": "2026-12-29T07:09:51+00:00"
     },
     {
-      "id": "step-61b7fb25ca",
-      "run_id": "run-20261229-070032-2ee5",
-      "seat_id": "product",
-      "seat_name": "مدير المنتج",
-      "role": "المراجعة اليومية",
-      "task": "مراجعة ملفات: مطابقة محتوى القوالب للقواعد الثابتة",
-      "tokens": 7098,
-      "mode": "live",
-      "model": "claude-haiku-5.5",
-      "status": "done",
-      "started_at": "2026-12-29T07:06:31+00:00",
-      "ended_at": "2026-12-29T07:08:15+00:00"
-    },
-    {
       "id": "step-9bafe7dc27",
       "run_id": "run-20261229-070032-2ee5",
       "seat_id": "qa_arabic",
@@ -9241,18 +9241,32 @@
       "ended_at": "2026-12-29T07:07:04+00:00"
     },
     {
-      "id": "step-26bce8faad",
+      "id": "step-61b7fb25ca",
       "run_id": "run-20261229-070032-2ee5",
-      "seat_id": "a11y",
-      "seat_name": "مدقق إتاحة",
-      "role": "استخدام لكل الناس",
-      "task": "مرشح 1: جولة ضيف على الرئيسية وترتيب الأقسام",
-      "tokens": 2161,
+      "seat_id": "product",
+      "seat_name": "مدير المنتج",
+      "role": "المراجعة اليومية",
+      "task": "مراجعة ملفات: مطابقة محتوى القوالب للقواعد الثابتة",
+      "tokens": 7098,
       "mode": "live",
-      "model": "gemini-3.1-flash-lite",
+      "model": "claude-haiku-5.5",
+      "status": "done",
+      "started_at": "2026-12-29T07:06:31+00:00",
+      "ended_at": "2026-12-29T07:08:15+00:00"
+    },
+    {
+      "id": "step-5502f6271a",
+      "run_id": "run-20261229-070032-2ee5",
+      "seat_id": "feedback",
+      "seat_name": "مركّب ملاحظات العملاء",
+      "role": "من الشكاوى لتغيير",
+      "task": "مرشح 1: مطابقة محتوى القوالب للقواعد الثابتة",
+      "tokens": 2473,
+      "mode": "live",
+      "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2026-12-29T07:03:47+00:00",
-      "ended_at": "2026-12-29T07:06:21+00:00"
+      "ended_at": "2026-12-29T07:03:54+00:00"
     },
     {
       "id": "step-b3a5c67f6a",
@@ -9269,18 +9283,18 @@
       "ended_at": "2026-12-29T07:06:31+00:00"
     },
     {
-      "id": "step-5502f6271a",
+      "id": "step-26bce8faad",
       "run_id": "run-20261229-070032-2ee5",
-      "seat_id": "feedback",
-      "seat_name": "مركّب ملاحظات العملاء",
-      "role": "من الشكاوى لتغيير",
-      "task": "مرشح 1: مطابقة محتوى القوالب للقواعد الثابتة",
-      "tokens": 2473,
+      "seat_id": "a11y",
+      "seat_name": "مدقق إتاحة",
+      "role": "استخدام لكل الناس",
+      "task": "مرشح 1: جولة ضيف على الرئيسية وترتيب الأقسام",
+      "tokens": 2161,
       "mode": "live",
-      "model": "gemini-3.5-flash-lite",
+      "model": "gemini-3.1-flash-lite",
       "status": "done",
       "started_at": "2026-12-29T07:03:47+00:00",
-      "ended_at": "2026-12-29T07:03:54+00:00"
+      "ended_at": "2026-12-29T07:06:21+00:00"
     },
     {
       "id": "step-498abb2ae1",
@@ -9381,18 +9395,18 @@
       "ended_at": "2026-12-29T06:16:00+00:00"
     },
     {
-      "id": "step-2f2fa0dde8",
+      "id": "step-29e3ca2a87",
       "run_id": "run-20261229-060031-4290",
-      "seat_id": "first_run",
-      "seat_name": "مهندس أول تجربة",
-      "role": "أول ١٠ ثواني",
-      "task": "مرشح 1: تطوير مفاهيم القوالب الثلاثة",
-      "tokens": 3937,
+      "seat_id": "qa_arabic",
+      "seat_name": "مدقق عربي واتجاه",
+      "role": "لغة وRTL",
+      "task": "مرشح 1: مراجعة الجودة وتجربة التفاعل",
+      "tokens": 2193,
       "mode": "live",
-      "model": "claude-haiku-5.5",
+      "model": "gemini-3.1-flash-lite",
       "status": "done",
       "started_at": "2026-12-29T06:07:29+00:00",
-      "ended_at": "2026-12-29T06:10:26+00:00"
+      "ended_at": "2026-12-29T06:07:34+00:00"
     },
     {
       "id": "step-8a4daa9079",
@@ -9409,18 +9423,18 @@
       "ended_at": "2026-12-29T06:12:20+00:00"
     },
     {
-      "id": "step-29e3ca2a87",
+      "id": "step-2f2fa0dde8",
       "run_id": "run-20261229-060031-4290",
-      "seat_id": "qa_arabic",
-      "seat_name": "مدقق عربي واتجاه",
-      "role": "لغة وRTL",
-      "task": "مرشح 1: مراجعة الجودة وتجربة التفاعل",
-      "tokens": 2193,
+      "seat_id": "first_run",
+      "seat_name": "مهندس أول تجربة",
+      "role": "أول ١٠ ثواني",
+      "task": "مرشح 1: تطوير مفاهيم القوالب الثلاثة",
+      "tokens": 3937,
       "mode": "live",
-      "model": "gemini-3.1-flash-lite",
+      "model": "claude-haiku-5.5",
       "status": "done",
       "started_at": "2026-12-29T06:07:29+00:00",
-      "ended_at": "2026-12-29T06:07:34+00:00"
+      "ended_at": "2026-12-29T06:10:26+00:00"
     },
     {
       "id": "step-88d4e355c6",
@@ -9507,18 +9521,18 @@
       "ended_at": "2026-12-29T05:07:48+00:00"
     },
     {
-      "id": "step-c630a0b17f",
+      "id": "step-f0c8c08ae6",
       "run_id": "run-20261229-050031-f7fa",
-      "seat_id": "feedback",
-      "seat_name": "مركّب ملاحظات العملاء",
-      "role": "من الشكاوى لتغيير",
-      "task": "مرشح 1: مواصفة ميكانيكا تصاعد الدور",
-      "tokens": 2299,
+      "seat_id": "market",
+      "seat_name": "باحث سوق",
+      "role": "منافسين وأسعار",
+      "task": "مرشح 1: جرد القوالب الحالية وفجوات السوق",
+      "tokens": 2567,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2026-12-29T05:02:27+00:00",
-      "ended_at": "2026-12-29T05:02:29+00:00"
+      "ended_at": "2026-12-29T05:06:05+00:00"
     },
     {
       "id": "step-7ab41a5c7d",
@@ -9535,18 +9549,18 @@
       "ended_at": "2026-12-29T05:05:59+00:00"
     },
     {
-      "id": "step-f0c8c08ae6",
+      "id": "step-c630a0b17f",
       "run_id": "run-20261229-050031-f7fa",
-      "seat_id": "market",
-      "seat_name": "باحث سوق",
-      "role": "منافسين وأسعار",
-      "task": "مرشح 1: جرد القوالب الحالية وفجوات السوق",
-      "tokens": 2567,
+      "seat_id": "feedback",
+      "seat_name": "مركّب ملاحظات العملاء",
+      "role": "من الشكاوى لتغيير",
+      "task": "مرشح 1: مواصفة ميكانيكا تصاعد الدور",
+      "tokens": 2299,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2026-12-29T05:02:27+00:00",
-      "ended_at": "2026-12-29T05:06:05+00:00"
+      "ended_at": "2026-12-29T05:02:29+00:00"
     },
     {
       "id": "step-a688c06a0b",
@@ -9563,20 +9577,6 @@
       "ended_at": "2026-12-29T05:02:26+00:00"
     },
     {
-      "id": "step-ca942e4afd",
-      "run_id": "run-20261229-030731-e4ad",
-      "seat_id": "frontend",
-      "seat_name": "مهندس فرونت إند",
-      "role": "واجهات الويب",
-      "task": "تعديل ملف (جولة 3): 01-المحتوى.md",
-      "tokens": 0,
-      "mode": "live",
-      "model": "",
-      "status": "failed",
-      "started_at": "2026-12-29T03:21:12+00:00",
-      "ended_at": "2026-12-29T03:21:12+00:00"
-    },
-    {
       "id": "step-aaa8067ba2",
       "run_id": "run-20261229-030731-e4ad",
       "seat_id": "qa_mobile",
@@ -9589,6 +9589,20 @@
       "status": "working",
       "started_at": "2026-12-29T03:21:12+00:00",
       "ended_at": ""
+    },
+    {
+      "id": "step-ca942e4afd",
+      "run_id": "run-20261229-030731-e4ad",
+      "seat_id": "frontend",
+      "seat_name": "مهندس فرونت إند",
+      "role": "واجهات الويب",
+      "task": "تعديل ملف (جولة 3): 01-المحتوى.md",
+      "tokens": 0,
+      "mode": "live",
+      "model": "",
+      "status": "failed",
+      "started_at": "2026-12-29T03:21:12+00:00",
+      "ended_at": "2026-12-29T03:21:12+00:00"
     },
     {
       "id": "step-9e0c80f612",
@@ -9857,32 +9871,18 @@
       "ended_at": "2026-12-29T03:10:36+00:00"
     },
     {
-      "id": "step-e0c8e1e224",
+      "id": "step-acfc61e0cb",
       "run_id": "run-20261229-030731-e4ad",
-      "seat_id": "hr",
-      "seat_name": "مسؤول التوظيف",
-      "role": "يوظّف كفاءات جديدة",
-      "task": "بيدوّر على فجوة توظيف",
-      "tokens": 3812,
-      "mode": "live",
-      "model": "qwen/qwen4-35b-a3b-uncensored",
-      "status": "done",
-      "started_at": "2026-12-29T03:08:39+00:00",
-      "ended_at": "2026-12-29T03:09:26+00:00"
-    },
-    {
-      "id": "step-6b38f9ae08",
-      "run_id": "run-20261229-030731-e4ad",
-      "seat_id": "video",
-      "seat_name": "منتج فيديو",
-      "role": "ريلز وفيديو",
-      "task": "مرشح 1: كتابة سكريبت ريلز ١٥ ثانية لقالب بدر",
-      "tokens": 2434,
+      "seat_id": "qa_arabic",
+      "seat_name": "مدقق عربي واتجاه",
+      "role": "لغة وRTL",
+      "task": "مرشح 1: تدقيق السكريبت والمقاطع قبل التسليم",
+      "tokens": 2131,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2026-12-29T03:08:39+00:00",
-      "ended_at": "2026-12-29T03:10:00+00:00"
+      "ended_at": "2026-12-29T03:08:40+00:00"
     },
     {
       "id": "step-c1eb9b2a72",
@@ -9899,18 +9899,32 @@
       "ended_at": "2026-12-29T03:10:10+00:00"
     },
     {
-      "id": "step-acfc61e0cb",
+      "id": "step-6b38f9ae08",
       "run_id": "run-20261229-030731-e4ad",
-      "seat_id": "qa_arabic",
-      "seat_name": "مدقق عربي واتجاه",
-      "role": "لغة وRTL",
-      "task": "مرشح 1: تدقيق السكريبت والمقاطع قبل التسليم",
-      "tokens": 2131,
+      "seat_id": "video",
+      "seat_name": "منتج فيديو",
+      "role": "ريلز وفيديو",
+      "task": "مرشح 1: كتابة سكريبت ريلز ١٥ ثانية لقالب بدر",
+      "tokens": 2434,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2026-12-29T03:08:39+00:00",
-      "ended_at": "2026-12-29T03:08:40+00:00"
+      "ended_at": "2026-12-29T03:10:00+00:00"
+    },
+    {
+      "id": "step-e0c8e1e224",
+      "run_id": "run-20261229-030731-e4ad",
+      "seat_id": "hr",
+      "seat_name": "مسؤول التوظيف",
+      "role": "يوظّف كفاءات جديدة",
+      "task": "بيدوّر على فجوة توظيف",
+      "tokens": 3812,
+      "mode": "live",
+      "model": "qwen/qwen4-35b-a3b-uncensored",
+      "status": "done",
+      "started_at": "2026-12-29T03:08:39+00:00",
+      "ended_at": "2026-12-29T03:09:26+00:00"
     },
     {
       "id": "step-8e295136f8",
@@ -10151,18 +10165,18 @@
       "ended_at": "2026-12-28T22:45:56+00:00"
     },
     {
-      "id": "step-004ac898ed",
+      "id": "step-4b39d76905",
       "run_id": "run-20261228-224417-1949",
-      "seat_id": "custom",
-      "seat_name": "مهندس اختبار آلي",
-      "role": "فحص بيتكرر لوحده",
-      "task": "مرشح 1: تجهيز لقطات القالب وإشعارات الواتساب",
-      "tokens": 2063,
+      "seat_id": "copywriter",
+      "seat_name": "كاتب محتوى",
+      "role": "نصوص وكابشن",
+      "task": "مرشح 1: كتابة سكريبت ريل ١٥ ثانية لقالب بدر",
+      "tokens": 2543,
       "mode": "live",
       "model": "gemini-3.1-flash-lite",
       "status": "done",
       "started_at": "2026-12-28T22:44:34+00:00",
-      "ended_at": "2026-12-28T22:45:34+00:00"
+      "ended_at": "2026-12-28T22:45:03+00:00"
     },
     {
       "id": "step-3094b29667",
@@ -10179,18 +10193,18 @@
       "ended_at": "2026-12-28T22:44:36+00:00"
     },
     {
-      "id": "step-4b39d76905",
+      "id": "step-004ac898ed",
       "run_id": "run-20261228-224417-1949",
-      "seat_id": "copywriter",
-      "seat_name": "كاتب محتوى",
-      "role": "نصوص وكابشن",
-      "task": "مرشح 1: كتابة سكريبت ريل ١٥ ثانية لقالب بدر",
-      "tokens": 2543,
+      "seat_id": "custom",
+      "seat_name": "مهندس اختبار آلي",
+      "role": "فحص بيتكرر لوحده",
+      "task": "مرشح 1: تجهيز لقطات القالب وإشعارات الواتساب",
+      "tokens": 2063,
       "mode": "live",
       "model": "gemini-3.1-flash-lite",
       "status": "done",
       "started_at": "2026-12-28T22:44:34+00:00",
-      "ended_at": "2026-12-28T22:45:03+00:00"
+      "ended_at": "2026-12-28T22:45:34+00:00"
     },
     {
       "id": "step-69bfb1de67",
@@ -10277,18 +10291,18 @@
       "ended_at": "2026-12-28T22:36:02+00:00"
     },
     {
-      "id": "step-addfb4b8dd",
+      "id": "step-d6fae7bcc4",
       "run_id": "run-20261228-223517-3faa",
-      "seat_id": "ui",
-      "seat_name": "مصمم واجهات",
-      "role": "شكل الشاشات",
-      "task": "مرشح 1: إعداد تقرير المشاكل والأولويات",
-      "tokens": 2421,
+      "seat_id": "perf",
+      "seat_name": "مهندس أداء",
+      "role": "سرعة وتحميل",
+      "task": "مرشح 1: فحص فتح القوالب من الكروت",
+      "tokens": 1993,
       "mode": "live",
       "model": "gemini-3.1-flash-lite",
       "status": "done",
       "started_at": "2026-12-28T22:35:30+00:00",
-      "ended_at": "2026-12-28T22:35:40+00:00"
+      "ended_at": "2026-12-28T22:35:50+00:00"
     },
     {
       "id": "step-110c750d97",
@@ -10305,18 +10319,18 @@
       "ended_at": "2026-12-28T22:35:45+00:00"
     },
     {
-      "id": "step-d6fae7bcc4",
+      "id": "step-addfb4b8dd",
       "run_id": "run-20261228-223517-3faa",
-      "seat_id": "perf",
-      "seat_name": "مهندس أداء",
-      "role": "سرعة وتحميل",
-      "task": "مرشح 1: فحص فتح القوالب من الكروت",
-      "tokens": 1993,
+      "seat_id": "ui",
+      "seat_name": "مصمم واجهات",
+      "role": "شكل الشاشات",
+      "task": "مرشح 1: إعداد تقرير المشاكل والأولويات",
+      "tokens": 2421,
       "mode": "live",
       "model": "gemini-3.1-flash-lite",
       "status": "done",
       "started_at": "2026-12-28T22:35:30+00:00",
-      "ended_at": "2026-12-28T22:35:50+00:00"
+      "ended_at": "2026-12-28T22:35:40+00:00"
     },
     {
       "id": "step-f62f90e81e",
@@ -10389,18 +10403,18 @@
       "ended_at": "2026-12-28T22:34:21+00:00"
     },
     {
-      "id": "step-3828d9e397",
+      "id": "step-26cefa4e35",
       "run_id": "run-20261228-223213-8788",
-      "seat_id": "ui",
-      "seat_name": "مصمم واجهات",
-      "role": "شكل الشاشات",
-      "task": "مرشح 1: توثيق سير العمل والتحقق",
-      "tokens": 2318,
+      "seat_id": "perf",
+      "seat_name": "مهندس أداء",
+      "role": "سرعة وتحميل",
+      "task": "مرشح 1: إعداد بيئة النشر التقنية",
+      "tokens": 1958,
       "mode": "live",
       "model": "gemini-3.1-flash-lite",
       "status": "done",
       "started_at": "2026-12-28T22:32:38+00:00",
-      "ended_at": "2026-12-28T22:32:43+00:00"
+      "ended_at": "2026-12-28T22:32:52+00:00"
     },
     {
       "id": "step-01aa864098",
@@ -10417,18 +10431,18 @@
       "ended_at": "2026-12-28T22:34:10+00:00"
     },
     {
-      "id": "step-26cefa4e35",
+      "id": "step-3828d9e397",
       "run_id": "run-20261228-223213-8788",
-      "seat_id": "perf",
-      "seat_name": "مهندس أداء",
-      "role": "سرعة وتحميل",
-      "task": "مرشح 1: إعداد بيئة النشر التقنية",
-      "tokens": 1958,
+      "seat_id": "ui",
+      "seat_name": "مصمم واجهات",
+      "role": "شكل الشاشات",
+      "task": "مرشح 1: توثيق سير العمل والتحقق",
+      "tokens": 2318,
       "mode": "live",
       "model": "gemini-3.1-flash-lite",
       "status": "done",
       "started_at": "2026-12-28T22:32:38+00:00",
-      "ended_at": "2026-12-28T22:32:52+00:00"
+      "ended_at": "2026-12-28T22:32:43+00:00"
     },
     {
       "id": "step-f08228d4c6",
@@ -10487,20 +10501,6 @@
       "ended_at": "2026-12-28T22:31:29+00:00"
     },
     {
-      "id": "step-f684d0d733",
-      "run_id": "run-20261228-223023-1b55",
-      "seat_id": "qa_arabic",
-      "seat_name": "مدقق عربي واتجاه",
-      "role": "لغة وRTL",
-      "task": "مرشح 1: تثبيت مكتبة LangChain وفحص التبعيات",
-      "tokens": 2210,
-      "mode": "live",
-      "model": "gemini-3.5-flash-lite",
-      "status": "done",
-      "started_at": "2026-12-28T22:30:41+00:00",
-      "ended_at": "2026-12-28T22:30:56+00:00"
-    },
-    {
       "id": "step-7447c51d60",
       "run_id": "run-20261228-223023-1b55",
       "seat_id": "backend",
@@ -10513,6 +10513,20 @@
       "status": "done",
       "started_at": "2026-12-28T22:30:41+00:00",
       "ended_at": "2026-12-28T22:31:06+00:00"
+    },
+    {
+      "id": "step-f684d0d733",
+      "run_id": "run-20261228-223023-1b55",
+      "seat_id": "qa_arabic",
+      "seat_name": "مدقق عربي واتجاه",
+      "role": "لغة وRTL",
+      "task": "مرشح 1: تثبيت مكتبة LangChain وفحص التبعيات",
+      "tokens": 2210,
+      "mode": "live",
+      "model": "gemini-3.5-flash-lite",
+      "status": "done",
+      "started_at": "2026-12-28T22:30:41+00:00",
+      "ended_at": "2026-12-28T22:30:56+00:00"
     },
     {
       "id": "step-870d69d3f8",
@@ -10599,20 +10613,6 @@
       "ended_at": "2026-12-28T22:29:01+00:00"
     },
     {
-      "id": "step-1de9724892",
-      "run_id": "run-20261228-222836-4bf7",
-      "seat_id": "feedback",
-      "seat_name": "مركّب ملاحظات العملاء",
-      "role": "من الشكاوى لتغيير",
-      "task": "مرشح 1: اختبار الموديل على مهمة نصية",
-      "tokens": 2328,
-      "mode": "live",
-      "model": "gemini-3.1-flash-lite",
-      "status": "done",
-      "started_at": "2026-12-28T22:28:55+00:00",
-      "ended_at": "2026-12-28T22:29:14+00:00"
-    },
-    {
       "id": "step-95253bb4fa",
       "run_id": "run-20261228-222836-4bf7",
       "seat_id": "perf",
@@ -10625,6 +10625,20 @@
       "status": "done",
       "started_at": "2026-12-28T22:28:55+00:00",
       "ended_at": "2026-12-28T22:29:07+00:00"
+    },
+    {
+      "id": "step-1de9724892",
+      "run_id": "run-20261228-222836-4bf7",
+      "seat_id": "feedback",
+      "seat_name": "مركّب ملاحظات العملاء",
+      "role": "من الشكاوى لتغيير",
+      "task": "مرشح 1: اختبار الموديل على مهمة نصية",
+      "tokens": 2328,
+      "mode": "live",
+      "model": "gemini-3.1-flash-lite",
+      "status": "done",
+      "started_at": "2026-12-28T22:28:55+00:00",
+      "ended_at": "2026-12-28T22:29:14+00:00"
     },
     {
       "id": "step-6bd81dc4c4",
@@ -10711,18 +10725,18 @@
       "ended_at": "2026-12-28T22:26:23+00:00"
     },
     {
-      "id": "step-3358cf7748",
+      "id": "step-c4fc758ee7",
       "run_id": "run-20261228-222410-7f0c",
-      "seat_id": "custom",
-      "seat_name": "مهندس اختبار آلي",
-      "role": "فحص بيتكرر لوحده",
-      "task": "مرشح 1: ٣) قياس الأداء والموارد",
-      "tokens": 1993,
+      "seat_id": "perf",
+      "seat_name": "مهندس أداء",
+      "role": "سرعة وتحميل",
+      "task": "مرشح 1: ٢) اختبار الاستجابة",
+      "tokens": 1737,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2026-12-28T22:24:36+00:00",
-      "ended_at": "2026-12-28T22:24:41+00:00"
+      "ended_at": "2026-12-28T22:25:15+00:00"
     },
     {
       "id": "step-45ae381509",
@@ -10739,18 +10753,18 @@
       "ended_at": "2026-12-28T22:26:05+00:00"
     },
     {
-      "id": "step-c4fc758ee7",
+      "id": "step-3358cf7748",
       "run_id": "run-20261228-222410-7f0c",
-      "seat_id": "perf",
-      "seat_name": "مهندس أداء",
-      "role": "سرعة وتحميل",
-      "task": "مرشح 1: ٢) اختبار الاستجابة",
-      "tokens": 1737,
+      "seat_id": "custom",
+      "seat_name": "مهندس اختبار آلي",
+      "role": "فحص بيتكرر لوحده",
+      "task": "مرشح 1: ٣) قياس الأداء والموارد",
+      "tokens": 1993,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2026-12-28T22:24:36+00:00",
-      "ended_at": "2026-12-28T22:25:15+00:00"
+      "ended_at": "2026-12-28T22:24:41+00:00"
     },
     {
       "id": "step-b422f16cca",
@@ -10809,20 +10823,6 @@
       "ended_at": "2026-12-28T22:23:50+00:00"
     },
     {
-      "id": "step-ee4faedcf2",
-      "run_id": "run-20261228-222218-0a33",
-      "seat_id": "seo",
-      "seat_name": "مسؤول سيو",
-      "role": "ظهور في بحث جوجل",
-      "task": "مرشح 1: ١) كتابة سكريبت الريلز",
-      "tokens": 2280,
-      "mode": "live",
-      "model": "gemini-3.5-flash-lite",
-      "status": "done",
-      "started_at": "2026-12-28T22:23:03+00:00",
-      "ended_at": "2026-12-28T22:23:28+00:00"
-    },
-    {
       "id": "step-89fbcb5454",
       "run_id": "run-20261228-222218-0a33",
       "seat_id": "qa_arabic",
@@ -10835,6 +10835,20 @@
       "status": "done",
       "started_at": "2026-12-28T22:23:03+00:00",
       "ended_at": "2026-12-28T22:23:32+00:00"
+    },
+    {
+      "id": "step-ee4faedcf2",
+      "run_id": "run-20261228-222218-0a33",
+      "seat_id": "seo",
+      "seat_name": "مسؤول سيو",
+      "role": "ظهور في بحث جوجل",
+      "task": "مرشح 1: ١) كتابة سكريبت الريلز",
+      "tokens": 2280,
+      "mode": "live",
+      "model": "gemini-3.5-flash-lite",
+      "status": "done",
+      "started_at": "2026-12-28T22:23:03+00:00",
+      "ended_at": "2026-12-28T22:23:28+00:00"
     },
     {
       "id": "step-3ebd35616c",
@@ -10921,18 +10935,18 @@
       "ended_at": "2026-12-28T22:20:52+00:00"
     },
     {
-      "id": "step-0f206d728b",
+      "id": "step-12ceaa43bd",
       "run_id": "run-20261228-221833-a887",
-      "seat_id": "qa_mobile",
-      "seat_name": "مختبر موبايل",
-      "role": "اختبار على الأجهزة",
-      "task": "مرشح 1: اختبار التشغيل بدون إنترنت",
-      "tokens": 2313,
+      "seat_id": "automation",
+      "seat_name": "مهندس أتمتة",
+      "role": "ربط الأدوات والوكلاء",
+      "task": "مرشح 1: تثبيت Ollama على جهاز تجريبي",
+      "tokens": 2164,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2026-12-28T22:19:06+00:00",
-      "ended_at": "2026-12-28T22:19:14+00:00"
+      "ended_at": "2026-12-28T22:20:01+00:00"
     },
     {
       "id": "step-4d6b72304b",
@@ -10949,18 +10963,18 @@
       "ended_at": "2026-12-28T22:20:11+00:00"
     },
     {
-      "id": "step-12ceaa43bd",
+      "id": "step-0f206d728b",
       "run_id": "run-20261228-221833-a887",
-      "seat_id": "automation",
-      "seat_name": "مهندس أتمتة",
-      "role": "ربط الأدوات والوكلاء",
-      "task": "مرشح 1: تثبيت Ollama على جهاز تجريبي",
-      "tokens": 2164,
+      "seat_id": "qa_mobile",
+      "seat_name": "مختبر موبايل",
+      "role": "اختبار على الأجهزة",
+      "task": "مرشح 1: اختبار التشغيل بدون إنترنت",
+      "tokens": 2313,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2026-12-28T22:19:06+00:00",
-      "ended_at": "2026-12-28T22:20:01+00:00"
+      "ended_at": "2026-12-28T22:19:14+00:00"
     },
     {
       "id": "step-727e9f6f31",
@@ -11033,18 +11047,18 @@
       "ended_at": "2026-12-28T22:17:14+00:00"
     },
     {
-      "id": "step-b2aa7ac380",
+      "id": "step-8789720c38",
       "run_id": "run-20261228-221405-0d39",
-      "seat_id": "feedback",
-      "seat_name": "مركّب ملاحظات العملاء",
-      "role": "من الشكاوى لتغيير",
-      "task": "مرشح 1: قرار التبنّي وخطة التبديل",
-      "tokens": 2473,
+      "seat_id": "custom",
+      "seat_name": "مهندس اختبار آلي",
+      "role": "فحص بيتكرر لوحده",
+      "task": "مرشح 1: فحص نوع البيانات وتوافق سياسة الاستخدام",
+      "tokens": 2098,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2026-12-28T22:14:31+00:00",
-      "ended_at": "2026-12-28T22:14:34+00:00"
+      "ended_at": "2026-12-28T22:16:44+00:00"
     },
     {
       "id": "step-2e858ccb77",
@@ -11061,18 +11075,18 @@
       "ended_at": "2026-12-28T22:15:28+00:00"
     },
     {
-      "id": "step-8789720c38",
+      "id": "step-b2aa7ac380",
       "run_id": "run-20261228-221405-0d39",
-      "seat_id": "custom",
-      "seat_name": "مهندس اختبار آلي",
-      "role": "فحص بيتكرر لوحده",
-      "task": "مرشح 1: فحص نوع البيانات وتوافق سياسة الاستخدام",
-      "tokens": 2098,
+      "seat_id": "feedback",
+      "seat_name": "مركّب ملاحظات العملاء",
+      "role": "من الشكاوى لتغيير",
+      "task": "مرشح 1: قرار التبنّي وخطة التبديل",
+      "tokens": 2473,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2026-12-28T22:14:31+00:00",
-      "ended_at": "2026-12-28T22:16:44+00:00"
+      "ended_at": "2026-12-28T22:14:34+00:00"
     },
     {
       "id": "step-21627275ba",
@@ -11145,18 +11159,18 @@
       "ended_at": "2026-12-28T22:12:49+00:00"
     },
     {
-      "id": "step-890437b641",
+      "id": "step-4b1bbe5c4b",
       "run_id": "run-20261228-221026-2cca",
-      "seat_id": "qa_mobile",
-      "seat_name": "مختبر موبايل",
-      "role": "اختبار على الأجهزة",
-      "task": "مرشح 1: قياس استهلاك الموارد",
-      "tokens": 2377,
+      "seat_id": "devops",
+      "seat_name": "مهندس تشغيل",
+      "role": "نشر ونسخ احتياطي ورجوع",
+      "task": "مرشح 1: تشغيل Gemma 2 محلياً على بيئة اختبار",
+      "tokens": 2205,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2026-12-28T22:10:56+00:00",
-      "ended_at": "2026-12-28T22:12:01+00:00"
+      "ended_at": "2026-12-28T22:11:46+00:00"
     },
     {
       "id": "step-5af21b9503",
@@ -11173,18 +11187,18 @@
       "ended_at": "2026-12-28T22:10:58+00:00"
     },
     {
-      "id": "step-4b1bbe5c4b",
+      "id": "step-890437b641",
       "run_id": "run-20261228-221026-2cca",
-      "seat_id": "devops",
-      "seat_name": "مهندس تشغيل",
-      "role": "نشر ونسخ احتياطي ورجوع",
-      "task": "مرشح 1: تشغيل Gemma 2 محلياً على بيئة اختبار",
-      "tokens": 2205,
+      "seat_id": "qa_mobile",
+      "seat_name": "مختبر موبايل",
+      "role": "اختبار على الأجهزة",
+      "task": "مرشح 1: قياس استهلاك الموارد",
+      "tokens": 2377,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2026-12-28T22:10:56+00:00",
-      "ended_at": "2026-12-28T22:11:46+00:00"
+      "ended_at": "2026-12-28T22:12:01+00:00"
     },
     {
       "id": "step-64590bfd72",
@@ -11243,18 +11257,18 @@
       "ended_at": "2026-12-28T22:09:41+00:00"
     },
     {
-      "id": "step-08fd547f8c",
+      "id": "step-ad26f0b4f0",
       "run_id": "run-20261228-220746-dfba",
-      "seat_id": "a11y",
-      "seat_name": "مدقق إتاحة",
-      "role": "استخدام لكل الناس",
-      "task": "مرشح 1: تثبيت Ollama على جهاز تجريبي",
-      "tokens": 11267,
+      "seat_id": "qa_mobile",
+      "seat_name": "مختبر موبايل",
+      "role": "اختبار على الأجهزة",
+      "task": "مرشح 1: اختبار عدم تسريب البيانات والترخيص",
+      "tokens": 2319,
       "mode": "live",
-      "model": "claude-haiku-5.5",
+      "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2026-12-28T22:08:11+00:00",
-      "ended_at": "2026-12-28T22:09:10+00:00"
+      "ended_at": "2026-12-28T22:09:04+00:00"
     },
     {
       "id": "step-a8f58009c7",
@@ -11271,18 +11285,18 @@
       "ended_at": "2026-12-28T22:08:12+00:00"
     },
     {
-      "id": "step-ad26f0b4f0",
+      "id": "step-08fd547f8c",
       "run_id": "run-20261228-220746-dfba",
-      "seat_id": "qa_mobile",
-      "seat_name": "مختبر موبايل",
-      "role": "اختبار على الأجهزة",
-      "task": "مرشح 1: اختبار عدم تسريب البيانات والترخيص",
-      "tokens": 2319,
+      "seat_id": "a11y",
+      "seat_name": "مدقق إتاحة",
+      "role": "استخدام لكل الناس",
+      "task": "مرشح 1: تثبيت Ollama على جهاز تجريبي",
+      "tokens": 11267,
       "mode": "live",
-      "model": "gemini-3.5-flash-lite",
+      "model": "claude-haiku-5.5",
       "status": "done",
       "started_at": "2026-12-28T22:08:11+00:00",
-      "ended_at": "2026-12-28T22:09:04+00:00"
+      "ended_at": "2026-12-28T22:09:10+00:00"
     },
     {
       "id": "step-2ed145904d",
@@ -11355,18 +11369,18 @@
       "ended_at": "2026-12-28T22:06:26+00:00"
     },
     {
-      "id": "step-d38987b5e8",
+      "id": "step-b92a93a8cb",
       "run_id": "run-20261228-220439-5e5b",
-      "seat_id": "devops",
-      "seat_name": "مهندس تشغيل",
-      "role": "نشر ونسخ احتياطي ورجوع",
-      "task": "مرشح 1: سكريبت تجريبي: قاعدة بيانات محلية + موديل تجريبي عبر LangChain",
-      "tokens": 2197,
+      "seat_id": "a11y",
+      "seat_name": "مدقق إتاحة",
+      "role": "استخدام لكل الناس",
+      "task": "مرشح 1: مراجعة أمان وتوافق للسكريبت قبل الدمج",
+      "tokens": 1913,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2026-12-28T22:05:05+00:00",
-      "ended_at": "2026-12-28T22:06:07+00:00"
+      "ended_at": "2026-12-28T22:05:06+00:00"
     },
     {
       "id": "step-bc6c5d943f",
@@ -11383,18 +11397,18 @@
       "ended_at": "2026-12-28T22:06:03+00:00"
     },
     {
-      "id": "step-b92a93a8cb",
+      "id": "step-d38987b5e8",
       "run_id": "run-20261228-220439-5e5b",
-      "seat_id": "a11y",
-      "seat_name": "مدقق إتاحة",
-      "role": "استخدام لكل الناس",
-      "task": "مرشح 1: مراجعة أمان وتوافق للسكريبت قبل الدمج",
-      "tokens": 1913,
+      "seat_id": "devops",
+      "seat_name": "مهندس تشغيل",
+      "role": "نشر ونسخ احتياطي ورجوع",
+      "task": "مرشح 1: سكريبت تجريبي: قاعدة بيانات محلية + موديل تجريبي عبر LangChain",
+      "tokens": 2197,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2026-12-28T22:05:05+00:00",
-      "ended_at": "2026-12-28T22:05:06+00:00"
+      "ended_at": "2026-12-28T22:06:07+00:00"
     },
     {
       "id": "step-1817c87e38",
@@ -11467,18 +11481,18 @@
       "ended_at": "2026-12-28T22:03:23+00:00"
     },
     {
-      "id": "step-fb71ff2e9d",
+      "id": "step-1d95c4407a",
       "run_id": "run-20261228-220031-5927",
-      "seat_id": "ui",
-      "seat_name": "مصمم واجهات",
-      "role": "شكل الشاشات",
-      "task": "مرشح 1: موك أب بصري للـ ٣ قوالب",
-      "tokens": 2485,
+      "seat_id": "analytics",
+      "seat_name": "محلل بيانات",
+      "role": "أرقام وقرار",
+      "task": "مرشح 1: بنك أسماء مصرية للمناسبات",
+      "tokens": 2360,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2026-12-28T22:01:24+00:00",
-      "ended_at": "2026-12-28T22:01:35+00:00"
+      "ended_at": "2026-12-28T22:03:00+00:00"
     },
     {
       "id": "step-96ad98d750",
@@ -11495,18 +11509,18 @@
       "ended_at": "2026-12-28T22:02:39+00:00"
     },
     {
-      "id": "step-1d95c4407a",
+      "id": "step-fb71ff2e9d",
       "run_id": "run-20261228-220031-5927",
-      "seat_id": "analytics",
-      "seat_name": "محلل بيانات",
-      "role": "أرقام وقرار",
-      "task": "مرشح 1: بنك أسماء مصرية للمناسبات",
-      "tokens": 2360,
+      "seat_id": "ui",
+      "seat_name": "مصمم واجهات",
+      "role": "شكل الشاشات",
+      "task": "مرشح 1: موك أب بصري للـ ٣ قوالب",
+      "tokens": 2485,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2026-12-28T22:01:24+00:00",
-      "ended_at": "2026-12-28T22:03:00+00:00"
+      "ended_at": "2026-12-28T22:01:35+00:00"
     },
     {
       "id": "step-55d8e8fae7",
@@ -11579,18 +11593,18 @@
       "ended_at": "2026-12-28T21:15:47+00:00"
     },
     {
-      "id": "step-9a7d8c8498",
+      "id": "step-827e09516d",
       "run_id": "run-20261228-211304-c3b5",
-      "seat_id": "first_run",
-      "seat_name": "مهندس أول تجربة",
-      "role": "أول ١٠ ثواني",
-      "task": "مرشح 1: نشر الردود المعتمدة في صفحة الأسئلة الشائعة",
-      "tokens": 2464,
+      "seat_id": "faq",
+      "seat_name": "كاتب إجابات جاهزة",
+      "role": "أسئلة متكررة وردود",
+      "task": "مرشح 1: كتابة ٥ ردود جاهزة للأسئلة المتكررة",
+      "tokens": 2198,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2026-12-28T21:14:10+00:00",
-      "ended_at": "2026-12-28T21:14:16+00:00"
+      "ended_at": "2026-12-28T21:15:05+00:00"
     },
     {
       "id": "step-a600c9cc43",
@@ -11607,18 +11621,18 @@
       "ended_at": "2026-12-28T21:14:58+00:00"
     },
     {
-      "id": "step-827e09516d",
+      "id": "step-9a7d8c8498",
       "run_id": "run-20261228-211304-c3b5",
-      "seat_id": "faq",
-      "seat_name": "كاتب إجابات جاهزة",
-      "role": "أسئلة متكررة وردود",
-      "task": "مرشح 1: كتابة ٥ ردود جاهزة للأسئلة المتكررة",
-      "tokens": 2198,
+      "seat_id": "first_run",
+      "seat_name": "مهندس أول تجربة",
+      "role": "أول ١٠ ثواني",
+      "task": "مرشح 1: نشر الردود المعتمدة في صفحة الأسئلة الشائعة",
+      "tokens": 2464,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2026-12-28T21:14:10+00:00",
-      "ended_at": "2026-12-28T21:15:05+00:00"
+      "ended_at": "2026-12-28T21:14:16+00:00"
     },
     {
       "id": "step-441f3b58e8",
@@ -11691,18 +11705,18 @@
       "ended_at": "2026-12-28T21:11:48+00:00"
     },
     {
-      "id": "step-44fc595ad2",
+      "id": "step-74a9269dcd",
       "run_id": "run-20261228-210904-85d9",
-      "seat_id": "analytics",
-      "seat_name": "محلل بيانات",
-      "role": "أرقام وقرار",
-      "task": "مرشح 1: أحسن أوقات نشر في مصر — ٣ منصات",
-      "tokens": 2284,
+      "seat_id": "seo",
+      "seat_name": "مسؤول سيو",
+      "role": "ظهور في بحث جوجل",
+      "task": "مرشح 1: خطة المحتوى الأسبوعية ٧ أيام × ٣ منصات",
+      "tokens": 2653,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2026-12-28T21:09:48+00:00",
-      "ended_at": "2026-12-28T21:11:14+00:00"
+      "ended_at": "2026-12-28T21:09:51+00:00"
     },
     {
       "id": "step-79bc4bcc36",
@@ -11719,18 +11733,18 @@
       "ended_at": "2026-12-28T21:11:32+00:00"
     },
     {
-      "id": "step-74a9269dcd",
+      "id": "step-44fc595ad2",
       "run_id": "run-20261228-210904-85d9",
-      "seat_id": "seo",
-      "seat_name": "مسؤول سيو",
-      "role": "ظهور في بحث جوجل",
-      "task": "مرشح 1: خطة المحتوى الأسبوعية ٧ أيام × ٣ منصات",
-      "tokens": 2653,
+      "seat_id": "analytics",
+      "seat_name": "محلل بيانات",
+      "role": "أرقام وقرار",
+      "task": "مرشح 1: أحسن أوقات نشر في مصر — ٣ منصات",
+      "tokens": 2284,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2026-12-28T21:09:48+00:00",
-      "ended_at": "2026-12-28T21:09:51+00:00"
+      "ended_at": "2026-12-28T21:11:14+00:00"
     },
     {
       "id": "step-d28328b45a",
@@ -11803,18 +11817,18 @@
       "ended_at": "2026-12-28T21:07:49+00:00"
     },
     {
-      "id": "step-22eff6e3a1",
+      "id": "step-55b9d0ff1c",
       "run_id": "run-20261228-210525-60fc",
-      "seat_id": "first_run",
-      "seat_name": "مهندس أول تجربة",
-      "role": "أول ١٠ ثواني",
-      "task": "مرشح 1: حصر نصوص الصفحة الرئيسية كما هي",
-      "tokens": 2352,
+      "seat_id": "seo",
+      "seat_name": "مسؤول سيو",
+      "role": "ظهور في بحث جوجل",
+      "task": "مرشح 1: اقتراح نسخة مصرية أقصر لكل قسم",
+      "tokens": 1974,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2026-12-28T21:05:56+00:00",
-      "ended_at": "2026-12-28T21:06:45+00:00"
+      "ended_at": "2026-12-28T21:07:25+00:00"
     },
     {
       "id": "step-d5f36fbe9d",
@@ -11831,18 +11845,18 @@
       "ended_at": "2026-12-28T21:05:58+00:00"
     },
     {
-      "id": "step-55b9d0ff1c",
+      "id": "step-22eff6e3a1",
       "run_id": "run-20261228-210525-60fc",
-      "seat_id": "seo",
-      "seat_name": "مسؤول سيو",
-      "role": "ظهور في بحث جوجل",
-      "task": "مرشح 1: اقتراح نسخة مصرية أقصر لكل قسم",
-      "tokens": 1974,
+      "seat_id": "first_run",
+      "seat_name": "مهندس أول تجربة",
+      "role": "أول ١٠ ثواني",
+      "task": "مرشح 1: حصر نصوص الصفحة الرئيسية كما هي",
+      "tokens": 2352,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2026-12-28T21:05:56+00:00",
-      "ended_at": "2026-12-28T21:07:25+00:00"
+      "ended_at": "2026-12-28T21:06:45+00:00"
     },
     {
       "id": "step-182f7912f4",
@@ -11915,18 +11929,18 @@
       "ended_at": "2026-12-28T21:03:19+00:00"
     },
     {
-      "id": "step-110a58e9b0",
+      "id": "step-02b1d7ae1c",
       "run_id": "run-20261228-210029-3b0f",
-      "seat_id": "a11y",
-      "seat_name": "مدقق إتاحة",
-      "role": "استخدام لكل الناس",
-      "task": "مرشح 1: مراجعة الكابشنز واللينك قبل النشر",
-      "tokens": 1870,
+      "seat_id": "social",
+      "seat_name": "مسؤول سوشيال",
+      "role": "بوستات وستوري",
+      "task": "مرشح 1: كتابة ٥ كابشنز ريلز للقوالب الخمسة",
+      "tokens": 2678,
       "mode": "live",
-      "model": "gemini-3.5-flash-lite",
+      "model": "gemini-3.1-flash-lite",
       "status": "done",
       "started_at": "2026-12-28T21:01:31+00:00",
-      "ended_at": "2026-12-28T21:01:34+00:00"
+      "ended_at": "2026-12-28T21:02:30+00:00"
     },
     {
       "id": "step-f0600be9a5",
@@ -11943,18 +11957,18 @@
       "ended_at": "2026-12-28T21:02:55+00:00"
     },
     {
-      "id": "step-02b1d7ae1c",
+      "id": "step-110a58e9b0",
       "run_id": "run-20261228-210029-3b0f",
-      "seat_id": "social",
-      "seat_name": "مسؤول سوشيال",
-      "role": "بوستات وستوري",
-      "task": "مرشح 1: كتابة ٥ كابشنز ريلز للقوالب الخمسة",
-      "tokens": 2678,
+      "seat_id": "a11y",
+      "seat_name": "مدقق إتاحة",
+      "role": "استخدام لكل الناس",
+      "task": "مرشح 1: مراجعة الكابشنز واللينك قبل النشر",
+      "tokens": 1870,
       "mode": "live",
-      "model": "gemini-3.1-flash-lite",
+      "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2026-12-28T21:01:31+00:00",
-      "ended_at": "2026-12-28T21:02:30+00:00"
+      "ended_at": "2026-12-28T21:01:34+00:00"
     },
     {
       "id": "step-f48c2cc77c",
@@ -12069,18 +12083,18 @@
       "ended_at": "2026-12-28T19:49:26+00:00"
     },
     {
-      "id": "step-3a2dc9325e",
+      "id": "step-ed911afc52",
       "run_id": "run-20261228-194549-a31e",
-      "seat_id": "a11y",
-      "seat_name": "مدقق إتاحة",
-      "role": "استخدام لكل الناس",
-      "task": "مرشح 1: ٣) مراجعة مطابقة الريل للبريف",
-      "tokens": 1830,
+      "seat_id": "ui",
+      "seat_name": "مصمم واجهات",
+      "role": "شكل الشاشات",
+      "task": "مرشح 1: ٢) تصوير لقطات القالب الحقيقي بملء الشاشة",
+      "tokens": 2441,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2026-12-28T19:46:17+00:00",
-      "ended_at": "2026-12-28T19:46:23+00:00"
+      "ended_at": "2026-12-28T19:48:33+00:00"
     },
     {
       "id": "step-3c0a5a3de1",
@@ -12097,18 +12111,18 @@
       "ended_at": "2026-12-28T19:47:55+00:00"
     },
     {
-      "id": "step-ed911afc52",
+      "id": "step-3a2dc9325e",
       "run_id": "run-20261228-194549-a31e",
-      "seat_id": "ui",
-      "seat_name": "مصمم واجهات",
-      "role": "شكل الشاشات",
-      "task": "مرشح 1: ٢) تصوير لقطات القالب الحقيقي بملء الشاشة",
-      "tokens": 2441,
+      "seat_id": "a11y",
+      "seat_name": "مدقق إتاحة",
+      "role": "استخدام لكل الناس",
+      "task": "مرشح 1: ٣) مراجعة مطابقة الريل للبريف",
+      "tokens": 1830,
       "mode": "live",
       "model": "gemini-3.5-flash-lite",
       "status": "done",
       "started_at": "2026-12-28T19:46:17+00:00",
-      "ended_at": "2026-12-28T19:48:33+00:00"
+      "ended_at": "2026-12-28T19:46:23+00:00"
     },
     {
       "id": "step-81faa1fd5f",
@@ -12125,11 +12139,11 @@
       "ended_at": "2026-12-28T19:46:17+00:00"
     },
     {
-      "id": "step-b8fda6d085",
+      "id": "step-448e1f7b60",
       "run_id": "run-20261228-193722-8e45",
-      "seat_id": "copywriter",
-      "seat_name": "كاتب محتوى",
-      "role": "نصوص وكابشن",
+      "seat_id": "backend",
+      "seat_name": "مهندس باك إند",
+      "role": "خدمات وقواعد بيانات",
       "task": "مرشح 1: كتابة سكريبت الريلز",
       "tokens": 0,
       "mode": "live",
@@ -12153,11 +12167,11 @@
       "ended_at": "2026-12-28T19:40:54+00:00"
     },
     {
-      "id": "step-448e1f7b60",
+      "id": "step-b8fda6d085",
       "run_id": "run-20261228-193722-8e45",
-      "seat_id": "backend",
-      "seat_name": "مهندس باك إند",
-      "role": "خدمات وقواعد بيانات",
+      "seat_id": "copywriter",
+      "seat_name": "كاتب محتوى",
+      "role": "نصوص وكابشن",
       "task": "مرشح 1: كتابة سكريبت الريلز",
       "tokens": 0,
       "mode": "live",
@@ -13625,6 +13639,19 @@
     }
   ],
   "reviews": [
+    {
+      "id": "rev-ab4239a0",
+      "date": "2026-12-31",
+      "title": "تعديل تعليمات مدقق عربي واتجاه لتخفيض الأخطاء",
+      "body": "تعديل البرومبت للتركيز على مراجعة شروط الترخيص والملفات بدقة لتقليل حالات الفشل.",
+      "why": "الكرسي سجل 7 حالات فشل من أصل 24 خطوة وهو الأعلى في عدد الاخفاقات في الملخص.",
+      "kind": "prompt_fix",
+      "target": "مدقق عربي واتجاه",
+      "status": "pending",
+      "created_at": "2027-01-02T03:00:31+00:00",
+      "tokens": 2307,
+      "repeat_of": ""
+    },
     {
       "id": "rev-b22a30a7",
       "date": "2027-01-01",
