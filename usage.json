@@ -1,7 +1,7 @@
 {
   "date": "2027-01-02",
-  "at": "2027-01-02T03:00:31+00:00",
-  "tokens_today": 150859,
+  "at": "2027-01-02T04:02:09+00:00",
+  "tokens_today": 153050,
   "runs": 2,
   "runs_per_day": 48,
   "tasks": {
@@ -12,7 +12,7 @@
   "runs_capped": 100,
   "seats": {
     "orchestrator": 3467,
-    "product": 15335,
+    "product": 17526,
     "hr": 3850,
     "ui": 0,
     "brand": 0,
